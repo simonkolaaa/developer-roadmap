@@ -105,6 +105,7 @@ export function SubRoadmapRenderer({
       <MermaidRenderer
         content={mermaidData.content}
         definitions={mermaidData.definitions}
+        storageScope={jsonUrl}
       />
     );
   }

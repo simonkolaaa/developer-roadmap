@@ -8,12 +8,19 @@ import { PageProgress } from '../components/PageProgress';
 import { Toaster } from '../components/Toast';
 import { CustomCursor } from '../components/CustomCursor';
 import { Preloader } from '../components/Preloader';
+import ArtDirectorStudio from '../components/ArtDirectorStudio';
 import { cn } from '../lib/classname';
 
 import { ViewTransitions } from 'astro:transitions';
 
 export interface Props {
   title?: string;
+  briefTitle?: string;
+  ogImageUrl?: string;
+  permalink?: string;
+  jsonLd?: Record<string, unknown>[];
+  resourceId?: string;
+  resourceType?: string;
   htmlClassName?: string;
   bodyClassName?: string;
   description?: string;
@@ -22,67 +29,80 @@ export interface Props {
 }
 
 const {
-  title = 'Dev.Roadmaps — Simon Kola',
+  title = 'SIMON KOLA // NEXUS — Interactive Developer Roadmaps & AI',
   htmlClassName,
   bodyClassName,
-  description = 'Curated developer roadmaps, university notes and structured resources for modern software development.',
-  keywords = ['roadmap', 'developer', 'learning', 'computer science', 'programming', 'notes'],
+  description = 'Ecosistema interattivo di roadmap ingegneristiche, grafi nodali e generatore AI per sviluppatori e software architect.',
+  keywords = [
+    'roadmap',
+    'developer',
+    'learning',
+    'computer science',
+    'programming',
+    'ai',
+    'simon kola',
+  ],
   noIndex = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang='en' class={htmlClassName}>
+<html lang="it" class={cn('dark', htmlClassName)}>
   <head>
     <ViewTransitions />
-    <meta charset='UTF-8' />
-    <meta name='generator' content={Astro.generator} />
+    <meta charset="UTF-8" />
+    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <meta name='description' content={description} />
-    {noIndex && <meta name='robots' content='noindex' />}
+    <meta name="description" content={description} />
+    {
+      keywords && keywords.length > 0 && (
+        <meta name="keywords" content={keywords.join(', ')} />
+      )
+    }
+    {noIndex && <meta name="robots" content="noindex" />}
     <meta
-      name='viewport'
-      content='width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0'
+      name="viewport"
+      content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"
     />
-    <meta http-equiv='Content-Language' content='en' />
+    <meta http-equiv="Content-Language" content="it" />
 
-    <link rel='icon' href='/manifest/favicon.ico' type='image/x-icon' />
-    <meta name='theme-color' content='#0D0D1F' />
+    <link rel="icon" href="/manifest/favicon.ico" type="image/x-icon" />
+    <meta name="theme-color" content="#030307" />
 
-    <link rel='preconnect' href='https://fonts.googleapis.com' />
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-    <!-- Space Grotesk (headings) + DM Sans (body) — Tech Startup pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap'
-      rel='stylesheet'
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
     />
 
-    <slot name='after-header' />
+    <slot name="after-header" />
   </head>
   <body
     class={cn(
-      'flex min-h-screen flex-col bg-slate-50 text-slate-900',
-      bodyClassName,
+      'flex min-h-screen flex-col bg-[#030307] text-slate-100 antialiased selection:bg-purple-500/30 selection:text-cyan-200',
+      bodyClassName
     )}
   >
-    <Preloader client:only='react' />
-    <slot name='page-header'>
+    <Preloader client:only="react" />
+    <slot name="page-header">
       <Navigation />
     </slot>
 
-    <main class='flex-grow'>
+    <div class="flex-grow">
       <slot />
-    </main>
+    </div>
 
-    <slot name='page-footer'>
+    <slot name="page-footer">
       <Footer />
     </slot>
 
-    <Toaster client:only='react' />
+    <Toaster client:only="react" />
     <CommandMenu client:idle />
-    <CustomCursor client:only='react' />
+    <CustomCursor client:only="react" />
+    <ArtDirectorStudio client:only="react" />
     <PageProgress client:idle />
 
-    <slot name='after-footer' />
+    <slot name="after-footer" />
   </body>
 </html>

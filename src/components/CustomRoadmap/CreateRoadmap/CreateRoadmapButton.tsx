@@ -1,12 +1,5 @@
-import { Plus } from 'lucide-react';
-import { isLoggedIn } from '../../../lib/jwt';
-import { showLoginPopup } from '../../../lib/popup';
+import { Sparkles } from 'lucide-react';
 import { cn } from '../../../lib/classname';
-import { CreateRoadmapModal } from './CreateRoadmapModal';
-import { useState } from 'react';
-import { useIsPaidUser } from '../../../queries/billing';
-import { UpgradeAccountModal } from '../../Billing/UpgradeAccountModal';
-import { MAX_ROADMAP_LIMIT } from '../RoadmapListPage';
 
 type CreateRoadmapButtonProps = {
   className?: string;
@@ -17,59 +10,20 @@ type CreateRoadmapButtonProps = {
 
 export function CreateRoadmapButton(props: CreateRoadmapButtonProps) {
   const {
-    teamId,
     className,
-    text = 'Create your own Roadmap',
-    existingRoadmapCount = 0,
+    text = 'Genera Roadmap con AI',
   } = props;
 
-  const [isCreatingRoadmap, setIsCreatingRoadmap] = useState(false);
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const { isPaidUser, isLoading: isPaidUserLoading } = useIsPaidUser();
-
-  function toggleCreateRoadmapHandler() {
-    if (!isLoggedIn()) {
-      return showLoginPopup();
-    }
-
-    const hasExceededLimit =
-      !isPaidUser &&
-      existingRoadmapCount > 0 &&
-      existingRoadmapCount >= MAX_ROADMAP_LIMIT;
-
-    if (hasExceededLimit) {
-      setShowUpgradeModal(true);
-      return;
-    }
-
-    setIsCreatingRoadmap(true);
-  }
-
   return (
-    <>
-      {showUpgradeModal && (
-        <UpgradeAccountModal onClose={() => setShowUpgradeModal(false)} />
+    <a
+      href="/ai"
+      className={cn(
+        'group flex h-full w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-violet-500/30 bg-violet-500/10 px-6 py-3 font-mono text-xs font-semibold tracking-[0.2em] text-violet-200 uppercase transition-all duration-300 hover:border-cyan-400/60 hover:bg-violet-500/20 hover:text-white hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] cursor-pointer',
+        className,
       )}
-
-      {isCreatingRoadmap && (
-        <CreateRoadmapModal
-          teamId={teamId}
-          onClose={() => {
-            setIsCreatingRoadmap(false);
-          }}
-        />
-      )}
-
-      <button
-        className={cn(
-          'flex h-full w-full items-center justify-center gap-1 overflow-hidden rounded-md border border-dashed border-gray-800 p-3 text-sm text-gray-400 hover:border-gray-600 hover:bg-gray-900 hover:text-gray-300',
-          className,
-        )}
-        onClick={toggleCreateRoadmapHandler}
-      >
-        <Plus size={16} />
-        {text}
-      </button>
-    </>
+    >
+      <Sparkles size={14} className="text-cyan-400 transition-transform duration-300 group-hover:rotate-12" />
+      <span>{text}</span>
+    </a>
   );
 }

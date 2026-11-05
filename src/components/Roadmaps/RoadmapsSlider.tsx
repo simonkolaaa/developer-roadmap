@@ -1,306 +1,364 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { LOCAL_ROADMAPS } from '../../data/local-roadmaps';
+import React, { useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import {
+  Terminal,
+  Cpu,
+  Shield,
+  Database,
+  Layout,
+  Sparkles,
+  Server,
+  Code2,
+  Network,
+  ArrowUpRight,
+  Search,
+  Layers,
+} from 'lucide-react';
+import { LOCAL_ROADMAPS, type LocalRoadmap } from '../../data/local-roadmaps';
 
-/* ================================================================ */
-/*  Particelle animate interne alla card                             */
-/* ================================================================ */
-const CardParticles = ({ isHovered }: { isHovered: boolean }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef(0);
-  const mouse = useRef({ x: 145, y: 190 });
-  const particles = useRef<{ x: number; y: number; vx: number; vy: number; size: number; alpha: number }[]>([]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d')!;
-    canvas.width = 320;
-    canvas.height = 400;
-
-    // Crea 40 particelle sparse
-    if (particles.current.length === 0) {
-      for (let i = 0; i < 40; i++) {
-        particles.current.push({
-          x: Math.random() * 320,
-          y: Math.random() * 400,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 0.5,
-          alpha: Math.random() * 0.3 + 0.05,
-        });
-      }
-    }
-
-    const handleMouse = (e: MouseEvent) => {
-      if (!isHovered) return;
-      const rect = canvas.getBoundingClientRect();
-      mouse.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    };
-    window.addEventListener('mousemove', handleMouse);
-
-    const render = () => {
-      ctx.clearRect(0, 0, 320, 400);
-
-      particles.current.forEach((p) => {
-        // Attrazione magnetica verso il cursore quando in hover
-        if (isHovered) {
-          const dx = mouse.current.x - p.x;
-          const dy = mouse.current.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            const force = (120 - dist) / 120 * 0.02;
-            p.vx += dx * force * 0.1;
-            p.vy += dy * force * 0.1;
-          }
-        }
-
-        // Friction
-        p.vx *= 0.98;
-        p.vy *= 0.98;
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Wrap around
-        if (p.x < 0) p.x = 320;
-        if (p.x > 320) p.x = 0;
-        if (p.y < 0) p.y = 400;
-        if (p.y > 400) p.y = 0;
-
-        // Draw
-        const alpha = isHovered ? Math.min(p.alpha * 3, 0.6) : p.alpha;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(168, 85, 247, ${alpha})`;
-        ctx.fill();
-      });
-
-      // Connessioni tra particelle vicine (se in hover)
-      if (isHovered) {
-        particles.current.forEach((a, i) => {
-          particles.current.slice(i + 1).forEach((b) => {
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 60) {
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(96, 165, 250, ${0.15 * (1 - dist / 60)})`;
-              ctx.lineWidth = 0.5;
-              ctx.stroke();
-            }
-          });
-        });
-      }
-
-      animRef.current = requestAnimationFrame(render);
-    };
-
-    render();
-    return () => {
-      window.removeEventListener('mousemove', handleMouse);
-      cancelAnimationFrame(animRef.current);
-    };
-  }, [isHovered]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500"
-      style={{ opacity: isHovered ? 1 : 0.2 }}
-    />
-  );
+const getIconForRoadmap = (slug: string) => {
+  switch (slug) {
+    case 'frontend':
+    case 'frontend-avanzato':
+      return <Layout className="h-5 w-5 text-cyan-400" />;
+    case 'backend':
+    case 'backend-nodejs':
+      return <Server className="h-5 w-5 text-emerald-400" />;
+    case 'devops':
+      return <Network className="h-5 w-5 text-amber-400" />;
+    case 'ai-engineer':
+    case 'machine-learning':
+      return <Sparkles className="h-5 w-5 text-purple-400" />;
+    case 'cybersecurity':
+      return <Shield className="h-5 w-5 text-rose-400" />;
+    case 'data-engineer':
+      return <Database className="h-5 w-5 text-blue-400" />;
+    case 'software-architect':
+      return <Cpu className="h-5 w-5 text-indigo-400" />;
+    case 'full-stack':
+      return <Code2 className="h-5 w-5 text-teal-400" />;
+    default:
+      return <Terminal className="h-5 w-5 text-zinc-300" />;
+  }
 };
 
-/* ================================================================ */
-/*  Singola Card Roadmap con effetto 3D + Particelle                 */
-/* ================================================================ */
-const RoadmapCard = ({ roadmap, index }: { roadmap: typeof LOCAL_ROADMAPS[0]; index: number }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
+const getAccentForRoadmap = (slug: string) => {
+  switch (slug) {
+    case 'frontend':
+    case 'frontend-avanzato':
+      return {
+        border: 'group-hover:border-cyan-400/50',
+        glow: 'rgba(6, 182, 212, 0.22)',
+        badge: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10',
+      };
+    case 'backend':
+    case 'backend-nodejs':
+      return {
+        border: 'group-hover:border-emerald-400/50',
+        glow: 'rgba(16, 185, 129, 0.22)',
+        badge: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
+      };
+    case 'ai-engineer':
+    case 'machine-learning':
+      return {
+        border: 'group-hover:border-purple-400/50',
+        glow: 'rgba(139, 92, 246, 0.26)',
+        badge: 'text-purple-300 border-purple-500/30 bg-purple-500/10',
+      };
+    case 'cybersecurity':
+      return {
+        border: 'group-hover:border-rose-400/50',
+        glow: 'rgba(244, 63, 94, 0.24)',
+        badge: 'text-rose-300 border-rose-500/30 bg-rose-500/10',
+      };
+    default:
+      return {
+        border: 'group-hover:border-indigo-400/50',
+        glow: 'rgba(99, 102, 241, 0.22)',
+        badge: 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10',
+      };
+  }
+};
+
+// Asymmetric Editorial Bento Span Pattern (12-column grid)
+const BENTO_SPANS = [
+  'md:col-span-7', // 01 Featured Wide
+  'md:col-span-5', // 02 Companion
+  'md:col-span-4', // 03 Trio Left
+  'md:col-span-4', // 04 Trio Center
+  'md:col-span-4', // 05 Trio Right
+  'md:col-span-5', // 06 Companion
+  'md:col-span-7', // 07 Featured Wide
+  'md:col-span-6', // 08 Split Half
+  'md:col-span-6', // 09 Split Half
+  'md:col-span-4', // 10 Trio Left
+  'md:col-span-4', // 11 Trio Center
+  'md:col-span-4', // 12 Trio Right
+];
+
+const TiltBentoCard = ({
+  roadmap,
+  index,
+  spanClass,
+}: {
+  roadmap: LocalRoadmap;
+  index: number;
+  spanClass: string;
+}) => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const [spot, setSpot] = useState({ x: 50, y: 50 });
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12, -12]), { damping: 20, stiffness: 180 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-12, 12]), { damping: 20, stiffness: 180 });
-  const scale = useSpring(1, { damping: 15, stiffness: 150 });
+  const mouseXSpring = useSpring(x, { stiffness: 180, damping: 22 });
+  const mouseYSpring = useSpring(y, { stiffness: 180, damping: 22 });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left - rect.width / 2) / rect.width);
-    y.set((e.clientY - rect.top - rect.height / 2) / rect.height);
-    cardRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    cardRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['5deg', '-5deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-5deg', '5deg']);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    x.set(mx / rect.width - 0.5);
+    y.set(my / rect.height - 0.5);
+    setSpot({
+      x: (mx / rect.width) * 100,
+      y: (my / rect.height) * 100,
+    });
   };
 
-  const topicCount = roadmap.topics?.length ?? 0;
-  const typeLabel = roadmap.type === 'role' ? 'PERCORSO' : roadmap.type === 'skill' ? 'COMPETENZA' : 'BEST PRACTICE';
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  const accent = getAccentForRoadmap(roadmap.slug);
+  const indexLabel = String(index + 1).padStart(2, '0');
 
   return (
-    <motion.div
-      ref={cardRef}
+    <motion.a
+      ref={ref}
+      href={`/${roadmap.slug}`}
+      data-cursor="view"
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => { setIsHovered(true); scale.set(1.04); }}
-      onMouseLeave={() => { setIsHovered(false); x.set(0); y.set(0); scale.set(1); }}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      onMouseLeave={handleMouseLeave}
       style={{
-        rotateX, rotateY, scale,
+        rotateY,
+        rotateX,
         transformStyle: 'preserve-3d',
-        perspective: 800,
       }}
-      className="awwwards-list-item relative h-[400px] w-[320px] shrink-0 rounded-2xl border border-white/8 overflow-hidden p-6 flex flex-col justify-between group cursor-pointer bg-[#0a0f1c]"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{
+        duration: 0.55,
+        delay: (index % 4) * 0.07,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className={`group relative flex min-h-[290px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#090913]/90 p-6 sm:p-8 transition-colors duration-500 ${accent.border} ${spanClass}`}
     >
-      {/* Particelle */}
-      <div className="absolute inset-0 -z-10">
-        <CardParticles isHovered={isHovered} />
-      </div>
-
-      {/* Spotlight che segue il mouse */}
+      {/* Cursor Radial Spotlight */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(300px circle at var(--mx, 0px) var(--my, 0px), rgba(168,85,247,0.12), transparent 60%)`
+          background: `radial-gradient(520px circle at ${spot.x}% ${spot.y}%, ${accent.glow}, transparent 65%)`,
         }}
       />
 
-      {/* Bordo superiore brillante */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/30 to-transparent group-hover:via-purple-400/50 transition-all duration-500" />
-      
-      {/* Bordo inferiore che appare in hover */}
-      <motion.div
-        className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"
-        initial={{ scaleX: 0 }}
-        animate={isHovered ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      />
-
-      {/* Header */}
-      <div style={{ transform: 'translateZ(30px)' }} className="relative z-10">
-        <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-mono text-purple-400/70 font-semibold">
-            // {(index + 1).toString().padStart(2, '0')}
-          </span>
-          <span className="text-[8px] font-mono border border-white/10 rounded-full px-2.5 py-0.5 text-slate-400 group-hover:border-purple-500/30 group-hover:text-purple-300 transition-all duration-300 bg-white/[0.02]">
-            {typeLabel}
-          </span>
-        </div>
-
-        <h3 className="text-xl font-bold tracking-tight text-slate-200 uppercase font-orbitron group-hover:text-white transition-colors duration-300 leading-tight">
-          {roadmap.title.card}
-        </h3>
+      {/* Oversized Kinetic Background Number */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-3 -bottom-6 font-display text-[6.5rem] leading-none font-black tracking-tighter text-white/[0.03] transition-all duration-500 group-hover:-translate-y-2 group-hover:text-white/[0.07] sm:text-[8rem]"
+      >
+        {indexLabel}
       </div>
 
-      {/* Description */}
-      <div style={{ transform: 'translateZ(20px)' }} className="relative z-10 flex-1 flex items-center">
-        <p className="text-xs text-slate-400 leading-relaxed font-sans line-clamp-3 group-hover:text-slate-300 transition-colors duration-300">
+      {/* Top Row: Index + Icon + Tag */}
+      <div className="relative z-10 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] shadow-inner transition-transform duration-300 group-hover:scale-110">
+            {getIconForRoadmap(roadmap.slug)}
+          </div>
+          <div>
+            <div className="font-mono text-[10px] tracking-[0.24em] text-zinc-500 uppercase">
+              BLUEPRINT // {indexLabel}
+            </div>
+            <span
+              className={`mt-0.5 inline-block rounded-full border px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-widest uppercase ${accent.badge}`}
+            >
+              {roadmap.tag}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 group-hover:border-white/40 group-hover:bg-white group-hover:text-black">
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </div>
+      </div>
+
+      {/* Middle Row: Title & Description */}
+      <div className="relative z-10 my-6">
+        <h3 className="font-display mb-2.5 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200 sm:text-3xl">
+          {roadmap.title}
+        </h3>
+        <p className="max-w-xl text-sm leading-relaxed font-light text-zinc-400 group-hover:text-zinc-300">
           {roadmap.description}
         </p>
       </div>
 
-      {/* Footer */}
-      <div style={{ transform: 'translateZ(25px)' }} className="flex items-center justify-between border-t border-white/5 pt-4 relative z-10 group-hover:border-purple-500/15 transition-colors duration-300">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-slate-500 group-hover:text-slate-300 transition-colors duration-300 tabular-nums">
-            {topicCount}
+      {/* Bottom Row: Sub-Roadmap Topic Modules Preview */}
+      <div className="relative z-10 border-t border-white/10 pt-4">
+        <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-zinc-400 uppercase">
+          <span>
+            {roadmap.topics.length} MODULI INTERATTIVI INCL.
           </span>
-          <span className="text-[10px] font-mono text-slate-600 uppercase">
-            ARGOMENTI
+          <span className="font-bold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            APRI MAPPA →
           </span>
         </div>
 
-        <a
-          href={`/${roadmap.slug}`}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-slate-400 transition-all duration-500 group-hover:border-purple-400/40 group-hover:bg-purple-500/10 group-hover:text-purple-400 group-hover:rotate-[135deg] group-hover:scale-110"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <div className="flex flex-wrap gap-1.5">
+          {roadmap.topics.slice(0, 4).map((t) => (
+            <span
+              key={t.title}
+              className="rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition-colors group-hover:border-white/20 group-hover:text-white"
+            >
+              {t.title}
+            </span>
+          ))}
+          {roadmap.topics.length > 4 && (
+            <span className="rounded-lg border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-purple-300">
+              +{roadmap.topics.length - 4} altri
+            </span>
+          )}
+        </div>
       </div>
-    </motion.div>
+    </motion.a>
   );
 };
 
-/* ================================================================ */
-/*  Slider Orizzontale                                                */
-/* ================================================================ */
-export const RoadmapsSlider = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+export function RoadmapsSlider() {
+  const [activeFilter, setActiveFilter] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const handleScroll = () => {
-    if (!containerRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
-    const total = scrollWidth - clientWidth;
-    if (total <= 0) return;
-    setScrollProgress(scrollLeft / total);
-  };
+  const categories = [
+    { id: 'ALL', label: 'TUTTI I PERCORSI (12)' },
+    { id: 'Sviluppo Web', label: 'SVILUPPO WEB' },
+    { id: 'Data & AI', label: 'DATA & AI' },
+    { id: 'Infrastruttura', label: 'INFRASTRUTTURA & CLOUD' },
+    { id: ' Architettura', label: 'ARCHITETTURA & SEC' },
+  ];
 
-  const scroll = (dir: 'left' | 'right') => {
-    if (!containerRef.current) return;
-    containerRef.current.scrollBy({
-      left: dir === 'left' ? -containerRef.current.clientWidth * 0.7 : containerRef.current.clientWidth * 0.7,
-      behavior: 'smooth'
-    });
-  };
+  const filteredRoadmaps = LOCAL_ROADMAPS.filter((r) => {
+    const matchesSearch =
+      !searchQuery.trim() ||
+      r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      r.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      r.topics.some((t) =>
+        t.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+    if (!matchesSearch) return false;
+    if (activeFilter === 'ALL') return true;
+    if (activeFilter === ' Architettura') {
+      return (
+        r.tag === 'Architettura' ||
+        r.tag === 'Sicurezza' ||
+        r.tag === 'Fondamenta'
+      );
+    }
+    return r.tag === activeFilter;
+  });
 
   return (
-    <div className="w-full">
-      <div className="mb-8 flex items-end justify-between border-b border-white/10 pb-6">
-        <div>
-          <span className="text-xs font-semibold tracking-[0.2em] text-purple-400 font-orbitron uppercase">// 01 . PERCORSI PERSONALI</span>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white uppercase font-orbitron">
-            Esplora i Roadmaps
-          </h2>
-        </div>
+    <section
+      id="roadmaps"
+      className="relative w-full overflow-hidden bg-[#030307] py-24 sm:py-32"
+      style={{ perspective: '1200px' }}
+    >
+      {/* Ambient Bioluminescence */}
+      <div className="pointer-events-none absolute top-1/3 left-1/2 -z-0 h-[550px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[150px]" />
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => scroll('left')}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-900/40 text-slate-400 backdrop-blur-sm transition-all hover:border-purple-400/40 hover:text-purple-400 hover:bg-purple-500/10 active:scale-95"
-            aria-label="Precedente"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-          <button
-            onClick={() => scroll('right')}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-900/40 text-slate-400 backdrop-blur-sm transition-all hover:border-purple-400/40 hover:text-purple-400 hover:bg-purple-500/10 active:scale-95"
-            aria-label="Successivo"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div
-        ref={containerRef}
-        onScroll={handleScroll}
-        className="flex w-full gap-6 overflow-x-auto pb-8 pt-4 scrollbar-none snap-x snap-mandatory scroll-smooth"
-        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
-      >
-        {LOCAL_ROADMAPS.sort((a, b) => a.order - b.order).map((roadmap, i) => (
-          <div key={roadmap.slug} className="snap-start">
-            <RoadmapCard roadmap={roadmap} index={i} />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8">
+        {/* Editorial Asymmetric Header */}
+        <div className="mb-12 flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.25em] text-cyan-400 uppercase">
+              <span>[002] CURATED ITALIAN BLUEPRINTS</span>
+              <span className="h-1 w-1 rounded-full bg-cyan-400" />
+              <span>INTERACTIVE MERMAID NODES</span>
+            </div>
+            <h2 className="font-display text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
+              ARCHITETTURE{' '}
+              <span className="bg-gradient-to-r from-purple-400 via-cyan-300 to-lime-300 bg-clip-text text-transparent">
+                INTERATTIVE
+              </span>
+            </h2>
           </div>
-        ))}
-      </div>
 
-      {/* Progress bar */}
-      <div className="flex flex-col items-center justify-center gap-2 mt-4">
-        <div className="w-full max-w-xs h-[2px] bg-white/10 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-100 ease-out"
-            style={{ width: `${Math.max(scrollProgress * 100, 5)}%` }}
-          />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filtra modulo o percorso..."
+                className="w-full rounded-full border border-white/15 bg-white/[0.04] py-2.5 pr-4 pl-10 font-mono text-xs text-white placeholder-zinc-500 backdrop-blur-xl focus:border-cyan-400 focus:outline-none sm:w-64"
+              />
+            </div>
+
+            <a
+              href="/roadmaps"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all hover:border-purple-400 hover:bg-purple-500/20"
+            >
+              <Layers className="h-3.5 w-3.5 text-purple-400" />
+              <span>TUTTE LE 96 ROADMAPS →</span>
+            </a>
+          </div>
         </div>
-        <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest">
-          TRASCINA PER ESPLORARE
-        </span>
+
+        {/* Category Filter Pills */}
+        <div className="mb-10 flex flex-wrap items-center gap-2">
+          {categories.map((cat) => {
+            const active = activeFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveFilter(cat.id)}
+                className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition-all ${
+                  active
+                    ? 'border-cyan-400/60 bg-cyan-400/15 text-white shadow-[0_0_20px_rgba(6,182,212,0.25)]'
+                    : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-zinc-200'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Asymmetric 12-Column Bento Matrix */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          {filteredRoadmaps.map((roadmap, index) => (
+            <TiltBentoCard
+              key={roadmap.slug}
+              roadmap={roadmap}
+              index={index}
+              spanClass={BENTO_SPANS[index % BENTO_SPANS.length]}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
-};
+}

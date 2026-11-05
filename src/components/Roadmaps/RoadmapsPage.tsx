@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cn } from '../../lib/classname.ts';
-import { Filter, X } from 'lucide-react';
+import { Filter, Search, X } from 'lucide-react';
 import { CategoryFilterButton } from './CategoryFilterButton.tsx';
 import {
   deleteUrlParam,
@@ -8,10 +8,9 @@ import {
   setUrlParams,
 } from '../../lib/browser.ts';
 import { RoadmapCard } from './RoadmapCard.tsx';
-import { httpGet } from '../../lib/http.ts';
-import { isLoggedIn } from '../../lib/jwt.ts';
 import type { AllowedMemberRoles } from '../ShareOptions/ShareTeamMemberList.tsx';
 import { motion, AnimatePresence } from 'framer-motion';
+import { LOCAL_ROADMAPS } from '../../data/local-roadmaps.ts';
 
 export type UserProgressResponse = {
   resourceId: string;
@@ -33,6 +32,7 @@ export type UserProgressResponse = {
 }[];
 
 const groupNames = [
+  'Percorsi Personali (IT)',
   'Absolute Beginners',
   'Web Development',
   'Languages / Platforms',
@@ -47,6 +47,7 @@ const groupNames = [
   'DevOps',
   'Blockchain',
   'Cyber Security',
+  'Best Practices',
 ];
 
 type AllowGroupNames = (typeof groupNames)[number];
@@ -62,6 +63,14 @@ export type GroupType = {
 };
 
 const groups: GroupType[] = [
+  {
+    group: 'Percorsi Personali (IT)',
+    roadmaps: LOCAL_ROADMAPS.map((r) => ({
+      title: r.title.card,
+      link: `/${r.slug}`,
+      type: r.type,
+    })),
+  },
   {
     group: 'Absolute Beginners',
     roadmaps: [
@@ -549,31 +558,31 @@ const groups: GroupType[] = [
     roadmaps: [
       {
         title: 'Backend Performance',
-        link: '/backend-performance-best-practices',
+        link: '/best-practices/backend-performance',
         type: 'best-practice',
         otherGroups: ['Web Development'],
       },
       {
         title: 'Frontend Performance',
-        link: '/frontend-performance-best-practices',
+        link: '/best-practices/frontend-performance',
         type: 'best-practice',
         otherGroups: ['Web Development'],
       },
       {
         title: 'Code Review',
-        link: '/code-review-best-practices',
+        link: '/best-practices/code-review',
         type: 'best-practice',
         otherGroups: ['Web Development'],
       },
       {
         title: 'AWS',
-        link: '/aws-best-practices',
+        link: '/best-practices/aws',
         type: 'best-practice',
         otherGroups: ['Web Development', 'DevOps'],
       },
       {
         title: 'API Security',
-        link: '/api-security-best-practices',
+        link: '/best-practices/api-security',
         type: 'best-practice',
         otherGroups: ['Web Development'],
       },
@@ -581,17 +590,28 @@ const groups: GroupType[] = [
   },
 ];
 
-const roleRoadmaps = groups.flatMap((group) =>
-  group.roadmaps.filter((roadmap) => roadmap.type === 'role'),
-);
-const skillRoadmaps = groups.flatMap((group) =>
-  group.roadmaps.filter((roadmap) => roadmap.type === 'skill'),
-);
-const bestPracticeRoadmaps = groups.flatMap((group) =>
-  group.roadmaps.filter((roadmap) => roadmap.type === 'best-practice'),
-);
+const personalRoadmaps = groups[0].roadmaps;
+const roleRoadmaps = groups
+  .slice(1)
+  .flatMap((group) =>
+    group.roadmaps.filter((roadmap) => roadmap.type === 'role'),
+  );
+const skillRoadmaps = groups
+  .slice(1)
+  .flatMap((group) =>
+    group.roadmaps.filter((roadmap) => roadmap.type === 'skill'),
+  );
+const bestPracticeRoadmaps = groups
+  .slice(1)
+  .flatMap((group) =>
+    group.roadmaps.filter((roadmap) => roadmap.type === 'best-practice'),
+  );
 
 const allGroups = [
+  {
+    group: 'Percorsi Personali (IT)',
+    roadmaps: personalRoadmaps,
+  },
   {
     group: 'Role Based Roadmaps',
     roadmaps: roleRoadmaps,
@@ -608,72 +628,51 @@ const allGroups = [
 
 export function RoadmapsPage() {
   const [activeGroup, setActiveGroup] = useState<AllowGroupNames>('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [visibleGroups, setVisibleGroups] = useState<GroupType[]>(allGroups);
-
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   useEffect(() => {
-    if (!activeGroup) {
-      setVisibleGroups(allGroups);
-      return;
+    let base: GroupType[] = allGroups;
+
+    if (activeGroup) {
+      const group = groups.find((group) => group.group === activeGroup);
+      if (group) {
+        const otherGroups = groups.filter((g) => {
+          return (
+            g.group !== group.group &&
+            g.roadmaps.some((roadmap) => {
+              return roadmap.otherGroups?.includes(group.group);
+            })
+          );
+        });
+
+        base = [
+          group,
+          ...otherGroups.map((g) => ({
+            ...g,
+            roadmaps: g.roadmaps.filter((roadmap) =>
+              roadmap.otherGroups?.includes(group.group),
+            ),
+          })),
+        ];
+      }
     }
 
-    const group = groups.find((group) => group.group === activeGroup);
-    if (!group) {
-      return;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      base = base
+        .map((g) => ({
+          ...g,
+          roadmaps: g.roadmaps.filter((r) =>
+            r.title.toLowerCase().includes(q),
+          ),
+        }))
+        .filter((g) => g.roadmaps.length > 0);
     }
 
-    // other groups that have a roadmap that is in the same group
-    const otherGroups = groups.filter((g) => {
-      return (
-        g.group !== group.group &&
-        g.roadmaps.some((roadmap) => {
-          return roadmap.otherGroups?.includes(group.group);
-        })
-      );
-    });
-
-    setVisibleGroups([
-      group,
-      ...otherGroups.map((g) => ({
-        ...g,
-        roadmaps: g.roadmaps.filter((roadmap) =>
-          roadmap.otherGroups?.includes(group.group),
-        ),
-      })),
-    ]);
-  }, [activeGroup]);
-
-  async function loadProgress() {
-    const { response: progressList, error } =
-      await httpGet<UserProgressResponse>(
-        `${import.meta.env.PUBLIC_API_URL}/v1-get-hero-roadmaps`,
-      );
-
-    if (error || !progressList) {
-      return;
-    }
-
-    progressList?.forEach((progress) => {
-      window.dispatchEvent(
-        new CustomEvent('mark-favorite', {
-          detail: {
-            resourceId: progress.resourceId,
-            resourceType: progress.resourceType,
-            isFavorite: progress.isFavorite,
-          },
-        }),
-      );
-    });
-  }
-
-  useEffect(() => {
-    if (!isLoggedIn()) {
-      return;
-    }
-
-    loadProgress().finally(() => {});
-  }, []);
+    setVisibleGroups(base);
+  }, [activeGroup, searchQuery]);
 
   useEffect(() => {
     const { g } = getUrlParams() as { g: AllowGroupNames };
@@ -685,32 +684,52 @@ export function RoadmapsPage() {
   }, []);
 
   return (
-    <div className="border-t border-slate-800 bg-slate-950 py-10 min-h-screen">
-      <div className="container relative flex flex-col gap-8 sm:flex-row">
+    <div className="border-t border-white/10 bg-[#05050B] py-12 min-h-screen">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 relative flex flex-col gap-8 lg:flex-row">
         <button
           onClick={() => setIsFilterOpen(!isFilterOpen)}
           id="filter-button"
           className={cn(
-            'flex w-full items-center justify-center rounded-xl bg-slate-800 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-700 sm:hidden',
-            { 'mb-3': !isFilterOpen }
+            'flex w-full items-center justify-center rounded-xl border border-white/10 bg-[#0A0A18] py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 lg:hidden cursor-pointer',
+            { 'mb-2': !isFilterOpen }
           )}
         >
           {!isFilterOpen ? <Filter size={16} className="mr-2" /> : <X size={16} className="mr-2" />}
-          Categories
+          Categorie &amp; Filtri
         </button>
 
         <div
           className={cn(
-            'w-full sm:w-[260px] shrink-0',
+            'w-full lg:w-[270px] shrink-0',
             {
-              'hidden sm:block': !isFilterOpen,
+              'hidden lg:block': !isFilterOpen,
               'block': isFilterOpen,
             }
           )}
         >
-          <div className="sticky top-24 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 shadow-2xl backdrop-blur-xl">
-            <h3 className="mb-4 px-2 text-xs font-bold tracking-widest text-slate-500 uppercase">
-              Filter by
+          <div className="sticky top-24 rounded-2xl border border-white/10 bg-[#080816]/90 p-4 shadow-2xl backdrop-blur-xl">
+            <div className="relative mb-4">
+              <Search size={14} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cerca roadmap..."
+                className="w-full rounded-xl border border-white/10 bg-black/50 py-2 pr-8 pl-9 text-xs text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-500 hover:text-white cursor-pointer"
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+
+            <h3 className="mb-3 px-2 font-mono text-[10px] font-bold tracking-[0.25em] text-slate-500 uppercase">
+              // FILTER BY DOMAIN
             </h3>
             <div className="flex flex-col gap-1">
               <CategoryFilterButton

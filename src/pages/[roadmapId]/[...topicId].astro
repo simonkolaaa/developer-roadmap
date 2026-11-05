@@ -34,28 +34,11 @@ let permalink = '';
 let ogImageUrl = '';
 
 if (isTopic) {
-  // Handle nested paths by joining the segments
   const topicPath = Array.isArray(topicId) ? topicId.join('/') : topicId;
+  const nodeId = topicPath.includes('@')
+    ? topicPath.split('@')?.[1]
+    : topicPath.split('/').pop();
 
-  // Get the project root directory
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = path.dirname(__filename);
-
-  // hack to make it work. TODO: Fix
-  const projectRoot = path.resolve(__dirname, '../../..').replace(/dist$/, '');
-
-  // Construct the path to the markdown file
-  let contentPath = path.join(
-    projectRoot,
-    'src',
-    'data',
-    'roadmaps',
-    roadmapId,
-    'content',
-    `${topicPath}.md`,
-  );
-
-  const nodeId = topicPath.split('@')?.[1];
   if (!nodeId) {
     Astro.response.status = 404;
     Astro.response.statusText = 'Not found';
@@ -73,14 +56,10 @@ if (isTopic) {
       prepareOfficialRoadmapTopicContent(topic),
     );
   } else {
-    htmlContent = '<h1>Not found</h1>';
+    htmlContent = `<h1>${nodeId}</h1><p>Explore this topic in the ${roadmapId} roadmap.</p>`;
   }
 
-  const fileWithoutBasePath = contentPath.replace(
-    /.+?\/src\/data/,
-    '/src/data',
-  );
-  gitHubUrl = `https://github.com/kamranahmedse/developer-roadmap/tree/master${fileWithoutBasePath}`;
+  gitHubUrl = `https://github.com/simonkolaaa`;
 } else {
   guide = await getOfficialGuide(topicId, roadmapId);
   if (!guide) {

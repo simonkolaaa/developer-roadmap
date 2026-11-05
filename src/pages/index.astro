@@ -1,13 +1,10 @@
 ---
-import { DateTime } from 'luxon';
 import ChangelogBanner from '../components/ChangelogBanner.astro';
-import { FeaturedGuideList } from '../components/FeaturedGuides/FeaturedGuideList';
 import FeaturedItems from '../components/FeaturedItems/FeaturedItems.astro';
 import { FeaturedVideoList } from '../components/FeaturedVideos/FeaturedVideoList';
 import { HeroSection } from '../components/HeroSection/HeroSection';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAllVideos } from '../lib/video';
-import { listOfficialGuides } from '../queries/official-guide';
 import {
   isNewRoadmap,
   listOfficialRoadmaps,
@@ -19,191 +16,143 @@ const roadmaps = await listOfficialRoadmaps();
 const roleRoadmaps = roadmaps.filter((roadmap) => roadmap.type === 'role');
 const skillRoadmaps = roadmaps.filter((roadmap) => roadmap.type === 'skill');
 const bestPractices = roadmaps.filter(
-  (roadmap) => roadmap.type === 'best-practice',
+  (roadmap) => roadmap.type === 'best-practice'
 );
-
-export const projectGroups = [
-  {
-    title: 'Frontend',
-    id: 'frontend',
-  },
-  {
-    title: 'Backend',
-    id: 'backend',
-  },
-  {
-    title: 'DevOps',
-    id: 'devops',
-  },
-];
-
-const allGuides = await listOfficialGuides();
-const questionGuides = allGuides.filter(
-  (guide) => guide.roadmapId === 'questions',
-);
-const guides = allGuides.filter((guide) => guide.roadmapId !== 'questions');
 
 const videos = await getAllVideos();
 ---
 
 <BaseLayout
-  title='Developer Roadmaps - roadmap.sh'
-  description={'Community driven roadmaps, articles and guides for developers to grow in their career.'}
-  permalink={'/'}
+  title="Simon Kola // NEXUS — Interactive Developer Roadmaps & AI Architecture"
+  description="Ecosistema interattivo di roadmap ingegneristiche, grafi nodali e generatore AI per sviluppatori, architetti del software e AI engineer."
+  permalink="/"
 >
-  <div slot='ad-slot-script'></div>
-  <div slot='ad-slot'></div>
+  <div slot="ad-slot-script"></div>
+  <div slot="ad-slot"></div>
 
-  <div class='bg-slate-950'>
+  <div class="bg-[#030307] text-white">
     <HeroSection client:load />
 
-    <!-- ══ MARQUEE TICKER SEPARATOR ══════════════════════════════════════════ -->
-    <div class='marquee-ticker border-y py-2.5 overflow-hidden relative' style="border-color: rgba(139,92,246,0.08); background: #070714;">
-      <div class='marquee-track flex whitespace-nowrap'>
-        <span class='marquee-content text-[10px] font-mono tracking-[0.3em] uppercase' style="color: rgba(139,92,246,0.2);">
-          ROADMAPS &bull; GUIDES &bull; VIDEOS &bull; DEVELOPMENT &bull; REACT &bull; DEVOPS &bull; AI/ML &bull; BACKEND &bull; FRONTEND &bull; SYSTEM DESIGN &bull; DATABASES &bull; SECURITY &bull;&nbsp;
+    <!-- ══ KINETIC TELEMETRY TICKER 01 ══════════════════════════════════════ -->
+    <div class="marquee-ticker relative overflow-hidden border-y border-white/10 bg-[#05050C] py-3">
+      <div class="marquee-track flex whitespace-nowrap">
+        <span class="marquee-content font-mono text-[11px] font-bold tracking-[0.32em] text-zinc-400 uppercase">
+          SIMON KOLA NEXUS // 96 INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; AI ROADMAP GENERATOR &bull; ZERO-TRUST SECURITY &bull; SYSTEM ARCHITECTURE &bull; CLOUD NATIVE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
         </span>
-        <span class='marquee-content text-[10px] font-mono tracking-[0.3em] uppercase' style="color: rgba(139,92,246,0.2);" aria-hidden="true">
-          ROADMAPS &bull; GUIDES &bull; VIDEOS &bull; DEVELOPMENT &bull; REACT &bull; DEVOPS &bull; AI/ML &bull; BACKEND &bull; FRONTEND &bull; SYSTEM DESIGN &bull; DATABASES &bull; SECURITY &bull;&nbsp;
-        </span>
-      </div>
-    </div>
-
-    <!-- ══ WHAT YOU'LL FIND HERE (Features Section) ══════════════════════════ -->
-    <div class='py-16 md:py-20' style="background: var(--color-bg);">
-      <div class='container'>
-        <div class="mb-10">
-          <span class="text-[10px] font-mono tracking-[0.3em] uppercase" style="color: rgba(139,92,246,0.5);">// 01 . OVERVIEW</span>
-          <h2 class="mt-2 text-xl md:text-2xl font-bold tracking-tight" style="font-family: 'Space Grotesk', sans-serif; color: #F1F5F9; letter-spacing: -0.02em;">What you'll find here</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <!-- Card 1 -->
-          <a href="/roadmaps" class="feature-card group relative overflow-hidden rounded-xl p-5 transition-all duration-300 cursor-pointer" style="background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.12);">
-            <div class="feature-card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.12), transparent 70%);"></div>
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg mb-4" style="background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.2);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
-            </div>
-            <h3 class="font-semibold mb-1.5" style="font-family: 'Space Grotesk', sans-serif; color: #E2E8F0; font-size: 14px;">Roadmaps</h3>
-            <p class="text-xs leading-relaxed" style="color: #64748B; font-family: 'DM Sans', sans-serif;">Curated learning paths for roles and skills in modern software development.</p>
-            <div class="mt-4 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider transition-colors duration-200" style="color: rgba(139,92,246,0.5);" data-cta>
-              <span>Explore</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-          </a>
-          <!-- Card 2 -->
-          <a href="/ai" class="feature-card group relative overflow-hidden rounded-xl p-5 transition-all duration-300 cursor-pointer" style="background: rgba(34,211,238,0.04); border: 1px solid rgba(34,211,238,0.1);">
-            <div class="feature-card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 0%, rgba(34,211,238,0.1), transparent 70%);"></div>
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg mb-4" style="background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.15);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <h3 class="font-semibold mb-1.5" style="font-family: 'Space Grotesk', sans-serif; color: #E2E8F0; font-size: 14px;">AI Generator</h3>
-            <p class="text-xs leading-relaxed" style="color: #64748B; font-family: 'DM Sans', sans-serif;">Generate personalized roadmaps powered by Gemma AI in seconds.</p>
-            <div class="mt-4 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider transition-colors duration-200" style="color: rgba(34,211,238,0.5);" data-cta>
-              <span>Try it</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-          </a>
-          <!-- Card 3 -->
-          <a href="/videos" class="feature-card group relative overflow-hidden rounded-xl p-5 transition-all duration-300 cursor-pointer" style="background: rgba(99,102,241,0.05); border: 1px solid rgba(99,102,241,0.12);">
-            <div class="feature-card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 0%, rgba(99,102,241,0.1), transparent 70%);"></div>
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg mb-4" style="background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.15);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            </div>
-            <h3 class="font-semibold mb-1.5" style="font-family: 'Space Grotesk', sans-serif; color: #E2E8F0; font-size: 14px;">Videos</h3>
-            <p class="text-xs leading-relaxed" style="color: #64748B; font-family: 'DM Sans', sans-serif;">Handpicked video resources to complement each learning path.</p>
-            <div class="mt-4 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider transition-colors duration-200" style="color: rgba(99,102,241,0.5);" data-cta>
-              <span>Watch</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ PERCORSI PERSONALI (Local Roadmaps) ══════════════════════════════ -->
-    <div class='relative bg-slate-950 py-20 overflow-visible z-30'>
-      <div class='container relative'>
-        <RoadmapsSlider client:only="react" />
-      </div>
-    </div>
-    <div class='container'>
-      <MyRoadmapsList client:only='react' />
-    </div>
-
-    <!-- ══ MARQUEE TICKER SEPARATOR 2 ═══════════════════════════════════════ -->
-    <div class='marquee-ticker-reverse border-y py-2.5 overflow-hidden relative' style="border-color: rgba(34,211,238,0.06); background: #070714;">
-      <div class='marquee-track-reverse flex whitespace-nowrap'>
-        <span class='marquee-content-reverse text-[10px] font-mono tracking-[0.3em] uppercase' style="color: rgba(34,211,238,0.12);">
-          LEARN &bull; BUILD &bull; GROW &bull; EXPLORE &bull; MASTER &bull; CREATE &bull; INNOVATE &bull; DEPLOY &bull; SCALE &bull; OPTIMIZE &bull; DESIGN &bull; ITERATE &bull;&nbsp;
-        </span>
-        <span class='marquee-content-reverse text-[10px] font-mono tracking-[0.3em] uppercase' style="color: rgba(34,211,238,0.12);" aria-hidden="true">
-          LEARN &bull; BUILD &bull; GROW &bull; EXPLORE &bull; MASTER &bull; CREATE &bull; INNOVATE &bull; DEPLOY &bull; SCALE &bull; OPTIMIZE &bull; DESIGN &bull; ITERATE &bull;&nbsp;
+        <span
+          class="marquee-content font-mono text-[11px] font-bold tracking-[0.32em] text-zinc-400 uppercase"
+          aria-hidden="true"
+        >
+          SIMON KOLA NEXUS // 96 INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; AI ROADMAP GENERATOR &bull; ZERO-TRUST SECURITY &bull; SYSTEM ARCHITECTURE &bull; CLOUD NATIVE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
         </span>
       </div>
     </div>
 
+    <!-- ══ ASYMMETRIC EDITORIAL BENTO: PERCORSI PERSONALI IN ITALIANO ══════ -->
+    <RoadmapsSlider client:only="react" />
+
+    <!-- ══ ROADMAP GENERATE CON AI SALVATE IN LOCALE ═══════════════════════ -->
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <MyRoadmapsList client:only="react" />
+    </div>
+
+    <!-- ══ KINETIC TELEMETRY TICKER 02 ══════════════════════════════════════ -->
+    <div class="marquee-ticker-reverse relative overflow-hidden border-y border-white/10 bg-[#05050C] py-3">
+      <div class="marquee-track-reverse flex whitespace-nowrap">
+        <span class="marquee-content-reverse font-mono text-[11px] font-bold tracking-[0.32em] text-cyan-400/50 uppercase">
+          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; GENERATE CUSTOM AI PATHS &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
+        </span>
+        <span
+          class="marquee-content-reverse font-mono text-[11px] font-bold tracking-[0.32em] text-cyan-400/50 uppercase"
+          aria-hidden="true"
+        >
+          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; GENERATE CUSTOM AI PATHS &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
+        </span>
+      </div>
+    </div>
+
+    <!-- ══ ROLE-BASED ROADMAPS (TUTTE FUNZIONANTI E INTERATTIVE) ═══════════ -->
     <FeaturedItems
-      heading='Role-based Roadmaps'
-      featuredItems={roleRoadmaps.map((roadmapItem) => {
-        const isNew = isNewRoadmap(roadmapItem.createdAt);
-
-        return {
-          text: roadmapItem.title.card,
-          url: `/${roadmapItem.slug}`,
-          isNew,
-        };
-      })}
+      heading="Role-based Roadmaps"
+      featuredItems={roleRoadmaps.map((roadmapItem) => ({
+        text: roadmapItem.title.card,
+        url: `/${roadmapItem.slug}`,
+        isNew: isNewRoadmap(roadmapItem.createdAt),
+      }))}
       showCreateRoadmap={true}
     />
 
+    <!-- ══ SKILL-BASED ROADMAPS ════════════════════════════════════════════ -->
     <FeaturedItems
-      heading='Skill-based Roadmaps'
-      featuredItems={skillRoadmaps.map((roadmapItem) => {
-        const isNew = isNewRoadmap(roadmapItem.createdAt);
-
-        return {
-          text:
-            roadmapItem.title.card === 'Go'
-              ? 'Go Roadmap'
-              : roadmapItem.title.card.replace('Software Design', 'Design'),
-          url: `/${roadmapItem.slug}`,
-          isNew,
-        };
-      })}
+      heading="Skill-based Roadmaps"
+      featuredItems={skillRoadmaps.map((roadmapItem) => ({
+        text:
+          roadmapItem.title.card === 'Go'
+            ? 'Go Roadmap'
+            : roadmapItem.title.card.replace('Software Design', 'Design'),
+        url: `/${roadmapItem.slug}`,
+        isNew: isNewRoadmap(roadmapItem.createdAt),
+      }))}
       showCreateRoadmap={true}
     />
 
-    <div class='relative bg-[#050505] py-16 sm:py-20'>
-      <FeaturedVideoList heading='Videos' videos={videos.slice(0, 7)} client:load />
+    <!-- ══ BEST PRACTICES CATALOG ══════════════════════════════════════════ -->
+    {
+      bestPractices.length > 0 && (
+        <FeaturedItems
+          heading="Engineering Best Practices"
+          featuredItems={bestPractices.map((bp) => ({
+            text: bp.title.card || bp.title.page,
+            url: `/best-practices/${bp.slug.replace('-best-practices', '')}`,
+            isNew: false,
+          }))}
+          showCreateRoadmap={false}
+        />
+      )
+    }
+
+    <!-- ══ ILLUSTRATED VIDEOS & MASTERCLASSES ══════════════════════════════ -->
+    <div class="relative border-t border-white/10 bg-[#030307] py-20 sm:py-28">
+      <FeaturedVideoList
+        heading="Masterclass & Video Tecnici"
+        videos={videos.slice(0, 8)}
+        client:load
+      />
     </div>
   </div>
-  <ChangelogBanner slot='changelog-banner' />
+  <ChangelogBanner slot="changelog-banner" />
 </BaseLayout>
 
 <style>
-  /* ═══ MARQUEE ANIMATION (Forward) ═══ */
   .marquee-track {
-    animation: marquee-scroll 30s linear infinite;
+    animation: marquee-scroll 34s linear infinite;
   }
   .marquee-track:hover {
     animation-play-state: paused;
   }
 
   @keyframes marquee-scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 
-  /* ═══ MARQUEE ANIMATION (Reverse) ═══ */
   .marquee-track-reverse {
-    animation: marquee-scroll-reverse 35s linear infinite;
+    animation: marquee-scroll-reverse 38s linear infinite;
   }
   .marquee-track-reverse:hover {
     animation-play-state: paused;
   }
 
   @keyframes marquee-scroll-reverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
   }
 </style>

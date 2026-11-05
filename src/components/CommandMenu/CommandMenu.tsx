@@ -8,17 +8,13 @@ import {
 import { useKeydown } from '../../hooks/use-keydown';
 import { useOutsideClick } from '../../hooks/use-outside-click';
 import { httpGet } from '../../lib/http';
-import { isLoggedIn } from '../../lib/jwt';
 import { BestPracticesIcon } from '../ReactIcons/BestPracticesIcon.tsx';
-import { UserIcon } from '../ReactIcons/UserIcon.tsx';
-import { GroupIcon } from '../ReactIcons/GroupIcon.tsx';
 import { RoadmapIcon } from '../ReactIcons/RoadmapIcon.tsx';
-import { ClipboardIcon } from '../ReactIcons/ClipboardIcon.tsx';
-import { GuideIcon } from '../ReactIcons/GuideIcon.tsx';
 import { HomeIcon } from '../ReactIcons/HomeIcon.tsx';
 import { VideoIcon } from '../ReactIcons/VideoIcon.tsx';
 import { cn } from '../../lib/classname.ts';
 import type { AllowedRoadmapRenderer } from '../../lib/roadmap.ts';
+import { Search, Sparkles, ArrowUpRight, X } from 'lucide-react';
 
 export type PageType = {
   id: string;
@@ -35,81 +31,59 @@ const defaultPages: PageType[] = [
   {
     id: 'home',
     url: '/',
-    title: 'Home',
-    group: 'Pages',
-    icon: <HomeIcon className="mr-2 h-4 w-4 stroke-2" />,
+    title: 'Home // NEXUS Console',
+    group: 'Navigazione',
+    icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
   },
   {
-    id: 'account',
-    url: '/account',
-    title: 'Account',
-    group: 'Pages',
-    icon: <UserIcon className="mr-2 h-4 w-4 stroke-2" />,
-    isProtected: true,
-  },
-  {
-    id: 'team',
-    url: '/team',
-    title: 'Teams',
-    group: 'Pages',
-    icon: <GroupIcon className="mr-2 h-4 w-4 stroke-2" />,
-    isProtected: true,
-  },
-  {
-    id: 'friends',
-    url: '/account/friends',
-    title: 'Friends',
-    group: 'Pages',
-    icon: <GroupIcon className="mr-2 h-4 w-4 stroke-2" />,
-    isProtected: true,
+    id: 'ai-generator',
+    url: '/ai',
+    title: 'Generatore Roadmap con AI',
+    group: 'Navigazione',
+    icon: <Sparkles className="mr-2.5 h-4 w-4 text-purple-400" />,
   },
   {
     id: 'roadmaps',
     url: '/roadmaps',
-    title: 'Roadmaps',
-    group: 'Pages',
-    icon: <RoadmapIcon className="mr-2 h-4 w-4 stroke-2" />,
+    title: 'Catalogo Completo Roadmaps (96)',
+    group: 'Navigazione',
+    icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
   },
   {
-    id: 'account-roadmaps',
-    url: '/account/roadmaps',
-    title: 'Custom Roadmaps',
-    group: 'Pages',
-    icon: <RoadmapIcon className="mr-2 h-4 w-4 stroke-2" />,
-    isProtected: true,
-  },
-  {
-    id: 'questions',
-    url: '/questions',
-    title: 'Questions',
-    group: 'Pages',
-    icon: <ClipboardIcon className="mr-2 h-4 w-4 stroke-2" />,
-  },
-  {
-    id: 'guides',
-    url: '/guides',
-    title: 'Guides',
-    group: 'Pages',
-    icon: <GuideIcon className="mr-2 h-4 w-4 stroke-2" />,
+    id: 'best-practices',
+    url: '/best-practices',
+    title: 'Engineering Best Practices',
+    group: 'Navigazione',
+    icon: (
+      <BestPracticesIcon className="mr-2.5 h-4 w-4 stroke-2 text-emerald-400" />
+    ),
   },
   {
     id: 'videos',
     url: '/videos',
-    title: 'Videos',
-    group: 'Pages',
-    icon: <VideoIcon className="mr-2 h-4 w-4 stroke-2" />,
+    title: 'Masterclass & Video Tecnici (41)',
+    group: 'Navigazione',
+    icon: <VideoIcon className="mr-2.5 h-4 w-4 stroke-2 text-purple-400" />,
+  },
+  {
+    id: 'changelog',
+    url: '/changelog',
+    title: 'Changelog & Aggiornamenti',
+    group: 'Navigazione',
+    icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
+  },
+  {
+    id: 'about',
+    url: '/about',
+    title: 'About // Manifesto Simon Kola',
+    group: 'Navigazione',
+    icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
   },
 ];
 
-function shouldShowPage(page: PageType) {
-  const isUser = isLoggedIn();
-
-  return !page.isProtected || isUser;
-}
-
 export function CommandMenu() {
   const inputRef = useRef<HTMLInputElement>(null);
-  const modalRef = useRef<HTMLInputElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
   const [allPages, setAllPages] = useState<PageType[]>([]);
   const [searchResults, setSearchResults] = useState<PageType[]>(defaultPages);
@@ -126,42 +100,38 @@ export function CommandMenu() {
   });
 
   useEffect(() => {
-    function handleToggleTopic(e: any) {
+    function handleToggleTopic() {
       setIsActive(true);
     }
 
     getAllPages();
-    window.addEventListener(`command.k`, handleToggleTopic);
+    window.addEventListener('command.k', handleToggleTopic);
     return () => {
-      window.removeEventListener(`command.k`, handleToggleTopic);
+      window.removeEventListener('command.k', handleToggleTopic);
     };
   }, []);
 
   useEffect(() => {
-    if (!isActive || !inputRef.current) {
-      return;
-    }
-
+    if (!isActive || !inputRef.current) return;
     inputRef.current.focus();
   }, [isActive]);
 
   async function getAllPages() {
-    if (allPages.length > 0) {
-      return allPages;
-    }
-    const { error, response } = await httpGet<PageType[]>(`/pages.json`);
-    if (!response) {
-      return defaultPages.filter(shouldShowPage);
+    if (allPages.length > 0) return allPages;
+
+    const { response } = await httpGet<PageType[]>('/pages.json');
+    if (!response || !Array.isArray(response)) {
+      return defaultPages;
     }
 
-    setAllPages([...defaultPages, ...response].filter(shouldShowPage));
-
-    return response;
+    const combined = [...defaultPages, ...response];
+    setAllPages(combined);
+    return combined;
   }
 
   useEffect(() => {
     if (!searchedText) {
-      setSearchResults(defaultPages.filter(shouldShowPage));
+      setSearchResults(defaultPages);
       return;
     }
 
@@ -170,44 +140,47 @@ export function CommandMenu() {
       const filteredPages = unfilteredPages
         .filter((currPage: PageType) => {
           return (
-            currPage.title.toLowerCase().indexOf(normalizedSearchText) !== -1
+            currPage.title.toLowerCase().includes(normalizedSearchText) ||
+            currPage.id.toLowerCase().includes(normalizedSearchText)
           );
         })
-        .slice(0, 10);
+        .slice(0, 12);
 
       setActiveCounter(0);
       setSearchResults(filteredPages);
     });
   }, [searchedText]);
 
-  if (!isActive) {
-    return null;
-  }
+  if (!isActive) return null;
 
   return (
-    <div className="fixed top-0 right-0 left-0 z-50 flex h-full justify-center overflow-x-hidden overflow-y-auto bg-black/50">
-      <div className="relative top-0 h-full w-full max-w-lg p-2 sm:mt-20 md:h-auto">
-        <div className="relative rounded-lg bg-white shadow-sm" ref={modalRef}>
+    <div className="fixed inset-0 z-[10000] flex items-start justify-center overflow-y-auto bg-black/75 p-4 pt-20 backdrop-blur-md sm:pt-28">
+      <div
+        ref={modalRef}
+        className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#080812]/95 text-white shadow-[0_30px_100px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+      >
+        {/* Search Input Header */}
+        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+          <Search className="h-4 w-4 shrink-0 text-cyan-400" />
           <input
             ref={inputRef}
             autoFocus={true}
             type="text"
             value={searchedText}
-            className="w-full rounded-t-md border-b p-4 text-sm focus:bg-gray-50 focus:outline-hidden"
-            placeholder="Search roadmaps, guides or pages .."
+            className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none sm:text-base"
+            placeholder="Cerca tra 96 roadmaps, best practices o video..."
             autoComplete="off"
-            onInput={(e) => {
-              const value = (e.target as HTMLInputElement).value.trim();
-              setSearchedText(value);
-            }}
+            onChange={(e) => setSearchedText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') {
+                e.preventDefault();
                 const canGoNext = activeCounter < searchResults.length - 1;
                 setActiveCounter(canGoNext ? activeCounter + 1 : 0);
               } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
                 const canGoPrev = activeCounter > 0;
                 setActiveCounter(
-                  canGoPrev ? activeCounter - 1 : searchResults.length - 1,
+                  canGoPrev ? activeCounter - 1 : searchResults.length - 1
                 );
               } else if (e.key === 'Tab') {
                 e.preventDefault();
@@ -222,43 +195,71 @@ export function CommandMenu() {
               }
             }}
           />
+          <button
+            type="button"
+            onClick={() => {
+              setSearchedText('');
+              setIsActive(false);
+            }}
+            className="cursor-pointer rounded-lg border border-white/10 bg-white/5 p-1.5 text-zinc-400 hover:bg-white/15 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
 
-          <div className="px-2 py-2">
-            <div className="flex flex-col">
-              {searchResults.length === 0 && (
-                <div className="p-5 text-center text-sm text-gray-400">
-                  No results found
-                </div>
-              )}
-
-              {searchResults.map((page: PageType, counter: number) => {
-                const prevPage = searchResults[counter - 1];
-                const groupChanged = prevPage && prevPage.group !== page.group;
-
-                return (
-                  <Fragment key={page.group + '/' + page.id}>
-                    {groupChanged && (
-                      <div className="border-b border-gray-100"></div>
-                    )}
-                    <a
-                      className={cn(
-                        'flex w-full items-center rounded-sm p-2 text-sm',
-                        counter === activeCounter ? 'bg-gray-100' : '',
-                      )}
-                      onMouseOver={() => setActiveCounter(counter)}
-                      href={page.url}
-                    >
-                      {!page.icon && (
-                        <span className="mr-2 text-gray-400">{page.group}</span>
-                      )}
-                      {page.icon && page.icon}
-                      {page.title}
-                    </a>
-                  </Fragment>
-                );
-              })}
+        {/* Results List */}
+        <div className="max-h-[60vh] overflow-y-auto p-3">
+          {searchResults.length === 0 && (
+            <div className="py-10 text-center font-mono text-xs text-zinc-500">
+              Nessun risultato trovato per &ldquo;{searchedText}&rdquo;
             </div>
+          )}
+
+          <div className="flex flex-col gap-1">
+            {searchResults.map((page: PageType, counter: number) => {
+              const prevPage = searchResults[counter - 1];
+              const groupChanged = !prevPage || prevPage.group !== page.group;
+              const isSelected = counter === activeCounter;
+
+              return (
+                <Fragment key={page.group + '/' + page.id}>
+                  {groupChanged && (
+                    <div className="px-3 pt-2 pb-1 font-mono text-[9px] font-bold tracking-[0.22em] text-zinc-500 uppercase">
+                      {page.group}
+                    </div>
+                  )}
+                  <a
+                    className={cn(
+                      'flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors',
+                      isSelected
+                        ? 'bg-purple-500/20 text-white border border-purple-400/40'
+                        : 'text-zinc-300 border border-transparent hover:bg-white/[0.04]'
+                    )}
+                    onMouseEnter={() => setActiveCounter(counter)}
+                    href={page.url}
+                  >
+                    <div className="flex min-w-0 items-center">
+                      {page.icon ? (
+                        page.icon
+                      ) : (
+                        <span className="mr-2.5 rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[9px] text-cyan-300 uppercase">
+                          {page.group}
+                        </span>
+                      )}
+                      <span className="truncate font-medium">{page.title}</span>
+                    </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                  </a>
+                </Fragment>
+              );
+            })}
           </div>
+        </div>
+
+        {/* Footer Hints */}
+        <div className="flex items-center justify-between border-t border-white/10 bg-black/40 px-5 py-2.5 font-mono text-[10px] text-zinc-500">
+          <span>↑↓ NAVIGA · INVIO APRI · ESC CHIUDI</span>
+          <span className="text-cyan-400">SIMON KOLA // SEARCH</span>
         </div>
       </div>
     </div>

@@ -1,48 +1,57 @@
 import type { VideoFileType } from '../../lib/video';
+import { Play, Clock, ArrowUpRight } from 'lucide-react';
 
 export interface VideoListItemProps {
   video: VideoFileType;
+  index?: number;
 }
 
 export function VideoListItem(props: VideoListItemProps) {
-  const { video } = props;
+  const { video, index = 0 } = props;
   const { frontmatter, id } = video;
+  const indexNum = String(frontmatter.order || index + 1).padStart(2, '0');
 
   return (
     <a
-      className="video-reveal group relative flex items-center justify-between border-b border-white/5 py-5 transition-all duration-500 hover:border-purple-500/25 opacity-0 translate-y-6"
+      className="group relative flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080811]/90 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-[#0D0D1C] hover:shadow-[0_14px_35px_rgba(139,92,246,0.15)]"
       href={`/videos/${id}`}
+      data-cursor="view"
     >
-      {/* Linea di progresso animata al hover */}
-      <div 
-        className="absolute bottom-0 left-0 h-[1px] w-0 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-700 ease-out group-hover:w-full"
-      />
+      {/* Bottom accent bar */}
+      <div className="pointer-events-none absolute right-5 bottom-0 left-5 h-[1px] origin-left scale-x-0 bg-gradient-to-r from-purple-400 via-cyan-400 to-lime-300 transition-transform duration-500 group-hover:scale-x-100" />
 
-      {/* Sfondo soft hover sfumato */}
-      <div 
-        className="absolute inset-0 bg-gradient-to-r from-blue-500/[0.02] to-purple-500/[0.02] -z-10 transition-transform duration-500 ease-out origin-left scale-x-0 group-hover:scale-x-100"
-      />
+      {/* Left: Index + Play icon + Title & Description */}
+      <div className="relative z-10 flex min-w-0 items-center gap-4">
+        <span className="hidden font-mono text-[10px] font-bold tracking-widest text-zinc-500 transition-colors group-hover:text-purple-400 sm:inline tabular-nums">
+          {indexNum}
+        </span>
 
-      {/* Indice numerico con animazione */}
-      <div className="flex items-center gap-5 z-10">
-        <span className="text-[10px] font-mono text-white/20 group-hover:text-purple-400 transition-colors duration-300 w-6 text-right tabular-nums">
-          {String(props.video.frontmatter.order || 0).padStart(2, '0')}
-        </span>
-        
-        <span className="text-base md:text-lg font-light tracking-wide text-white/40 transition-all duration-500 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 uppercase font-orbitron group-hover:tracking-wider">
-          {frontmatter.title}
-        </span>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-purple-400 transition-all duration-300 group-hover:scale-105 group-hover:border-purple-400/50 group-hover:bg-purple-500/20 group-hover:text-white">
+          <Play className="h-4 w-4 fill-current" />
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="font-display truncate text-sm font-bold tracking-tight text-zinc-100 transition-colors group-hover:text-cyan-200 sm:text-base">
+            {frontmatter.title}
+          </h3>
+          {frontmatter.description && (
+            <p className="mt-0.5 truncate text-xs text-zinc-400">
+              {frontmatter.description}
+            </p>
+          )}
+        </div>
       </div>
-      
-      {/* Durata + Freccia */}
-      <div className="flex items-center gap-4 z-10">
+
+      {/* Right: Duration + Arrow */}
+      <div className="relative z-10 flex shrink-0 items-center gap-3">
         {frontmatter.duration && (
-          <span className="text-[9px] font-mono text-white/20 group-hover:text-white/40 transition-colors duration-300 hidden sm:block">
+          <span className="hidden items-center gap-1 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-zinc-300 sm:inline-flex">
+            <Clock className="h-3 w-3 text-cyan-400" />
             {frontmatter.duration}
           </span>
         )}
-        <div className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 text-white/30 transition-all duration-500 group-hover:border-purple-500/40 group-hover:bg-purple-500/10 group-hover:text-purple-400 group-hover:rotate-[135deg] bg-black/40">
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 group-hover:border-purple-400/50 group-hover:bg-purple-500/20 group-hover:text-white">
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </div>
     </a>

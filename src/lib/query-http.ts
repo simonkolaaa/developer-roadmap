@@ -1,14 +1,11 @@
 import Cookies from 'js-cookie';
 import fp from '@fingerprintjs/fingerprintjs';
 import { TOKEN_COOKIE_NAME, removeAuthToken } from './jwt.ts';
+import { getBaseUrl, cleanUrl } from './base-url.ts';
 
 type HttpOptionsType = RequestInit;
 
 type AppResponse = Record<string, any>;
-
-if (typeof window === 'undefined') {
-  // SSR Guard: Prevent any execution during server-side import
-}
 
 export class FetchError extends Error {
   status: number;
@@ -44,18 +41,38 @@ export async function httpCall<ResponseType = AppResponse>(
   options?: HttpOptionsType,
 ): Promise<ApiReturn<ResponseType>> {
   const isServer = typeof window === 'undefined';
-  const apiBaseUrl = getBaseUrl();
-  const fullUrl = url.startsWith('http')
-    ? url
-    : `${apiBaseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
 
   try {
+    const cleaned = cleanUrl(url);
+    const apiBaseUrl = getBaseUrl();
+
+    // Short-circuit calls to unconfigured external v1 backend endpoints
+    if (
+      !cleaned ||
+      cleaned.includes('/v1-') ||
+      cleaned.startsWith('undefined') ||
+      (isServer && !cleaned.startsWith('http'))
+    ) {
+      if (url.includes('list') || url.includes('all')) {
+        return [] as unknown as ApiReturn<ResponseType>;
+      }
+      return null as unknown as ApiReturn<ResponseType>;
+    }
+
+    const fullUrl = cleaned.startsWith('http')
+      ? cleaned
+      : `${apiBaseUrl}${cleaned.startsWith('/') ? '' : '/'}${cleaned}`;
+
     let visitorId = '';
 
     if (!isServer) {
-      const fingerprintPromise = await fp.load();
-      const fingerprint = await fingerprintPromise.get();
-      visitorId = fingerprint.visitorId;
+      try {
+        const fingerprintPromise = await fp.load();
+        const fingerprint = await fingerprintPromise.get();
+        visitorId = fingerprint.visitorId;
+      } catch {
+        // Ignore fingerprint errors (e.g. adblockers)
+      }
     }
 
     const isMultiPartFormData = options?.body instanceof FormData;
@@ -69,8 +86,8 @@ export async function httpCall<ResponseType = AppResponse>(
       ...(options?.headers ?? {}),
     });
 
-    if (isServer) {
-      headers.set('roadmap-api-key', import.meta?.env?.ROADMAP_API_KEY);
+    if (isServer && import.meta?.env?.ROADMAP_API_KEY) {
+      headers.set('roadmap-api-key', import.meta.env.ROADMAP_API_KEY);
     }
 
     if (!isMultiPartFormData) {
@@ -88,28 +105,15 @@ export async function httpCall<ResponseType = AppResponse>(
 
     const data = doesAcceptHtml ? await response.text() : await response.json();
 
-    // Logout user if token is invalid
     if (data?.status === 401) {
       removeAuthToken();
-      if (typeof window !== 'undefined') {
-        window.location.href = '/login';
-      }
-
       return null as unknown as ApiReturn<ResponseType>;
     }
 
     if (!response.ok) {
-      if (data.errors) {
-        if (data?.type && data?.type === 'ai_tutor_limit_exceeded') {
-          window?.fireEvent?.({
-            action: 'tutor_credit_limit',
-            category: 'ai_tutor',
-            label: 'Tutor Credit Limit Exceeded',
-          });
-        }
-
+      if (data?.errors) {
         throw new FetchError(response?.status, data.message);
-      } else if (data.message) {
+      } else if (data?.message) {
         throw new FetchError(response?.status, data.message);
       } else {
         throw new Error('An unexpected error occurred');
@@ -118,9 +122,6 @@ export async function httpCall<ResponseType = AppResponse>(
 
     return data as ResponseType;
   } catch (error: any) {
-    console.error(`HTTP Call failed for ${url}:`, error);
-
-    // Return empty array if the URL suggests it was a list call, otherwise null
     if (url.includes('list') || url.includes('all')) {
       return [] as unknown as ApiReturn<ResponseType>;
     }

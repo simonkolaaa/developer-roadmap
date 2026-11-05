@@ -1,20 +1,12 @@
 ---
-import BestPracticeHeader from '../../../components/BestPracticeHeader.astro';
-import FrameRenderer from '../../../components/FrameRenderer/FrameRenderer.astro';
-import MarkdownFile from '../../../components/MarkdownFile.astro';
-import { ShareIcons } from '../../../components/ShareIcons/ShareIcons';
-import { TopicDetail } from '../../../components/TopicDetail/TopicDetail';
-import UpcomingForm from '../../../components/UpcomingForm.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { UserProgressModal } from '../../../components/UserProgress/UserProgressModal';
-import { generateArticleSchema } from '../../../lib/jsonld-schema';
-import { getOpenGraphImageUrl } from '../../../lib/open-graph';
 import {
   type BestPracticeFileType,
   type BestPracticeFrontmatter,
   getAllBestPractices,
 } from '../../../lib/best-practice';
-import { CheckSubscriptionVerification } from '../../../components/Billing/CheckSubscriptionVerification';
+import { getAllBestPracticeTopicFiles } from '../../../lib/best-practice-topic';
+import { MarkFavorite } from '../../../components/FeaturedItems/MarkFavorite';
 
 export const prerender = true;
 
@@ -24,7 +16,7 @@ export async function getStaticPaths() {
   return bestPractices.map((bestPractice: BestPracticeFileType) => ({
     params: { bestPracticeId: bestPractice.id },
     props: {
-      bestPractice: bestPractice,
+      bestPractice,
     },
   }));
 }
@@ -41,103 +33,102 @@ const { bestPracticeId } = Astro.params as Params;
 const { bestPractice } = Astro.props as Props;
 const bestPracticeData = bestPractice.frontmatter as BestPracticeFrontmatter;
 
-let jsonLdSchema = [];
-
-if (bestPracticeData.schema) {
-  const bestPracticeSchema = bestPracticeData.schema;
-  jsonLdSchema.push(
-    generateArticleSchema({
-      url: `https://roadmap.sh/best-practices/${bestPracticeId}`,
-      headline: bestPracticeSchema.headline,
-      description: bestPracticeSchema.description,
-      datePublished: bestPracticeSchema.datePublished,
-      dateModified: bestPracticeSchema.dateModified,
-      imageUrl: bestPracticeSchema.imageUrl,
-    }),
-  );
-}
-
-const ogImageUrl = getOpenGraphImageUrl({
-  group: 'best-practice',
-  resourceId: bestPracticeId,
-});
+const allTopicFiles = await getAllBestPracticeTopicFiles();
+const topicsForThisPractice = Object.values(allTopicFiles).filter(
+  (t) => t.bestPracticeId === bestPracticeId
+);
 ---
 
 <BaseLayout
   permalink={`/best-practices/${bestPracticeId}`}
-  title={bestPracticeData?.seo?.title}
-  briefTitle={bestPracticeData?.briefTitle}
-  ogImageUrl={ogImageUrl}
-  description={bestPracticeData.seo.description}
-  keywords={bestPracticeData.seo.keywords}
-  noIndex={bestPracticeData.isUpcoming}
-  jsonLd={jsonLdSchema}
+  title={`${bestPracticeData.title} | Simon Kola Best Practices`}
+  briefTitle={bestPracticeData.briefTitle}
+  description={bestPracticeData.seo?.description || bestPracticeData.description}
+  keywords={bestPracticeData.seo?.keywords || []}
   resourceId={bestPracticeId}
-  resourceType='best-practice'
+  resourceType="best-practice"
 >
-  <!-- Preload the font being used in the renderer -->
-  <link
-    rel='preload'
-    href='/fonts/balsamiq.woff2'
-    as='font'
-    type='font/woff2'
-    crossorigin
-    slot='after-header'
-  />
+  <main class="min-h-screen bg-[#030307] pt-28 pb-28 text-zinc-100 sm:pt-36">
+    <!-- Top Header -->
+    <header class="mx-auto mb-12 max-w-[1440px] border-b border-white/10 px-4 pb-10 sm:px-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
+          <a
+            href="/best-practices"
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-bold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+          >
+            ← TUTTE LE BEST PRACTICES
+          </a>
+          <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 font-bold text-purple-300">
+            {topicsForThisPractice.length} LINEE GUIDA TECNICHE
+          </span>
+        </div>
 
-  <BestPracticeHeader
-    title={bestPracticeData.title}
-    description={bestPracticeData.description}
-    bestPracticeId={bestPracticeId}
-    isUpcoming={bestPracticeData.isUpcoming}
-  />
-
-  <div class='bg-gray-50 py-4 sm:py-12'>
-    {
-      !bestPracticeData.isUpcoming && bestPracticeData.jsonUrl && (
-        <div class='relative container max-w-[1000px]!'>
-          <ShareIcons
+        <div class="flex items-center gap-3">
+          {
+            bestPracticeData.pdfUrl && (
+              <a
+                href={bestPracticeData.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-[10px] font-bold tracking-wider text-zinc-200 uppercase transition-colors hover:border-cyan-400 hover:text-white"
+              >
+                SCARICA PDF ↗
+              </a>
+            )
+          }
+          <MarkFavorite
             resourceId={bestPracticeId}
-            resourceType='best-practice'
-            description={bestPracticeData.briefDescription}
-            pageUrl={`https://roadmap.sh/best-practices/${bestPracticeId}`}
-            client:load
-          />
-
-          <TopicDetail
-            resourceId={bestPracticeId}
-            resourceTitle={bestPracticeData.title}
-            resourceType='best-practice'
-            renderer={'balsamiq'}
-            client:idle
-            canSubmitContribution={true}
-          />
-
-          <FrameRenderer
-            resourceType={'best-practice'}
-            resourceId={bestPracticeId}
-            dimensions={bestPracticeData.dimensions}
+            resourceType="best-practice"
+            client:only="react"
           />
         </div>
-      )
-    }
+      </div>
 
-    {
-      !bestPracticeData.isUpcoming && !bestPracticeData.jsonUrl && (
-        <MarkdownFile>
-          <bestPractice.Content />
-        </MarkdownFile>
-      )
-    }
-  </div>
+      <h1 class="font-display mb-3 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
+        {bestPracticeData.title}
+      </h1>
+      <p class="max-w-3xl text-base leading-relaxed font-light text-zinc-400 sm:text-lg">
+        {bestPracticeData.description}
+      </p>
+    </header>
 
-  <UserProgressModal
-    resourceId={bestPracticeId}
-    resourceType='best-practice'
-    client:only='react'
-  />
+    <!-- Interactive Accordion / Guide Matrix of All Best Practice Rules -->
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {
+          topicsForThisPractice.map((topic, index) => {
+            const ContentComp = topic.file.Content;
+            const slugId =
+              topic.url.split('/').filter(Boolean).pop() || `rule-${index}`;
+            const num = String(index + 1).padStart(2, '0');
+            return (
+              <details
+                id={slugId}
+                class="group rounded-2xl border border-white/10 bg-[#080812]/90 transition-all duration-300 open:border-cyan-400/50 open:bg-[#0B0B18] open:shadow-[0_15px_50px_rgba(6,182,212,0.12)]"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 select-none">
+                  <div class="flex items-center gap-3.5">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tabular-nums">
+                      [{num}]
+                    </span>
+                    <h2 class="font-display text-base font-bold text-white transition-colors group-hover:text-cyan-200 sm:text-lg">
+                      {topic.heading || slugId.replace(/-/g, ' ')}
+                    </h2>
+                  </div>
+                  <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-zinc-400 transition-transform duration-300 group-open:rotate-180 group-open:border-cyan-400/40 group-open:text-cyan-300">
+                    ▼
+                  </span>
+                </summary>
 
-  {bestPracticeData.isUpcoming && <UpcomingForm />}
-  <CheckSubscriptionVerification client:load />
-  <div slot='changelog-banner'></div>
+                <div class="border-t border-white/10 px-6 py-5 prose prose-invert prose-sm max-w-none prose-headings:font-display prose-a:text-cyan-400">
+                  <ContentComp />
+                </div>
+              </details>
+            );
+          })
+        }
+      </div>
+    </div>
+  </main>
 </BaseLayout>

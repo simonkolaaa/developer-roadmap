@@ -1,21 +1,6 @@
 ---
-import { FAQs } from '../../components/FAQs/FAQs';
-import RelatedRoadmaps from '../../components/RelatedRoadmaps.astro';
-import RoadmapHeader from '../../components/RoadmapHeader.astro';
-import { ShareIcons } from '../../components/ShareIcons/ShareIcons';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { isNewRoadmap } from '../../queries/official-roadmap';
-import {
-  generateArticleSchema,
-  generateFAQSchema,
-} from '../../lib/jsonld-schema';
-import { getOpenGraphImageUrl } from '../../lib/open-graph';
-import { RoadmapTitleQuestion } from '../../components/RoadmapTitleQuestion';
-import ResourceProgressStats from '../../components/ResourceProgressStats.astro';
-import { CheckSubscriptionVerification } from '../../components/Billing/CheckSubscriptionVerification';
 import { officialRoadmapDetails } from '../../queries/official-roadmap';
-import { DateTime } from 'luxon';
-import { listOfficialProjects } from '../../queries/official-project';
 import { VisualRoadmapRenderer } from '../../components/VisualRoadmapRenderer';
 import { LOCAL_ROADMAPS } from '../../data/local-roadmaps';
 
@@ -27,173 +12,137 @@ interface Params extends Record<string, string | undefined> {
 
 const { roadmapId } = Astro.params as Params;
 
-// ─── LOCAL ROADMAP CHECK ──────────────────────────────────────────────────────
-const localRoadmap = LOCAL_ROADMAPS.find((r) => r.slug === roadmapId);
+const localRoadmap = LOCAL_ROADMAPS.find(
+  (r) =>
+    r.slug === roadmapId ||
+    (roadmapId === 'golang' && r.slug === 'go') ||
+    (roadmapId === 'cyber-security' && r.slug === 'cybersecurity'),
+);
 
-// ─── OFFICIAL ROADMAP FETCH (only if NOT local) ───────────────────────────────
 let roadmapData: any = null;
-let jsonLdSchema: any[] = [];
-let ogImageUrl = '';
-let question: any = null;
-let faqs: any[] = [];
-let projects: any[] = [];
-let isNew = false;
-
-if (!localRoadmap) {
-  try {
-    roadmapData = await officialRoadmapDetails(roadmapId);
-  } catch (e) {
-    console.error('officialRoadmapDetails failed:', e);
-  }
-
-  if (!roadmapData) {
-    Astro.response.status = 404;
-    Astro.response.statusText = 'Not found';
-    return Astro.rewrite('/404');
-  }
-
-  const createdAt = roadmapData?.createdAt
-    ? new Date(roadmapData.createdAt)
-    : new Date();
-  const updatedAt = roadmapData?.updatedAt
-    ? new Date(roadmapData.updatedAt)
-    : new Date();
-  const datePublished = DateTime.fromJSDate(createdAt).toFormat('yyyy-MM-dd');
-  const dateModified = DateTime.fromJSDate(updatedAt).toFormat('yyyy-MM-dd');
-  const baseUrl = import.meta.env.DEV
-    ? 'http://localhost:8080'
-    : 'https://roadmap.sh';
-
-  jsonLdSchema.push(
-    generateArticleSchema({
-      url: `https://roadmap.sh/${roadmapId}`,
-      headline: roadmapData?.seo?.title || roadmapData?.title?.page,
-      description: roadmapData?.seo?.description || roadmapData?.description,
-      datePublished,
-      dateModified,
-      imageUrl: `${baseUrl}/roadmaps/${roadmapId}.png`,
-    }),
-  );
-
-  ogImageUrl =
-    roadmapData?.openGraph?.image ||
-    getOpenGraphImageUrl({ group: 'roadmap', resourceId: roadmapId });
-  question = roadmapData?.questions?.find((q: any) => q.type === 'main');
-  faqs = roadmapData?.questions?.filter((q: any) => q.type === 'faq') || [];
-  if (faqs.length) jsonLdSchema.push(generateFAQSchema(faqs));
-
-  try {
-    projects = await listOfficialProjects({ roadmapId });
-  } catch {}
-  isNew = roadmapData?.createdAt ? isNewRoadmap(roadmapData.createdAt) : false;
+try {
+  roadmapData = await officialRoadmapDetails(roadmapId);
+} catch (e) {
+  console.error('officialRoadmapDetails failed:', e);
 }
+
+if (!localRoadmap && !roadmapData) {
+  Astro.response.status = 404;
+  Astro.response.statusText = 'Not found';
+  return Astro.rewrite('/404');
+}
+
+const displayTitle =
+  localRoadmap?.title?.page ||
+  roadmapData?.title?.page ||
+  roadmapData?.title?.card ||
+  roadmapId;
+const displayCard =
+  localRoadmap?.title?.card || roadmapData?.title?.card || roadmapId;
+const displayDesc =
+  localRoadmap?.description ||
+  roadmapData?.description ||
+  `Interactive blueprint and structured developer roadmap for ${displayCard}.`;
+const displayType = localRoadmap?.type || roadmapData?.type || 'skill';
+const relatedRoadmaps: string[] = roadmapData?.relatedRoadmaps || [];
 ---
 
-{
-  localRoadmap && (
-    <BaseLayout
-      title={`${localRoadmap.title.page} — SimonKola Roadmaps`}
-      description={localRoadmap.description}
-    >
-      <div class='min-h-screen bg-slate-950 text-slate-100'>
-        <div class='sticky top-[60px] z-10 border-b border-slate-800 bg-slate-900'>
-          <div class='container mx-auto flex items-center gap-3 px-4 py-3 text-sm'>
-            <a
-              href='/'
-              class='text-slate-400 transition-colors hover:text-blue-400'
-            >
-              Home
-            </a>
-            <span class='text-slate-600'>›</span>
-            <span class='font-medium text-slate-300'>
-              {localRoadmap.title.card}
-            </span>
-          </div>
+<BaseLayout
+  title={`${displayTitle} — SIMON KOLA // NEXUS`}
+  description={displayDesc}
+>
+  <div class="min-h-screen bg-[#05050B] pt-24 pb-20 text-slate-100">
+    <!-- Top HUD Breadcrumb Bar -->
+    <div class="border-y border-violet-500/15 bg-[#080814]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <div class="flex items-center gap-2.5 font-mono text-xs">
+          <a
+            href="/"
+            class="text-slate-400 transition-colors hover:text-cyan-400 cursor-pointer"
+          >
+            NEXUS // HOME
+          </a>
+          <span class="text-slate-600">/</span>
+          <a
+            href="/roadmaps"
+            class="text-slate-400 transition-colors hover:text-cyan-400 cursor-pointer"
+          >
+            ARCHIVE
+          </a>
+          <span class="text-slate-600">/</span>
+          <span class="font-bold text-violet-300 uppercase">{displayCard}</span>
         </div>
-        <div class='border-b border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 py-12'>
-          <div class='mx-auto w-full max-w-[98vw] px-4 md:px-8'>
-            <div class='mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-medium tracking-widest text-blue-400 uppercase'>
-              {localRoadmap.type === 'role'
-                ? '🎓 Percorso di Studio'
-                : '⚡ Skill Track'}
-            </div>
-            <h1 class='mb-3 text-3xl font-bold tracking-tight text-white md:text-4xl'>
-              {localRoadmap.title.page}
-            </h1>
-            <p class='max-w-2xl text-base leading-relaxed text-slate-400'>
-              {localRoadmap.description}
-            </p>
-          </div>
-        </div>
-        <div class='mx-auto w-full max-w-[98vw] px-2 py-10 md:px-8'>
-          <VisualRoadmapRenderer roadmapId={roadmapId} client:only='react' />
-        </div>
-      </div>
-    </BaseLayout>
-  )
-}
 
-{
-  roadmapData && (
-    <BaseLayout
-      title={roadmapData?.seo?.title || roadmapData?.title?.page}
-      description={roadmapData?.seo?.description || roadmapData?.description}
-    >
-      <link
-        rel='preload'
-        href='/fonts/balsamiq.woff2'
-        as='font'
-        type='font/woff2'
-        crossorigin
-        slot='after-header'
-      />
-      <div class='bg-slate-950'>
-        <RoadmapHeader
-          title={roadmapData?.title?.page}
-          description={roadmapData?.description}
-          partner={roadmapData?.partner}
-          roadmapId={roadmapId}
-          isForkable={true}
-          isNew={isNew}
-          projectCount={projects.length}
-          coursesCount={roadmapData?.courses?.length || 0}
-        />
-        <div class='container mt-2.5 px-0 sm:px-4'>
-          <div class='neo-glow rounded-md border border-slate-800 bg-slate-900'>
-            <ResourceProgressStats
-              resourceId={roadmapId}
-              resourceType='roadmap'
-            />
-            {question?.title && (
-              <RoadmapTitleQuestion
-                client:load
-                roadmapId={roadmapId}
-                question={question?.title}
-                answer={question?.description}
-              />
-            )}
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-0.5 font-mono text-[10px] tracking-[0.2em] text-emerald-400 uppercase">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            INTERACTIVE BLUEPRINT
+          </span>
+          <a
+            href="/ai"
+            class="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[10px] tracking-[0.15em] text-violet-300 uppercase transition-all hover:border-cyan-400/50 hover:text-white cursor-pointer"
+          >
+            + GENERATE CUSTOM AI MAP
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial Hero Header -->
+    <div class="relative overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#0A0A1A] to-[#05050B] py-12 sm:py-16">
+      <div
+        class="pointer-events-none absolute -top-32 left-1/3 h-80 w-80 rounded-full opacity-25 blur-[90px]"
+        style="background: radial-gradient(circle, #8B5CF6, transparent 70%);"
+      ></div>
+      <div class="mx-auto max-w-[1400px] px-4 sm:px-8">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.25em] text-cyan-300 uppercase">
+            {displayType === 'role' ? '// ROLE TRACK' : '// SKILL MATRIX'}
+          </span>
+          {localRoadmap && (
+            <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.25em] text-amber-300 uppercase">
+              CURATED ITALIAN EDITION
+            </span>
+          )}
+        </div>
+
+        <h1 class="text-3xl font-black tracking-tight text-white uppercase sm:text-5xl md:text-6xl">
+          {displayTitle}
+        </h1>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          {displayDesc}
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Interactive Roadmap Canvas -->
+    <div class="mx-auto max-w-[1400px] px-3 py-10 sm:px-8">
+      <VisualRoadmapRenderer roadmapId={roadmapId} client:only="react" />
+
+      {relatedRoadmaps.length > 0 && (
+        <div class="mt-14 rounded-2xl border border-white/10 bg-[#080816] p-6 sm:p-8">
+          <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.25em] text-violet-400 uppercase">
+                // CONNECTED NODES
+              </span>
+              <h2 class="mt-1 text-xl font-bold text-white uppercase">
+                Percorsi Correlati
+              </h2>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            {relatedRoadmaps.map((relSlug) => (
+              <a
+                href={`/${relSlug}`}
+                class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 font-mono text-xs font-semibold text-slate-300 uppercase transition-all hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:text-white cursor-pointer"
+              >
+                /{relSlug} &rarr;
+              </a>
+            ))}
           </div>
         </div>
-        <div class='relative container max-w-[1000px]!'>
-          <ShareIcons
-            resourceId={roadmapId}
-            resourceType='roadmap'
-            description={roadmapData?.description}
-            pageUrl={`https://roadmap.sh/${roadmapId}`}
-            client:load
-          />
-          <VisualRoadmapRenderer roadmapId={roadmapId} client:only='react' />
-        </div>
-        {roadmapId === 'docker' && (
-          <p class='mb-8 px-5 text-center text-xs text-gray-400 sm:mb-12'>
-            Roadmap owner Insight Partners is an investor in Docker.
-          </p>
-        )}
-        <FAQs faqs={faqs} client:load />
-        <RelatedRoadmaps relatedRoadmaps={roadmapData?.relatedRoadmaps || []} />
-      </div>
-      <CheckSubscriptionVerification client:load />
-      <div slot='changelog-banner' />
-    </BaseLayout>
-  )
-}
+      )}
+    </div>
+  </div>
+</BaseLayout>

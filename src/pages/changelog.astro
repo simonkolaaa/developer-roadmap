@@ -1,46 +1,49 @@
 ---
-import ChangelogItem from '../components/Changelog/ChangelogItem.astro';
-import ChangelogLaunch from '../components/Changelog/ChangelogLaunch.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SimplePageHeader from '../components/SimplePageHeader.astro';
 import { listChangelog } from '../queries/changelog';
 
 const allChangelogs = await listChangelog();
 ---
 
 <BaseLayout
-  title='Changelogs'
-  description='Changelogs for the updates and changes to roadmap.sh'
-  permalink='/changelog'
+  title="Changelog // Simon Kola NEXUS"
+  description="Registro degli aggiornamenti architetturali, nuove roadmap e miglioramenti alla piattaforma."
+  permalink="/changelog"
   noIndex={true}
 >
-  <div class='bg-gray-100 px-4'>
-    <div class='-mx-4 border-b bg-white text-left'>
-      <div
-        class='mx-auto max-w-[500px] px-4 py-5 text-left sm:pt-12 sm:pb-10 sm:text-center'
-      >
-        <h1 class='mb-0.5 text-2xl font-semibold sm:mb-3 sm:text-4xl'>
-          Changelog
-        </h1>
-        <p class='text-sm text-balance sm:text-base'>
-          We are constantly improving and updating roadmap.sh
-        </p>
+  <SimplePageHeader
+    badge="SYSTEM LOGS // RELEASE HISTORY"
+    title="Platform Changelog"
+    description="Evoluzione tecnica, nuovi percorsi interattivi e aggiornamenti del motore grafico e generativo."
+  />
+
+  <main class="min-h-[70vh] bg-[#030307] py-14 pb-28 text-zinc-200">
+    <div class="mx-auto max-w-4xl px-4 sm:px-8">
+      <div class="relative space-y-6 border-l border-white/15 pl-6 sm:pl-8">
+        {
+          allChangelogs.map((item, idx) => (
+            <article class="relative rounded-3xl border border-white/10 bg-[#080812]/90 p-6 transition-colors hover:border-cyan-400/40 sm:p-8">
+              <span
+                class:list={[
+                  'absolute -left-[31px] sm:-left-[39px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[#030307]',
+                  idx === 0 ? 'bg-lime-400 shadow-[0_0_12px_#a3e635]' : 'bg-purple-400',
+                ]}
+              />
+              <div class="mb-2 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">
+                RELEASE // {new Date(item.createdAt).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </div>
+              <h2 class="font-display mb-2.5 text-xl font-black tracking-tight text-white sm:text-2xl">
+                {item.title}
+              </h2>
+              <p class="text-sm leading-relaxed font-light text-zinc-400 sm:text-base">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
       </div>
     </div>
-
-    <div class='relative mx-auto max-w-[600px] pt-8 pb-8'>
-      <div
-        class='absolute inset-y-0 -left-5 hidden w-px -translate-x-[0.5px] bg-gray-300 sm:block'
-      >
-      </div>
-
-      {
-        allChangelogs.map((changelog) => (
-          <ChangelogItem changelog={changelog} />
-        ))
-      }
-
-      <ChangelogLaunch />
-    </div>
-  </div>
-  <div slot='changelog-banner'></div>
+  </main>
+  <div slot="changelog-banner"></div>
 </BaseLayout>

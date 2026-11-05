@@ -23,17 +23,39 @@ const { video } = Astro.props;
 ---
 
 <BaseLayout
-  title={video.frontmatter.title}
+  title={`${video.frontmatter.title} | Simon Kola Video Archive`}
   description={video.frontmatter.description}
   permalink={`/videos/${videoId}`}
 >
   <VideoHeader video={video} />
 
-  <div class='bg-gray-50 py-5 sm:py-10'>
-    <div
-      class='prose prose-h2:mb-2 prose-h2:mt-4 prose-h2:text-3xl prose-h3:mt-2 prose-code:bg-transparent prose-img:mt-1 container'
-    >
-      <video.Content />
+  <main class="min-h-[70vh] bg-[#030307] py-12 pb-28 text-zinc-200">
+    <div class="mx-auto max-w-5xl px-4 sm:px-8">
+      <div class="overflow-hidden rounded-3xl border border-white/15 bg-[#080812] p-3 shadow-[0_25px_90px_rgba(0,0,0,0.85)] sm:p-6">
+        <div class="prose prose-invert max-w-none prose-headings:font-display prose-a:text-cyan-400">
+          <video.Content />
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080812]/80 px-6 py-4">
+        <div class="font-mono text-xs text-zinc-400">
+          VUOI APPROFONDIRE CON UNA MAPPA INTERATTIVA?
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/roadmaps"
+            class="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-mono text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:border-cyan-400 hover:bg-cyan-400/15"
+          >
+            ESPLORA ROADMAPS →
+          </a>
+          <a
+            href="/ai"
+            class="cursor-pointer rounded-full border border-purple-400/40 bg-purple-500/15 px-4 py-2 font-mono text-[11px] font-bold tracking-wider text-purple-200 uppercase transition-colors hover:bg-purple-500/30"
+          >
+            GENERA CON AI →
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </main>
 </BaseLayout>

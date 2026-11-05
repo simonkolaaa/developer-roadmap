@@ -24,29 +24,29 @@ export default defineConfig({
       status: 301,
       destination: '/ai',
     },
-    '/best-practices': {
+    '/ai/chat': {
       status: 301,
-      destination: '/roadmaps',
+      destination: '/ai',
     },
-    '/best-practices/aws': {
+    '/aws-best-practices': {
       status: 301,
-      destination: '/aws-best-practices',
+      destination: '/best-practices/aws',
     },
-    '/best-practices/backend-performance': {
+    '/backend-performance-best-practices': {
       status: 301,
-      destination: '/backend-performance-best-practices',
+      destination: '/best-practices/backend-performance',
     },
-    '/best-practices/frontend-performance': {
+    '/frontend-performance-best-practices': {
       status: 301,
-      destination: '/frontend-performance-best-practices',
+      destination: '/best-practices/frontend-performance',
     },
-    '/best-practices/api-security': {
+    '/api-security-best-practices': {
       status: 301,
-      destination: '/api-security-best-practices',
+      destination: '/best-practices/api-security',
     },
-    '/best-practices/code-review': {
+    '/code-review-best-practices': {
       status: 301,
-      destination: '/code-review-best-practices',
+      destination: '/best-practices/code-review',
     },
   },
   markdown: {
@@ -96,7 +96,7 @@ export default defineConfig({
       },
     },
     ssr: {
-      noExternal: [/^@roadmapsh\/editor.*$/],
+      noExternal: [/^@roadmapsh\/editor.*$/, 'lucide-react'],
     },
   },
 });

@@ -20,304 +20,317 @@ export interface LocalRoadmap {
 }
 
 export const LOCAL_ROADMAPS: LocalRoadmap[] = [
-  // Fondamenti di Programmazione
+  // 01. Fondamenti di Programmazione
   {
     slug: 'fondamenti-programmazione',
     title: {
       card: 'Fondamenti di Programmazione',
       page: 'Fondamenti di Programmazione',
     },
-    description: 'Basi della programmazione, algoritmi e strutture dati.',
+    description: 'Basi della programmazione, algoritmi, strutture dati e complessità computazionale.',
     type: 'role',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 1,
     topics: [
       {
-        title: 'Introduzione agli Algoritmi',
-        json: '/roadmaps/local/algorithms.json',
+        title: 'Architettura & Fondamenti della Programmazione',
+        json: '/roadmaps/local/programming-fundamentals.json',
       },
       {
-        title: 'Variabili e Tipi di Dato',
+        title: 'Variabili, Tipi di Dato e Memoria',
         json: '/roadmaps/local/variables-types.json',
       },
       {
-        title: 'Strutture di Controllo (If, Else, Switch)',
+        title: 'Strutture di Controllo & Cicli (If, Switch, For, While)',
         json: '/roadmaps/local/control-flow.json',
       },
       {
-        title: 'Cicli e Iterazioni (For, While)',
-        json: '/roadmaps/local/control-flow.json',
-      },
-      {
-        title: 'Funzioni e Ricorsione',
+        title: 'Funzioni, Scope, Call Stack e Ricorsione',
         json: '/roadmaps/local/functions.json',
       },
       {
-        title: 'Array e Liste Lineari',
+        title: 'Strutture Dati Lineari e Non-Lineari',
         json: '/roadmaps/local/data-structures.json',
       },
       {
-        title: 'Puntatori e Gestione Memoria',
-        json: '/roadmaps/local/java-jvm.json',
-      },
-      {
-        title: 'Complessità Computazionale',
+        title: 'Algoritmi di Ricerca, Ordinamento e Complessità (Big-O)',
         json: '/roadmaps/local/algorithms.json',
       },
     ],
   },
 
-  // Programmazione a Oggetti
+  // 02. Programmazione a Oggetti
   {
     slug: 'programmazione-oggetti',
     title: {
       card: 'Programmazione a Oggetti',
       page: 'Programmazione a Oggetti (OOP)',
     },
-    description: 'Principi di OOP, classi, interfacce ed ereditarietà.',
+    description: 'Principi di OOP, classi, incapsulamento, ereditarietà, polimorfismo e Design Patterns.',
     type: 'role',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 2,
     topics: [
-      { title: 'Classi e Oggetti', json: '/roadmaps/local/oop-classes.json' },
       {
-        title: 'Incapsulamento e Modificatori di Accesso',
+        title: 'Classi, Oggetti, Costruttori e Stato',
+        json: '/roadmaps/local/oop-classes.json',
+      },
+      {
+        title: 'Incapsulamento, Information Hiding e Visibilità',
         json: '/roadmaps/local/oop-encapsulation.json',
       },
       {
-        title: 'Ereditarietà e Gerarchie',
+        title: 'Ereditarietà, Classi Astratte e Interfacce',
         json: '/roadmaps/local/oop-inheritance.json',
       },
       {
-        title: 'Polimorfismo e Dynamic Binding',
+        title: 'Polimorfismo, Overloading, Overriding e Dynamic Binding',
         json: '/roadmaps/local/oop-polymorphism.json',
       },
       {
-        title: 'Interfacce e Classi Astratte',
-        json: '/roadmaps/local/oop-inheritance.json',
-      },
-      {
-        title: 'Eccezioni e Gestione Errori',
-        json: '/roadmaps/local/rust-ownership.json',
-      },
-      {
-        title: 'Design Patterns di Base',
-        json: '/roadmaps/local/software-design.json',
-      },
-      {
-        title: 'UML e Modellazione',
+        title: 'Principi SOLID, UML e Design Patterns (GoF)',
         json: '/roadmaps/local/software-design.json',
       },
     ],
   },
 
-  // Java
+  // 03. Java
   {
     slug: 'java',
     title: { card: 'Java', page: 'Java Developer Roadmap' },
-    description: 'Il percorso completo per padroneggiare l ecosystem Java.',
+    description: "Il percorso completo per padroneggiare l'ecosistema Java, JVM e il backend enterprise.",
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 3,
     topics: [
-      { title: 'Java Core & Ecosystem', json: '/roadmaps/local/java.json' },
-      { title: 'JVM & Architecture', json: '/roadmaps/local/java-jvm.json' },
-      { title: 'Spring Framework', json: '/roadmaps/local/java.json' },
-      { title: 'Hibernate & Persistence', json: '/roadmaps/local/java.json' },
-      { title: 'Concurrency in Java', json: '/roadmaps/local/go.json' },
+      { title: 'Java Core, Collections & Streams API', json: '/roadmaps/local/java.json' },
+      { title: 'JVM Internals, ClassLoader & Garbage Collection', json: '/roadmaps/local/java-jvm.json' },
+      { title: 'OOP & Design Patterns in Java', json: '/roadmaps/local/software-design.json' },
+      { title: 'Persistenza, JDBC, JPA & Database', json: '/roadmaps/local/database.json' },
+      { title: 'REST APIs & Enterprise Architecture', json: '/roadmaps/local/web-api.json' },
     ],
   },
 
-  // Python
+  // 04. Python
   {
     slug: 'python',
     title: { card: 'Python', page: 'Python Developer Roadmap' },
-    description: 'Dalle basi alla Data Science e Web Backend.',
+    description: 'Dalle basi avanzate del linguaggio alla Data Science, Automazione e Web Backend.',
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 4,
     topics: [
       {
-        title: 'Python Core & Advanced',
+        title: 'Python Core, Decorators, Generators & Asyncio',
         json: '/roadmaps/local/python-advanced.json',
       },
       {
-        title: 'Web Backend (Flask & Jinja2)',
+        title: 'Web Backend con Flask, Jinja2 & REST API',
         json: '/roadmaps/local/web-flask.json',
       },
       {
-        title: 'Data Analysis with Pandas',
+        title: 'Data Science, NumPy, Pandas & Machine Learning',
         json: '/roadmaps/local/python-data.json',
       },
       {
-        title: 'Machine Learning Basics',
-        json: '/roadmaps/local/python-data.json',
-      },
-      {
-        title: 'Automation & Scripting',
+        title: 'Automation, CLI Scripting & Web Scraping',
         json: '/roadmaps/local/python-automation.json',
       },
     ],
   },
 
-  // Rust
+  // 05. Rust
   {
     slug: 'rust',
     title: { card: 'Rust', page: 'Rust Developer Roadmap' },
-    description: 'Il linguaggio per performance e sicurezza di memoria.',
+    description: 'Il linguaggio moderno per systems programming, performance estreme e memory safety.',
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 5,
     topics: [
-      { title: 'Rust Safety & Lifecycle', json: '/roadmaps/local/rust.json' },
       {
-        title: 'Ownership & Borrowing',
-        json: '/roadmaps/local/rust-ownership.json',
-      },
-      {
-        title: 'Error Handling (Result/Option)',
-        json: '/roadmaps/local/rust-ownership.json',
-      },
-      {
-        title: 'Systems Programming with Rust',
+        title: 'Rust Core, Cargo, Traits & Pattern Matching',
         json: '/roadmaps/local/rust.json',
       },
       {
-        title: 'WebAssembly (Wasm) Integration',
-        json: '/roadmaps/local/rust.json',
+        title: 'Ownership, Borrowing, Lifetimes & Error Handling',
+        json: '/roadmaps/local/rust-ownership.json',
       },
     ],
   },
 
-  // Go
+  // 06. Go
   {
     slug: 'go',
     title: { card: 'Go', page: 'Go Developer Roadmap' },
-    description: 'Semplicità e performance per microservizi.',
+    description: 'Semplicità, concorrenza nativa con Goroutines e microservizi cloud-native.',
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 6,
     topics: [
-      { title: 'Go Concurrency & Internals', json: '/roadmaps/local/go.json' },
-      { title: 'Goroutines & Channels', json: '/roadmaps/local/go.json' },
-      { title: 'Building Microservices', json: '/roadmaps/local/web-api.json' },
-      { title: 'Testing in Go', json: '/roadmaps/local/go.json' },
+      { title: 'Go Runtime, Goroutines, Channels & Scheduler', json: '/roadmaps/local/go.json' },
       {
-        title: 'Go and Kubernetes',
+        title: 'Cloud-Native Go, Docker & Kubernetes Operators',
         json: '/roadmaps/local/go-kubernetes.json',
       },
+      { title: 'Microservices & High-Performance HTTP APIs', json: '/roadmaps/local/web-api.json' },
     ],
   },
 
-  // JavaScript & React
+  // 07. JavaScript & React
   {
     slug: 'javascript',
-    title: { card: 'JavaScript & React', page: 'Frontend Mastery' },
-    description: 'Il linguaggio del web: moderne feature e framework.',
+    title: { card: 'JavaScript & React', page: 'Frontend & React Mastery' },
+    description: 'Il linguaggio del web: motore V8, TypeScript, React moderno e gestione dello stato.',
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 7,
     topics: [
-      { title: 'Modern JS & TypeScript', json: '/roadmaps/local/js-ts.json' },
-      { title: 'React Ecosystem', json: '/roadmaps/local/react.json' },
+      { title: 'Modern ESNext, Event Loop & TypeScript', json: '/roadmaps/local/js-ts.json' },
+      { title: 'React Architecture, Hooks & Rendering Lifecycle', json: '/roadmaps/local/react.json' },
       {
-        title: 'State Management (Redux/Zustand)',
+        title: 'State Management (Zustand, Redux, TanStack Query)',
         json: '/roadmaps/local/react-state.json',
       },
       {
-        title: 'Next.js & Server Side Rendering',
+        title: 'Frontend Avanzato, SSR & Performance',
+        json: '/roadmaps/local/frontend-advanced.json',
+      },
+    ],
+  },
+
+  // 08. Web Architecture & Database
+  {
+    slug: 'sviluppo-web-database',
+    title: { card: 'Web & Database', page: 'System & Database Architecture' },
+    description: 'Architetture web distribuite, progettazione SQL/NoSQL, API REST/GraphQL e sicurezza.',
+    type: 'role',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 8,
+    topics: [
+      {
+        title: 'Database Relazionali (SQL), Normalizzazione & NoSQL',
+        json: '/roadmaps/local/database.json',
+      },
+      {
+        title: 'API Design (REST, GraphQL, gRPC & WebSockets)',
+        json: '/roadmaps/local/web-api.json',
+      },
+      { title: 'Authentication, OAuth2, Sessioni & JWT', json: '/roadmaps/local/web-auth.json' },
+      { title: 'Web App Full-Stack con Flask & Template Engine', json: '/roadmaps/local/web-flask.json' },
+    ],
+  },
+
+  // 09. Frontend Avanzato
+  {
+    slug: 'frontend-avanzato',
+    title: { card: 'Frontend Avanzato', page: 'Frontend Avanzato & Creative Tech' },
+    description:
+      'Architetture complesse, Microfrontends, Core Web Vitals, Hybrid Rendering e WebGL Shaders.',
+    type: 'role',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 9,
+    topics: [
+      {
+        title: 'Microfrontends, Core Web Vitals, SSR & WebGL',
+        json: '/roadmaps/local/frontend-advanced.json',
+      },
+      {
+        title: 'React Internals, Fiber & Concurrent Rendering',
         json: '/roadmaps/local/react.json',
       },
       {
-        title: 'Modern CSS (Tailwind/Styled)',
+        title: 'State Machines & Distributed Client State',
+        json: '/roadmaps/local/react-state.json',
+      },
+      {
+        title: 'TypeScript Type-Level Programming',
         json: '/roadmaps/local/js-ts.json',
       },
     ],
   },
 
-  // Web Architecture & Database
-  {
-    slug: 'sviluppo-web-database',
-    title: { card: 'Web & Database', page: 'System Architecture' },
-    description: 'Architetture web, SQL, NoSQL e sviluppo full-stack.',
-    type: 'role',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    order: 8,
-    topics: [
-      { title: 'System Overview', json: '/roadmaps/local/web-api.json' },
-      {
-        title: 'Database Relazionali & NoSQL',
-        json: '/roadmaps/local/database.json',
-      },
-      {
-        title: 'API Design (REST/GraphQL)',
-        json: '/roadmaps/local/web-api.json',
-      },
-      { title: 'System Scalability', json: '/roadmaps/local/database.json' },
-      { title: 'Authentication & JWT', json: '/roadmaps/local/web-auth.json' },
-    ],
-  },
-
-  // Frontend Avanzato
-  {
-    slug: 'frontend-avanzato',
-    title: { card: 'Frontend Avanzato', page: 'Frontend Avanzato Roadmap' },
-    description:
-      'Architetture complesse, Microfrontend e Performance Optimization.',
-    type: 'role',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    order: 8,
-    topics: [{ title: 'Da definire (aggiungi mappa qui)', json: '' }],
-  },
-
-  // Backend Node.js
+  // 10. Backend Node.js
   {
     slug: 'backend-nodejs',
-    title: { card: 'Backend Node.js', page: 'Node.js Developer Roadmap' },
-    description: 'Sviluppo server-side con Express, NestJS e Microservizi.',
+    title: { card: 'Backend Node.js', page: 'Node.js & Distributed Backend Roadmap' },
+    description: 'Sviluppo server-side ad alte prestazioni con Node.js, NestJS, Fastify, ORM e Message Queues.',
     type: 'skill',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    order: 9,
-    topics: [{ title: 'Da definire (aggiungi mappa qui)', json: '' }],
+    order: 10,
+    topics: [
+      {
+        title: 'Node.js Event Loop, NestJS, Prisma & BullMQ',
+        json: '/roadmaps/local/backend-nodejs.json',
+      },
+      {
+        title: 'REST / GraphQL API Design & Rate Limiting',
+        json: '/roadmaps/local/web-api.json',
+      },
+      {
+        title: 'Database Engineering, Indexing & Redis Caching',
+        json: '/roadmaps/local/database.json',
+      },
+      {
+        title: 'JWT, OAuth2, RBAC & Session Hardening',
+        json: '/roadmaps/local/web-auth.json',
+      },
+    ],
   },
 
-  // Cybersecurity
+  // 11. Cybersecurity
   {
     slug: 'cybersecurity',
-    title: { card: 'Cybersecurity', page: 'Cybersecurity Roadmap' },
-    description: 'Fondamenti di sicurezza, Pen Testing e Crittografia.',
-    type: 'role',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    order: 10,
-    topics: [{ title: 'Da definire (aggiungi mappa qui)', json: '' }],
-  },
-
-  // Esame di Maturità
-  {
-    slug: 'maturita',
-    title: {
-      card: 'Esame di Maturità',
-      page: 'Esame di Maturità - Ciclo di Vita Web App',
-    },
-    description:
-      "Ripasso completo per l'esame: Python, Database, Web, Flask e Sicurezza.",
+    title: { card: 'Cybersecurity', page: 'Cybersecurity & Offensive/Defensive Ops' },
+    description: 'Sicurezza delle reti, OWASP Top 10, Crittografia applicata, Penetration Testing e Zero Trust.',
     type: 'role',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     order: 11,
     topics: [
-      { title: 'Diagramma Completo', json: '/roadmaps/local/maturita.json' },
+      {
+        title: 'Network Security, OWASP Top 10, Crypto & Pentesting',
+        json: '/roadmaps/local/cybersecurity.json',
+      },
+      {
+        title: 'Web Authentication, OAuth2, JWT & Session Security',
+        json: '/roadmaps/local/web-auth.json',
+      },
+      {
+        title: 'API Hardening, CORS, CSRF & Gateway Protection',
+        json: '/roadmaps/local/web-api.json',
+      },
+    ],
+  },
+
+  // 12. Esame di Maturità
+  {
+    slug: 'maturita',
+    title: {
+      card: 'Esame di Maturità',
+      page: 'Esame di Maturità — Ciclo di Vita Web App',
+    },
+    description:
+      "Ripasso completo e interattivo per l'esame: Architetture Rete, Database, SQL, Python, Flask e Sicurezza.",
+    type: 'role',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 12,
+    topics: [
+      { title: 'Mappa Concettuale Completa — Dalla Rete al Deploy', json: '/roadmaps/local/maturita.json' },
+      { title: 'Progettazione Database (E/R, Logica, SQL)', json: '/roadmaps/local/database.json' },
+      { title: 'Backend Web con Flask & Jinja2', json: '/roadmaps/local/web-flask.json' },
+      { title: 'Sicurezza Web & Autenticazione', json: '/roadmaps/local/web-auth.json' },
     ],
   },
 ];

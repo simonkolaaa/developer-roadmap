@@ -37,8 +37,23 @@ export async function httpCall<
 ): Promise<ApiReturn<ResponseType, ErrorType>> {
   let statusCode: number = 0;
   try {
-    const fingerprintPromise = await fp.load();
-    const fingerprint = await fingerprintPromise.get();
+    if (!url || url.startsWith('undefined') || url.includes('/v1-')) {
+      return {
+        response: undefined,
+        error: { status: 404, message: 'Endpoint not configured' },
+      };
+    }
+
+    let visitorId = '';
+    if (typeof window !== 'undefined' && url.startsWith('http')) {
+      try {
+        const fingerprintPromise = await fp.load();
+        const fingerprint = await fingerprintPromise.get();
+        visitorId = fingerprint.visitorId;
+      } catch {
+        // Ignore adblocker/fingerprint failure
+      }
+    }
 
     const response = await fetch(url, {
       credentials: 'include',
@@ -46,8 +61,10 @@ export async function httpCall<
       headers: new Headers({
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        Authorization: `Bearer ${Cookies.get(TOKEN_COOKIE_NAME)}`,
-        fp: fingerprint.visitorId,
+        ...(typeof window !== 'undefined' && Cookies.get(TOKEN_COOKIE_NAME)
+          ? { Authorization: `Bearer ${Cookies.get(TOKEN_COOKIE_NAME)}` }
+          : {}),
+        ...(visitorId ? { fp: visitorId } : {}),
         ...(options?.headers ?? {}),
       }),
     });
@@ -65,15 +82,8 @@ export async function httpCall<
       };
     }
 
-    // Logout user if token is invalid
-    if (data.status === 401) {
+    if (data?.status === 401) {
       removeAuthToken();
-      window.location.reload();
-      return { response: undefined, error: data as ErrorType };
-    }
-
-    if (data.status === 403) {
-      // window.location.href = '/account'; // @fixme redirect option should be configurable
       return { response: undefined, error: data as ErrorType };
     }
 
@@ -86,7 +96,7 @@ export async function httpCall<
       response: undefined,
       error: {
         status: statusCode,
-        message: error.message,
+        message: error?.message || 'Request failed',
       },
     };
   }
