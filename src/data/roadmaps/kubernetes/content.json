@@ -1,0 +1,262 @@
+{
+  "k8s-architecture": {
+    "it": {
+      "body": "Comprendere la differenza tra Control Plane e Worker Nodes. Analizza come i componenti etcd, API Server e Kubelet interagiscono per mantenere lo stato del cluster."
+    },
+    "en": {
+      "body": "Understand the difference between Control Plane and Worker Nodes. Analyze how components like etcd, API Server, and Kubelet interact to maintain cluster state."
+    },
+    "links": [
+      {
+        "title": "Kubernetes Architecture",
+        "url": "https://kubernetes.io/docs/concepts/architecture/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Kubernetes",
+        "url": "https://it.wikipedia.org/wiki/Kubernetes",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-objects": {
+    "it": {
+      "body": "Imparare la gestione di Pod, ReplicaSet e Deployment. Sono le entità fondamentali per definire come le applicazioni vengono eseguite e replicate."
+    },
+    "en": {
+      "body": "Learn the management of Pods, ReplicaSets, and Deployments. These are the fundamental entities for defining how applications are executed and replicated."
+    },
+    "links": [
+      {
+        "title": "Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Kubernetes",
+        "url": "https://it.wikipedia.org/wiki/Kubernetes",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-namespace": {
+    "it": {
+      "body": "Utilizzare i Namespace per isolare logicamente le risorse all'interno dello stesso cluster. È essenziale per gestire team o ambienti diversi."
+    },
+    "en": {
+      "body": "Use Namespaces to logically isolate resources within the same cluster. It is essential for managing different teams or environments."
+    },
+    "links": [
+      {
+        "title": "Namespaces",
+        "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Computer cluster",
+        "url": "https://it.wikipedia.org/wiki/Computer_cluster",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-services": {
+    "it": {
+      "body": "Gestire la comunicazione tra i Pod tramite Service. Scopri i tipi ClusterIP, NodePort e LoadBalancer per esporre le applicazioni."
+    },
+    "en": {
+      "body": "Manage communication between Pods using Services. Discover ClusterIP, NodePort, and LoadBalancer types to expose applications."
+    },
+    "links": [
+      {
+        "title": "Services",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Service discovery",
+        "url": "https://en.wikipedia.org/wiki/Service_discovery",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-ingress": {
+    "it": {
+      "body": "Configurare l'Ingress per gestire il traffico HTTP/HTTPS esterno verso i servizi interni. È lo standard per il routing basato su host e path."
+    },
+    "en": {
+      "body": "Configure Ingress to handle external HTTP/HTTPS traffic to internal services. It is the standard for host and path-based routing."
+    },
+    "links": [
+      {
+        "title": "Ingress",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Reverse proxy",
+        "url": "https://it.wikipedia.org/wiki/Reverse_proxy",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-cni": {
+    "it": {
+      "body": "Approfondire i Container Network Interface per la gestione del networking a livello di cluster. Opzionale per chi usa cloud gestiti come EKS o GKE."
+    },
+    "en": {
+      "body": "Deep dive into Container Network Interface for cluster-level networking management. Optional for those using managed clouds like EKS or GKE."
+    },
+    "links": [
+      {
+        "title": "Network Plugins",
+        "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Computer network",
+        "url": "https://en.wikipedia.org/wiki/Computer_network",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-configmap": {
+    "it": {
+      "body": "Separare la configurazione e le credenziali dal codice dell'applicazione. Fondamentale per mantenere il principio di immutabilità del container."
+    },
+    "en": {
+      "body": "Separate configuration and credentials from the application code. Crucial for maintaining the container immutability principle."
+    },
+    "links": [
+      {
+        "title": "ConfigMaps",
+        "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Gestione della configurazione",
+        "url": "https://it.wikipedia.org/wiki/Gestione_della_configurazione",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-pv": {
+    "it": {
+      "body": "Gestire lo storage persistente per applicazioni stateful. Comprendere PV, PVC e le classi di storage è vitale per i database."
+    },
+    "en": {
+      "body": "Manage persistent storage for stateful applications. Understanding PV, PVC, and storage classes is vital for databases."
+    },
+    "links": [
+      {
+        "title": "Persistent Volumes",
+        "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Persistent data structure",
+        "url": "https://en.wikipedia.org/wiki/Persistent_data_structure",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-logs": {
+    "it": {
+      "body": "Analizzare i log dei container e gli eventi del cluster. Strumenti come kubectl logs sono indispensabili per il troubleshooting quotidiano."
+    },
+    "en": {
+      "body": "Analyze container logs and cluster events. Tools like kubectl logs are indispensable for daily troubleshooting."
+    },
+    "links": [
+      {
+        "title": "Debugging Pods",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Gestione dei log",
+        "url": "https://it.wikipedia.org/wiki/Gestione_dei_log",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-metrics": {
+    "it": {
+      "body": "Monitorare le performance del cluster tramite Prometheus e Grafana. Ottenere visibilità su CPU, memoria e latenza."
+    },
+    "en": {
+      "body": "Monitor cluster performance using Prometheus and Grafana. Gain visibility into CPU, memory, and latency."
+    },
+    "links": [
+      {
+        "title": "Metrics Server",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Monitoring (medicine)",
+        "url": "https://en.wikipedia.org/wiki/Monitoring_(medicine)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-hpa": {
+    "it": {
+      "body": "Implementare HPA (Horizontal Pod Autoscaler) per scalare automaticamente i pod in base al carico. Assicura disponibilità durante i picchi."
+    },
+    "en": {
+      "body": "Implement HPA (Horizontal Pod Autoscaler) to automatically scale pods based on load. Ensures availability during spikes."
+    },
+    "links": [
+      {
+        "title": "HPA",
+        "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Scalability",
+        "url": "https://en.wikipedia.org/wiki/Scalability",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-helm": {
+    "it": {
+      "body": "Utilizzare Helm per gestire le release delle applicazioni. Semplifica la distribuzione di grafici complessi nel cluster."
+    },
+    "en": {
+      "body": "Use Helm to manage application releases. It simplifies the deployment of complex charts in the cluster."
+    },
+    "links": [
+      {
+        "title": "Helm Docs",
+        "url": "https://helm.sh/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Package manager",
+        "url": "https://en.wikipedia.org/wiki/Package_manager",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "k8s-security": {
+    "it": {
+      "body": "Implementare il Role-Based Access Control per limitare i permessi nel cluster. Proteggi le tue API contro accessi non autorizzati."
+    },
+    "en": {
+      "body": "Implement Role-Based Access Control to limit cluster permissions. Secure your APIs against unauthorized access."
+    },
+    "links": [
+      {
+        "title": "RBAC Authorization",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Role-based access control",
+        "url": "https://it.wikipedia.org/wiki/Role-based_access_control",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

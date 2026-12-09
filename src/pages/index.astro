@@ -5,105 +5,126 @@ import { FeaturedVideoList } from '../components/FeaturedVideos/FeaturedVideoLis
 import { HeroSection } from '../components/HeroSection/HeroSection';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAllVideos } from '../lib/video';
-import {
-  isNewRoadmap,
-  listOfficialRoadmaps,
-} from '../queries/official-roadmap';
-import { RoadmapsSlider } from '../components/Roadmaps/RoadmapsSlider';
+import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
+import { RoadmapsSlider, buildSliderItems } from '../components/Roadmaps/RoadmapsSlider';
+import { RoadmapGenerator } from '../components/Generator/RoadmapGenerator';
 import { MyRoadmapsList } from '../components/MyRoadmapsList';
+import { t } from '../i18n/ui';
 
-const roadmaps = await listOfficialRoadmaps();
-const roleRoadmaps = roadmaps.filter((roadmap) => roadmap.type === 'role');
-const skillRoadmaps = roadmaps.filter((roadmap) => roadmap.type === 'skill');
-const bestPractices = roadmaps.filter(
-  (roadmap) => roadmap.type === 'best-practice'
-);
+export const prerender = false;
 
+const lang = Astro.locals.lang ?? 'it';
+const roadmaps = listRoadmaps();
+const bestPractices = listBestPractices();
+const totalBlueprints = roadmaps.length + bestPractices.length;
+
+const roleRoadmaps = roadmaps.filter((r) => r.frontmatter.type === 'role');
+const skillRoadmaps = roadmaps.filter((r) => r.frontmatter.type === 'skill');
+const sliderItems = buildSliderItems(roadmaps, lang);
+const templates = roadmaps.map((r) => ({
+  slug: r.slug,
+  title: r.frontmatter.title[lang],
+}));
 const videos = await getAllVideos();
 ---
 
 <BaseLayout
   title="Simon Kola // NEXUS — Interactive Developer Roadmaps & AI Architecture"
-  description="Ecosistema interattivo di roadmap ingegneristiche, grafi nodali e generatore AI per sviluppatori, architetti del software e AI engineer."
+  description={t(lang, 'footer.tagline')}
   permalink="/"
 >
-  <div slot="ad-slot-script"></div>
-  <div slot="ad-slot"></div>
-
   <div class="bg-[#030307] text-white">
-    <HeroSection client:load />
+    <HeroSection lang={lang} totalBlueprints={totalBlueprints} client:load />
 
-    <!-- ══ KINETIC TELEMETRY TICKER 01 ══════════════════════════════════════ -->
+    <!-- KINETIC TELEMETRY TICKER 01 -->
     <div class="marquee-ticker relative overflow-hidden border-y border-white/10 bg-[#05050C] py-3">
       <div class="marquee-track flex whitespace-nowrap">
         <span class="marquee-content font-mono text-[11px] font-bold tracking-[0.32em] text-zinc-400 uppercase">
-          SIMON KOLA NEXUS // 96 INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; AI ROADMAP GENERATOR &bull; ZERO-TRUST SECURITY &bull; SYSTEM ARCHITECTURE &bull; CLOUD NATIVE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
+          SIMON KOLA NEXUS // {totalBlueprints} INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; MANUAL + GEMINI + OLLAMA BUILDER &bull; IT_NOTES VAULT &bull; SYSTEM ARCHITECTURE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
         </span>
         <span
           class="marquee-content font-mono text-[11px] font-bold tracking-[0.32em] text-zinc-400 uppercase"
           aria-hidden="true"
         >
-          SIMON KOLA NEXUS // 96 INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; AI ROADMAP GENERATOR &bull; ZERO-TRUST SECURITY &bull; SYSTEM ARCHITECTURE &bull; CLOUD NATIVE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
+          SIMON KOLA NEXUS // {totalBlueprints} INTERACTIVE BLUEPRINTS &bull; GLSL WEBGL ENGINE &bull; MANUAL + GEMINI + OLLAMA BUILDER &bull; IT_NOTES VAULT &bull; SYSTEM ARCHITECTURE &bull; FULL-STACK ENGINEERING &bull;&nbsp;
         </span>
       </div>
     </div>
 
-    <!-- ══ ASYMMETRIC EDITORIAL BENTO: PERCORSI PERSONALI IN ITALIANO ══════ -->
-    <RoadmapsSlider client:only="react" />
+    <!-- ASYMMETRIC EDITORIAL BENTO: PERCORSI PERSONALI -->
+    <RoadmapsSlider
+      items={sliderItems}
+      totalCount={totalBlueprints}
+      lang={lang}
+      client:load
+    />
 
-    <!-- ══ ROADMAP GENERATE CON AI SALVATE IN LOCALE ═══════════════════════ -->
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
-      <MyRoadmapsList client:only="react" />
+    <!-- HOME GENERATOR STUDIO (Manuale, Gemini AI, Ollama) -->
+    <div id="home-generator-slot" class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <RoadmapGenerator
+        compact={true}
+        lang={lang}
+        templates={templates}
+        client:visible
+      />
     </div>
 
-    <!-- ══ KINETIC TELEMETRY TICKER 02 ══════════════════════════════════════ -->
+    <!-- ROADMAP PERSONALIZZATE SALVATE IN LOCALE -->
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <MyRoadmapsList lang={lang} client:only="react" />
+    </div>
+
+    <!-- KINETIC TELEMETRY TICKER 02 -->
     <div class="marquee-ticker-reverse relative overflow-hidden border-y border-white/10 bg-[#05050C] py-3">
       <div class="marquee-track-reverse flex whitespace-nowrap">
         <span class="marquee-content-reverse font-mono text-[11px] font-bold tracking-[0.32em] text-cyan-400/50 uppercase">
-          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; GENERATE CUSTOM AI PATHS &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
+          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; BUILD CUSTOM PATHS WITH OR WITHOUT AI &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
         </span>
         <span
           class="marquee-content-reverse font-mono text-[11px] font-bold tracking-[0.32em] text-cyan-400/50 uppercase"
           aria-hidden="true"
         >
-          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; GENERATE CUSTOM AI PATHS &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
+          CLICK ANY NODE TO INSPECT &bull; TRACK YOUR PROGRESS LOCALLY &bull; BUILD CUSTOM PATHS WITH OR WITHOUT AI &bull; EXPLORE ROLE &amp; SKILL MATRICES &bull; ARCHITECTURAL BEST PRACTICES &bull;&nbsp;
         </span>
       </div>
     </div>
 
-    <!-- ══ ROLE-BASED ROADMAPS (TUTTE FUNZIONANTI E INTERATTIVE) ═══════════ -->
+    <!-- ROLE-BASED ROADMAPS -->
     <FeaturedItems
-      heading="Role-based Roadmaps"
+      heading={t(lang, 'home.roleHeading')}
+      sectionIndex="03"
+      lang={lang}
       featuredItems={roleRoadmaps.map((roadmapItem) => ({
-        text: roadmapItem.title.card,
+        text: roadmapItem.frontmatter.title[lang],
         url: `/${roadmapItem.slug}`,
-        isNew: isNewRoadmap(roadmapItem.createdAt),
+        isNew: roadmapItem.frontmatter.isNew,
       }))}
       showCreateRoadmap={true}
     />
 
-    <!-- ══ SKILL-BASED ROADMAPS ════════════════════════════════════════════ -->
+    <!-- SKILL-BASED ROADMAPS -->
     <FeaturedItems
-      heading="Skill-based Roadmaps"
+      heading={t(lang, 'home.skillHeading')}
+      sectionIndex="04"
+      lang={lang}
       featuredItems={skillRoadmaps.map((roadmapItem) => ({
-        text:
-          roadmapItem.title.card === 'Go'
-            ? 'Go Roadmap'
-            : roadmapItem.title.card.replace('Software Design', 'Design'),
+        text: roadmapItem.frontmatter.title[lang],
         url: `/${roadmapItem.slug}`,
-        isNew: isNewRoadmap(roadmapItem.createdAt),
+        isNew: roadmapItem.frontmatter.isNew,
       }))}
       showCreateRoadmap={true}
     />
 
-    <!-- ══ BEST PRACTICES CATALOG ══════════════════════════════════════════ -->
+    <!-- BEST PRACTICES CATALOG -->
     {
       bestPractices.length > 0 && (
         <FeaturedItems
-          heading="Engineering Best Practices"
+          heading={t(lang, 'home.bpHeading')}
+          sectionIndex="05"
+          lang={lang}
           featuredItems={bestPractices.map((bp) => ({
-            text: bp.title.card || bp.title.page,
-            url: `/best-practices/${bp.slug.replace('-best-practices', '')}`,
+            text: bp.frontmatter.title[lang],
+            url: `/best-practices/${bp.slug}`,
             isNew: false,
           }))}
           showCreateRoadmap={false}
@@ -111,11 +132,13 @@ const videos = await getAllVideos();
       )
     }
 
-    <!-- ══ ILLUSTRATED VIDEOS & MASTERCLASSES ══════════════════════════════ -->
+    <!-- ILLUSTRATED VIDEOS & MASTERCLASSES -->
     <div class="relative border-t border-white/10 bg-[#030307] py-20 sm:py-28">
       <FeaturedVideoList
-        heading="Masterclass & Video Tecnici"
+        heading={t(lang, 'home.videosHeading')}
         videos={videos.slice(0, 8)}
+        totalVideos={videos.length}
+        lang={lang}
         client:load
       />
     </div>

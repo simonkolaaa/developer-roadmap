@@ -1,0 +1,322 @@
+{
+  "http": {
+    "it": {
+      "body": "Comprendere come i client e i server comunicano. È essenziale conoscere i metodi di richiesta, i codici di stato e le intestazioni."
+    },
+    "en": {
+      "body": "Understand how clients and servers communicate. It is essential to know request methods, status codes, and headers."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs: HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "htmlcss": {
+    "it": {
+      "body": "Le tecnologie core per costruire l'interfaccia utente. Impara la semantica HTML e il layout responsivo con Flexbox e Grid."
+    },
+    "en": {
+      "body": "The core technologies for building the user interface. Learn HTML semantics and responsive layouts with Flexbox and Grid."
+    },
+    "links": [
+      {
+        "title": "MDN Learning Area",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): HTML5",
+        "url": "https://it.wikipedia.org/wiki/HTML5",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "javascript": {
+    "it": {
+      "body": "Il linguaggio fondamentale per il web dinamico. Focalizzati su funzioni asincrone, moduli, destrutturazione e manipolazione del DOM."
+    },
+    "en": {
+      "body": "The fundamental language for dynamic web. Focus on async functions, modules, destructuring, and DOM manipulation."
+    },
+    "links": [
+      {
+        "title": "The Modern JavaScript Tutorial",
+        "url": "https://javascript.info/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): JavaScript",
+        "url": "https://it.wikipedia.org/wiki/JavaScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [javascript]",
+        "url": "https://stackoverflow.com/questions/tagged/javascript",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I remove a specific item from an array in JavaScript?",
+        "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "spa": {
+    "it": {
+      "body": "Gestione dello stato e creazione di interfacce a componenti. Scegli un framework principale per gestire la complessità delle Single Page Application."
+    },
+    "en": {
+      "body": "State management and component-based UI creation. Choose a main framework to handle the complexity of Single Page Applications."
+    },
+    "links": [
+      {
+        "title": "React Documentation",
+        "url": "https://react.dev/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): React (software)",
+        "url": "https://en.wikipedia.org/wiki/React_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing-fe": {
+    "it": {
+      "body": "Garantire la qualità del codice tramite test unitari e di integrazione. Strumenti come Jest o Cypress sono standard industriali."
+    },
+    "en": {
+      "body": "Ensuring code quality through unit and integration testing. Tools like Jest or Cypress are industry standards."
+    },
+    "links": [
+      {
+        "title": "Jest Documentation",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [jest]",
+        "url": "https://stackoverflow.com/questions/tagged/jest",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I run a single test using Jest?",
+        "url": "https://stackoverflow.com/questions/42827054/how-do-i-run-a-single-test-using-jest",
+        "kind": "forum"
+      }
+    ]
+  },
+  "runtime": {
+    "it": {
+      "body": "Comprendere come eseguire codice lato server. Node.js è la scelta tipica, ma considera anche Python o Go per scalabilità."
+    },
+    "en": {
+      "body": "Understanding how to run server-side code. Node.js is the standard choice, but consider Python or Go for scalability."
+    },
+    "links": [
+      {
+        "title": "Node.js Documentation",
+        "url": "https://nodejs.org/en/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Node.js",
+        "url": "https://it.wikipedia.org/wiki/Node.js",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [node.js]",
+        "url": "https://stackoverflow.com/questions/tagged/node.js",
+        "kind": "forum"
+      },
+      {
+        "title": "What's the difference between tilde(~) and caret(^) in package.json?",
+        "url": "https://stackoverflow.com/questions/22343224/whats-the-difference-between-tilde-and-caret-in-package-json",
+        "kind": "forum"
+      }
+    ]
+  },
+  "api": {
+    "it": {
+      "body": "Progettare interfacce di comunicazione tra frontend e backend. REST rimane lo standard, mentre GraphQL offre flessibilità nelle query."
+    },
+    "en": {
+      "body": "Designing communication interfaces between frontend and backend. REST remains the standard, while GraphQL offers query flexibility."
+    },
+    "links": [
+      {
+        "title": "GraphQL Official Guide",
+        "url": "https://graphql.org/learn/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "sql": {
+    "it": {
+      "body": "Fondamentali per gestire dati strutturati e relazioni complesse. PostgreSQL è la scelta più solida per la maggior parte delle applicazioni."
+    },
+    "en": {
+      "body": "Fundamental for handling structured data and complex relationships. PostgreSQL is the most solid choice for most applications."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "nosql": {
+    "it": {
+      "body": "Utili quando la struttura dei dati non è fissa o richiede scalabilità orizzontale. MongoDB è molto usato in ecosistemi JavaScript."
+    },
+    "en": {
+      "body": "Useful when the data structure is not fixed or requires horizontal scaling. MongoDB is widely used in JavaScript ecosystems."
+    },
+    "links": [
+      {
+        "title": "MongoDB Documentation",
+        "url": "https://www.mongodb.com/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): NoSQL",
+        "url": "https://it.wikipedia.org/wiki/NoSQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [mongodb]",
+        "url": "https://stackoverflow.com/questions/tagged/mongodb",
+        "kind": "forum"
+      },
+      {
+        "title": "How to query MongoDB with \"like\"",
+        "url": "https://stackoverflow.com/questions/3305561/how-to-query-mongodb-with-like",
+        "kind": "forum"
+      }
+    ]
+  },
+  "docker": {
+    "it": {
+      "body": "Isolare le applicazioni per garantire coerenza tra ambiente di sviluppo e produzione. Docker è lo standard di fatto."
+    },
+    "en": {
+      "body": "Isolating applications to ensure consistency between development and production environments. Docker is the de facto standard."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "ci-cd": {
+    "it": {
+      "body": "Automatizzare test e deployment per accelerare il rilascio. GitHub Actions è un ottimo punto di partenza."
+    },
+    "en": {
+      "body": "Automating tests and deployment to speed up releases. GitHub Actions is a great starting point."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

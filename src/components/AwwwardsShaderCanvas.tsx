@@ -160,6 +160,10 @@ export default function AwwwardsShaderCanvas() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     const gl =
       canvas.getContext('webgl', {
         alpha: false,
@@ -170,7 +174,11 @@ export default function AwwwardsShaderCanvas() {
       }) ||
       (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
 
-    if (!gl) return;
+    if (!gl) {
+      canvas.style.background =
+        'radial-gradient(circle at 35% 30%, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.14) 45%, #030307 80%)';
+      return;
+    }
 
     // Enable standard derivatives if available for crisp FUI grid lines
     gl.getExtension('OES_standard_derivatives');
@@ -221,12 +229,13 @@ export default function AwwwardsShaderCanvas() {
 
     let config: ArtDirectionConfig = getActiveArtDirection();
     let isVisible = true;
+    let isTabActive = document.visibilityState !== 'hidden';
     let rafId = 0;
 
-    // Render at controlled DPR (max 1.25) for silky 60fps
+    // Render at controlled DPR (max 1.5) for silky 60fps
     const resize = () => {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.floor(canvas.clientWidth * dpr);
       const height = Math.floor(canvas.clientHeight * dpr);
       if (canvas.width !== width || canvas.height !== height) {
@@ -269,20 +278,18 @@ export default function AwwwardsShaderCanvas() {
     );
     observer.observe(canvas);
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const onVisibility = () => {
+      isTabActive = document.visibilityState !== 'hidden';
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     let simTime = 0;
     let lastTs = performance.now();
 
-    const render = (now: number) => {
-      rafId = requestAnimationFrame(render);
-      if (!isVisible || !config.shader.enabled) return;
-
+    const drawFrame = (now: number) => {
       const dt = Math.min((now - lastTs) * 0.001, 0.05);
       lastTs = now;
-      simTime += dt * (prefersReducedMotion ? 0.1 : config.shader.speed);
+      simTime += dt * (prefersReducedMotion ? 0 : config.shader.speed);
 
       const prevX = mouse.x;
       const prevY = mouse.y;
@@ -301,18 +308,29 @@ export default function AwwwardsShaderCanvas() {
       gl.uniform1f(uDistortion, config.shader.distortion);
       gl.uniform1f(uDispersion, config.shader.chromaticDispersion);
       gl.uniform1f(uGrid, config.shader.gridIntensity);
-      gl.uniform1f(uForce, config.shader.cursorForce);
+      gl.uniform1f(uForce, prefersReducedMotion ? 0 : config.shader.cursorForce);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
-    rafId = requestAnimationFrame(render);
+    const render = (now: number) => {
+      rafId = requestAnimationFrame(render);
+      if (!isVisible || !isTabActive || !config.shader.enabled) return;
+      drawFrame(now);
+    };
+
+    if (prefersReducedMotion) {
+      drawFrame(performance.now());
+    } else {
+      rafId = requestAnimationFrame(render);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener(ART_CHANGE_EVENT, onArtChange);
+      document.removeEventListener('visibilitychange', onVisibility);
       observer.disconnect();
     };
   }, []);

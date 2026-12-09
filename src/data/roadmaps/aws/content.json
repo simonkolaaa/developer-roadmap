@@ -1,0 +1,262 @@
+{
+  "iam": {
+    "it": {
+      "body": "Gestione sicura degli accessi alle risorse AWS. Fondamentale per definire ruoli, utenti e permessi granulari."
+    },
+    "en": {
+      "body": "Secure management of access to AWS resources. Essential for defining granular roles, users, and permissions."
+    },
+    "links": [
+      {
+        "title": "AWS IAM Documentation",
+        "url": "https://docs.aws.amazon.com/iam/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Identity management",
+        "url": "https://it.wikipedia.org/wiki/Identity_management",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ec2": {
+    "it": {
+      "body": "Utilizzo di istanze virtuali scalabili per eseguire applicazioni. Comprendere i tipi di istanza è cruciale per l'ottimizzazione."
+    },
+    "en": {
+      "body": "Using scalable virtual instances to run applications. Understanding instance types is crucial for optimization."
+    },
+    "links": [
+      {
+        "title": "Amazon EC2 Documentation",
+        "url": "https://docs.aws.amazon.com/ec2/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Amazon EC2",
+        "url": "https://it.wikipedia.org/wiki/Amazon_EC2",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "s3": {
+    "it": {
+      "body": "Servizio di storage altamente scalabile per dati non strutturati. Gestisce bucket, versionamento e politiche di accesso."
+    },
+    "en": {
+      "body": "Highly scalable storage service for unstructured data. Handles buckets, versioning, and access policies."
+    },
+    "links": [
+      {
+        "title": "Amazon S3 Documentation",
+        "url": "https://docs.aws.amazon.com/s3/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Amazon S3",
+        "url": "https://it.wikipedia.org/wiki/Amazon_S3",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "vpc": {
+    "it": {
+      "body": "Isolamento logico delle risorse in reti private virtuali. Gestisce subnets, gateway e tabelle di routing."
+    },
+    "en": {
+      "body": "Logical isolation of resources in private virtual networks. Manages subnets, gateways, and routing tables."
+    },
+    "links": [
+      {
+        "title": "Amazon VPC Documentation",
+        "url": "https://docs.aws.amazon.com/vpc/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Virtual private cloud",
+        "url": "https://it.wikipedia.org/wiki/Virtual_private_cloud",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "route53": {
+    "it": {
+      "body": "Servizio DNS scalabile per gestire il traffico verso le applicazioni. Include routing basato su latenza e failover."
+    },
+    "en": {
+      "body": "Scalable DNS service to manage application traffic. Includes latency-based routing and failover."
+    },
+    "links": [
+      {
+        "title": "Amazon Route 53 Documentation",
+        "url": "https://docs.aws.amazon.com/route53/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Amazon Route 53",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Route_53",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "elb": {
+    "it": {
+      "body": "Distribuzione automatica del traffico in entrata su più istanze. Migliora la tolleranza ai guasti."
+    },
+    "en": {
+      "body": "Automatic distribution of incoming traffic across multiple instances. Improves fault tolerance."
+    },
+    "links": [
+      {
+        "title": "AWS ELB Documentation",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Load balancing (computing)",
+        "url": "https://en.wikipedia.org/wiki/Load_balancing_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "rds": {
+    "it": {
+      "body": "Gestione semplificata di database SQL come MySQL o PostgreSQL. Gestisce backup e patch automaticamente."
+    },
+    "en": {
+      "body": "Simplified management of SQL databases like MySQL or PostgreSQL. Handles backups and patching automatically."
+    },
+    "links": [
+      {
+        "title": "Amazon RDS Documentation",
+        "url": "https://docs.aws.amazon.com/rds/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Amazon Relational Database Service",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Relational_Database_Service",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dynamodb": {
+    "it": {
+      "body": "Database NoSQL a chiave-valore ad altissime prestazioni. Ideale per carichi di lavoro su scala globale."
+    },
+    "en": {
+      "body": "High-performance key-value NoSQL database. Ideal for global-scale workloads."
+    },
+    "links": [
+      {
+        "title": "Amazon DynamoDB Documentation",
+        "url": "https://docs.aws.amazon.com/dynamodb/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Amazon DynamoDB",
+        "url": "https://en.wikipedia.org/wiki/Amazon_DynamoDB",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "redis": {
+    "it": {
+      "body": "Implementazione di layer di caching in-memory per velocizzare le query. Supporta Redis e Memcached."
+    },
+    "en": {
+      "body": "Implementation of in-memory caching layers to speed up queries. Supports Redis and Memcached."
+    },
+    "links": [
+      {
+        "title": "AWS ElastiCache Documentation",
+        "url": "https://docs.aws.amazon.com/elasticache/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Redis",
+        "url": "https://it.wikipedia.org/wiki/Redis",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "lambda": {
+    "it": {
+      "body": "Esecuzione di codice basata su eventi senza gestire server. Fondamentale per architetture event-driven."
+    },
+    "en": {
+      "body": "Event-driven code execution without managing servers. Essential for event-driven architectures."
+    },
+    "links": [
+      {
+        "title": "AWS Lambda Documentation",
+        "url": "https://docs.aws.amazon.com/lambda/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): AWS Lambda",
+        "url": "https://it.wikipedia.org/wiki/AWS_Lambda",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "iac": {
+    "it": {
+      "body": "Definire l'infrastruttura tramite file di configurazione (es. CloudFormation, Terraform)."
+    },
+    "en": {
+      "body": "Defining infrastructure through configuration files (e.g., CloudFormation, Terraform)."
+    },
+    "links": [
+      {
+        "title": "AWS CloudFormation Documentation",
+        "url": "https://docs.aws.amazon.com/cloudformation/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Infrastructure as code",
+        "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cloudwatch": {
+    "it": {
+      "body": "Raccolta di log e metriche per monitorare lo stato di salute delle risorse. Include allarmi personalizzati."
+    },
+    "en": {
+      "body": "Collecting logs and metrics to monitor resource health. Includes custom alarms."
+    },
+    "links": [
+      {
+        "title": "Amazon CloudWatch Documentation",
+        "url": "https://docs.aws.amazon.com/cloudwatch/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Amazon Elastic Compute Cloud",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "kms": {
+    "it": {
+      "body": "Protezione dei dati tramite crittografia. Gestione centralizzata delle chiavi di cifratura."
+    },
+    "en": {
+      "body": "Data protection through encryption. Centralized management of encryption keys."
+    },
+    "links": [
+      {
+        "title": "AWS KMS Documentation",
+        "url": "https://docs.aws.amazon.com/kms/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Key management",
+        "url": "https://en.wikipedia.org/wiki/Key_management",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

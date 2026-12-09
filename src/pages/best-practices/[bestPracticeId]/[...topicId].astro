@@ -1,33 +1,64 @@
 ---
-import { getAllBestPracticeTopicFiles } from '../../../lib/best-practice-topic';
-import type { BestPracticeTopicFileType } from '../../../lib/best-practice-topic';
+import MarkdownIt from 'markdown-it-async';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getBestPracticeTopic } from '../../../lib/roadmaps';
+import { localizePath, t } from '../../../i18n/ui';
 
-export const prerender = true;
+export const prerender = false;
 
-export async function getStaticPaths() {
-  const topicPathMapping = await getAllBestPracticeTopicFiles();
+const lang = Astro.locals.lang ?? 'it';
+const { bestPracticeId, topicId } = Astro.params;
 
-  return Object.keys(topicPathMapping).map((topicSlug) => {
-    const topicDetails = topicPathMapping[topicSlug];
-    const bestPracticeId = topicDetails.bestPracticeId;
-    const topicId = topicSlug.replace(`/${bestPracticeId}/`, '');
-
-    return {
-      params: {
-        topicId,
-        bestPracticeId,
-      },
-      props: topicDetails,
-    };
-  });
+if (!bestPracticeId || !topicId) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
 }
 
-const { file } = Astro.props as BestPracticeTopicFileType;
+const rawTopic = Array.isArray(topicId) ? topicId.join('/') : topicId;
+const cleanId = rawTopic.split('/').pop() || rawTopic;
 
-const fileWithoutBasePath = file.file?.replace(/.+?\/src\/data/, '/src/data');
-const gitHubUrl = `https://github.com/kamranahmedse/developer-roadmap/tree/master${fileWithoutBasePath}`;
+const found = await getBestPracticeTopic(bestPracticeId, cleanId);
+if (!found) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const { roadmap, topic, sectionTitle, entry } = found;
+const md = MarkdownIt();
+const rawBody =
+  entry?.[lang]?.body ||
+  entry?.it?.body ||
+  entry?.en?.body ||
+  topic.title[lang];
+const htmlBody = await md.renderAsync(rawBody);
 ---
 
-<div data-github-url={gitHubUrl}></div>
+<BaseLayout
+  title={`${topic.title[lang]} — ${roadmap.frontmatter.title[lang]}`}
+  description={rawBody.slice(0, 155)}
+  permalink={`/best-practices/${roadmap.slug}/${topic.id}`}
+>
+  <main class="min-h-screen bg-[#05050B] pt-28 pb-24 text-zinc-100 sm:pt-36">
+    <div class="mx-auto max-w-4xl px-4 sm:px-8">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <a
+          href={localizePath(`/best-practices/${roadmap.slug}`, lang)}
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs font-bold text-cyan-300 hover:border-cyan-400/50 hover:text-white"
+        >
+          ← {roadmap.frontmatter.title[lang]}
+        </a>
+        <span class="font-mono text-[10px] tracking-[0.22em] text-purple-300 uppercase">
+          {sectionTitle[lang]}
+        </span>
+      </div>
 
-<file.Content />
+      <h1 class="font-display mb-6 text-3xl font-black tracking-tight text-white uppercase sm:text-5xl">
+        {topic.title[lang]}
+      </h1>
+
+      <article class="prose prose-invert prose-base max-w-none rounded-3xl border border-white/10 bg-[#080814]/90 p-7 leading-relaxed text-zinc-300 sm:p-10">
+        <Fragment set:html={htmlBody} />
+      </article>
+    </div>
+  </main>
+</BaseLayout>

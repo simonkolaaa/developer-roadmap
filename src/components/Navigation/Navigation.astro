@@ -1,4 +1,17 @@
 ---
+import { localizePath, switchLangPath, t } from '../../i18n/ui';
+
+const lang = Astro.locals.lang ?? 'it';
+const currentPath = Astro.locals.originalPathname ?? Astro.url.pathname;
+const cleanCurrent =
+  currentPath.split('?')[0] === '/en'
+    ? '/'
+    : currentPath.split('?')[0].startsWith('/en/')
+      ? currentPath.split('?')[0].slice(3) || '/'
+      : currentPath.split('?')[0];
+
+const itHref = switchLangPath(currentPath, 'it');
+const enHref = switchLangPath(currentPath, 'en');
 ---
 
 <header
@@ -8,7 +21,7 @@
   <!-- Brand Logo -->
   <a
     class="group flex items-center gap-2 text-sm font-bold tracking-tight text-white transition-all"
-    href="/"
+    href={localizePath('/', lang)}
     aria-label="Home — Simon Kola NEXUS"
   >
     <div
@@ -41,48 +54,92 @@
   <!-- Navigation Links -->
   <nav class="relative z-10 flex items-center gap-0.5 sm:gap-1" aria-label="Main Navigation">
     <a
-      href="/"
+      href={localizePath('/', lang)}
       class="nav-link rounded-full px-2.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:px-3"
       data-path="/"
+      data-active={cleanCurrent === '/' ? 'true' : 'false'}
     >
-      Home
+      {t(lang, 'nav.home')}
     </a>
     <a
-      href="/roadmaps"
+      href={localizePath('/roadmaps', lang)}
       class="nav-link rounded-full px-2.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:px-3"
       data-path="/roadmaps"
+      data-active={cleanCurrent.startsWith('/roadmaps') ? 'true' : 'false'}
     >
-      Roadmaps
+      {t(lang, 'nav.roadmaps')}
     </a>
     <a
-      href="/best-practices"
+      href={localizePath('/best-practices', lang)}
       class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white md:inline-block"
       data-path="/best-practices"
+      data-active={cleanCurrent.startsWith('/best-practices') ? 'true' : 'false'}
     >
-      Best Practices
+      {t(lang, 'nav.bestPractices')}
     </a>
     <a
-      href="/videos"
+      href={localizePath('/videos', lang)}
       class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:inline-block"
       data-path="/videos"
+      data-active={cleanCurrent.startsWith('/videos') ? 'true' : 'false'}
     >
-      Videos
+      {t(lang, 'nav.videos')}
     </a>
     <a
-      href="/about"
+      href={localizePath('/my-roadmap', lang)}
       class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white lg:inline-block"
-      data-path="/about"
+      data-path="/my-roadmap"
+      data-active={cleanCurrent.startsWith('/my-roadmap') ? 'true' : 'false'}
     >
-      About
+      {t(lang, 'nav.myRoadmaps')}
+    </a>
+    <a
+      href={localizePath('/about', lang)}
+      class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white xl:inline-block"
+      data-path="/about"
+      data-active={cleanCurrent.startsWith('/about') ? 'true' : 'false'}
+    >
+      {t(lang, 'nav.about')}
     </a>
   </nav>
+
+  <!-- IT / EN Language Switcher -->
+  <div
+    class="flex items-center rounded-full border border-white/15 bg-black/40 p-0.5 font-mono text-[10px] font-bold"
+    aria-label="Language switcher"
+  >
+    <a
+      href={itHref}
+      data-testid="lang-switch-it"
+      class:list={[
+        'rounded-full px-2 py-1 transition-colors',
+        lang === 'it'
+          ? 'bg-cyan-400 text-black'
+          : 'text-zinc-400 hover:text-white',
+      ]}
+    >
+      IT
+    </a>
+    <a
+      href={enHref}
+      data-testid="lang-switch-en"
+      class:list={[
+        'rounded-full px-2 py-1 transition-colors',
+        lang === 'en'
+          ? 'bg-cyan-400 text-black'
+          : 'text-zinc-400 hover:text-white',
+      ]}
+    >
+      EN
+    </a>
+  </div>
 
   <!-- Quick Search CMD+K Trigger -->
   <button
     type="button"
     id="nav-search-btn"
-    aria-label="Cerca nel sito (Cmd+K)"
-    title="Cerca (Ctrl+K / Cmd+K)"
+    aria-label="Search (Cmd+K)"
+    title="Ctrl+K / Cmd+K"
     class="flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-zinc-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
   >
     <svg
@@ -105,10 +162,10 @@
 
   <!-- AI CTA Button -->
   <a
-    href="/ai"
+    href={localizePath('/ai', lang)}
     id="nav-ai-btn"
     class="relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(139,92,246,0.45)] transition-transform duration-300 hover:scale-105"
-    aria-label="Genera Roadmap con AI"
+    aria-label={t(lang, 'nav.ai')}
   >
     <svg
       width="11"
@@ -141,7 +198,6 @@
     const nav = document.getElementById('floating-nav');
     const searchBtn = document.getElementById('nav-search-btn');
     const links = document.querySelectorAll('.nav-link');
-    const currentPath = window.location.pathname;
 
     if (searchBtn) {
       searchBtn.onclick = () => {
@@ -150,11 +206,7 @@
     }
 
     links.forEach((link) => {
-      const path = link.getAttribute('data-path');
-      const isActive =
-        (path === '/' && currentPath === '/') ||
-        (path !== '/' && path && currentPath.startsWith(path));
-
+      const isActive = link.getAttribute('data-active') === 'true';
       if (isActive) {
         link.classList.add('bg-white/15', 'text-white');
         link.classList.remove('text-zinc-300');

@@ -1,50 +1,39 @@
-import { getAllBestPractices } from '../lib/best-practice';
+import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
 import { getAllVideos } from '../lib/video';
-import {
-  listOfficialBeginnerRoadmaps,
-  listOfficialRoadmaps,
-} from '../queries/official-roadmap';
+
+export const prerender = false;
 
 export async function GET() {
   const videos = await getAllVideos();
-  const mainRoadmaps = await listOfficialRoadmaps();
-  const beginnerRoadmaps = await listOfficialBeginnerRoadmaps();
-  const bestPractices = await getAllBestPractices();
-
-  const roadmaps = [...mainRoadmaps, ...beginnerRoadmaps];
-  const seenUrls = new Set<string>();
-
-  const roadmapPages = roadmaps
-    .map((roadmap) => {
-      const url = `/${roadmap.slug}`;
-      if (seenUrls.has(url)) return null;
-      seenUrls.add(url);
-
-      return {
-        id: roadmap.slug,
-        url,
-        title: roadmap.title.card || roadmap.title.page,
-        shortTitle: roadmap.title.card || roadmap.title.page,
-        description: roadmap.description,
-        group: 'Roadmaps',
-        metadata: {
-          tags:
-            roadmap.type === 'role' ? ['role-roadmap'] : ['skill-roadmap'],
-        },
-        renderer: 'editor',
-      };
-    })
-    .filter(Boolean);
+  const roadmaps = listRoadmaps();
+  const bestPractices = listBestPractices();
 
   return new Response(
     JSON.stringify([
-      ...roadmapPages,
-      ...bestPractices.map((bestPractice) => ({
-        id: bestPractice.id,
-        url: `/best-practices/${bestPractice.id}`,
-        title: bestPractice.frontmatter.title || bestPractice.frontmatter.briefTitle,
-        shortTitle: bestPractice.frontmatter.briefTitle,
-        description: bestPractice.frontmatter.briefDescription,
+      ...roadmaps.map((roadmap) => ({
+        id: roadmap.slug,
+        url: `/${roadmap.slug}`,
+        title: roadmap.frontmatter.title.it,
+        titleEn: roadmap.frontmatter.title.en,
+        shortTitle: roadmap.frontmatter.title.it,
+        description: roadmap.frontmatter.brief.it,
+        group: 'Roadmaps',
+        metadata: {
+          tags: [
+            roadmap.frontmatter.type === 'role'
+              ? 'role-roadmap'
+              : 'skill-roadmap',
+            roadmap.frontmatter.source,
+          ],
+        },
+      })),
+      ...bestPractices.map((bp) => ({
+        id: bp.slug,
+        url: `/best-practices/${bp.slug}`,
+        title: bp.frontmatter.title.it,
+        titleEn: bp.frontmatter.title.en,
+        shortTitle: bp.frontmatter.title.it,
+        description: bp.frontmatter.brief.it,
         group: 'Best Practices',
       })),
       ...videos.map((video) => ({
@@ -60,6 +49,6 @@ export async function GET() {
       headers: {
         'Content-Type': 'application/json',
       },
-    }
+    },
   );
 }

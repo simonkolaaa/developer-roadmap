@@ -1,54 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/qa.json'
-pdfUrl: '/pdfs/roadmaps/qa.pdf'
-order: 7
-briefTitle: 'QA'
-briefDescription: 'Step by step guide to becoming a modern QA Engineer in 2025'
-title: 'QA Engineer'
-description: 'Steps to follow in order to become a modern QA Engineer in 2025'
+title:
+  it: "QA Engineer"
+  en: "QA Engineer"
+brief:
+  it: "Strategie di testing, automazione, controlli CI e ingegneria della qualità."
+  en: "Testing strategies, automation, CI checks, and quality engineering."
+description:
+  it: "Roadmap completa per diventare QA Engineer, coprendo dai test funzionali fino all'automazione avanzata e l'integrazione continua."
+  en: "A comprehensive roadmap to become a QA Engineer, covering everything from functional testing to advanced automation and continuous integration."
+group: "Web Development"
+otherGroups: []
+type: "role"
+order: 24
+source: "community"
 isNew: false
-hasTopics: true
-renderer: 'editor'
-dimensions:
-  width: 968
-  height: 2450
-schema:
-  headline: 'QA Engineer Roadmap'
-  description: 'Learn to become a QA Engineer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/qa.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'QA Roadmap: Learn to become a modern QA engineer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for modern QA development. Learn to become a modern QA engineer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'qa engineer 2025'
-    - 'quality assurance engineer 2025'
-    - 'qa engineer roadmap 2025'
-    - 'guide to becoming a QA engineer'
-    - 'QA engineer'
-    - 'QA skills'
-    - 'QA development skills'
-    - 'QA development skills test'
-    - 'QA engineer roadmap'
-    - 'QA engineer roadmap 2025'
-    - 'become a QA engineer'
-    - 'QA engineer career path'
-    - 'skills for QA development'
-    - 'what is QA engineer'
-    - 'QA engineer quiz'
-    - 'QA engineer interview questions'
-relatedRoadmaps:
-  - 'frontend'
-  - 'backend'
-  - 'devops'
-  - 'javascript'
-  - 'nodejs'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["frontend","backend","devops"]
+faqs:
+  - q:
+      it: "Qual è la differenza tra QA Manuale e Automazione?"
+      en: "What is the difference between Manual QA and Automation?"
+    a:
+      it: "Il QA Manuale esegue test esplorativi e funzionali manualmente per scoprire problemi legati all'esperienza utente, mentre l'Automazione usa script per test ripetitivi e di regressione."
+      en: "Manual QA performs exploratory and functional tests manually to find user experience issues, while Automation uses scripts for repetitive and regression testing."
+  - q:
+      it: "È necessario conoscere un linguaggio di programmazione?"
+      en: "Is it necessary to know a programming language?"
+    a:
+      it: "Sì, per ruoli moderni di QA Automation è fondamentale conoscere almeno un linguaggio come JavaScript, Python o Java per scrivere test robusti."
+      en: "Yes, for modern QA Automation roles it is essential to know at least one language like JavaScript, Python, or Java to write robust tests."
 ---

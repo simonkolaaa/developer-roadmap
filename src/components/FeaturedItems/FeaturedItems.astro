@@ -1,12 +1,15 @@
 ---
-import { CreateRoadmapButton } from '../CustomRoadmap/CreateRoadmap/CreateRoadmapButton';
+import { Sparkles } from 'lucide-react';
 import FeaturedItem, { type FeaturedItemType } from './FeaturedItem.astro';
+import { localizePath, t, type Lang } from '../../i18n/ui';
 
 export interface Props {
   featuredItems: FeaturedItemType[];
   heading: string;
   showCreateRoadmap?: boolean;
   allowBookmark?: boolean;
+  lang?: Lang;
+  sectionIndex?: string;
 }
 
 const {
@@ -14,13 +17,9 @@ const {
   heading,
   showCreateRoadmap,
   allowBookmark = true,
+  lang = 'it',
+  sectionIndex = '03',
 } = Astro.props;
-
-const sectionIndex = heading.includes('Role')
-  ? '03'
-  : heading.includes('Skill')
-    ? '04'
-    : '05';
 ---
 
 <section class="relative border-t border-white/10 bg-[#030307] py-16 md:py-24">
@@ -28,7 +27,7 @@ const sectionIndex = heading.includes('Role')
     <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
       <div>
         <span class="font-mono text-[10px] font-bold tracking-[0.25em] text-purple-400 uppercase">
-          [{sectionIndex}] OFFICIAL ATLAS // INTERACTIVE BLUEPRINTS
+          [{sectionIndex}] ATLAS // INTERACTIVE BLUEPRINTS
         </span>
         <h2 class="font-display mt-2 text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">
           {heading}
@@ -41,7 +40,7 @@ const sectionIndex = heading.includes('Role')
             {featuredItems.length}
           </span>
           <span class="block font-mono text-[9px] tracking-[0.22em] text-zinc-400 uppercase">
-            BLUEPRINTS ATTIVI
+            {lang === 'en' ? 'ACTIVE BLUEPRINTS' : 'BLUEPRINT ATTIVI'}
           </span>
         </div>
       </div>
@@ -55,7 +54,7 @@ const sectionIndex = heading.includes('Role')
               index={index}
               allowBookmark={allowBookmark}
               text={featuredItem.text}
-              url={featuredItem.url}
+              url={localizePath(featuredItem.url, lang)}
               isNew={featuredItem.isNew}
               isUpcoming={featuredItem.isUpcoming}
             />
@@ -67,10 +66,13 @@ const sectionIndex = heading.includes('Role')
     {
       showCreateRoadmap && (
         <div class="mt-12 flex justify-center">
-          <CreateRoadmapButton
-            client:load
-            text="Genera Roadmap Personalizzata con AI"
-          />
+          <a
+            href={localizePath('/ai', lang)}
+            class="inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-500/15 px-6 py-3 font-mono text-xs font-bold tracking-wider text-purple-200 uppercase transition-all hover:border-cyan-400 hover:bg-purple-500/30 hover:text-white"
+          >
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <span>{t(lang, 'home.createCta')}</span>
+          </a>
         </div>
       )
     }

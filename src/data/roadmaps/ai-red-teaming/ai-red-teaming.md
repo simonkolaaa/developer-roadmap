@@ -1,59 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/ai-red-teaming.json'
-pdfUrl: '/pdfs/roadmaps/ai-red-teaming.pdf'
-order: 22
-briefTitle: 'AI Red Teaming'
-briefDescription: 'Learn to become a red teaming expert in AI'
-title: 'AI Red Teaming'
-description: 'Learn to become a red teaming expert in AI'
+title:
+  it: "AI Red Teaming"
+  en: "AI Red Teaming"
+brief:
+  it: "Prompt injection, jailbreak, rischi di allineamento e valutazione avversaria dei modelli."
+  en: "Prompt injection, jailbreaks, model alignment risks, and adversarial evaluation."
+description:
+  it: "Percorso formativo completo per padroneggiare le tecniche di AI Red Teaming, focalizzato sulla valutazione della sicurezza, robustezza e conformità etica dei sistemi basati su Intelligenza Artificiale."
+  en: "A comprehensive learning path to master AI Red Teaming techniques, focusing on the security, robustness, and ethical compliance assessment of Artificial Intelligence systems."
+group: "Machine Learning"
+otherGroups: []
+type: "skill"
+order: 94
+source: "community"
 isNew: false
-isHidden: false
-hasTopics: true
-renderer: editor
-dimensions:
-  width: 968
-  height: 2150
-schema:
-  headline: 'AI Red Teaming Roadmap'
-  description: 'Learn how to red team your AI applications with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/ai-red-teaming.png'
-  datePublished: '2025-04-22'
-  dateModified: '2025-04-22'
-seo:
-  title: 'AI Red Teaming Roadmap'
-  description: 'Step by step guide to learn AI Red Teaming in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'ai red teaming tutorial'
-    - 'step by step guide for ai red teaming'
-    - 'how to learn ai red teaming'
-    - 'use ai red teaming in production'
-    - 'ai red teaming roadmap 2025'
-    - 'guide to learning ai red teaming'
-    - 'ai red teaming for beginners'
-    - 'ai red teaming roadmap'
-    - 'ai red teaming learning path'
-    - 'ai red teaming learning roadmap'
-    - 'ai red teaming learning guide'
-    - 'ai red teaming skills'
-    - 'ai red teaming for development'
-    - 'ai red teaming for development skills'
-    - 'ai red teaming for development skills test'
-    - 'ai red teaming quiz'
-    - 'ai red teaming career path'
-    - 'ai red teaming interview questions'
-    - 'learn ai red teaming for development'
-    - 'become an ai red teaming expert'
-    - 'what is ai red teaming'
-relatedRoadmaps:
-  - 'ai-engineer'
-  - 'ai-data-scientist'
-  - 'prompt-engineering'
-  - 'data-analyst'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["ai-engineer","ai-agents","cybersecurity"]
+faqs:
+  - q:
+      it: "Qual è la differenza tra testing tradizionale e AI Red Teaming?"
+      en: "What is the difference between traditional testing and AI Red Teaming?"
+    a:
+      it: "Il testing tradizionale si concentra su logica deterministica e bug di codice; l'AI Red Teaming valuta modelli probabilistici per comportamenti imprevisti, bias o manipolazioni."
+      en: "Traditional testing focuses on deterministic logic and code bugs; AI Red Teaming evaluates probabilistic models for unintended behaviors, biases, or manipulations."
+  - q:
+      it: "L'AI Red Teaming richiede competenze di programmazione avanzate?"
+      en: "Does AI Red Teaming require advanced programming skills?"
+    a:
+      it: "Sì, la conoscenza di Python, dei framework di ML e dei concetti di sicurezza informatica è essenziale per manipolare e testare efficacemente i modelli."
+      en: "Yes, proficiency in Python, ML frameworks, and cybersecurity concepts is essential to effectively manipulate and test models."
 ---

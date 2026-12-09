@@ -1,0 +1,524 @@
+{
+  "architectural-styles": {
+    "it": {
+      "body": "Le prestazioni del backend dipendono dalla scelta di stili architetturali come SOA o Microservizi e dalla capacità di scomporre i servizi. L'uso di microservizi permette di creare componenti disaccoppiati, migliorando la manutenibilità e la scalabilità del sistema."
+    },
+    "en": {
+      "body": "Backend performance in web applications greatly depends on the selection of architectural styles like Service-Oriented Architecture (SOA) or Microservices and the ability to decompose services when necessary. For instance, using Microservices, an application is broken into smaller, loosely coupled services, making it easy to maintain and scale, improving the overall backend performance. Service decomposition, on the other hand, allows for the distribution of responsibilities, meaning if one service fails, it won't likely impact the entire system. Thus..."
+    },
+    "links": []
+  },
+  "async-logging": {
+    "it": {
+      "body": "Implementare il logging asincrono è fondamentale per ridurre il sovraccarico operativo. Spostando la scrittura dei log in background, l'applicazione non deve attendere il completamento dell'I/O su disco, velocizzando così l'esecuzione del codice."
+    },
+    "en": {
+      "body": "To optimise backend performance in web applications, implementing asynchronous logging mechanisms becomes crucial. It diminishes the logging overhead, thereby speeding up the execution flow of an application. For instance, the application does not need to wait for the logging data to be written on the disk, as the writing task is executed in the background, enabling the next instructions to execute without interruption. This also prevents unnecessary queuing of tasks, thereby bolstering the overall throughput of the backend operations. Netflix's open-..."
+    },
+    "links": []
+  },
+  "authentication-authorization": {
+    "it": {
+      "body": "Un sistema robusto di autenticazione e autorizzazione è essenziale per garantire prestazioni ottimali e sicurezza. Misure rigorose prevengono accessi non autorizzati e proteggono l'infrastruttura da attacchi che potrebbero compromettere la stabilità del servizio."
+    },
+    "en": {
+      "body": "In the backend performance of web applications, robust authentication and authorization play an integral role. Having tight security measures ensures the application's optimal functioning by preventing unauthorized access. These precautionary measures protect the system from external threats such as data breaches or malicious attacks. For example, imagine a banking application without stringent authentication procedures. It could be easily exploited by hackers, leading to serious loss of finances and damage to the bank's reputation. Therefore, secure..."
+    },
+    "links": []
+  },
+  "cache-invalidation": {
+    "it": {
+      "body": "Una gestione corretta della cache riduce il carico sui server, ma richiede strategie efficaci per gestire i dati obsoleti. L'invalidazione costante garantisce che le informazioni fornite agli utenti siano sempre aggiornate e coerenti con il database."
+    },
+    "en": {
+      "body": "In the realm of backend performance, adopting proper cache-invalidation strategies is highly relevant. Effective cache management takes the pressure off web servers by saving and displaying previously retrieved or computed data. However, the challenge arises when such cached data becomes outdated, or 'stale'. If not addressed, users may be presented incorrect or obsolete information. Good cache-invalidation strategies ensure that the system constantly refreshes or dumps outdated cache, keeping the data consistent and accurate. For example, using time-..."
+    },
+    "links": [
+      {
+        "title": "@official@Cache Invalidation - Redis",
+        "url": "https://redis.io/glossary/cache-invalidation/",
+        "kind": "doc"
+      },
+      {
+        "title": "@official@Cache invalidation overview - Google Cloud",
+        "url": "https://cloud.google.com/cdn/docs/cache-invalidation-overview",
+        "kind": "doc"
+      }
+    ]
+  },
+  "caching-locations": {
+    "it": {
+      "body": "Il caching distribuito su più livelli, dai risultati delle query ai frammenti HTML, migliora drasticamente i tempi di risposta. Questo approccio evita il recupero ridondante dei dati, riducendo significativamente il carico di lavoro del database."
+    },
+    "en": {
+      "body": "In web development, backend performance significantly depends on the speed at which data is fetched and delivered. Implementing caching at various levels like database query results, HTML fragments, or even full-page, boosts the efficiency of data retrieval processes. Through caching, redundant data fetching is avoided leading to faster response times and reduced server load. For instance, when a database query result is cached, the system doesn't have to run the same operation repetitively thus enhancing speed. Moreover, in HTML fragments caching, re..."
+    },
+    "links": []
+  },
+  "caching-strategies": {
+    "it": {
+      "body": "L'adozione di pattern come cache-aside o read-through permette di ottimizzare l'accesso ai dati e ridurre la latenza. Scegliere la strategia corretta è determinante per gestire volumi elevati di traffico in modo efficiente."
+    },
+    "en": {
+      "body": "For optimal backend performance in web applications, implementing the correct caching approach, such as cache aside, write-through, or read-through caching, matters greatly. This is significant fundamentally because it reduces the load on your database, fetching data quicker and decreasing the latency time, leading to faster response times. For instance, consider a high-traffic e-commerce site where hundreds of thousands of product details need to be fetched simultaneously. If a suitable caching pattern like the read-through cache is applied here, it..."
+    },
+    "links": [
+      {
+        "title": "@article@Introduction to Database Caching - Prisma",
+        "url": "https://www.prisma.io/dataguide/managing-databases/introduction-database-caching",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Popular Caching Strategies - LinkedIn",
+        "url": "https://www.linkedin.com/pulse/three-popular-caching-strategies-donny-widjaja-mspm-cspo/",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Caching Strategies - Medium",
+        "url": "https://medium.com/@mmoshikoo/cache-strategies-996e91c80303",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cdns": {
+    "it": {
+      "body": "Le Content Delivery Networks migliorano le prestazioni servendo i file statici da server geograficamente vicini all'utente. Ciò riduce la latenza e la perdita di pacchetti, ottimizzando la velocità di caricamento delle risorse."
+    },
+    "en": {
+      "body": "For optimal backend performance in web applications, the use of Content Delivery Networks (CDNs) for serving static and frequently accessed assets is paramount. CDNs enhance website loading speed by storing a cached version of its content in multiple geographical locations. As such, when a user requests a website, the content is delivered from the nearest server, dramatically reducing latency and packet loss. This is especially beneficial for static and frequently accessed assets that remain unchanged over time like CSS, JavaScript files or Image file..."
+    },
+    "links": []
+  },
+  "cleanup-data": {
+    "it": {
+      "body": "La rimozione di dati inutilizzati e la manutenzione periodica del database, come il vacuuming e l'indicizzazione, prevengono il degrado delle performance. Un database pulito garantisce tempi di recupero e archiviazione più rapidi."
+    },
+    "en": {
+      "body": "Optimizing the backend performance in web applications depends greatly on how data is managed. Unnecessary or unused data could cause the system to slow down, impacting the efficiency of the backend processes. Regular cleanup of such data ensures that the server is not overburdened, allowing faster retrieval and storage of information. Similarly, routine database maintenance tasks like vacuuming and indexing help boost performance. Vacuuming helps remove stale or obsolete data, freeing up space and preventing system delays. Indexing, on the other hand..."
+    },
+    "links": []
+  },
+  "compiled-languages": {
+    "it": {
+      "body": "L'uso di linguaggi compilati può aumentare notevolmente l'efficienza del backend grazie alla conversione pre-esecuzione in linguaggio macchina. Questa caratteristica offre vantaggi prestazionali critici rispetto ai linguaggi interpretati durante le operazioni complesse."
+    },
+    "en": {
+      "body": "The backend performance of web applications can be substantially augmented by incorporating compiled languages such as Go or Rust. The essence of this lies in the manner these languages handle the conversion of code into machine language. Unlike interpreted languages, which convert the code into machine language during runtime, compiled languages do this step beforehand. This increased efficiency in translation results in faster performance of the code, especially valuable for performance-critical segments of your backend. For instance, Google uses Go..."
+    },
+    "links": []
+  },
+  "connection-pool-settings": {
+    "it": {
+      "body": "La configurazione precisa del pool di connessioni evita sprechi di risorse e migliora i tempi di risposta. Il riutilizzo delle connessioni esistenti riduce drasticamente l'overhead causato dalla creazione di nuovi tunnel di comunicazione."
+    },
+    "en": {
+      "body": "Backend performance of web applications can be significantly improved by fine-tuning connection pool settings. One of the main causes of performance degradation is the unnecessary utilization of resources. If a web application can reuse existing connections (via connection reuse parameters), instead of creating new ones each time a user sends a request, it saves a lot of processing time and power thereby improving performance. Moreover, by limiting the maximum number of idle connections, and setting suitable idle timeouts, enormous amounts of resource..."
+    },
+    "links": []
+  },
+  "connection-pooling": {
+    "it": {
+      "body": "Il connection pooling permette di gestire in modo efficiente le interazioni con il database evitando continue riconnessioni costose. Questa pratica è essenziale per applicazioni ad alto traffico dove le prestazioni devono rimanere stabili e costanti."
+    },
+    "en": {
+      "body": "Effective backend performance in web applications heavily relies on proficiently managing database connections, for which connection pooling plays a crucial role. When a web application needs to establish multiple connections or reconnect frequently, high overhead can become burdensome and slow down performance. Utilizing connection pools addresses this issue by enabling applications to reuse existing connections, rather than needing to establish a new one for each user or session that needs database access. For instance, in a high traffic eCommerce w..."
+    },
+    "links": []
+  },
+  "connection-timeouts": {
+    "it": {
+      "body": "Impostare timeout di connessione appropriati evita che il sistema rimanga bloccato in attese prolungate. L'implementazione di logiche di retry intelligenti garantisce resilienza senza sovraccaricare inutilmente il server."
+    },
+    "en": {
+      "body": "Efficient management of network issues directly contributes to enhanced backend performance in web applications. When an application attempts to establish a network connection, a reasonable connection timeout ensures the process doesn't hang indefinitely while waiting for a response. This allows for optimal system resource utilization, reducing unnecessary load on the server, thereby enhancing backend performance. For example, a server dealing with heavy traffic might cause delays. If the connection timeout is set too low, the application might termin..."
+    },
+    "links": []
+  },
+  "critical-paths": {
+    "it": {
+      "body": "Identificare e ottimizzare gli endpoint più utilizzati è fondamentale per garantire un'esperienza utente fluida. Concentrarsi su questi percorsi critici permette di velocizzare le operazioni che compongono il cuore del servizio."
+    },
+    "en": {
+      "body": "In web applications, maintaining the overall system health is crucial, and an important aspect of this is the optimization of critical paths and frequently accessed endpoints. These paths and endpoints act as the vital junctions where most user requests are processed, converted, and delivered as output. Proper identification and optimization of these routes ensure seamless user experience and high-speed data delivery. For instance, when a user logs on to an e-commerce website, the critical paths may include user authentication, product search, and pay..."
+    },
+    "links": []
+  },
+  "db-indexes": {
+    "it": {
+      "body": "L'indicizzazione corretta è uno degli strumenti principali per ridurre drasticamente i tempi di esecuzione delle query. Gli indici permettono al database di trovare rapidamente le informazioni necessarie senza dover scansionare intere tabelle."
+    },
+    "en": {
+      "body": "In web application development, efficient database indexing is instrumental in boosting backend performance. Indexes significantly cut short the time it takes for databases to retrieve and write data by providing swift navigational access to the rows in a table. For instance, a database without indexes may need to scan every row in a table to retrieve the required data, resulting in slow query response time. However, if the table is indexed, the same database can locate the data quickly and efficiently. It's akin to finding a book in a library - witho..."
+    },
+    "links": []
+  },
+  "denormalize": {
+    "it": {
+      "body": "Nei carichi di lavoro ad alta lettura, la denormalizzazione dello schema riduce la necessità di join complessi e onerosi. Questo approccio accelera significativamente il recupero dei dati, rendendo le risposte dell'applicazione molto più veloci."
+    },
+    "en": {
+      "body": "Web applications with high read demand benefit from a denormalized database schema, as it significantly improves backend performance. Primarily, denormalization reduces the need for costly join operations, making data retrieval quicker and more efficient. For example, an e-commerce application with millions of views per day would benefit from denormalized schema because each product page view might need to fetch data from multiple tables such as product, reviews, price, and vendor details. If these tables are denormalized into a single table, it eradi..."
+    },
+    "links": []
+  },
+  "enable-compression": {
+    "it": {
+      "body": "L'ottimizzazione delle prestazioni backend richiede spesso l'attivazione della compressione per le risposte HTTP. Metodi come Gzip o Brotli riducono le dimensioni dei dati trasmessi tra server e client, velocizzando il trasferimento. In questo modo si riducono i tempi di caricamento delle pagine web e si migliora l'esperienza utente."
+    },
+    "en": {
+      "body": "Optimizing the backend performance of web applications often necessitates the enablement of compression for responses. Compression methods, such as Gzip or Brotli, reduce the size of the data transmitted between the server and the client. This result in faster data transfer, minimizing the load time of the web page and improving the user experience. For instance, if a web page has a size of 100 KB, applying compression can reduce it to 30 KB. This means less data to download, hence quicker loading times. Therefore, enabling compression for responses i..."
+    },
+    "links": [
+      {
+        "title": "@article@Medium - Spring Microservices: Data Compression Techniques for Faster R",
+        "url": "https://medium.com/@AlexanderObregon/spring-microservices-data-compression-techniques-for-faster-responses-b61d3fc6fae1",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Digital Ocean - Getting Started with Compression in Node.js",
+        "url": "https://www.digitalocean.com/community/tutorials/nodejs-compression",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Django.Fun - Middlewares",
+        "url": "https://django.fun/docs/django/4.2/ref/middleware/#module-django.middleware.gzip",
+        "kind": "doc"
+      }
+    ]
+  },
+  "implement-pagination": {
+    "it": {
+      "body": "La gestione efficace di grandi dataset è fondamentale per migliorare le prestazioni backend. L'implementazione di una paginazione efficiente riduce la quantità di dati da elaborare simultaneamente, diminuendo così il carico sul server e la latenza. Anziché caricare milioni di record in una sola volta, la paginazione consente di suddividerli in blocchi specifici."
+    },
+    "en": {
+      "body": "Handling large datasets effectively is key to improving backend performance in web applications. When a database query returns too much data, it can lead to slow load times and a poor user experience. Implementing efficient pagination significantly reduces the amount of data to be processed at once, thus reducing server load and latency times. For example, instead of loading thousands, or even millions, of records in one go, pagination allows it to load only a specific number of records per page, boosting speed and efficiency. It helps ensure seamless..."
+    },
+    "links": []
+  },
+  "index": {
+    "it": {
+      "body": "Linee guida di best practice: indicizzazione dei dati."
+    },
+    "en": {
+      "body": "Best practice guideline: index."
+    },
+    "links": []
+  },
+  "join-operations": {
+    "it": {
+      "body": "Le operazioni di join combinano righe da più tabelle e possono essere intensive per il processore, rallentando i tempi di risposta. L'ottimizzazione di queste operazioni prevede l'uso corretto di indici e l'impiego mirato di INNER JOIN o LEFT JOIN. È inoltre essenziale rimuovere i join non necessari per evitare sovraccarichi al database."
+    },
+    "en": {
+      "body": "In the realm of backend performance, the efficiency of join operations weighs heavily. Join operations combine rows from two or more tables, an action that can be processor-intensive and can drastically slow down system response times. As the size and complexity of databases increase, so does the time taken for these operations. Hence, optimizing join operations is paramount. This could involve appropriately indexing your tables or using specific types of joins such as INNER JOIN or LEFT JOIN depending on your needs. Similarly, unnecessary joins can c..."
+    },
+    "links": []
+  },
+  "keep-alive": {
+    "it": {
+      "body": "È possibile migliorare significativamente le prestazioni backend attraverso l'uso del protocollo HTTP Keep-Alive. Questo protocollo consente di inviare più richieste HTTP tramite la stessa connessione TCP, riducendo l'overhead associato all'apertura di nuove connessioni. In questo modo si evita il costo computazionale del triplice handshake per ogni singola richiesta."
+    },
+    "en": {
+      "body": "Significant enhancement in backend performance for web applications can be achieved through the utilization of HTTP keep-alive. This protocol allows for multiple HTTP requests to be sent over the same TCP connection. Typically, each new request from a client to a server would require a new TCP connection, and this process can be resource-intensive and slow as it involves a three-way handshake. With HTTP keep-alive, these overheads are greatly reduced as one connection can be reused for multiple requests. For example, in a web application where users c..."
+    },
+    "links": []
+  },
+  "lazy-eager": {
+    "it": {
+      "body": "L'ottimizzazione del recupero dati ha un impatto diretto sulla reattività del backend. Il lazy loading carica i dati solo quando sono effettivamente necessari, migliorando il caricamento iniziale. Al contrario, l'eager loading riduce il numero di query al database caricando preventivamente tutte le informazioni necessarie."
+    },
+    "en": {
+      "body": "Optimizing data retrieval has a direct impact on backend performance in web applications. Specifically, features such as lazy loading, eager loading, and batch processing can greatly improve system responsiveness. Lazy loading, which entails loading data only when it's genuinely needed, can facilitate quicker initial page loading, thus improving user experience. On the contrary, eager loading minimizes the number of database queries by loading all necessary data upfront. While it may delay the initial loading process, it significantly speeds up subseq..."
+    },
+    "links": []
+  },
+  "load-balancing": {
+    "it": {
+      "body": "Le prestazioni di un sistema backend dipendono fortemente dalla gestione del traffico in entrata. L'utilizzo di un bilanciatore del carico distribuisce le richieste di rete su più server, prevenendo il sovraccarico di singole istanze. Questa pratica garantisce la stabilità del sistema e aumenta la capacità di gestire volumi elevati di traffico."
+    },
+    "en": {
+      "body": "The performance of a backend system in web applications hugely relies on the way it handles incoming traffic. If a server is overwhelmed with too much traffic, it may slow down significantly or, in the worst-case scenario, crash completely. Opting to use load balancing mitigates these risks. Load balancing involves distributing network traffic across multiple servers, thereby ensuring none is overwhelmed. This undoubtedly optimizes backend performance, maintaining system stability, and increasing the capacity to handle more traffic. For instance, high..."
+    },
+    "links": []
+  },
+  "message-brokers": {
+    "it": {
+      "body": "Il miglioramento delle prestazioni backend dipende da una comunicazione efficiente tra servizi diversi. I message broker consentono la comunicazione asincrona, permettendo l'esecuzione simultanea di più operazioni. Ad esempio, è possibile elaborare un pagamento in parallelo all'aggiornamento della cronologia utente, evitando colli di bottiglia."
+    },
+    "en": {
+      "body": "Backend performance enhancement heavily relies on effective communication between diverse services. Message brokers, in this context, prove to be an essential instrument as they facilitate asynchronous communication, a method which boosts the system’s overall performance by allowing multiple operations to occur simultaneously. For instance, in a web application that processes online payments, a message broker can permit the receipt of payments (one service) to occur concurrently with updating the user’s payment history (another service). This prevents..."
+    },
+    "links": []
+  },
+  "monitoring-logging": {
+    "it": {
+      "body": "Le prestazioni del backend influenzano direttamente la funzionalità e l'esperienza utente di un'applicazione. L'implementazione di un monitoraggio e di un logging completi permette di tracciare le metriche chiave e di risolvere rapidamente i problemi. Questi strumenti aiutano a identificare tempestivamente colli di bottiglia o guasti nell'infrastruttura."
+    },
+    "en": {
+      "body": "Backend performance can significantly affect the functionality and user experience of a web application. This necessitates the implementation of comprehensive monitoring and logging to track performance metrics and troubleshoot issues. These tactics give us eyes and ears within the performance of our application's infrastructure, helping identify potential bottlenecks or breakdowns. For example, monitoring could reveal that a particular database operation is taking longer than expected, which could be the cue to optimize the associated query. Similarl..."
+    },
+    "links": []
+  },
+  "network-latency": {
+    "it": {
+      "body": "Ridurre la latenza di rete migliora notevolmente le prestazioni del backend nelle applicazioni web. Avvicinare i server alla base di utenti principale riduce la distanza fisica che i dati devono percorrere, garantendo tempi di risposta più rapidi. Questa vicinanza geografica rende i servizi web interattivi più reattivi e affidabili."
+    },
+    "en": {
+      "body": "In web applications, reducing network latency can substantially enhance the backend performance. This means data has less distance to travel between users and servers, resulting in faster response times and smoother user experiences. For instance, if a company's primary user base resides in Asia but its server is in North America, the geographical gap can cause noticeable delays. However, by situating the backend near this Asia-based user base, data doesn't have to cross oceans and continents, making interactive web services more responsive and reliab..."
+    },
+    "links": []
+  },
+  "offload-heavy": {
+    "it": {
+      "body": "Le prestazioni backend possono essere ottimizzate delegando i compiti computazionalmente pesanti a processi in background o code di messaggi. L'esecuzione in tempo reale di operazioni intensive rallenta i tempi di risposta del sistema e peggiora l'esperienza utente. Spostare questi carichi di lavoro in processi asincroni assicura un flusso operativo snello ed efficiente."
+    },
+    "en": {
+      "body": "In web applications, backend performance can be significantly optimized through the offloading of heavy tasks to background jobs or queues. If significant computational tasks or resource-intensive operations are processed in real-time, there can be a considerable slowdown in the system’s response time. This can lead to an undesirable user experience as requests take longer to process. In contrast, moving these heavy tasks to background processes allows for a more streamlined and efficient operation. For instance, creating a thumbnail for an uploaded i..."
+    },
+    "links": []
+  },
+  "optimize-algorithms": {
+    "it": {
+      "body": "L'uso efficiente di algoritmi e strutture dati contribuisce in modo determinante alle prestazioni del backend. Un algoritmo di ordinamento ben ottimizzato velocizza l'elaborazione dei dati e riduce il carico sul server. Analogamente, l'utilizzo di strutture dati appropriate, come le tabelle hash per le ricerche, riduce il consumo di memoria."
+    },
+    "en": {
+      "body": "Efficient use and optimization of algorithms and data structures significantly contribute to improving backend performance in web applications. For instance, a well-optimized sorting algorithm can enhance data processing speed while providing quick access to information. In contrast, an inefficient algorithm can increase server load leading to slowdowns and higher response times. Similarly, using appropriate data structures reduces memory usage and enhances data management. A classic example is using hash tables for efficient search operations instead..."
+    },
+    "links": []
+  },
+  "orm-queries": {
+    "it": {
+      "body": "Per garantire elevate prestazioni backend, è necessario monitorare e ottimizzare costantemente le query generate dai framework ORM. Se non gestiti correttamente, gli ORM possono produrre query SQL complesse e non efficienti che causano rallentamenti. La revisione mirata di queste interrogazioni assicura un recupero dati rapido e fluido."
+    },
+    "en": {
+      "body": "For backend performance in web applications, one must diligently monitor and fine-tune Object-Relational Mapping (ORM) queries. Why? ORMs help to convert data between incompatible types, enabling database manipulations using an object-oriented paradigm. However, they can also generate heavy, inefficient SQL queries without proper management, creating lag in web performance. By keenly watching and fine-tuning these queries, you can ensure a smoother and faster data retrieval process, resulting in an overall boost to backend performance. For instance, O..."
+    },
+    "links": []
+  },
+  "pagination-large-data": {
+    "it": {
+      "body": "L'esecuzione di query non filtrate su dataset estesi può degradare sensibilmente i tempi di risposta del server. L'adozione della paginazione permette di trasferire i dati in blocchi più piccoli e gestibili ad ogni richiesta. Questo approccio riduce il traffico di rete e incrementa la velocità complessiva del backend."
+    },
+    "en": {
+      "body": "Backend performance in web applications can significantly be improved with efficient pagination for large datasets. When data-loaded in an application is quite extensive, executing simple queries without pagination can slow down response times, producing an adverse user experience. Through pagination, applications can deliver data in smaller, manageable chunks, reducing the amount of data transferred on each request and thereby increasing the speed and performance of the backend. For instance, instead of retrieving a million records at once, the appli..."
+    },
+    "links": [
+      {
+        "title": "@article@Merge.Dev - A guide to REST API pagination",
+        "url": "https://www.merge.dev/blog/rest-api-pagination",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Dev.to - Unlocking the Power of API Pagination: Best Practices and Stra",
+        "url": "https://dev.to/pragativerma18/unlocking-the-power-of-api-pagination-best-practices-and-strategies-4b49",
+        "kind": "doc"
+      }
+    ]
+  },
+  "perf-testing": {
+    "it": {
+      "body": "Il mantenimento di prestazioni backend ottimali richiede test di carico e benchmarking regolari e sistematici. Questa pratica consente di individuare tempestivamente eventuali regressioni prima che vengano rilasciate in produzione. Inoltre, permette di misurare concretamente l'impatto delle ottimizzazioni nel corso del tempo."
+    },
+    "en": {
+      "body": "Maintaining optimal backend performance in web applications involves consistent and regular performance testing and benchmarking. This practice helps in pinpointing any performance regressions which could otherwise significantly slow down the applications, leading to a subpar user experience. For example, if a new feature introduces memory leaks, regular testing can catch it before the feature is deployed. It also highlights improvements and illustrates the actual impact of optimization efforts over time. Through regular testing, ineffective optimizat..."
+    },
+    "links": []
+  },
+  "prefetch-preload": {
+    "it": {
+      "body": "L'ottimizzazione del backend prevede il caricamento proattivo di dati o dipendenze necessari per le richieste future. Eseguendo queste operazioni in anticipo, si riducono significativamente le latenze, garantendo una maggiore fluidità nell'interazione utente."
+    },
+    "en": {
+      "body": "The optimisation of backend performance in web applications involves proactively fetching or loading resources, data, or dependencies needed for future requests. By performing these operations in advance, costly delays (latency) are reduced significantly. This process ensures that resources are available as soon as they are required, resulting in a seamless and faster interaction for users. For instance, when a user opens a site, if images or other data that are likely to be used next are already preloaded, the user will not experience any delay as th..."
+    },
+    "links": []
+  },
+  "profile-code": {
+    "it": {
+      "body": "Il profiling permette di monitorare il comportamento del codice, analizzando frequenza e durata delle chiamate alle funzioni. Questo processo consente di isolare le porzioni di codice che rallentano le prestazioni per poterle ottimizzare efficacemente."
+    },
+    "en": {
+      "body": "The effective performance of a web application's backend heavily relies on the smooth operation of its code. Profiling is the process of monitoring the behaviour of your code, including the frequency and duration of function calls. This allows for the identification of performance bottlenecks—specific parts of the code that impede optimal performance. For example, a function that requires significant processing power and slows down the application can be revealed through code profiling. By identifying and resolving these bottlenecks, the backend perfo..."
+    },
+    "links": []
+  },
+  "profiling-tools": {
+    "it": {
+      "body": "Gli strumenti di profilazione del database aiutano a identificare query lente o inefficienti nel recupero dei dati. Rilevare queste criticità tempestivamente previene il degrado delle prestazioni dell'intera applicazione."
+    },
+    "en": {
+      "body": "The backend performance of web applications can greatly benefit from the utilization of profiling tools provided by the database. These tools allow for the identification and isolation of performance bottlenecks within an application. By identifying slow queries or areas of inefficient data retrieval, detection of these issues early-on can prevent the propagation of defects through the application, ultimately enhancing user experience. For instance, MySQL features a database profiling tool that can identify query performance through examination of que..."
+    },
+    "links": []
+  },
+  "prometheus-graphana": {
+    "it": {
+      "body": "L'utilizzo di strumenti come Prometheus, Grafana e lo stack ELK assicura una visibilità dettagliata sulle metriche dell'applicazione. Questi tool permettono di identificare e correggere prontamente qualsiasi problema che influisca sulle prestazioni."
+    },
+    "en": {
+      "body": "Efficiency and rate of performance are paramount for the backend processes in web applications. Utilizing performance monitoring tools such as Prometheus, Grafana, and the ELK Stack ensures that any issues impacting performance can be promptly identified and rectified. For example, Prometheus offers robust monitoring capabilities by collecting numeric time series data, presenting a detailed insight into the application's performance metrics. Grafana can visualize this data in an accessible, user-friendly way, helping developers to interpret complex st..."
+    },
+    "links": [
+      {
+        "title": "@video@Tutorial - Grafana Explained in 3 minutes",
+        "url": "https://www.youtube.com/watch?v=X-GLqyMZaJk",
+        "kind": "doc"
+      }
+    ]
+  },
+  "reasonable-payload": {
+    "it": {
+      "body": "Il trasferimento di grandi payload di dati sovraccarica la rete e il server, causando tempi di risposta elevati. Definire limiti rigorosi sulle dimensioni dei dati scambiati è fondamentale per mantenere l'applicazione reattiva e performante."
+    },
+    "en": {
+      "body": "Backend performance in web applications largely depends on how quickly servers are able to process, store, and retrieve data. When large data payloads are transferred, it places a heavy strain on network resources and the server itself; potentially resulting in sluggish response times and poor application performance. Hence, enforcing reasonable payload size limits is vital to maintain optimum performance. For example, a web application dealing with large image files can implement limits to ensure that users don't upload images beyond a certain size...."
+    },
+    "links": [
+      {
+        "title": "@website@Expressjs - Fast, unopinionated, minimalist web framework for Node.js",
+        "url": "https://expressjs.com/en/resources/middleware/body-parser.html",
+        "kind": "doc"
+      },
+      {
+        "title": "@website@Nginx - HTTP web server, reverse proxy, content cache, load balancer, T",
+        "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size",
+        "kind": "doc"
+      }
+    ]
+  },
+  "regular-audits": {
+    "it": {
+      "body": "Una sicurezza inadeguata può essere sfruttata per attacchi che compromettono la stabilità del servizio, come i DDoS. Effettuare audit regolari permette di identificare e risolvere le vulnerabilità prima che diventino problemi di performance."
+    },
+    "en": {
+      "body": "Securing the backend of your web application is paramount to maintaining peak performance. If a system is compromised due to outdated security measures, hackers could leverage this access to disrupt the performance of the site. For instance, an attacker may deploy a DDoS attack, rendering the service slow or completely unavailable. By conducting regular audits and updates of security measures, possible vulnerabilities can be identified and solved before they turn into larger performance affecting issues. This proactive approach supports stable operati..."
+    },
+    "links": []
+  },
+  "replication": {
+    "it": {
+      "body": "La replicazione del database aumenta la ridondanza e permette di distribuire le operazioni di lettura su più server. Questa strategia è essenziale per gestire carichi di lavoro elevati senza rallentamenti del sistema."
+    },
+    "en": {
+      "body": "Safeguarding backend performance necessitates database replication, as it increases redundancy thus enhancing data consistency across different systems. It facilitates simultaneous access to the same data from various servers, which significantly optimizes read performance. This is particularly beneficial for web applications that experience substantial read loads. For example, consider a busy e-commerce site during a sales event. If all read and write operations occur on the same database, it could lead to performance lags. However, with database rep..."
+    },
+    "links": []
+  },
+  "request-throttling": {
+    "it": {
+      "body": "Il throttling e il rate limiting proteggono il sistema da sovraccarichi improvvisi gestendo il flusso di richieste in entrata. Queste tecniche garantiscono che il backend operi sempre entro limiti gestibili, mantenendo alta l'affidabilità."
+    },
+    "en": {
+      "body": "In the context of backend performance, implementing request throttling and rate limiting acts as a defensive mechanism against system overload. These practices help in managing the flow of incoming requests to a level that the system can handle comfortably, thereby improving responsiveness and reliability. For instance, during a high traffic spike, uncontrolled, simultaneous requests might exhaust system resources leading to service disruption. However, with request throttling and rate limiting, you can control this traffic ensuring a steady performan..."
+    },
+    "links": []
+  },
+  "scaling-strategies": {
+    "it": {
+      "body": "Lo scaling verticale aumenta la potenza del singolo server, mentre quello orizzontale distribuisce il carico su più macchine. Scegliere la strategia corretta è cruciale per garantire la resilienza e la scalabilità a lungo termine dell'applicazione."
+    },
+    "en": {
+      "body": "An optimal backend performance in web applications relies heavily on implementing the right type of scaling, whether horizontal or vertical. In vertical scaling, additional resources are added to increase the capacity of an existing machine. It helps in the short run by quickly accommodating an increased load, but may be limited by the maximum capacity of individual servers. In contrast, horizontal scaling provides longer-term scalability by adding more machines to the existing pool. This improves the redundancy and reliability of the application and..."
+    },
+    "links": []
+  },
+  "select-star": {
+    "it": {
+      "body": "Estrarre solo i dati strettamente necessari riduce significativamente il carico sul database e velocizza i tempi di risposta. L'uso indiscriminato di 'Select *' spreca risorse, peggiorando inutilmente le prestazioni del backend."
+    },
+    "en": {
+      "body": "Efficiency in the backend of web applications can be significantly improved by careful data queries. By avoiding the use of \"Select _\" queries, and instead only fetching the necessary columns, you reduce the load and strain on the database. This can not only accelerate the response time, but also reduces the storage usage, thereby improving the overall performance. To illustrate, consider a large database with hundreds of columns; using \"Select _\" would fetch all that data unnecessarily when you might only need data from three or four columns. This sm..."
+    },
+    "links": []
+  },
+  "similar-requests": {
+    "it": {
+      "body": "Raggruppare richieste simili in un singolo batch riduce il numero di interazioni tra client e server. Questa tecnica diminuisce drasticamente l'overhead di comunicazione, migliorando l'efficienza complessiva dell'elaborazione dati."
+    },
+    "en": {
+      "body": "The capacity of a web application's backend to process large volumes of data promptly and efficiently plays a crucial role in its performance. Grouping similar requests together in a batch, rather than processing them individually, considerably reduces data transfer overhead. This is because it minimizes the number of round trips, or interactions between the client and server to obtain a response. For instance, in an e-commerce application, instead of retrieving each product detail individually, batching gathers all product details in a single request..."
+    },
+    "links": []
+  },
+  "slow-logging": {
+    "it": {
+      "body": "Registrare le query lente consente di individuare le operazioni che compromettono la produttività del server. Ottimizzare queste query critiche è un passo fondamentale per mantenere un backend rapido ed efficiente."
+    },
+    "en": {
+      "body": "Keeping tabs on slow-query logging is vital for backend performance since it can help in identifying inefficient queries that may drag down the server's productivity. For instance, a slow query might be taking an exceptionally long time to navigate through a large database, causing delays in information retrieval. By enabling slow-query logging, such ineffective queries can be spotted and optimized or reworked to minimize their run-time. Thus, it aids in maintaining smooth and efficient server operation while enhancing the application's overall perfor..."
+    },
+    "links": []
+  },
+  "streaming-large": {
+    "it": {
+      "body": "Lo streaming permette di elaborare file di grandi dimensioni in segmenti gestibili, senza dover attendere il caricamento completo. Questo approccio riduce l'utilizzo della memoria e diminuisce sensibilmente la latenza percepita."
+    },
+    "en": {
+      "body": "In web application backend performance, the implementation of streaming large requests and responses is essential to maximize efficiency and speed. This is because streaming, unlike traditional methods, doesn't require the entire file to load before it can be accessed. This means that large data pieces are broken down into more manageable, smaller chunks which are then processed separately. Streaming minimizes memory usage, prevents potential timeouts, and reduces the latency between the client and server. For instance, when streaming a video, the use..."
+    },
+    "links": []
+  },
+  "unnecessary-computation": {
+    "it": {
+      "body": "Evitare il ricalcolo costante di dati che possono essere memorizzati migliora drasticamente i tempi di risposta. Ridurre la complessità computazionale lato server permette di liberare risorse per gestire meglio il traffico utente."
+    },
+    "en": {
+      "body": "Efficient backend performance in web applications is often determined by how well unnecessary processing or expensive computations are minimised on the server. When an application is free of excess processing or complex computations, it expends less energy, executes tasks swiftly, and reduces any potential downtime. This remarkably improves the application's response time to user requests. For example, instead of calculating the same data repeatedly for different users, the application can calculate once, store the result, and then provide this stored..."
+    },
+    "links": [
+      {
+        "title": "@video@Youtube - Caching with redis and Django",
+        "url": "https://youtu.be/5W2Yff00H8s",
+        "kind": "doc"
+      }
+    ]
+  },
+  "up-to-date": {
+    "it": {
+      "body": "Aggiornare regolarmente le dipendenze garantisce l'accesso a patch di sicurezza e miglioramenti delle prestazioni. I pacchetti obsoleti possono causare inefficienze o conflitti che degradano la qualità operativa del sistema."
+    },
+    "en": {
+      "body": "Keeping your dependencies up to date is crucial for optimizing backend performance in web applications. Regular updates bring new features, improvements, and important patches for security vulnerabilities that could harm the performance and security of your application. An outdated package, for example, may run inefficiently or even prevent other components from functioning at peak performance. This creates a ripple effect that could slow down or disrupt entire processes. Therefore, staying current with all updates enhances the robustness and operatio..."
+    },
+    "links": [
+      {
+        "title": "@video@Tutorial - dependabot on GitHub",
+        "url": "https://www.youtube.com/watch?v=TnBEVPUsuAw",
+        "kind": "doc"
+      }
+    ]
+  },
+  "use-db-sharding": {
+    "it": {
+      "body": "Lo sharding suddivide database di grandi dimensioni in porzioni più piccole, veloci e gestibili chiamate shard. Questa tecnica migliora la velocità di recupero dei dati distribuendo il carico su più server, riducendo i colli di bottiglia e incrementando la reattività complessiva dell'applicazione."
+    },
+    "en": {
+      "body": "When it comes to backend performance, the effectiveness of data management is critical. Here lies the value of database sharding, a type of database partitioning that separates very large databases into smaller, faster, more easily managed parts called data shards. Sharding can enhance the speed of data retrieval by spreading the load across multiple servers, thereby reducing bottlenecks and improving overall application responsiveness. For instance, in an e-commerce application with a worldwide customer base, data can be sharded on a geographical bas..."
+    },
+    "links": []
+  },
+  "utilize-caching": {
+    "it": {
+      "body": "L'implementazione corretta di meccanismi di cache come HTTP, server/client e CDN migliora notevolmente le prestazioni del backend. La cache riduce il carico sul server e la latenza, recuperando rapidamente le informazioni archiviate senza dover rigenerare ogni volta la risposta."
+    },
+    "en": {
+      "body": "Backend performance of web applications can see substantial improvements when effective caching mechanisms, like HTTP, server/client, and CDN are properly implemented. Caching can significantly decrease the load on the server, minimising the effort necessary to generate a response to a user's request. For example, when a user revisits a previously accessed web page, caching mechanisms retrieve stored information more swiftly than the server could generate it. This process effectively cuts down on latency, bandwidth usage and processing power, speeding..."
+    },
+    "links": [
+      {
+        "title": "@article@What is Caching - AWS",
+        "url": "https://aws.amazon.com/caching/",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Caching - Cloudflare",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-caching/",
+        "kind": "doc"
+      },
+      {
+        "title": "@article@Caching - System Design Concept - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/system-design/caching-system-design-concept-for-beginners/",
+        "kind": "doc"
+      }
+    ]
+  }
+}

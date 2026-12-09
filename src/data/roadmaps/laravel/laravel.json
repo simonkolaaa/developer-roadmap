@@ -1,0 +1,153 @@
+{
+  "sections": [
+    {
+      "id": "fundamentals",
+      "title": {
+        "it": "Fondamenti e Sintassi",
+        "en": "Fundamentals and Syntax"
+      },
+      "topics": [
+        {
+          "id": "routing",
+          "title": {
+            "it": "Routing e Controllers",
+            "en": "Routing and Controllers"
+          },
+          "children": []
+        },
+        {
+          "id": "blade",
+          "title": {
+            "it": "Blade Templating Engine",
+            "en": "Blade Templating Engine"
+          },
+          "children": []
+        },
+        {
+          "id": "artisan",
+          "title": {
+            "it": "Artisan CLI",
+            "en": "Artisan CLI"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "title": {
+        "it": "Gestione Dati ed Eloquent",
+        "en": "Data Management and Eloquent"
+      },
+      "topics": [
+        {
+          "id": "migrations",
+          "title": {
+            "it": "Migrazioni e Schema",
+            "en": "Migrations and Schema"
+          },
+          "children": []
+        },
+        {
+          "id": "eloquent",
+          "title": {
+            "it": "Eloquent ORM",
+            "en": "Eloquent ORM"
+          },
+          "children": [
+            {
+              "id": "eloquent-eloquent-relationships",
+              "title": {
+                "it": "Relazioni (HasMany, BelongsTo)",
+                "en": "Relationships (HasMany, BelongsTo)"
+              }
+            },
+            {
+              "id": "eloquent-eloquent-observers",
+              "title": {
+                "it": "Eloquent Observers",
+                "en": "Eloquent Observers"
+              },
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "title": {
+        "it": "Sicurezza e Autenticazione",
+        "en": "Security and Authentication"
+      },
+      "topics": [
+        {
+          "id": "breeze",
+          "title": {
+            "it": "Laravel Breeze e Jetstream",
+            "en": "Laravel Breeze and Jetstream"
+          },
+          "children": []
+        },
+        {
+          "id": "middleware",
+          "title": {
+            "it": "Middleware",
+            "en": "Middleware"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": {
+        "it": "Architettura Avanzata",
+        "en": "Advanced Architecture"
+      },
+      "topics": [
+        {
+          "id": "service-container",
+          "title": {
+            "it": "Service Container",
+            "en": "Service Container"
+          },
+          "children": []
+        },
+        {
+          "id": "events",
+          "title": {
+            "it": "Eventi e Job Asincroni",
+            "en": "Events and Queued Jobs"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "testing-deploy",
+      "title": {
+        "it": "Testing e Produzione",
+        "en": "Testing and Deployment"
+      },
+      "topics": [
+        {
+          "id": "pest",
+          "title": {
+            "it": "Testing con Pest o PHPUnit",
+            "en": "Testing with Pest or PHPUnit"
+          },
+          "children": []
+        },
+        {
+          "id": "vapor",
+          "title": {
+            "it": "Deployment e Forge/Vapor",
+            "en": "Deployment and Forge/Vapor"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -67,20 +67,23 @@ function pickModel(preferred?: string): ModelConfig {
     if (found) return found;
   }
   const now = Date.now();
-  for (let i = 0; i < MODEL_POOL.length; i++) {
-    const idx = (rrIndex + i) % MODEL_POOL.length;
-    const candidate = MODEL_POOL[idx];
-    if (candidate.cooldownUntil <= now) {
-      rrIndex = (idx + 1) % MODEL_POOL.length;
-      return candidate;
+  const readyAt = (m: ModelConfig) =>
+    Math.max(m.lastCallAt + MIN_INTERVAL_MS, m.cooldownUntil, now);
+
+  const available = MODEL_POOL.filter((m) => m.cooldownUntil <= now);
+  const candidates = available.length > 0 ? available : MODEL_POOL;
+
+  // Prefer the model ready soonest; ties follow MODEL_POOL order (gemini-3.1-flash-lite first)
+  let best = candidates[0];
+  let bestReady = readyAt(best);
+  for (let i = 1; i < candidates.length; i++) {
+    const candidateReady = readyAt(candidates[i]);
+    if (candidateReady < bestReady) {
+      best = candidates[i];
+      bestReady = candidateReady;
     }
   }
-  // If all are cooling down, pick the one whose cooldown expires earliest
-  const earliest = [...MODEL_POOL].sort(
-    (a, b) => a.cooldownUntil - b.cooldownUntil,
-  )[0];
-  rrIndex = (MODEL_POOL.indexOf(earliest) + 1) % MODEL_POOL.length;
-  return earliest;
+  return best;
 }
 
 function scheduleModelSlot(m: ModelConfig): Promise<void> {
@@ -163,12 +166,15 @@ export async function callGeminiJson(opts: {
       logLine(
         `✗ ERR ${label} [${m.id}] in ${Date.now() - t0}ms: ${msg.slice(0, 160)}`,
       );
-      const retryMatch = msg.match(/retry in (\d+(?:\.\d+)?)s/i);
-      const cooldownMs = retryMatch
-        ? Math.ceil(Number(retryMatch[1]) * 1000) + 1500
-        : /503|429|timeout/i.test(msg)
-          ? 20_000
-          : 5000;
+      const retrySecMatch = msg.match(/retry in (\d+(?:\.\d+)?)s/i);
+      const isDailyQuota = /requests per day|\d+h\d+m/i.test(msg);
+      const cooldownMs = isDailyQuota
+        ? 12 * 3600_000
+        : retrySecMatch
+          ? Math.ceil(Number(retrySecMatch[1]) * 1000) + 1500
+          : /503|429|timeout/i.test(msg)
+            ? 90_000
+            : 5000;
       m.cooldownUntil = Date.now() + cooldownMs;
 
       if (attempt === 6) throw err;

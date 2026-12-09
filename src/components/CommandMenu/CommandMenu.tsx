@@ -7,81 +7,90 @@ import {
 } from 'react';
 import { useKeydown } from '../../hooks/use-keydown';
 import { useOutsideClick } from '../../hooks/use-outside-click';
-import { httpGet } from '../../lib/http';
 import { BestPracticesIcon } from '../ReactIcons/BestPracticesIcon.tsx';
 import { RoadmapIcon } from '../ReactIcons/RoadmapIcon.tsx';
 import { HomeIcon } from '../ReactIcons/HomeIcon.tsx';
 import { VideoIcon } from '../ReactIcons/VideoIcon.tsx';
 import { cn } from '../../lib/classname.ts';
-import type { AllowedRoadmapRenderer } from '../../lib/roadmap.ts';
+import { localizePath, type Lang } from '../../i18n/ui';
 import { Search, Sparkles, ArrowUpRight, X } from 'lucide-react';
 
 export type PageType = {
   id: string;
   url: string;
   title: string;
+  titleEn?: string;
   group: string;
   icon?: ReactElement;
   isProtected?: boolean;
   metadata?: Record<string, any>;
-  renderer?: AllowedRoadmapRenderer;
 };
 
-const defaultPages: PageType[] = [
-  {
-    id: 'home',
-    url: '/',
-    title: 'Home // NEXUS Console',
-    group: 'Navigazione',
-    icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
-  },
-  {
-    id: 'ai-generator',
-    url: '/ai',
-    title: 'Generatore Roadmap con AI',
-    group: 'Navigazione',
-    icon: <Sparkles className="mr-2.5 h-4 w-4 text-purple-400" />,
-  },
-  {
-    id: 'roadmaps',
-    url: '/roadmaps',
-    title: 'Catalogo Completo Roadmaps (96)',
-    group: 'Navigazione',
-    icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
-  },
-  {
-    id: 'best-practices',
-    url: '/best-practices',
-    title: 'Engineering Best Practices',
-    group: 'Navigazione',
-    icon: (
-      <BestPracticesIcon className="mr-2.5 h-4 w-4 stroke-2 text-emerald-400" />
-    ),
-  },
-  {
-    id: 'videos',
-    url: '/videos',
-    title: 'Masterclass & Video Tecnici (41)',
-    group: 'Navigazione',
-    icon: <VideoIcon className="mr-2.5 h-4 w-4 stroke-2 text-purple-400" />,
-  },
-  {
-    id: 'changelog',
-    url: '/changelog',
-    title: 'Changelog & Aggiornamenti',
-    group: 'Navigazione',
-    icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
-  },
-  {
-    id: 'about',
-    url: '/about',
-    title: 'About // Manifesto Simon Kola',
-    group: 'Navigazione',
-    icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
-  },
-];
+function buildDefaultPages(lang: Lang): PageType[] {
+  return [
+    {
+      id: 'home',
+      url: localizePath('/', lang),
+      title: 'Home // NEXUS Console',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
+    },
+    {
+      id: 'ai-generator',
+      url: localizePath('/ai', lang),
+      title: lang === 'en' ? 'Roadmap Builder & AI' : 'Generatore Roadmap & AI',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <Sparkles className="mr-2.5 h-4 w-4 text-purple-400" />,
+    },
+    {
+      id: 'roadmaps',
+      url: localizePath('/roadmaps', lang),
+      title: lang === 'en' ? 'Full Roadmaps Archive' : 'Catalogo Completo Roadmaps',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
+    },
+    {
+      id: 'my-roadmap',
+      url: localizePath('/my-roadmap', lang),
+      title: lang === 'en' ? 'My Custom Maps' : 'Le Mie Mappe Salvate',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-lime-400" />,
+    },
+    {
+      id: 'best-practices',
+      url: localizePath('/best-practices', lang),
+      title: 'Engineering Best Practices',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: (
+        <BestPracticesIcon className="mr-2.5 h-4 w-4 stroke-2 text-emerald-400" />
+      ),
+    },
+    {
+      id: 'videos',
+      url: localizePath('/videos', lang),
+      title: lang === 'en' ? 'Masterclasses & Tech Videos' : 'Masterclass & Video Tecnici',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <VideoIcon className="mr-2.5 h-4 w-4 stroke-2 text-purple-400" />,
+    },
+    {
+      id: 'changelog',
+      url: localizePath('/changelog', lang),
+      title: 'Changelog',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
+    },
+    {
+      id: 'about',
+      url: localizePath('/about', lang),
+      title: 'About // Simon Kola NEXUS',
+      group: lang === 'en' ? 'Navigation' : 'Navigazione',
+      icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
+    },
+  ];
+}
 
-export function CommandMenu() {
+export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
+  const defaultPages = buildDefaultPages(lang);
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
@@ -119,12 +128,23 @@ export function CommandMenu() {
   async function getAllPages() {
     if (allPages.length > 0) return allPages;
 
-    const { response } = await httpGet<PageType[]>('/pages.json');
+    let response: PageType[] | null = null;
+    try {
+      const res = await fetch('/pages.json');
+      if (res.ok) response = await res.json();
+    } catch {
+      response = null;
+    }
     if (!response || !Array.isArray(response)) {
       return defaultPages;
     }
 
-    const combined = [...defaultPages, ...response];
+    const mapped = response.map((p) => ({
+      ...p,
+      title: lang === 'en' && p.titleEn ? p.titleEn : p.title,
+      url: localizePath(p.url, lang),
+    }));
+    const combined = [...defaultPages, ...mapped];
     setAllPages(combined);
     return combined;
   }
@@ -168,7 +188,11 @@ export function CommandMenu() {
             type="text"
             value={searchedText}
             className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none sm:text-base"
-            placeholder="Cerca tra 96 roadmaps, best practices o video..."
+            placeholder={
+              lang === 'en'
+                ? 'Search roadmaps, best practices or videos...'
+                : 'Cerca tra roadmaps, best practices o video...'
+            }
             autoComplete="off"
             onChange={(e) => setSearchedText(e.target.value)}
             onKeyDown={(e) => {

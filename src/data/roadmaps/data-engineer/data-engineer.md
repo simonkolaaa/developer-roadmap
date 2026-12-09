@@ -1,63 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/data-engineer.json'
-pdfUrl: '/pdfs/roadmaps/data-engineer.pdf'
-order: 4.6
-renderer: 'editor'
-briefTitle: 'Data Engineer'
-briefDescription: 'Step by step guide to becoming a Data Engineer in 2025'
-title: 'Data Engineer Roadmap'
-description: 'Step by step guide to becoming a Data Engineer in 2025'
-hasTopics: true
+title:
+  it: "Data Engineer"
+  en: "Data Engineer"
+brief:
+  it: "Pipeline ETL/ELT, data warehouse, lakehouse, Spark, Kafka e orchestrazione."
+  en: "ETL/ELT pipelines, data warehouses, lakehouses, Spark, Kafka, and orchestration."
+description:
+  it: "Roadmap completa per diventare Data Engineer, coprendo l'ingestione, l'elaborazione, lo storage e la messa in produzione di pipeline dati scalabili."
+  en: "A comprehensive roadmap to become a Data Engineer, covering ingestion, processing, storage, and the deployment of scalable data pipelines."
+group: "Machine Learning"
+otherGroups: []
+type: "role"
+order: 97
+source: "community"
 isNew: true
-dimensions:
-  width: 968
-  height: 4710
-courses:
-  - title: 'Complete Course to Master SQL'
-    description: 'Learn SQL from scratch with this comprehensive course'
-    link: 'https://roadmap.sh/courses/sql'
-    features:
-      - '55+ Lessons'
-      - 'AI Tutor'
-      - 'Coding Environment'
-      - 'Quizzes'
-      - 'Certification'
-    instructor:
-      name: 'Kamran Ahmed'
-      image: 'https://github.com/kamranahmedse.png'
-      title: 'Founder - roadmap.sh'
-schema:
-  headline: 'Data Engineer Roadmap'
-  description: 'Learn how to become a Data Engineer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/data-engineer.png'
-  datePublished: '2025-08-13'
-  dateModified: '2025-08-13'
-seo:
-  title: 'Data Engineer Roadmap'
-  description: 'Learn to become a Data Engineer using this roadmap. Community driven, articles, resources, guides, interview questions, quizzes for modern data engineers.'
-  keywords:
-    - 'data engineer roadmap 2025'
-    - 'data engineering roadmap 2025'
-    - 'guide to becoming a data engineer'
-    - 'easy data engineer roadmap'
-    - 'data engineer'
-    - 'data engineer roadmap'
-    - 'data scientist roadmap'
-    - 'data engineering skills'
-    - 'data engineer skills'
-    - 'skills for data engineer'
-    - 'data engineer quiz'
-    - 'data engineer interview questions'
-relatedRoadmaps:
-  - 'sql'
-  - 'ai-data-scientist'
-  - 'postgresql-dba'
-  - 'python'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["sql","python","mlops"]
+faqs:
+  - q:
+      it: "Qual è la differenza principale tra Data Engineer e Data Scientist?"
+      en: "What is the main difference between a Data Engineer and a Data Scientist?"
+    a:
+      it: "Il Data Engineer costruisce l'infrastruttura e le pipeline per pulire e trasportare i dati, mentre il Data Scientist analizza tali dati per estrarre modelli e insight."
+      en: "Data Engineers build the infrastructure and pipelines to clean and move data, while Data Scientists analyze that data to derive models and insights."
+  - q:
+      it: "È necessario conoscere il Machine Learning per essere un Data Engineer?"
+      en: "Is it necessary to know Machine Learning to be a Data Engineer?"
+    a:
+      it: "Non è strettamente necessario, ma è utile conoscere come rendere operativo (MLOps) un modello, gestendo la fornitura dei dati verso i sistemi di inferenza."
+      en: "It is not strictly necessary, but it is useful to know how to operationalize (MLOps) a model by managing data delivery to inference systems."
 ---

@@ -1,99 +1,106 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { ArrowUpRight, Layers, Plus, Sparkles, Trash2 } from 'lucide-react';
+import type { CustomRoadmapPayload } from '../lib/roadmap-schema';
+import {
+  deleteCustomRoadmap,
+  listCustomRoadmaps,
+} from '../lib/custom-roadmaps';
+import { localizePath, t, type Lang } from '../i18n/ui';
 
-interface SavedRoadmap {
-  id: string;
-  title: string;
-  content: string;
-  date: string;
-}
+export function MyRoadmapsList({ lang = 'it' }: { lang?: Lang }) {
+  const [roadmaps, setRoadmaps] = useState<CustomRoadmapPayload[]>([]);
 
-export const MyRoadmapsList = () => {
-  const [roadmaps, setRoadmaps] = useState<SavedRoadmap[]>([]);
+  const reload = () => {
+    setRoadmaps(listCustomRoadmaps());
+  };
 
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem('my-roadmaps') || '[]');
-    setRoadmaps(saved);
+    reload();
+    const handler = () => reload();
+    window.addEventListener('nexus-custom-updated', handler);
+    window.addEventListener('storage', handler);
+    return () => {
+      window.removeEventListener('nexus-custom-updated', handler);
+      window.removeEventListener('storage', handler);
+    };
   }, []);
 
-  if (roadmaps.length === 0) {
-    return null;
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
+  if (roadmaps.length === 0) return null;
 
   return (
-    <div className="mb-16 relative z-10 bg-[#050505] py-12 md:py-16 border-t border-white/5">
-      <div className="mb-8 flex items-baseline justify-between border-b border-white/10 pb-4">
+    <section className="py-12">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] font-mono tracking-[0.25em] text-white/40 uppercase">// PERSONAL ARCHIVE</span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-medium tracking-tight text-white uppercase font-orbitron">
-            Your Created Roadmaps
+          <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-lime-300 uppercase">
+            // LOCAL VAULT
+          </span>
+          <h2 className="font-display mt-1 text-2xl font-black tracking-tight text-white uppercase sm:text-3xl">
+            {t(lang, 'my.title')}
           </h2>
         </div>
+
+        <a
+          href={localizePath('/ai', lang)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-cyan-300 uppercase hover:border-cyan-400"
+        >
+          <Plus className="h-3.5 w-3.5" />
+          <span>{t(lang, 'home.createCta')}</span>
+        </a>
       </div>
 
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-      >
-        {roadmaps.map((roadmap) => (
-          <motion.a
-            variants={cardVariants}
-            whileHover={{ 
-              borderColor: "rgba(168, 85, 247, 0.35)",
-              backgroundColor: "rgba(168, 85, 247, 0.04)"
-            }}
-            whileTap={{ scale: 0.99 }}
-            key={roadmap.id}
-            href={`/my-roadmap?id=${roadmap.id}`}
-            className="group relative flex min-h-[90px] items-center justify-between rounded-xl border border-white/5 bg-transparent p-4 transition-all duration-300"
-          >
-            <span className="text-sm font-light text-white/50 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-450 transition-all duration-300 line-clamp-2 uppercase font-sans">
-              {roadmap.title}
-            </span>
-            <div className="flex flex-col items-end gap-2">
-              <span className="text-[9px] font-mono text-white/30 whitespace-nowrap bg-white/5 px-2 py-0.5 rounded border border-white/5 group-hover:border-purple-500/20 group-hover:text-purple-300 transition-all duration-300">
-                {new Date(roadmap.date).toLocaleDateString()}
-              </span>
-              <button 
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (confirm('Vuoi eliminare questa roadmap?')) {
-                    const newRoadmaps = roadmaps.filter(r => r.id !== roadmap.id);
-                    localStorage.setItem('my-roadmaps', JSON.stringify(newRoadmaps));
-                    setRoadmaps(newRoadmaps);
-                  }
-                }}
-                className="text-[10px] text-white/20 hover:text-red-400 hover:bg-red-500/10 rounded-full h-5 w-5 flex items-center justify-center transition-all border border-white/5 hover:border-red-500/25"
-                title="Elimina"
-              >
-                ×
-              </button>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {roadmaps.map((rm) => {
+          const totalNodes = rm.tree.sections.reduce(
+            (acc, s) => acc + s.topics.length,
+            0,
+          );
+          return (
+            <div
+              key={rm.id}
+              className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080814]/90 p-5 transition-all hover:border-purple-400/50"
+            >
+              <div>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-300 uppercase">
+                    <Sparkles className="h-3 w-3" />
+                    {rm.frontmatter.source}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => deleteCustomRoadmap(rm.id)}
+                    aria-label={t(lang, 'my.delete')}
+                    className="cursor-pointer rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-rose-500/15 hover:text-rose-400"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <h3 className="font-display mb-1.5 text-lg font-bold text-white">
+                  {rm.frontmatter.title[lang] || rm.frontmatter.title.it}
+                </h3>
+                <p className="line-clamp-2 text-xs text-zinc-400">
+                  {rm.frontmatter.brief[lang] || rm.frontmatter.brief.it}
+                </p>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400">
+                  <Layers className="h-3 w-3 text-cyan-400" />
+                  {rm.tree.sections.length}s / {totalNodes}n
+                </span>
+
+                <a
+                  href={`${localizePath('/my-roadmap', lang)}?id=${encodeURIComponent(rm.id)}`}
+                  className="inline-flex items-center gap-1 font-mono text-xs font-bold text-cyan-300 hover:text-white"
+                >
+                  <span>{t(lang, 'my.open')}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
-          </motion.a>
-        ))}
-      </motion.div>
-    </div>
+          );
+        })}
+      </div>
+    </section>
   );
-};
+}

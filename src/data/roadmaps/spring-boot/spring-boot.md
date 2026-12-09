@@ -1,72 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/spring-boot.json'
-pdfUrl: '/pdfs/roadmaps/spring-boot.pdf'
-order: 10
-briefTitle: 'Spring Boot'
-briefDescription: 'Step by step guide to becoming a Spring Boot Developer in 2025'
-title: 'Spring Boot Developer'
-description: 'Step by step guide to becoming a Spring Boot developer in 2025'
-renderer: 'editor'
-hasTopics: true
+title:
+  it: "Spring Boot"
+  en: "Spring Boot Developer"
+brief:
+  it: "IoC, Spring Data JPA, Spring Security e microservizi Java in produzione."
+  en: "IoC, Spring Data JPA, Spring Security, and production microservices."
+description:
+  it: "Roadmap completa per diventare uno sviluppatore Spring Boot esperto, coprendo dal setup di base fino all'architettura a microservizi e la messa in produzione."
+  en: "Comprehensive roadmap to become an expert Spring Boot developer, covering everything from basic setup to microservices architecture and production deployment."
+group: "Frameworks"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 34
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 1750
-courses:
-  - title: 'Complete Course to Master SQL'
-    description: 'Learn SQL from scratch with this comprehensive course'
-    link: 'https://roadmap.sh/courses/sql'
-    features:
-      - '55+ Lessons'
-      - 'AI Tutor'
-      - 'Coding Environment'
-      - 'Quizzes'
-      - 'Certification'
-    instructor:
-      name: 'Kamran Ahmed'
-      image: 'https://github.com/kamranahmedse.png'
-      title: 'Founder - roadmap.sh'
-schema:
-  headline: 'Spring Boot Roadmap'
-  description: 'Learn Spring Boot with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/spring-boot.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'Spring Boot Roadmap'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for spring boot development. Learn to become a modern Spring Boot developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'guide to becoming a spring boot developer'
-    - 'guide to spring boot'
-    - 'spring boot developer'
-    - 'spring boot engineer'
-    - 'spring boot guide'
-    - 'spring boot roadmap'
-    - 'spring boot roadmap 2024'
-    - 'spring boot roadmap 2025'
-    - 'spring boot skills'
-    - 'spring boot skills test'
-    - 'spring boot quiz'
-    - 'spring boot interview questions'
-    - 'spring boot engineer roadmap'
-    - 'spring boot developer roadmap'
-    - 'become a spring boot developer'
-    - 'spring boot developer career path'
-    - 'modern spring boot developer'
-    - 'skills for spring boot'
-    - 'cloud development'
-    - 'what is spring boot'
-relatedRoadmaps:
-  - 'backend'
-  - 'java'
-  - 'devops'
-  - 'python'
-  - 'golang'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["java","backend","sql"]
+faqs:
+  - q:
+      it: "Qual è la differenza tra Spring Framework e Spring Boot?"
+      en: "What is the difference between Spring Framework and Spring Boot?"
+    a:
+      it: "Spring Framework fornisce l'infrastruttura di base (IoC, DI), mentre Spring Boot semplifica il processo di configurazione e deployment riducendo il boilerplate."
+      en: "Spring Framework provides the core infrastructure (IoC, DI), while Spring Boot simplifies the configuration and deployment process by reducing boilerplate."
+  - q:
+      it: "È necessario conoscere Java profondamente per usare Spring Boot?"
+      en: "Is deep knowledge of Java required to use Spring Boot?"
+    a:
+      it: "Sì, una solida conoscenza di Java (generics, annotations, reflection, lambdas) è essenziale per comprendere come funziona la magia di Spring."
+      en: "Yes, a solid understanding of Java (generics, annotations, reflection, lambdas) is essential to understand how Spring's magic works."
 ---

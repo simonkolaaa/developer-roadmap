@@ -1,63 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/cloudflare.json'
-pdfUrl: '/pdfs/roadmaps/cloudflare.pdf'
-order: 21
-briefTitle: 'Cloudflare'
-briefDescription: 'Learn to deploy your applications on Cloudflare'
-title: 'Cloudflare'
-description: 'Learn to deploy your applications on Cloudflare'
+title:
+  it: "Cloudflare"
+  en: "Cloudflare"
+brief:
+  it: "Edge workers, DNS, caching CDN, Zero Trust e storage serverless."
+  en: "Edge workers, DNS, CDN caching, Zero Trust, and serverless storage."
+description:
+  it: "Un percorso strutturato per padroneggiare l'ecosistema Cloudflare, partendo dai concetti fondamentali di networking fino alle architetture serverless avanzate e alla sicurezza zero-trust."
+  en: "A structured path to master the Cloudflare ecosystem, covering everything from fundamental networking concepts to advanced serverless architectures and zero-trust security."
+group: "DevOps"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 54
+source: "community"
 isNew: false
-hasTopics: true
-renderer: editor
-dimensions:
-  width: 968
-  height: 2700
-schema:
-  headline: 'Cloudflare Roadmap'
-  description: 'Learn how to use Cloudflare with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/cloudflare.png'
-  datePublished: '2025-02-12'
-  dateModified: '2025-02-12'
-seo:
-  title: 'Cloudflare Roadmap'
-  description: 'Step by step guide to learn Cloudflare in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'cloudflare tutorial'
-    - 'step by step guide for cloudflare'
-    - 'how to learn cloudflare'
-    - 'use cloudflare in production'
-    - 'cloudflare roadmap 2025'
-    - 'learn cloudflare tools'
-    - 'guide to learning cloudflare'
-    - 'cloudflare for beginners'
-    - 'cloudflare roadmap'
-    - 'cloudflare learning path'
-    - 'cloudflare learning roadmap'
-    - 'cloudflare'
-    - 'cloudflare learning guide'
-    - 'cloudflare skills'
-    - 'cloudflare for development'
-    - 'cloudflare for development skills'
-    - 'cloudflare for development skills test'
-    - 'cloudflare quiz'
-    - 'cloudflare career path'
-    - 'cloudflare interview questions'
-    - 'learn cloudflare for development'
-    - 'become a cloudflare expert'
-    - 'what is cloudflare'
-relatedRoadmaps:
-  - 'devops'
-  - 'backend'
-  - 'full-stack'
-  - 'javascript'
-  - 'nodejs'
-  - 'aws'
-  - 'linux'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["aws","devops","frontend"]
+faqs:
+  - q:
+      it: "Perché usare Cloudflare al posto di un CDN standard?"
+      en: "Why use Cloudflare instead of a standard CDN?"
+    a:
+      it: "Cloudflare non è solo un CDN, ma offre una suite integrata di sicurezza (WAF, DDoS), ottimizzazione (Workers) e connettività (Zero Trust) su un'unica piattaforma globale."
+      en: "Cloudflare is not just a CDN; it offers an integrated suite of security (WAF, DDoS), optimization (Workers), and connectivity (Zero Trust) on a single global platform."
+  - q:
+      it: "Cos'è il proxy arancione in Cloudflare?"
+      en: "What is the orange proxy in Cloudflare?"
+    a:
+      it: "Il proxy arancione indica che il traffico passa attraverso la rete Cloudflare, beneficiando di CDN, WAF e protezione DDoS, mentre il grigio bypassa queste funzioni."
+      en: "The orange proxy indicates that traffic passes through the Cloudflare network, benefiting from CDN, WAF, and DDoS protection, while gray bypasses these features."
 ---

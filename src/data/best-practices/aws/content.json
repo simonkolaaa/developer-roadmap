@@ -1,0 +1,561 @@
+{
+  "alerts-as-notifications": {
+    "it": {
+      "body": "Se configurato correttamente, il sistema dovrebbe gestire autonomamente le istanze difettose sostituendole automaticamente. Gli avvisi CloudWatch non dovrebbero richiedere interventi manuali; se accadono, è necessario analizzare l'accaduto e automatizzare la procedura risolutiva."
+    },
+    "en": {
+      "body": "If you've set everything up correctly, your health checks should automatically destroy bad instances and spawn new ones. There's usually no action to take when getting a CloudWatch alert, as everything should be automated. If you're getting alerts where manual intervention is required, do a post-mortem and figure out if there's a way you can automate the action in future. The last time I had an actionable alert from CloudWatch was about a year ago, and it's extremely awesome not to be woken up at 4am for ops alerts any more."
+    },
+    "links": []
+  },
+  "app-changes-for-aws": {
+    "it": {
+      "body": "Molte applicazioni non possono essere semplicemente copiate su istanze EC2. È spesso necessario riprogettare l'architettura per adattarla correttamente a un ambiente cloud scalabile e dinamico."
+    },
+    "en": {
+      "body": "While a lot of applications can probably just be deployed to an EC2 instance and work well, if you're coming from a physical environment, you may need to re-architect your application in order to accommodate changes. Don't just think you can copy the files over and be done with it."
+    },
+    "links": []
+  },
+  "application-state": {
+    "it": {
+      "body": "Per garantire la resilienza, lo stato dell'applicazione non deve risiedere nel filesystem locale. Sessioni, log e caricamenti devono essere gestiti tramite database centralizzati o servizi remoti come S3 per evitare perdite di dati in caso di terminazione delle istanze."
+    },
+    "en": {
+      "body": "The reason for this is so that if you server gets killed, you won't lose any application state. To that end, sessions should be stored in a database (or some other sort of central storage; memcached, redis, etc.), not on the local filesystem. Examples:\n\n- Logs should be handled via syslog (or similar) and sent to a remote store. - Uploads should go direct to S3 (don't store on local filesystem and have another process move to S3 for example). For S3 you can use pre-signed URLs to let your users directly upload to S3 by bypassing your server entirely...."
+    },
+    "links": [
+      {
+        "title": "pre-signed URLs",
+        "url": "http://docs.aws.amazon.com/AmazonS3/latest/dev/PresignedUrlUploadObject.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "automate-everything": {
+    "it": {
+      "body": "Ogni aspetto operativo, dal deployment al ripristino, deve essere automatizzato. L'accesso SSH dovrebbe essere disabilitato per forzare l'implementazione di processi automatici e prevenire interventi manuali rischiosi."
+    },
+    "en": {
+      "body": "This is more of general operations advice than AWS specific, but everything needs to be automated. Recovery, deployment, failover, etc. Package and OS updates should be managed by something, whether it's just a bash script, or Chef/Puppet, etc. You shouldn't have to care about this stuff. As mentioned in a different tip, you should also make sure to disable SSH access, as this will pretty quickly highlight any part of your process that isn't automated. Remember the key phrase from the earlier tip, if you have to SSH into your servers, then your automa..."
+    },
+    "links": []
+  },
+  "avoid-fs-mounts": {
+    "it": {
+      "body": "I montaggi di filesystem remoti presentano spesso problemi di affidabilità in ambienti distribuiti. È preferibile utilizzare direttamente gli SDK forniti da AWS per interagire con i servizi di storage."
+    },
+    "en": {
+      "body": "I've found them to be about as reliable as a large government department when used in critical applications. Use the SDK instead."
+    },
+    "links": []
+  },
+  "avoid-multiple-scaling-triggers": {
+    "it": {
+      "body": "Utilizzare più allarmi CloudWatch che contrastano tra loro può causare cicli infiniti di scalabilità indesiderati. Assicurati che le logiche di aumento e diminuzione delle risorse siano coerenti e non conflittuali."
+    },
+    "en": {
+      "body": "If you have multiple CloudWatch alarms which trigger scaling actions for the same auto-scaling group, it might not work as you initially expect it to. For example, let's say you add a trigger to scale up when CPU usage gets too high, or when the inbound network traffic gets high, and your scale down actions are the opposite. You might get an increase in CPU usage, but your inbound network is fine. So the high CPU trigger causes a scale-up action, but the low inbound traffic alarm immediately triggers a scale-down action. Depending on how you've set yo..."
+    },
+    "links": []
+  },
+  "avoid-server-eips": {
+    "it": {
+      "body": "Per le applicazioni web, è consigliabile utilizzare un bilanciatore di carico invece di assegnare IP elastici fissi a ogni istanza. Questo approccio favorisce una migliore scalabilità e gestione tra diverse zone di disponibilità."
+    },
+    "en": {
+      "body": "For a typical web application, you should put things behind a load balancer, and balance them between AZs. There are a few cases where Elastic IPs will probably need to be used, but in order to make best use of auto-scaling you'll want to use a load balancer instead of giving every instance their own unique IP."
+    },
+    "links": []
+  },
+  "aws-naming-convention": {
+    "it": {
+      "body": "Adottare una convenzione di nomi coerente facilita l'auto-documentazione dell'infrastruttura, specialmente dove le risorse non permettono la rinomina post-creazione. È fondamentale integrare questa pratica con l'uso efficace dei tag."
+    },
+    "en": {
+      "body": "There's a lot of resources on AWS where you can change the name later, but there's equally a lot where you cannot (security group names, etc). Having a consistent naming convention will help to self-document your infrastructure. Don't forget to make use of tags too."
+    },
+    "links": []
+  },
+  "aws-right-choice": {
+    "it": {
+      "body": "Valuta sempre se AWS sia la soluzione più economica e adatta al tuo carico di lavoro specifico. Sebbene offra scalabilità rapida, alcuni scenari a carico costante potrebbero beneficiare di soluzioni alternative o hardware dedicato."
+    },
+    "en": {
+      "body": "You should make sure that using AWS is correct for your particular workload. If you have a steady load and 24/7 servers, it's possible there are cheaper providers you can use, or it might even be cheaper to use dedicated hardware of your own. One of the big benefits of AWS is the ability to scale up and down rapidly in response to load, but not everyone needs that feature. As when purchasing anything, you should shop around a bit first to make sure you're getting the best deal for what you need"
+    },
+    "links": []
+  },
+  "beware-aws-limits": {
+    "it": {
+      "body": "Verifica i limiti dei servizi prima del deployment per evitare blocchi improvvisi. Se necessario, richiedi tempestivamente un aumento dei limiti al supporto AWS, poiché i tempi di approvazione possono variare."
+    },
+    "en": {
+      "body": "Various service limits are enforced which aren't highlighted until you're actually trying to deploy your application and get the error notification. These limits can easily be increased by making a request to AWS support, however that can involve a significant turn around time (as low as a few minutes, up to a few days, based on past experience), during which you won't be able to finish deploying. A few days before deploying, you should consult the service limits page to see if you think you're going to exceed any of them, and make your support reques..."
+    },
+    "links": []
+  },
+  "billing-alerts": {
+    "it": {
+      "body": "Imposta avvisi di fatturazione granulari su base settimanale per monitorare le spese in tempo reale. Questo approccio permette di identificare tempestivamente anomalie nei costi prima che diventino critiche a fine mese."
+    },
+    "en": {
+      "body": "You should always have at least one billing alert set up, but that will only tell you on a monthly basis once you've exceeded your allowance. If you want to catch runaway billing early, you need a more fine grained approach. The way I do it is to set up an alert for my expected usage each week. So the first week's alert for say $1,000, the second for $2,000, third for $3,000, etc. If the week-2 alarm goes off before the 14th/15th of the month, then I know something is probably going wrong. For even more fine-grained control, you can set this up for ea..."
+    },
+    "links": []
+  },
+  "bucket-names-ssl": {
+    "it": {
+      "body": "Evita di utilizzare punti nei nomi dei bucket S3, poiché possono causare errori di disallineamento nei certificati SSL. Poiché il nome del bucket non può essere modificato dopo la creazione, una scelta errata comporta migrazioni complesse."
+    },
+    "en": {
+      "body": "If you ever want to use your bucket over SSL, using a \".\" will cause you to get certificate mismatch errors. You can't change bucket names once you've created them, so you'd have to copy everything to a new bucket."
+    },
+    "links": []
+  },
+  "cloudfront-in-front-of-s3": {
+    "it": {
+      "body": "S3 è ideale per la scalabilità pura, ma CloudFront è necessario se la priorità è la velocità di distribuzione globale o la gestione di volumi di traffico molto elevati. L'uso di una CDN ottimizza le prestazioni riducendo la latenza per gli utenti finali."
+    },
+    "en": {
+      "body": "If all you care about is scalability, you can link people directly to the S3 URL instead of using CloudFront. S3 can scale to any capacity, so is great if that's all your care about. Additionally, updates are available quickly in S3, yet you have to wait for the TTL when using a CDN to see the change (although I believe you can set a 0s TTL in CloudFront now, so this point is probably moot).\n\nIf you need speed, or are handling very high bandwidth (10TB+), then you might want to use a CDN like CloudFront in front of S3. CloudFront can dramatically spee..."
+    },
+    "links": [
+      {
+        "title": "speed up access",
+        "url": "http://www.quora.com/What-are-typical-latencies-for-static-content-in-S3-vs-Cloudfront",
+        "kind": "doc"
+      },
+      {
+        "title": "AWS documentation on CloudFront",
+        "url": "http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/MigrateS3ToCloudFront.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cloudtrail": {
+    "it": {
+      "body": "Attiva CloudTrail per registrare tutte le chiamate API e le azioni eseguite nella console. Utilizza bucket con versionamento per proteggere i log, garantendo così una traccia di audit completa e immutabile per la sicurezza."
+    },
+    "en": {
+      "body": "CloudTrail will log any action performed via the APIs or web console into an S3 bucket. Set up the bucket with versioning to be sure no one can modify your logs, and you then have a complete audit trail of all changes in your account. You hope that you will never need to use this, but it's well worth having for when you do."
+    },
+    "links": []
+  },
+  "cloudwatch-cli-tools": {
+    "it": {
+      "body": "La creazione manuale di allarmi tramite console può essere inefficiente e ripetitiva. L'utilizzo dei tool da riga di comando permette di automatizzare la configurazione e semplificare la gestione di risorse simili su larga scala."
+    },
+    "en": {
+      "body": "It can become extremely tedious to create alarms using the web console, especially if you're setting up a lot of similar alarms, as there's no ability to \"clone\" an existing alarm while making a minor change elsewhere. Scripting this using the CLI tools can save you lots of time."
+    },
+    "links": []
+  },
+  "cloudwatch-custom-metrics": {
+    "it": {
+      "body": "Se desideri monitorare aspetti non coperti dalle metriche gratuite, puoi inviare i tuoi dati a CloudWatch e sfruttare le funzionalità di allarme e grafici. Questo approccio è utile non solo per tracciare lo spazio su disco, ma anche per le metriche applicative personalizzate. Consulta la documentazione AWS sull'invio di metriche personalizzate per maggiori dettagli."
+    },
+    "en": {
+      "body": "If you want to monitor things not covered by the free metrics, you can send your own metric information to CloudWatch and make use of the alarms and graphing features. This can not only be used for things like tracking diskspace usage, but also for custom application metrics too. The AWS page on publishing custom metrics has more information."
+    },
+    "links": [
+      {
+        "title": "publishing custom metrics",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cloudwatch-detailed-monitoring": {
+    "it": {
+      "body": "Il costo è di circa 3,50 dollari al mese per istanza e vale assolutamente la spesa per il livello di dettaglio ottenuto. La granularità a 1 minuto è nettamente superiore a quella a 5 minuti, poiché consente di individuare problemi altrimenti nascosti. Questa funzione semplifica notevolmente l'analisi e la risoluzione dei problemi di sistema."
+    },
+    "en": {
+      "body": "It's ~$3.50 per instance/month, and well worth the extra cost for the extra detail. 1 minute granularity is much better than 5 minute. You can have cases where a problem is hidden in the 5 minute breakdown, but shows itself quite clearly in the 1 minute graphs. This may not be useful for everyone, but it's made investigating some issues much easier for me."
+    },
+    "links": []
+  },
+  "cloudwatch-free-metrics": {
+    "it": {
+      "body": "CloudWatch monitora gratuitamente parametri come l'ampiezza di banda e l'utilizzo della CPU, conservando i dati storici fino a due settimane. In questo modo si evita di dover utilizzare strumenti di monitoraggio proprietari sulle proprie istanze. Se necessiti di uno storico più lungo di due settimane, dovrai ricorrere a soluzioni di terze parti o personalizzate."
+    },
+    "en": {
+      "body": "CloudWatch monitors all sorts of things for free (bandwidth, CPU usage, etc.), and you get up to 2 weeks of historical data. This saves you having to use your own tools to monitor you systems. If you need longer than 2 weeks, unfortunately you'll need to use a third-party or custom built monitoring solution."
+    },
+    "links": []
+  },
+  "configuration-endpoints": {
+    "it": {
+      "body": "Di norma l'applicazione deve conoscere ogni singolo nodo Memcached disponibile, il che complica la scalabilità dinamica della capacità. Utilizzando l'endpoint di configurazione e le librerie AWS con auto-discovery, l'individuazione dei nuovi nodi viene gestita automaticamente. Consulta la guida AWS sul rilevamento automatico dei nodi di cache per configurarlo al meglio."
+    },
+    "en": {
+      "body": "Normally you would have to make your application aware of every Memcached node available. If you want to dynamically scale up your capacity, then this becomes an issue as you will need to have some way to make your application aware of the changes. An easier way is to use the configuration endpoint, which means using an AWS version of a Memcached library that abstracts away the auto-discovery of new nodes. The AWS guide to cache node auto-discovery has more information."
+    },
+    "links": [
+      {
+        "title": "AWS guide to cache node auto-discovery",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "configured-azs-only": {
+    "it": {
+      "body": "Se aggiungi il tuo gruppo di auto-scaling a più Zone di Disponibilità (AZ), assicurati che anche l'ELB sia configurato per utilizzarle tutte. In caso contrario, la capacità dell'infrastruttura scalerà verso l'alto ma il bilanciatore di carico non sarà in grado di rilevare le nuove istanze. Una corretta allineazione evita problemi di instradamento del traffico."
+    },
+    "en": {
+      "body": "If you add your scaling group to multiple AZs, make sure your ELB is configured to use all of those AZs, otherwise your capacity will scale up, and the load balancer won't be able to see them."
+    },
+    "links": []
+  },
+  "disable-ssh-access": {
+    "it": {
+      "body": "La porta 22 dovrebbe essere disabilitata nei Security Group per tutti gli utenti. Se sei costretto ad accedere in SSH ai tuoi server, significa che il tuo processo di automazione ha fallito. Disabilitare SSH a livello di firewall evidenzia le aree da automatizzare, pur permettendo di riattivare l'accesso in caso di emergenze immediate."
+    },
+    "en": {
+      "body": "This sounds crazy, I know, but port 22 should be disallowed for everyone in your security group. If there's one thing you take away from this post, this should be it: **If you have to SSH into your servers, then your automation has failed**. Disabling it at the firewall level (rather than on the servers themselves) will help the transition to this frame of thinking, as it will highlight any areas you need to automate, while still letting you easily re-instate access to solve immediate issues. It's incredibly freeing to know that you never need to SSH..."
+    },
+    "links": []
+  },
+  "ec2-roles": {
+    "it": {
+      "body": "Includere credenziali AWS direttamente nel codice dell'applicazione è una pratica errata. Utilizzando l'AWS SDK e assegnando un ruolo IAM all'istanza EC2, l'SDK recupererà automaticamente credenziali temporanee con i permessi corretti. L'intero processo viene gestito in modo trasparente e sicuro senza esporre le chiavi di accesso."
+    },
+    "en": {
+      "body": "If your application has AWS credentials baked into it, you're \"doing it wrong\". One of the reasons it's important to use the AWS SDK for your language is that you can really easily use EC2 IAM roles. The idea of a role is that you specify the permissions a certain role should get, then assign that role to an EC2 instance. Whenever you use the AWS SDK on that instance, you don't specify any credentials. Instead, the SDK will retrieve temporary credentials which have the permissions of the role you set up. This is all handled transparently as far as you..."
+    },
+    "links": []
+  },
+  "elb-healthchecks": {
+    "it": {
+      "body": "Durante la creazione del gruppo di scaling, puoi scegliere se usare i controlli standard di EC2 o gli Health Check dell'ELB. Questi ultimi offrono molta più flessibilità e permettono di sostituire automaticamente le istanze malfunzionanti rimosse dal pool di bilanciamento. Senza questa configurazione, l'auto-scaling potrebbe non sostituire tempestivamente le istanze danneggiate."
+    },
+    "en": {
+      "body": "This is a configuration option when creating your scaling group, you can specify whether to use the standard EC2 checks (is the instance connected to the network), or to use your ELB health check. The ELB health check offers way more flexibility. If your health check fails and the instance gets taken out of the load balancing pool, you're pretty much always going to want to have that instance killed by auto-scaling and a fresh one take it's place. If you don't set up your scaling group to use the ELB checks, then that won't necessarily happen. The AWS..."
+    },
+    "links": [
+      {
+        "title": "AWS documentation on adding the health check",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-add-elb-healthcheck.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "failover-event-subscription": {
+    "it": {
+      "body": "Se utilizzi una configurazione Multi-AZ, l'iscrizione alle notifiche di failover è un dettaglio fondamentale spesso trascurato. Ricevere avvisi immediati sugli eventi di failover permette di reagire tempestivamente in caso di problemi di disponibilità. Si rivela uno strumento estremamente utile durante la gestione delle emergenze di rete."
+    },
+    "en": {
+      "body": "If you're using a Multi-AZ setup, this is one of those things you might not think about which ends up being incredibly useful when you do need it."
+    },
+    "links": []
+  },
+  "group-permissions": {
+    "it": {
+      "body": "La gestione dei permessi per i singoli utenti può diventare complessa e difficile da tracciare nel tempo. Assegnare le autorizzazioni esclusivamente ai gruppi IAM semplifica notevolmente l'amministrazione e il controllo degli accessi complessivi del sistema. Questo approccio garantisce una visione d'insieme chiara e riduce il rischio di sovrallocazione dei privilegi."
+    },
+    "en": {
+      "body": "Managing users can be a pain, if you're using Active Directory, or some other external authentication mechanism which you've integrated with IAM, then this probably won't matter as much (or maybe it matters more). But I've found it much easier to manage permissions by assigning them only to groups, rather than to individual users. It's much easier to rein in permissions and get an overall view of the system than going through each individual user to see what permissions have been assigned."
+    },
+    "links": []
+  },
+  "index": {
+    "it": {
+      "body": "Linee guida per le migliori pratiche AWS: indice generale. Questa sezione raccoglie le indicazioni fondamentali per ottimizzare la sicurezza e le prestazioni della tua infrastruttura Cloud."
+    },
+    "en": {
+      "body": "Best practice guideline: index."
+    },
+    "links": []
+  },
+  "key-management-strategy": {
+    "it": {
+      "body": "È importante decidere fin dall'inizio se utilizzare una sola coppia di chiavi per l'intero account o chiavi separate per ciascun gruppo di istanze. Modificare l'architettura delle chiavi in un secondo momento può complicare notevolmente la gestione degli accessi. Definire una strategia chiara fin da subito evita problemi di sicurezza e manutenzione futuri."
+    },
+    "en": {
+      "body": "Are you going to have one key-pair per group of instances, or are you going to have one key-pair you use for your entire account? It's easy to modify your authorized-keys file with a bootstrap script of course, but you need to decide if you want to manage multiple key-pairs or not, as things will get complicated later on if you try to change your mind."
+    },
+    "links": []
+  },
+  "lock-security-groups": {
+    "it": {
+      "body": "Evita di utilizzare la regola aperta 0.0.0.0/0 e imposta regole specifiche per limitare l'accesso alle tue istanze. Ad esempio, consenti il traffico verso le istanze solo dai bilanciatori ELB o da specifici ID di Security Group. Questo approccio riduce drasticamente la superficie di attacco dell'infrastruttura."
+    },
+    "en": {
+      "body": "Don't use `0.0.0.0/0` if you can help it, make sure to use specific rules to restrict access to your instances. For example, if your instances are behind an ELB, you should set your security groups to only allow traffic from the ELBs, rather than from `0.0.0.0/0`. You can do that by entering \"amazon-elb/amazon-elb-sg\" as the CIDR (it should auto-complete for you). If you need to allow some of your other instances access to certain ports, don't use their IP, but specify their security group identifier instead (just start typing \"sg-\" and it should auto..."
+    },
+    "links": []
+  },
+  "logs-information": {
+    "it": {
+      "body": "Arricchisci le righe di log aggiungendo l'ID dell'istanza, la regione, la zona di disponibilità e l'ambiente di riferimento oltre ai dati standard. Puoi recuperare questi metadata durante gli script di bootstrap per salvarli in locale ed evitare di interrogare continuamente il servizio metadata. Queste informazioni aggiuntive facilitano notevolmente le attività di debugging."
+    },
+    "en": {
+      "body": "Log lines normally have information like timestamp, pid, etc. You'll also probably want to add instance-id, region, availability-zone and environment (staging, production, etc), as these will help debugging considerably. You can get this information from the instance metadata service. The method I use is to grab this information as part of my bootstrap scripts, and store it in files on the filesystem (/env/az, /env/region, etc). This way I'm not constantly querying the metadata service for the information. You should make sure this information gets up..."
+    },
+    "links": [
+      {
+        "title": "instance metadata service",
+        "url": "http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AESDG-chapter-instancedata.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "multi-factor-auth-iam": {
+    "it": {
+      "body": "Abilita l'autenticazione MFA per gli utenti IAM per aggiungere un ulteriore livello di sicurezza fondamentale. L'account root master deve assolutamente avere l'MFA attivo, ma è fortemente consigliato estenderlo a tutti gli utenti operativi. Questo previene accessi non autorizzati anche in caso di compromissione delle credenziali."
+    },
+    "en": {
+      "body": "Enable MFA for your IAM users to add an extra layer of security. Your master account should most definitely have this, but it's also worth enabling it for normal IAM users too."
+    },
+    "links": []
+  },
+  "pre-warm-elb": {
+    "it": {
+      "body": "L'Elastic Load Balancer impiega del tempo per scalare la propria capacità. Se prevedi un picco di traffico elevato, è necessario \"riscaldare\" preventivamente l'ELB contattando il supporto AWS o generando un carico graduale, per evitare blocchi improvvisi al momento del picco."
+    },
+    "en": {
+      "body": "It takes time for your ELB to scale up capacity. If you know you're going to have a large traffic spike (selling tickets, big event, etc), you need to \"warm up\" your ELB in advance. You can inject a load of traffic, and it will cause ELB to scale up and not choke when you actually get the traffic, however AWS suggest you contact them instead to prewarm your load balancer. (Source: Best Practices in Evaluating Elastic Load Balancing). Alternatively you can install your own load balancer software on an EC2 instance and use that instead (HAProxy, etc)."
+    },
+    "links": [
+      {
+        "title": "Best Practices in Evaluating Elastic Load Balancing",
+        "url": "https://aws.amazon.com/articles/best-practices-in-evaluating-elastic-load-balancing/#pre-warming",
+        "kind": "doc"
+      }
+    ]
+  },
+  "random-strings-keys": {
+    "it": {
+      "body": "S3 utilizza la chiave dell'oggetto per determinarne la posizione fisica su disco; usare prefissi identici può causare colli di bottiglia. Randomizzare i prefissi delle chiavi permette di ottenere una distribuzione migliore dei file e prestazioni superiori."
+    },
+    "en": {
+      "body": "This seems like a strange idea, but one of the implementation details of S3 is that Amazon use the object key to determine where a file is physically placed in S3. So files with the same prefix might end up on the same hard disk for example. By randomising your key prefixes, you end up with a better distribution of your object files. (Source: S3 Performance Tips & Tricks)"
+    },
+    "links": [
+      {
+        "title": "S3 Performance Tips & Tricks",
+        "url": "https://aws.amazon.com/blogs/aws/amazon-s3-performance-tips-tricks-seattle-hiring-event/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "redundant-across-azs": {
+    "it": {
+      "body": "Le AZ possono subire interruzioni, pertanto è fondamentale distribuire le applicazioni su più zone di disponibilità. Configura il bilanciatore di carico per instradare il traffico su almeno due AZ per garantire continuità operativa in caso di guasti localizzati."
+    },
+    "en": {
+      "body": "AZs can have outages, it's happened in the past that certain things in an AZ have gone down. Spreading your application into multiple AZs is as simple as adding a new AZ to your load balancer and starting an instance in that AZ. You should spread your load over two AZs at the very least! If you can afford it, being redundant across regions can also be well worth it, but this generally has a more complex set up cost and isn't always necessary. You can now copy AMIs between regions, and you can set up your Route53 records to balance traffic between regi..."
+    },
+    "links": []
+  },
+  "release-eips": {
+    "it": {
+      "body": "AWS addebita costi per ogni Elastic IP creato ma non associato a un'istanza attiva. Assicurati di rilasciare tempestivamente gli indirizzi IP non più necessari per evitare costi superflui."
+    },
+    "en": {
+      "body": "You get charged for any Elastic IPs you have created but not associated with an instance, so make sure you don't keep them around once you're done with them."
+    },
+    "links": []
+  },
+  "reserved-instances": {
+    "it": {
+      "body": "Prenotare le istanze permette di pagare un costo anticipato in cambio di una tariffa oraria significativamente ridotta. Se prevedi di utilizzare un'istanza per uno o tre anni, l'acquisto di istanze riservate garantisce un risparmio economico consistente."
+    },
+    "en": {
+      "body": "Reserving an instance is just putting some money upfront in order to get a lower hourly rate. It ends up being a lot cheaper than an on-demand instance would cost. So if you know you're going to be keeping an instance around for 1 or 3 years, it's well worth reserving them. Reserved instances are a purely logical concept in AWS, you don't assign a specific instance to be reserved, but rather just specify the type and size, and any instances that match the criteria will get the lower price."
+    },
+    "links": []
+  },
+  "s3-hive-results": {
+    "it": {
+      "body": "Quando utilizzi Hive per scrivere output su S3, specifica sempre una sottodirectory nel bucket e mai la root. In caso contrario, potresti riscontrare errori generici come NullPointerException privi di indicazioni chiare sulla causa."
+    },
+    "en": {
+      "body": "If you use Hive to output results to S3, you must specify a directory in the bucket, not the root of the bucket, otherwise you'll get a rather unhelpful NullPointerException with no real explanation as to why."
+    },
+    "links": []
+  },
+  "scale-down-events": {
+    "it": {
+      "body": "Configura le policy di scale-down affinché vengano attivate anche in assenza di dati metrici. In caso di traffico nullo, il sistema potrebbe riportare lo stato INSUFFICIENT_DATA invece di attivare la riduzione delle risorse, impedendo il corretto ridimensionamento dell'infrastruttura."
+    },
+    "en": {
+      "body": "For your scale-down action, make sure to trigger a scale-down event when there's no metric data, as well as when your trigger goes off. For example, if you have an app which usually has very low traffic, but experiences occasional spikes, you want to be sure that it scales down once the spike is over and the traffic stops. If there's no traffic, you'll get `INSUFFICIENT_DATA` instead of `ALARM` for your low traffic threshold and it won't trigger a scale-down action."
+    },
+    "links": []
+  },
+  "scale-horizontally": {
+    "it": {
+      "body": "Utilizzare un numero elevato di istanze di dimensioni ridotte è generalmente più affidabile rispetto a poche macchine potenti. La scomposizione dell'applicazione in molteplici unità aumenta la resilienza, poiché il fallimento di una singola istanza non compromette l'intero servizio."
+    },
+    "en": {
+      "body": "I've found that using lots of smaller machines is generally more reliable than using a smaller number of larger machines. You need to balance this though, as trying to run your application from 100 t1.micro instances probably isn't going to work very well. Breaking your application into lots of smaller instances means you'll be more resiliant to failure in one of the machines. If you're just running from two massive compute cluster machines, and one goes down, things are going to get bad."
+    },
+    "links": []
+  },
+  "security-audit": {
+    "it": {
+      "body": "Monitora costantemente le impostazioni di sicurezza della tua infrastruttura creando un ruolo dedicato con permessi di sola lettura. Esegui script periodici per estrarre la configurazione corrente e confrontala con le versioni precedenti per rilevare variazioni non autorizzate."
+    },
+    "en": {
+      "body": "It's important to keep track of changes in your infrastructure's security settings. One way to do this is to first set up a security auditer role (JSON template), which will give anyone assigned that role read-only access to any security related settings on your account. You can then use this rather fantastic Python script, which will go over all the items in your account and produce a canonical output showing your configuration. You set up a cronjob somewhere to run this script, and compare its output to the output from the previous run. Any differen..."
+    },
+    "links": [
+      {
+        "title": "JSON template",
+        "url": "https://gist.github.com/bigsnarfdude/d0758b4fd335085623be",
+        "kind": "doc"
+      },
+      {
+        "title": "fantastic Python script",
+        "url": "https://gist.github.com/jlevy/cce1b44fc24f94599d0a4b3e613cc15d",
+        "kind": "doc"
+      },
+      {
+        "title": "Presentation",
+        "url": "https://awsmedia.s3.amazonaws.com/SEC402.pdf",
+        "kind": "doc"
+      }
+    ]
+  },
+  "service-over-servers": {
+    "it": {
+      "body": "In AWS, il guasto di un singolo server non deve destare preoccupazione, poiché l'auto-scaling provvederà a sostituirlo automaticamente. L'approccio moderno punta sulla resilienza del servizio, rendendo irrilevante la perdita di singole istanze temporanee."
+    },
+    "en": {
+      "body": "If a single server dies, it should be of no big concern to you. This is where the real benefit of AWS comes in compared to using physical servers yourself. Normally if a physical server dies, there's panic. With AWS, you don't care, because auto-scaling will give you a fresh new instance soon anyway. Netflix have taken this several steps further with their simian army, where they have things like Chaos Monkey, which will kill random instances in production (they also have Chaos Gorilla to kill AZs and I've heard rumour of a Chaos Kong to kill regions...."
+    },
+    "links": [
+      {
+        "title": "simian army",
+        "url": "http://techblog.netflix.com/2011/07/netflix-simian-army.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Chaos Monkey",
+        "url": "https://github.com/netflix/chaosmonkey",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tag-everything": {
+    "it": {
+      "body": "L'uso sistematico dei tag è fondamentale per organizzare, raggruppare e ricercare le risorse in modo efficiente. Inoltre, i tag possono essere utilizzati per automatizzare comportamenti specifici, come l'attivazione di modalità di debug durante il deployment."
+    },
+    "en": {
+      "body": "Pretty much everything can be given tags, use them! They're great for organising things, make it easier to search and group things up. You can also use them to trigger certain behaviour on your instances, for example a tag of env=debug could put your application into debug mode when it deploys, etc."
+    },
+    "links": []
+  },
+  "terminate-ssl": {
+    "it": {
+      "body": "Gestire la terminazione SSL direttamente sull'ELB riduce il carico computazionale sui tuoi server di backend. Inoltre, permette al bilanciatore di aggiungere intestazioni come x-forwarded-for, utili per identificare correttamente l'utente finale nelle richieste HTTP."
+    },
+    "en": {
+      "body": "You'll need to add your SSL certificate information to the ELB, but this will take the overhead of SSL termination away from your servers which can speed things up. Additionally, if you upload your SSL certificate, you can pass through the HTTPS traffic and the load balancer will add some extra headers to your request (x-forwarded-for, etc), which are useful if you want to know who the end user is. If you just forward TCP, then those headers aren't added and you lose the information."
+    },
+    "links": []
+  },
+  "termination-protection": {
+    "it": {
+      "body": "Abilita la protezione contro la terminazione per le istanze critiche non gestite da auto-scaling. Questo previene l'eliminazione accidentale delle risorse, evitando interruzioni del servizio causate da errori operativi umani."
+    },
+    "en": {
+      "body": "If you have any instances which are one-off things that aren't under auto-scaling, then you should probably enable termination protection, to stop anyone from accidentally deleting the instance. I've had it happen, it sucks, learn from my mistake!"
+    },
+    "links": []
+  },
+  "tools-for-logs": {
+    "it": {
+      "body": "Implementa una soluzione centralizzata per consultare i log in tempo reale senza dover accedere tramite SSH ai server. La necessità di accedere manualmente alle istanze per il debug è un'inefficienza che va eliminata in architetture scalabili."
+    },
+    "en": {
+      "body": "You should have an admin tool, syslog viewer, or something that allows you to view current real-time log info without needing to SSH into a running instance. If you have centralised logging (which you really should), then you just want to be sure you can read the logs there without needing to use SSH. Needing to SSH into a running application instance to view logs is going to become problematic."
+    },
+    "links": []
+  },
+  "use-alias-records": {
+    "it": {
+      "body": "Utilizza i record ALIAS per collegare i domini direttamente alle risorse AWS, come i bucket S3, senza costi aggiuntivi di lookup. A differenza dei CNAME, i record ALIAS sono supportati sull'apice della zona e risultano più economici e flessibili."
+    },
+    "en": {
+      "body": "An ALIAS record will link your record set to a particular AWS resource directly (i.e. you can map a domain to an S3 bucket), but the key is that you don't get charged for any ALIAS lookups. So whereas a CNAME entry would cost you money, an ALIAS record won't. Also, unlike a CNAME, you can use an ALIAS on your zone apex. You can read more about this on the AWS page for creating alias resource record sets."
+    },
+    "links": [
+      {
+        "title": "the AWS page for creating alias resource record sets",
+        "url": "http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingAliasRRSets.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "use-iam-acount": {
+    "it": {
+      "body": "Evita di condividere un singolo account operativo tra tutti i membri del team. Crea invece un utente IAM dedicato per ciascuna persona, applicando il principio del minimo privilegio per limitare i permessi a quanto strettamente necessario. Per garantire la massima sicurezza, abilita sempre l'autenticazione a più fattori (MFA) per tutti gli utenti."
+    },
+    "en": {
+      "body": "Usually you'll have an \"operations account\" for a service, and your entire ops team will have the password. With AWS, you definitely don't want to do that. Everyone gets an IAM user with just the permissions they need (least privilege). An IAM user can control everything in the infrastructure. At the time of writing, the only thing an IAM user can't access are some parts of the billing pages.\n\nIf you want to protect your account even more, make sure to enable multi-factor authentication for everyone (you can use Google Authenticator). I've heard of so..."
+    },
+    "links": [
+      {
+        "title": "enable multi-factor authentication",
+        "url": "http://aws.amazon.com/iam/details/mfa/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "use-iam-roles": {
+    "it": {
+      "body": "Non creare utenti IAM per le applicazioni, ma utilizza sempre i ruoli IAM ove possibile. I ruoli semplificano la gestione delle credenziali ed evitano punti di fallimento legati all'eliminazione o all'esposizione accidentale delle chiavi API. Questo approccio migliora notevolmente la sicurezza e riduce l'onere operativo."
+    },
+    "en": {
+      "body": "Don't create users for application, always use IAM roles if you can. They simplify everything, and keeps things secure. Having application users just creates a point of failure (what if someone accidentally deletes the API key?) and it becomes a pain to manage."
+    },
+    "links": []
+  },
+  "use-official-sdks": {
+    "it": {
+      "body": "Evita di sviluppare soluzioni personalizzate per interagire con le API di AWS e affidati agli SDK ufficiali. Gli SDK di AWS gestiscono automaticamente l'autenticazione, la logica di retry e l'integrazione con i ruoli IAM delle istanze EC2. Inoltre, sono costantemente aggiornati e mantenuti direttamente da Amazon."
+    },
+    "en": {
+      "body": "Don't try to roll your own, I did this at first as I only needed a simple upload to S3, but then you add more services and it's just an all around bad idea. The AWS SDKs are well written, handle authentication automatically, handle retry logic, and they're maintained and iterated on by Amazon. Also, if you use EC2 IAM roles (which you absolutely should, more on this later) then the SDK will automatically grab the correct credentials for you."
+    },
+    "links": [
+      {
+        "title": "The AWS SDKs",
+        "url": "http://aws.amazon.com/tools/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "use-vpc": {
+    "it": {
+      "body": "Configurare una VPC consente di isolare le proprie risorse in una sottorete privata altamente personalizzabile. Permette di controllare il traffico di rete tramite ACL e regole di firewall in uscita, oltre a modificare le impostazioni delle istanze senza doverle terminare. I vantaggi in termini di sicurezza e flessibilità ripagano ampiamente il tempo di configurazione iniziale."
+    },
+    "en": {
+      "body": "Setting up a VPC seems like a pain at first, but once you get stuck in and play with it, it's surprising easy to set up and get going. It provides all sorts of extra features over EC2 that are well worth the extra time it takes to set up a VPC. First, you can control traffic at the network level using ACLs, you can modify instance size, security groups, etc. without needing to terminate an instance. You can specify egress firewall rules (you cannot control outbound traffic from normal EC2). But the biggest thing is that you have your own private subne..."
+    },
+    "links": [
+      {
+        "title": "A Day in the Life of Billion Packets",
+        "url": "http://www.youtube.com/watch?v=Zd5hsL-JNY4",
+        "kind": "doc"
+      },
+      {
+        "title": "Slides",
+        "url": "https://www.slideshare.net/AmazonWebServices/a-day-in-the-life-of-a-billion-packets-cpn401-aws-reinvent-2013",
+        "kind": "doc"
+      }
+    ]
+  },
+  "user-multiple-api-keys": {
+    "it": {
+      "body": "L'uso di più chiavi API è utile quando si lavora su diversi progetti contemporaneamente o per creare credenziali temporanee di test. Questo permette di effettuare verifiche in sicurezza senza rischiare di esporre la chiave principale del proprio account."
+    },
+    "en": {
+      "body": "This can be useful if someone is working on multiple projects, or if you want a one-time key just to test something out, without wanting to worry about accidentally revealing your normal key."
+    },
+    "links": []
+  }
+}

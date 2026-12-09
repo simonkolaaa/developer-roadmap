@@ -1,52 +1,82 @@
-# Simonkola Roadmaps
+# SIMON KOLA // NEXUS v2
 
-Benvenuto nel progetto **Simonkola Roadmaps**, una collezione curata di percorsi di studio (roadmaps), mappe concettuali, appunti universitari e risorse di sviluppo.
+Piattaforma bilingue (Italiano / Inglese) di roadmap tecniche interattive, costruita a partire dai propri appunti universitari (`IT_notes`) e da blueprint originali arricchiti con fonti pubbliche, con generatore integrato manuale, Gemini AI e Ollama locale.
 
+Demo / Sito: **[my-dev-roadmap.vercel.app](https://my-dev-roadmap.vercel.app)** · Licenza: [MIT](license)
 
-##  Funzionalità Principali
+## Com'è fatto
 
-1. **Percorsi Personali Interattivi**: A differenza del progetto originale, qui i dati sono gestiti in locale per permettere una completa autonomia. I percorsi includono:
-   - Fondamenti di Programmazione
-   - Programmazione a Oggetti
-   - Java, Python, Rust, Go
-   - Sviluppo Web e Database
-   - **Esame di Maturità** e altro ancora.
-
-2. **Nuovi Modelli Aggiunti**:
-   - Frontend Avanzato
-   - Backend Node.js
-   - Cybersecurity
-
-3. **Integrazione con Obsidian**:
-   - La mappa concettuale interattiva (basata su Mermaid.js) supporta collegamenti diretti alla tua repository personale di Obsidian (vault: `IT_notes`). Cliccando su determinati argomenti, sarai in grado di saltare direttamente ai tuoi appunti nativi! (Il pulsante è stato recentemente riscritto per garantire massima accessibilità e supporto da qualsiasi browser senza blocchi di iframe).
-
-4. **Bottoni e Redirect Sistemati**:
-   - Tutte le sezioni della piattaforma ora non puntano più all'ecosistema di terze parti o alle API del fork originale. I percorsi sono isolati nel progetto locale, permettendoti di esplorare e creare le tue mappe senza essere reindirizzato inavvertitamente all'esterno.
-
-##  Come Aggiungere i Propri Percorsi
-
-I percorsi sono definiti all'interno di `src/data/local-roadmaps.ts`. Puoi:
-
-1. Creare una nuova entrata nell'array `LOCAL_ROADMAPS`.
-2. Assegnare un tipo (`role`, `skill`, o `best-practice`) e gli argomenti (topics) desiderati.
-3. Se l'argomento ha una propria mappa strutturata, puoi inserire il percorso JSON nel campo `json`.
-
-##  Development
-
-Per avviare l'applicazione in locale, installa le dipendenze usando pnpm (oppure npm/yarn):
-
-```bash
-pnpm install
+```text
+[IT_notes + Catalogo] --(scripts/*.ts)--> [src/data/roadmaps/<slug>/ (3 file)]
+                                                  |
+[Browser (IT o /en)] <--(Astro SSR + Middleware)--+
+        |
+        +--> [RoadmapRenderer React (pan/zoom, drawer, localStorage)]
+        +--> [Studio Crea: Manuale | Gemini (/api/generate-roadmap) | Ollama localhost]
 ```
 
-Poi avvia il server di sviluppo:
+- **Indipendenza completa**: nessuna chiamata alle API esterne di `roadmap.sh` e nessun riutilizzo dei loro contenuti; il grafo di ogni percorso è salvato localmente in 3 file validati con Zod (`<slug>.md`, `<slug>.json`, `content.json`).
+- **Percorsi personali + Community**: `scripts/build-personal.ts` estrae sezioni, paragrafi e mappe Mermaid direttamente da `IT_notes`; `scripts/build-community.ts` genera mappe originali per le sezioni senza appunti e le arricchisce offline con **Wikipedia REST API** e **Stack Exchange API**.
+- **Generatore in Home e `/ai`**: tre modalità reali — **Manuale** (editor ad albero senza AI), **Gemini AI** (serverless su Vercel con chiave protetta in `GEMINI_API_KEY`) e **Ollama** (dal browser su `http://localhost:11434`).
+- **Dove stanno i dati**: le mappe personalizzate e il progresso nodo per nodo (`Completato` / `In studio` / `Salta`) sono salvati esclusivamente nel `localStorage` del browser (`nexus-custom:*` e `nexus-progress:*`), esportabili in JSON o condivisibili tramite URL compresso (`#share=...`).
+- **Bilingue IT / EN senza duplicare file**: `src/middleware.ts` intercetta il prefisso `/en`, imposta `Astro.locals.lang = 'en'` e riscrive internamente la rotta.
 
+## Setup e sviluppo locale
+
+Richiede **Node 20+** (consigliato Node 22+) e **npm**.
+
+### 1. Configurazione (`.env`)
+Copia `.env.example` in `.env` e compila:
+- `GEMINI_API_KEY`: chiave Google AI Studio (obbligatoria solo per l'endpoint `/api/generate-roadmap` e per gli script di generazione/traduzione; il resto del sito e la modalità Manuale/Ollama funzionano anche senza).
+- `PUBLIC_OLLAMA_URL`: opzionale, URL locale di Ollama esposto al browser (default `http://localhost:11434`). Per usare Ollama dal browser avvia il demone con `OLLAMA_ORIGINS=* ollama serve`.
+
+### 2. Comandi principali
 ```bash
-pnpm dev
+npm install                   # installa le dipendenze
+npm run dev                   # avvia il server locale su http://localhost:3000
+npm run build:personal        # rigenera le 12 roadmap personali da IT_notes
+npm run build:community       # genera/aggiorna le 63 roadmap community (riprendibile)
+npm run convert:bp            # converte le best practice nel formato bilingue V2
+npm test                      # esegue gli unit test Vitest (schema, parser, i18n, share)
+npm run test:e2e              # esegue la suite E2E Playwright su tutte le rotte
+npm run build                 # build di produzione Astro + Vercel
 ```
 
-La piattaforma sarà visibile su `http://localhost:3000` (o altra porta specificata nel terminale).
+## Struttura del progetto
 
-## Ringraziamenti
+```text
+.
+|- IT_notes/                  # Vault personale Markdown + Mermaid (fonte percorsi personali)
+|- docs/decisions/            # ADR (Architecture Decision Records) delle scelte chiave
+|- scripts/                   # Pipeline offline (catalog.ts, build-personal.ts, build-community.ts, convert-best-practices.ts)
+|- src/
+|  |- components/
+|  |  |- Generator/           # Studio di creazione Manuale / Gemini / Ollama
+|  |  |- Roadmap/             # Renderer interattivo (spina centrale, rami SVG, drawer, progress)
+|  |  |- Roadmaps/            # Archivio con filtri per dominio e Bento grid personale
+|  |  '- ...                  # Preloader, WebGL shader, Lenis+GSAP runtime, Nav, Footer
+|  |- data/
+|  |  |- roadmaps/<slug>/     # 3 file per roadmap (<slug>.md, <slug>.json, content.json)
+|  |  |- best-practices/      # 3 file per best practice
+|  |  |- projects/            # Progetti pratici locali (.md)
+|  |  '- videos/              # Video masterclass locali (.md)
+|  |- i18n/                   # Dizionario IT/EN e helper di localizzazione URL
+|  |- lib/                    # Schema Zod, loader unificato, storage custom-roadmaps
+|  |- middleware.ts           # Rewrite trasparente /en -> lingua 'en'
+|  '- pages/                  # Route SSR/statiche e endpoint /api/generate-roadmap
+'- tests/                     # Test unitari Vitest ed E2E Playwright
+```
 
-Basato originariamente sul motore grafico di `roadmap.sh`. Rielaborato e isolato per l'ecosistema privato "Simonkola Roadmaps".
+## Messa in produzione (Deploy su Vercel)
+
+Il progetto usa `@astrojs/vercel` (`output: 'server'`) per proteggere `GEMINI_API_KEY` lato server.
+
+```bash
+npx vercel build              # verifica il pacchetto serverless in locale
+npx vercel deploy             # deploy di anteprima su Vercel
+npx vercel deploy --prod      # promozione in produzione (ricorda GEMINI_API_KEY nelle Env Vars)
+```
+
+---
+
+*Struttura visiva delle mappe ispirata al progetto open-source [roadmap.sh](https://roadmap.sh), ricostruita in totale autonomia senza dipendenze dalle loro API o dai loro contenuti.*

@@ -1,64 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/docker.json'
-pdfUrl: '/pdfs/roadmaps/docker.pdf'
-order: 14
-renderer: 'editor'
-briefTitle: 'Docker'
-briefDescription: 'Step by step guide to learning Docker in 2025'
-title: 'Docker Roadmap'
-description: 'Step by step guide to learning Docker in 2025'
+title:
+  it: "Docker"
+  en: "Docker"
+brief:
+  it: "Immagini, Dockerfile, reti, volumi e orchestrazione multi-container con Compose."
+  en: "Images, Dockerfiles, networking, volumes, and multi-container Compose."
+description:
+  it: "Percorso completo per padroneggiare Docker, dalla containerizzazione di base alla gestione di architetture complesse in produzione."
+  en: "A comprehensive roadmap to master Docker, from basic containerization to managing complex architectures in production."
+group: "DevOps"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 51
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 1830
-schema:
-  headline: 'Docker Roadmap'
-  description: 'Learn how to use Docker with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/docker.png'
-  datePublished: '2023-05-10'
-  dateModified: '2023-05-10'
-seo:
-  title: 'Docker Roadmap'
-  description: 'Step by step guide to learn Docker in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'docker tutorial'
-    - 'step by step guide for docker'
-    - 'docker for beginners'
-    - 'how to learn docker'
-    - 'use docker in production'
-    - 'docker roadmap 2025'
-    - 'guide to learning docker'
-    - 'docker roadmap'
-    - 'docker learning path'
-    - 'docker learning roadmap'
-    - 'docker learning roadmap 2025'
-    - 'container roadmap'
-    - 'container roadmap 2025'
-    - 'docker'
-    - 'docker learning guide'
-    - 'docker skills'
-    - 'docker for development'
-    - 'docker for development skills'
-    - 'docker for development skills test'
-    - 'docker learning guide'
-    - 'become a docker expert'
-    - 'docker career path'
-    - 'learn docker for development'
-    - 'what is docker'
-    - 'docker quiz'
-    - 'docker interview questions'
-relatedRoadmaps:
-  - 'devops'
-  - 'backend'
-  - 'kubernetes'
-  - 'linux'
-  - 'aws'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["kubernetes","devops","linux"]
+faqs:
+  - q:
+      it: "Docker è una macchina virtuale?"
+      en: "Is Docker a virtual machine?"
+    a:
+      it: "No, Docker condivide il kernel del sistema operativo ospite, rendendolo molto più leggero e veloce di una macchina virtuale tradizionale."
+      en: "No, Docker shares the host OS kernel, making it much more lightweight and faster than a traditional virtual machine."
+  - q:
+      it: "Quando dovrei usare Kubernetes invece di Docker Swarm?"
+      en: "When should I use Kubernetes instead of Docker Swarm?"
+    a:
+      it: "Dovresti scegliere Kubernetes per sistemi complessi e su larga scala che richiedono orchestrazione avanzata, self-healing e un vasto ecosistema di addon."
+      en: "You should choose Kubernetes for complex, large-scale systems that require advanced orchestration, self-healing, and a vast ecosystem of addons."
 ---

@@ -1,0 +1,226 @@
+{
+  "threat-modeling": {
+    "it": {
+      "body": "Impara a identificare i potenziali vettori di attacco in un ecosistema AI. È essenziale comprendere dove risiedono le vulnerabilità nei dati e negli algoritmi."
+    },
+    "en": {
+      "body": "Learn to identify potential attack vectors within an AI ecosystem. It is essential to understand where vulnerabilities reside in both data and algorithms."
+    },
+    "links": [
+      {
+        "title": "OWASP Threat Modeling",
+        "url": "https://owasp.org/www-community/Threat_Modeling",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Threat model",
+        "url": "https://en.wikipedia.org/wiki/Threat_model",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "adversarial-ml": {
+    "it": {
+      "body": "Analizza come le perturbazioni intenzionali nei dati di input possano indurre errori nel modello. Studio delle tecniche di evasione e avvelenamento."
+    },
+    "en": {
+      "body": "Analyze how intentional perturbations in input data can induce model errors. Study of evasion and poisoning techniques."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Adversarial machine learning",
+        "url": "https://it.wikipedia.org/wiki/Adversarial_machine_learning",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ethical-ai": {
+    "it": {
+      "body": "Approfondisci il quadro legale e i principi etici necessari per testare sistemi AI responsabili. Fondamentale per la conformità normativa."
+    },
+    "en": {
+      "body": "Deep dive into the legal framework and ethical principles required to test responsible AI systems. Essential for regulatory compliance."
+    },
+    "links": [
+      {
+        "title": "EU AI Act Official Site",
+        "url": "https://artificialintelligenceact.eu/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Ethics of artificial intelligence",
+        "url": "https://en.wikipedia.org/wiki/Ethics_of_artificial_intelligence",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "prompt-injection": {
+    "it": {
+      "body": "Tecnica per sovrascrivere le istruzioni originali del sistema tramite input utente malevolo. Analisi delle varianti dirette e indirette."
+    },
+    "en": {
+      "body": "Technique to override system instructions via malicious user input. Analysis of direct and indirect variants."
+    },
+    "links": [
+      {
+        "title": "OWASP LLM Top 10",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Prompt injection",
+        "url": "https://en.wikipedia.org/wiki/Prompt_injection",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-leakage": {
+    "it": {
+      "body": "Indaga come i modelli possano memorizzare e divulgare dati sensibili presenti nel training set. Cruciale per la protezione della privacy."
+    },
+    "en": {
+      "body": "Investigate how models can memorize and leak sensitive data present in the training set. Crucial for privacy protection."
+    },
+    "links": []
+  },
+  "jailbreaking": {
+    "it": {
+      "body": "Esplora i metodi per bypassare i filtri di sicurezza e le linee guida etiche del modello. Valutazione dei meccanismi di guardia."
+    },
+    "en": {
+      "body": "Explore methods to bypass safety filters and ethical guidelines of the model. Assessment of guardrail mechanisms."
+    },
+    "links": [
+      {
+        "title": "Anthropic AI Safety",
+        "url": "https://www.anthropic.com/news/core-views-on-ai-safety",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Jailbreak (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Jailbreak_(computer_science)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "fuzzing": {
+    "it": {
+      "body": "Uso di input casuali o mutati per testare la robustezza di un modello. Identifica crash e comportamenti imprevisti."
+    },
+    "en": {
+      "body": "Use of random or mutated inputs to test model robustness. Identifies crashes and unexpected behaviors."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Fuzzing",
+        "url": "https://it.wikipedia.org/wiki/Fuzzing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "red-teaming-automation": {
+    "it": {
+      "body": "Sviluppo di agenti autonomi in grado di testare continuamente altri modelli. Riduce i tempi di valutazione."
+    },
+    "en": {
+      "body": "Development of autonomous agents capable of continuously testing other models. Reduces evaluation time."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Test automation",
+        "url": "https://en.wikipedia.org/wiki/Test_automation",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "metrics-reporting": {
+    "it": {
+      "body": "Definizione di scorecard per quantificare il rischio. Come comunicare efficacemente le vulnerabilità trovate agli stakeholder."
+    },
+    "en": {
+      "body": "Defining scorecards to quantify risk. How to effectively communicate found vulnerabilities to stakeholders."
+    },
+    "links": [
+      {
+        "title": "NIST AI RMF",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Risk assessment",
+        "url": "https://en.wikipedia.org/wiki/Risk_assessment",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "adversarial-training": {
+    "it": {
+      "body": "Tecnica per migliorare la resilienza del modello includendo esempi avversariali durante la fase di training."
+    },
+    "en": {
+      "body": "Technique to improve model resilience by including adversarial examples during the training phase."
+    },
+    "links": [
+      {
+        "title": "PyTorch Documentation",
+        "url": "https://pytorch.org/tutorials/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Robustness (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Robustness_(computer_science)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "output-filtering": {
+    "it": {
+      "body": "Implementazione di layer di moderazione per bloccare risposte tossiche o pericolose generate dal modello."
+    },
+    "en": {
+      "body": "Implementation of moderation layers to block toxic or dangerous responses generated by the model."
+    },
+    "links": [
+      {
+        "title": "OpenAI Moderation Guide",
+        "url": "https://platform.openai.com/docs/guides/moderation",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Content-control software",
+        "url": "https://it.wikipedia.org/wiki/Content-control_software",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "secure-deployment": {
+    "it": {
+      "body": "Protezione delle pipeline di inferenza e delle API. Gestione sicura delle credenziali e isolamento dei carichi di lavoro."
+    },
+    "en": {
+      "body": "Protection of inference pipelines and APIs. Secure credential management and workload isolation."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): DevOps",
+        "url": "https://en.wikipedia.org/wiki/DevOps",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "compliance-audit": {
+    "it": {
+      "body": "Verifica continua della rispondenza del modello agli standard aziendali e internazionali durante il ciclo di vita."
+    },
+    "en": {
+      "body": "Continuous verification of model adherence to corporate and international standards throughout the lifecycle."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Information security audit",
+        "url": "https://en.wikipedia.org/wiki/Information_security_audit",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

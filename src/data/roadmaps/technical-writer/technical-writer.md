@@ -1,53 +1,31 @@
 ---
-pdfUrl: '/pdfs/roadmaps/technical-writer.pdf'
-order: 17
-renderer: 'editor'
-briefTitle: 'Technical Writer'
-briefDescription: 'Roadmap for anyone looking for a career in technical writing'
-title: 'Technical Writer'
-description: 'Roadmap for anyone looking for a career in technical writing'
-hasTopics: true
+title:
+  it: "Technical Writer"
+  en: "Technical Writer"
+brief:
+  it: "Docs-as-code, reference API, tutorial, architettura dell’informazione e chiarezza."
+  en: "Docs-as-code, API reference, tutorials, information architecture, and clarity."
+description:
+  it: "Roadmap completa per diventare Technical Writer, coprendo fondamenti di scrittura, strumenti di documentazione, linguaggi markup e metodologie di rilascio."
+  en: "A comprehensive roadmap to become a Technical Writer, covering writing fundamentals, documentation tools, markup languages, and release methodologies."
+group: "Computer Science"
+otherGroups: []
+type: "role"
+order: 86
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 1958.71
-schema:
-  headline: 'Technical Writer Roadmap'
-  description: 'Learn what technical writing is, what technical writers do and how to become one using our community-driven roadmap.'
-  imageUrl: 'https://roadmap.sh/roadmaps/technical-writer.png'
-  datePublished: '2023-11-07'
-  dateModified: '2023-11-07'
-seo:
-  title: 'Technical Writer Roadmap'
-  description: 'Learn what technical writing is, what technical writers do and how to become one using our community-driven roadmap.'
-  keywords:
-    - 'technical writer roadmap 2024'
-    - 'technical writer roadmap 2025'
-    - 'guide to becoming a technical writer'
-    - 'technical writer roadmap'
-    - 'technical writer'
-    - 'technical writing skills'
-    - 'technical writing skills 2025'
-    - 'technical writing'
-    - 'technical documentation roadmap'
-    - 'technical documentation'
-    - 'technical writing test'
-    - 'become a technical writer'
-    - 'technical writer career path'
-    - 'skills for technical writing'
-    - 'learn technical writing'
-    - 'what is technical writing'
-    - 'technical writer quiz'
-    - 'technical writer interview questions'
-relatedRoadmaps:
-  - 'devrel'
-  - 'engineering-manager'
-  - 'git-github'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["devrel","api-design","git-github"]
+faqs:
+  - q:
+      it: "È necessario saper programmare per essere un Technical Writer?"
+      en: "Is coding knowledge necessary to be a Technical Writer?"
+    a:
+      it: "Non è obbligatorio saper scrivere codice complesso, ma è fondamentale saper leggere il codice e comprendere la logica di programmazione per documentarlo correttamente."
+      en: "It is not mandatory to write complex code, but it is essential to read code and understand programming logic to document it correctly."
+  - q:
+      it: "Qual è la differenza tra Technical Writer e Content Writer?"
+      en: "What is the difference between a Technical Writer and a Content Writer?"
+    a:
+      it: "Il Content Writer si focalizza sul marketing e sull'engagement, mentre il Technical Writer si concentra sulla chiarezza tecnica e sull'usabilità di un prodotto."
+      en: "A Content Writer focuses on marketing and engagement, while a Technical Writer focuses on technical clarity and product usability."
 ---

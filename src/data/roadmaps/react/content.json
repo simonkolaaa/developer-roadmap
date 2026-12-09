@@ -1,0 +1,347 @@
+{
+  "jsx": {
+    "it": {
+      "body": "Impara la sintassi JSX e come React trasforma le strutture dichiarative in DOM reale. È il punto di partenza per comprendere il ciclo di rendering."
+    },
+    "en": {
+      "body": "Master the JSX syntax and how React transforms declarative structures into the actual DOM. This is the starting point for understanding the rendering lifecycle."
+    },
+    "links": [
+      {
+        "title": "Writing Markup with JSX",
+        "url": "https://react.dev/learn/writing-markup-with-jsx",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): JSX (programming)",
+        "url": "https://en.wikipedia.org/wiki/JSX_(programming)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "components": {
+    "it": {
+      "body": "La composizione è il cuore di React; scopri come dividere l'interfaccia in componenti riutilizzabili e passare dati tramite le props."
+    },
+    "en": {
+      "body": "Composition is the heart of React; discover how to split the interface into reusable components and pass data via props."
+    },
+    "links": [
+      {
+        "title": "Your First Component",
+        "url": "https://react.dev/learn/your-first-component",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Component-based software engineering",
+        "url": "https://en.wikipedia.org/wiki/Component-based_software_engineering",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "events-state": {
+    "it": {
+      "body": "Gestisci l'interattività e le mutazioni dei dati locali usando gli hook per mantenere la UI sincronizzata con lo stato dell'applicazione."
+    },
+    "en": {
+      "body": "Handle interactivity and local data mutations using hooks to keep the UI in sync with your application state."
+    },
+    "links": [
+      {
+        "title": "State: A Component's Memory",
+        "url": "https://react.dev/learn/state-a-components-memory",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State (computer science)",
+        "url": "https://en.wikipedia.org/wiki/State_(computer_science)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "useeffect": {
+    "it": {
+      "body": "Comprendi il ciclo di vita dei componenti attraverso useEffect e impara quando sincronizzare l'app con sistemi esterni."
+    },
+    "en": {
+      "body": "Understand the component lifecycle via useEffect and learn when to synchronize your app with external systems."
+    },
+    "links": [
+      {
+        "title": "useEffect",
+        "url": "https://react.dev/reference/react/useEffect",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Side effect (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Side_effect_(computer_science)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "custom-hooks": {
+    "it": {
+      "body": "Estrai la logica di business ripetitiva in funzioni riutilizzabili per mantenere i componenti puliti e testabili."
+    },
+    "en": {
+      "body": "Extract repetitive business logic into reusable functions to keep components clean and testable."
+    },
+    "links": [
+      {
+        "title": "Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Hooking",
+        "url": "https://en.wikipedia.org/wiki/Hooking",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "memoization": {
+    "it": {
+      "body": "Ottimizza il rendering evitando calcoli costosi con useMemo e useCallback per migliorare la fluidità della UI."
+    },
+    "en": {
+      "body": "Optimize rendering by avoiding expensive calculations with useMemo and useCallback to improve UI fluidity."
+    },
+    "links": [
+      {
+        "title": "useMemo",
+        "url": "https://react.dev/reference/react/useMemo",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Memoization",
+        "url": "https://en.wikipedia.org/wiki/Memoization",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "context-api": {
+    "it": {
+      "body": "Evita il prop-drilling passando dati attraverso l'albero dei componenti in modo nativo e leggero."
+    },
+    "en": {
+      "body": "Avoid prop-drilling by passing data through the component tree natively and lightweight."
+    },
+    "links": [
+      {
+        "title": "useContext",
+        "url": "https://react.dev/reference/react/useContext",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Context (computing)",
+        "url": "https://en.wikipedia.org/wiki/Context_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [react-context]",
+        "url": "https://stackoverflow.com/questions/tagged/react-context",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I update React Context from inside a child component?",
+        "url": "https://stackoverflow.com/questions/41030361/how-can-i-update-react-context-from-inside-a-child-component",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-libraries": {
+    "it": {
+      "body": "Valuta Redux, Zustand o Recoil quando la complessità dello stato richiede una soluzione architettonica dedicata."
+    },
+    "en": {
+      "body": "Evaluate Redux, Zustand, or Recoil when state complexity requires a dedicated architectural solution."
+    },
+    "links": [
+      {
+        "title": "Zustand Documentation",
+        "url": "https://github.com/pmndrs/zustand",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State management",
+        "url": "https://en.wikipedia.org/wiki/State_management",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [zustand]",
+        "url": "https://stackoverflow.com/questions/tagged/zustand",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I call a Zustand / React hook outside of a React component?",
+        "url": "https://stackoverflow.com/questions/75530833/how-can-i-call-a-zustand-react-hook-outside-of-a-react-component",
+        "kind": "forum"
+      }
+    ]
+  },
+  "react-router": {
+    "it": {
+      "body": "Gestisci la navigazione lato client per creare applicazioni single-page fluide e basate su URL."
+    },
+    "en": {
+      "body": "Handle client-side routing to create fluid, URL-based single-page applications."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Instradamento",
+        "url": "https://it.wikipedia.org/wiki/Instradamento",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [react-router]",
+        "url": "https://stackoverflow.com/questions/tagged/react-router",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I programmatically navigate using React Router?",
+        "url": "https://stackoverflow.com/questions/31079081/how-can-i-programmatically-navigate-using-react-router",
+        "kind": "forum"
+      }
+    ]
+  },
+  "tanstack-query": {
+    "it": {
+      "body": "Semplifica la gestione delle chiamate API, cache e sincronizzazione dati con una delle librerie più potenti dell'ecosistema."
+    },
+    "en": {
+      "body": "Simplify API calls, caching, and data synchronization with one of the most powerful libraries in the ecosystem."
+    },
+    "links": [
+      {
+        "title": "TanStack Query Docs",
+        "url": "https://tanstack.com/query/latest",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Garantisci la qualità del codice con Jest e React Testing Library simulando l'interazione dell'utente."
+    },
+    "en": {
+      "body": "Ensure code quality with Jest and React Testing Library by simulating user interactions."
+    },
+    "links": [
+      {
+        "title": "React Testing Library",
+        "url": "https://testing-library.com/docs/react-testing-library/intro/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [react-testing-library]",
+        "url": "https://stackoverflow.com/questions/tagged/react-testing-library",
+        "kind": "forum"
+      },
+      {
+        "title": "How do you test for the non-existence of an element using jest and react-testing-library?",
+        "url": "https://stackoverflow.com/questions/52783144/how-do-you-test-for-the-non-existence-of-an-element-using-jest-and-react-testing",
+        "kind": "forum"
+      }
+    ]
+  },
+  "nextjs": {
+    "it": {
+      "body": "Esplora il rendering lato server (SSR) e statico (SSG) per migliorare SEO e performance di caricamento."
+    },
+    "en": {
+      "body": "Explore Server-Side Rendering (SSR) and Static Generation (SSG) to improve SEO and loading performance."
+    },
+    "links": [
+      {
+        "title": "Next.js Documentation",
+        "url": "https://nextjs.org/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Next.js",
+        "url": "https://it.wikipedia.org/wiki/Next.js",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [next.js]",
+        "url": "https://stackoverflow.com/questions/tagged/next.js",
+        "kind": "forum"
+      },
+      {
+        "title": "React 18: Hydration failed because the initial UI does not match what was rendered on the ",
+        "url": "https://stackoverflow.com/questions/71706064/react-18-hydration-failed-because-the-initial-ui-does-not-match-what-was-render",
+        "kind": "forum"
+      }
+    ]
+  }
+}

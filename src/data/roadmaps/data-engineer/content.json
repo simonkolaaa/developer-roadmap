@@ -1,0 +1,267 @@
+{
+  "python": {
+    "it": {
+      "body": "Python è il linguaggio standard del data engineering. È necessario padroneggiare strutture dati, gestione delle eccezioni e programmazione orientata agli oggetti."
+    },
+    "en": {
+      "body": "Python is the industry standard for data engineering. It is essential to master data structures, exception handling, and object-oriented programming."
+    },
+    "links": [
+      {
+        "title": "Python 3 Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Python (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "linux-shell": {
+    "it": {
+      "body": "La gestione delle pipeline avviene quasi esclusivamente su server Linux. Conoscere i comandi bash e la gestione dei processi è fondamentale per l'automazione."
+    },
+    "en": {
+      "body": "Data pipeline management almost exclusively occurs on Linux servers. Knowing bash commands and process management is crucial for automation."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Bash (Unix shell)",
+        "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [linux]",
+        "url": "https://stackoverflow.com/questions/tagged/linux",
+        "kind": "forum"
+      },
+      {
+        "title": "Find all files containing a specific text (string) on Linux",
+        "url": "https://stackoverflow.com/questions/16956810/find-all-files-containing-a-specific-text-string-on-linux",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git": {
+    "it": {
+      "body": "Il tracciamento del codice è obbligatorio per la collaborazione. Git garantisce la riproducibilità delle pipeline e la gestione dei rilasci in produzione."
+    },
+    "en": {
+      "body": "Code tracking is mandatory for collaboration. Git ensures pipeline reproducibility and release management in production."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Git",
+        "url": "https://en.wikipedia.org/wiki/Git",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "relational-db": {
+    "it": {
+      "body": "SQL è la lingua franca dei dati. Devi saper progettare schemi normalizzati e ottimizzare query complesse su grandi volumi."
+    },
+    "en": {
+      "body": "SQL is the lingua franca of data. You must know how to design normalized schemas and optimize complex queries over large volumes."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Structured Query Language",
+        "url": "https://it.wikipedia.org/wiki/Structured_Query_Language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "nosql-db": {
+    "it": {
+      "body": "Non tutti i dati sono tabulari. Comprendere database chiave-valore, orientati ai documenti e a colonne è essenziale per la flessibilità richiesta nel Big Data."
+    },
+    "en": {
+      "body": "Not all data is tabular. Understanding key-value, document-oriented, and column-family stores is essential for the flexibility required in Big Data."
+    },
+    "links": [
+      {
+        "title": "MongoDB Documentation",
+        "url": "https://docs.mongodb.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): NoSQL",
+        "url": "https://it.wikipedia.org/wiki/NoSQL",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-warehousing": {
+    "it": {
+      "body": "Architetture come Snowflake o BigQuery permettono l'analisi OLAP su vasta scala. Imparare il modello a stella e lo schema a fiocco di neve è un grande plus."
+    },
+    "en": {
+      "body": "Architectures like Snowflake or BigQuery enable OLAP analysis at scale. Learning star schemas and snowflake schemas is a significant advantage."
+    },
+    "links": [
+      {
+        "title": "BigQuery Documentation",
+        "url": "https://cloud.google.com/bigquery/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Data warehouse",
+        "url": "https://it.wikipedia.org/wiki/Data_warehouse",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "batch-processing": {
+    "it": {
+      "body": "Apache Spark è il framework principale per elaborare dataset massivi. La comprensione del modello MapReduce è alla base dell'elaborazione distribuita."
+    },
+    "en": {
+      "body": "Apache Spark is the leading framework for processing massive datasets. Understanding the MapReduce model is fundamental for distributed processing."
+    },
+    "links": [
+      {
+        "title": "Apache Spark Documentation",
+        "url": "https://spark.apache.org/docs/latest/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Apache Spark",
+        "url": "https://it.wikipedia.org/wiki/Apache_Spark",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "stream-processing": {
+    "it": {
+      "body": "Gestire flussi di dati in arrivo costante richiede strumenti come Kafka o Flink. È cruciale per le architetture orientate agli eventi."
+    },
+    "en": {
+      "body": "Handling constant data streams requires tools like Kafka or Flink. It is crucial for event-driven architectures."
+    },
+    "links": [
+      {
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Stream processing",
+        "url": "https://it.wikipedia.org/wiki/Stream_processing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "workflow-schedulers": {
+    "it": {
+      "body": "Airflow è lo strumento standard per definire, monitorare e schedulare le dipendenze tra i task nei flussi di dati (DAG)."
+    },
+    "en": {
+      "body": "Airflow is the industry standard for defining, monitoring, and scheduling dependencies between tasks in data flows (DAGs)."
+    },
+    "links": [
+      {
+        "title": "Apache Airflow Documentation",
+        "url": "https://airflow.apache.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Apache Airflow",
+        "url": "https://en.wikipedia.org/wiki/Apache_Airflow",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-quality": {
+    "it": {
+      "body": "Verificare che i dati siano corretti prima del caricamento (ETL) è essenziale. Strumenti come Great Expectations aiutano a prevenire pipeline corrotte."
+    },
+    "en": {
+      "body": "Ensuring data correctness before loading (ETL) is essential. Tools like Great Expectations help prevent broken pipelines."
+    },
+    "links": [
+      {
+        "title": "Great Expectations Documentation",
+        "url": "https://greatexpectations.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data quality",
+        "url": "https://en.wikipedia.org/wiki/Data_quality",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "docker-kubernetes": {
+    "it": {
+      "body": "Docker permette di isolare le dipendenze delle pipeline in container, mentre Kubernetes ne gestisce l'orchestrazione su larga scala."
+    },
+    "en": {
+      "body": "Docker isolates pipeline dependencies into containers, while Kubernetes handles their orchestration at scale."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "cloud-platforms": {
+    "it": {
+      "body": "Le moderne infrastrutture risiedono nel cloud. È necessario conoscere i servizi gestiti per il computing, lo storage e il networking."
+    },
+    "en": {
+      "body": "Modern infrastructure resides in the cloud. It is necessary to understand managed services for computing, storage, and networking."
+    },
+    "links": [
+      {
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

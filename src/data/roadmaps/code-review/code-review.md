@@ -1,50 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/code-review.json'
-pdfUrl: '/pdfs/roadmaps/code-review.pdf'
-order: 14
-briefTitle: 'Code Review'
-briefDescription: 'Learn what to focus on when conducting a code review.'
-title: 'Code Review Pyramid'
-description: 'Learn what to focus on when conducting a code review.'
+title:
+  it: "Code Review"
+  en: "Code Review"
+brief:
+  it: "Verifica di correttezza, leggibilità, sicurezza, test e feedback costruttivo."
+  en: "Reviewing correctness, readability, security, tests, and constructive feedback."
+description:
+  it: "Un percorso strutturato per padroneggiare la pratica della Code Review, trasformandola da semplice controllo del codice a strumento di crescita professionale e qualità del software."
+  en: "A structured path to master Code Review practices, transforming it from a simple code check into a tool for professional growth and software quality."
+group: "Computer Science"
+otherGroups: []
+type: "skill"
+order: 85
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 506.06
-schema:
-  headline: 'Code Review Guide'
-  description: 'Learn what to review when conducting Code Reviews with this interactive guide. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/code-review.png'
-  datePublished: '2023-06-03'
-  dateModified: '2023-06-03'
-seo:
-  title: 'Code Review Guide'
-  description: 'Learn what to review when conducting code reviews. We also have questions to ask yourself under each node of the pyramid to guide you further.'
-  keywords:
-    - 'code review tutorial'
-    - 'code review guide'
-    - 'code review for beginners'
-    - 'code reviews'
-    - 'code review 2025'
-    - 'code review best practices'
-    - 'code review roadmap 2024'
-    - 'code review roadmap 2025'
-    - 'guide to learning code review'
-    - 'code review roadmap'
-    - 'code review learning path'
-    - 'code review learning roadmap'
-    - 'what is code review'
-relatedRoadmaps:
-  - 'backend'
-  - 'frontend'
-  - 'devops'
-  - 'engineering-manager'
-  - 'system-design'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["git-github","qa","software-design-architecture"]
+faqs:
+  - q:
+      it: "Quanto tempo dovrebbe richiedere una Code Review?"
+      en: "How much time should a Code Review take?"
+    a:
+      it: "Una revisione non dovrebbe mai superare i 60 minuti di concentrazione. Se il codice è troppo vasto, va spezzato in PR più piccole."
+      en: "A review should never exceed 60 minutes of focus. If the code is too vast, it should be broken down into smaller PRs."
+  - q:
+      it: "Cosa fare se non sono d'accordo con il revisore?"
+      en: "What if I disagree with the reviewer?"
+    a:
+      it: "Avvia una discussione tecnica costruttiva basata sui dati. Se il blocco persiste, coinvolgi un senior o il team leader per un parere neutrale."
+      en: "Start a constructive technical discussion based on data. If the block persists, involve a senior or team lead for a neutral opinion."
 ---

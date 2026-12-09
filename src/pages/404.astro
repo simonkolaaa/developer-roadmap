@@ -1,21 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { listOfficialRoadmaps } from '../queries/official-roadmap';
+import { listRoadmaps } from '../lib/roadmaps';
+import { localizePath, t } from '../i18n/ui';
 
-const roadmapIds = await listOfficialRoadmaps();
-const legacyRoadmapUrls = [
-  ...roadmapIds.map((roadmap) => `/${roadmap.slug}/`),
-  '/roadmaps/',
-];
+export const prerender = false;
+
+const lang = Astro.locals.lang ?? 'it';
+const totalRoadmaps = listRoadmaps().length;
 ---
 
-<BaseLayout title="404 // Coordinate Non Trovate — Simon Kola" permalink="/404" noIndex={true}>
-  <script slot="after-header" define:vars={{ legacyRoadmapUrls }}>
-    if (legacyRoadmapUrls.includes(window.location.pathname)) {
-      window.location.pathname = window.location.pathname.slice(0, -1);
-    }
-  </script>
-
+<BaseLayout
+  title={`${t(lang, 'notFound.title')} — Simon Kola`}
+  permalink="/404"
+  noIndex={true}
+>
   <main class="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#030307] px-4 pt-28 pb-20 text-white">
     <div class="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/15 blur-[140px]"></div>
 
@@ -29,28 +27,27 @@ const legacyRoadmapUrls = [
       </h1>
 
       <p class="mb-8 text-sm leading-relaxed text-zinc-400 sm:text-base">
-        La coordinata richiesta non esiste o è stata spostata nel nuovo grafo
-        architetturale.
+        {t(lang, 'notFound.desc')}
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a
-          href="/"
+          href={localizePath('/', lang)}
           class="cursor-pointer rounded-full bg-white px-6 py-3 font-mono text-xs font-bold tracking-wider text-black uppercase transition-transform hover:scale-105"
         >
-          TORNA ALLA HOME
+          {t(lang, 'notFound.back')}
         </a>
         <a
-          href="/roadmaps"
+          href={localizePath('/roadmaps', lang)}
           class="cursor-pointer rounded-full border border-cyan-400/40 bg-cyan-400/10 px-6 py-3 font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase transition-colors hover:bg-cyan-400/20"
         >
-          TUTTE LE ROADMAPS (96)
+          {t(lang, 'nav.roadmaps')} ({totalRoadmaps})
         </a>
         <a
-          href="/ai"
+          href={localizePath('/ai', lang)}
           class="cursor-pointer rounded-full border border-purple-400/40 bg-purple-500/15 px-6 py-3 font-mono text-xs font-bold tracking-wider text-purple-200 uppercase transition-colors hover:bg-purple-500/30"
         >
-          GENERA CON AI
+          {t(lang, 'home.createCta')}
         </a>
       </div>
     </div>

@@ -1,0 +1,297 @@
+{
+  "data-structures": {
+    "it": {
+      "body": "Impara a gestire stringhe, liste, set, hash e zset. Comprendere queste strutture è essenziale per sfruttare la potenza di Redis."
+    },
+    "en": {
+      "body": "Learn to manage strings, lists, sets, hashes, and zsets. Understanding these structures is essential to leverage Redis power."
+    },
+    "links": [
+      {
+        "title": "Redis Data Types",
+        "url": "https://redis.io/docs/latest/develop/data-types/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Redis",
+        "url": "https://it.wikipedia.org/wiki/Redis",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "installation": {
+    "it": {
+      "body": "Configura correttamente un server Redis locale e impara a modificare il file redis.conf per ottimizzare le performance."
+    },
+    "en": {
+      "body": "Properly set up a local Redis server and learn to modify the redis.conf file to optimize performance."
+    },
+    "links": [
+      {
+        "title": "Redis Configuration",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Redis",
+        "url": "https://it.wikipedia.org/wiki/Redis",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "cli-basics": {
+    "it": {
+      "body": "Utilizza lo strumento da riga di comando per interagire con il database, eseguire debug e monitorare i comandi in tempo reale."
+    },
+    "en": {
+      "body": "Use the command-line interface to interact with the database, perform debugging, and monitor commands in real-time."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Command-line interface",
+        "url": "https://en.wikipedia.org/wiki/Command-line_interface",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "rdb-aof": {
+    "it": {
+      "body": "Comprendi la differenza tra Snapshotting (RDB) e Append Only File (AOF) per garantire la durabilità dei tuoi dati."
+    },
+    "en": {
+      "body": "Understand the difference between Snapshotting (RDB) and Append Only File (AOF) to ensure your data durability."
+    },
+    "links": [
+      {
+        "title": "Redis Persistence",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Redis",
+        "url": "https://it.wikipedia.org/wiki/Redis",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "access-control": {
+    "it": {
+      "body": "Implementa liste di controllo accessi (ACL) e autenticazione per proteggere il tuo database da accessi non autorizzati."
+    },
+    "en": {
+      "body": "Implement Access Control Lists (ACL) and authentication to protect your database from unauthorized access."
+    },
+    "links": [
+      {
+        "title": "Redis ACL",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Lista di controllo degli accessi",
+        "url": "https://it.wikipedia.org/wiki/Lista_di_controllo_degli_accessi",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "replication": {
+    "it": {
+      "body": "Configura la replica Master-Replica per migliorare la disponibilità e scalare le operazioni di lettura."
+    },
+    "en": {
+      "body": "Configure Master-Replica replication to improve availability and scale read operations."
+    },
+    "links": [
+      {
+        "title": "Redis Replication",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Replication (computing)",
+        "url": "https://en.wikipedia.org/wiki/Replication_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "sentinel": {
+    "it": {
+      "body": "Ottieni alta disponibilità automatizzando il failover del sistema quando il master non è raggiungibile."
+    },
+    "en": {
+      "body": "Achieve high availability by automating system failover when the master is unreachable."
+    },
+    "links": [
+      {
+        "title": "Redis Sentinel",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): High availability",
+        "url": "https://en.wikipedia.org/wiki/High_availability",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cluster": {
+    "it": {
+      "body": "Implementa lo sharding automatico dei dati tra più nodi per gestire dataset di dimensioni massive."
+    },
+    "en": {
+      "body": "Implement automatic data sharding across multiple nodes to handle massive datasets."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Computer cluster",
+        "url": "https://it.wikipedia.org/wiki/Computer_cluster",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "memory-mgmt": {
+    "it": {
+      "body": "Impara le politiche di evizione (eviction policies) e come ottimizzare l'uso della RAM per evitare OOM (Out Of Memory)."
+    },
+    "en": {
+      "body": "Learn about eviction policies and how to optimize RAM usage to avoid OOM (Out Of Memory) issues."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Computer memory",
+        "url": "https://en.wikipedia.org/wiki/Computer_memory",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "pipelining": {
+    "it": {
+      "body": "Riduci la latenza di rete inviando più comandi al server senza attendere ogni singola risposta."
+    },
+    "en": {
+      "body": "Reduce network latency by sending multiple commands to the server without waiting for each individual response."
+    },
+    "links": [
+      {
+        "title": "Redis Pipelining",
+        "url": "https://redis.io/docs/latest/develop/use/pipelining/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Pipeline (computing)",
+        "url": "https://en.wikipedia.org/wiki/Pipeline_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "transactions": {
+    "it": {
+      "body": "Utilizza il blocco MULTI/EXEC per eseguire comandi in modo atomico, garantendo l'integrità delle operazioni."
+    },
+    "en": {
+      "body": "Use the MULTI/EXEC block to run commands atomically, ensuring the integrity of operations."
+    },
+    "links": [
+      {
+        "title": "Redis Transactions",
+        "url": "https://redis.io/docs/latest/develop/interact/transactions/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Database transaction",
+        "url": "https://en.wikipedia.org/wiki/Database_transaction",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "pub-sub": {
+    "it": {
+      "body": "Implementa pattern di messaggistica asincrona per creare sistemi di notifica o di comunicazione tra microservizi."
+    },
+    "en": {
+      "body": "Implement asynchronous messaging patterns to build notification systems or microservices communication."
+    },
+    "links": [
+      {
+        "title": "Redis Pub/Sub",
+        "url": "https://redis.io/docs/latest/develop/interact/pubsub/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Publish–subscribe pattern",
+        "url": "https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "lua-scripting": {
+    "it": {
+      "body": "Esegui logiche complesse lato server utilizzando script Lua, garantendo atomicità totale durante l'esecuzione."
+    },
+    "en": {
+      "body": "Execute complex server-side logic using Lua scripts, ensuring total atomicity during execution."
+    },
+    "links": [
+      {
+        "title": "Lua Scripting",
+        "url": "https://redis.io/docs/latest/develop/interact/programmability/eval-intro/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Lua",
+        "url": "https://en.wikipedia.org/wiki/Lua",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

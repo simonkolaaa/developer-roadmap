@@ -1,61 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/kubernetes.json'
-pdfUrl: '/pdfs/roadmaps/kubernetes.pdf'
-order: 14
-briefTitle: 'Kubernetes'
-renderer: 'editor'
-briefDescription: 'Step by step guide to learning Kubernetes in 2025'
-title: 'Kubernetes Roadmap'
-description: 'Step by step guide to learning Kubernetes in 2025'
+title:
+  it: "Kubernetes"
+  en: "Kubernetes"
+brief:
+  it: "Pod, deployment, service, ingress, Helm e gestione dei cluster."
+  en: "Pods, deployments, services, ingress, Helm, and cluster operations."
+description:
+  it: "Un percorso strutturato per padroneggiare Kubernetes, dalla comprensione dei componenti base fino alla gestione di architetture complesse in ambiente di produzione."
+  en: "A structured roadmap to master Kubernetes, from understanding core components to managing complex architectures in production environments."
+group: "DevOps"
+otherGroups: []
+type: "skill"
+order: 52
+source: "community"
 isNew: false
-hasTopics: true
-partner:
-  description: 'Get the latest Kubernetes news from our sister site'
-  link: 'https://thenewstack.io/?utm_source=roadmap.sh&utm_medium=Referral&utm_campaign=Alert'
-  linkText: 'TheNewStack.io'
-dimensions:
-  width: 968
-  height: 1950
-schema:
-  headline: 'Kubernetes Roadmap'
-  description: 'Learn how to use Kubernetes with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/kubernetes.png'
-  datePublished: '2023-05-04'
-  dateModified: '2023-05-04'
-seo:
-  title: 'Kubernetes Roadmap'
-  description: 'Step by step guide to learn Kubernetes in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'kubernetes tutorial'
-    - 'step by step kubernetes'
-    - 'kubernetes roadmap 2024'
-    - 'kubernetes roadmap 2025'
-    - 'guide to learning kubernetes'
-    - 'kubernetes'
-    - 'kubernetes engineer'
-    - 'kubernetes engineer 2025'
-    - 'kubernetes skills'
-    - 'kubernetes development'
-    - 'kubernetes development skills'
-    - 'kubernetes development skills test'
-    - 'kubernetes engineer roadmap'
-    - 'kubernetes roadmap'
-    - 'become a kubernetes expert'
-    - 'kubernetes career path'
-    - 'learn kubernetes development'
-    - 'what is kubernetes'
-    - 'kubernetes quiz'
-    - 'kubernetes interview questions'
-relatedRoadmaps:
-  - 'docker'
-  - 'devops'
-  - 'cloudflare'
-  - 'backend'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["docker","devops","terraform"]
+faqs:
+  - q:
+      it: "Kubernetes è difficile da imparare?"
+      en: "Is Kubernetes hard to learn?"
+    a:
+      it: "Ha una curva di apprendimento ripida a causa dei numerosi concetti, ma una volta compresi i pilastri, la gestione diventa molto potente e coerente."
+      en: "It has a steep learning curve due to many concepts, but once the pillars are understood, management becomes very powerful and consistent."
+  - q:
+      it: "È necessario conoscere Docker prima di Kubernetes?"
+      en: "Is it necessary to know Docker before Kubernetes?"
+    a:
+      it: "Certamente, conoscere come creare e gestire i container è il prerequisito essenziale per comprendere come Kubernetes li orchestra."
+      en: "Certainly, knowing how to create and manage containers is the essential prerequisite to understand how Kubernetes orchestrates them."
 ---

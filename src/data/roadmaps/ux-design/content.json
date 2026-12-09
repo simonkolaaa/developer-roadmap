@@ -1,0 +1,222 @@
+{
+  "design-principles": {
+    "it": {
+      "body": "I principi fondamentali come gerarchia visiva, contrasto e bilanciamento guidano la percezione dell'utente. Comprendere questi concetti è il primo passo per creare interfacce leggibili ed efficaci."
+    },
+    "en": {
+      "body": "Core principles like visual hierarchy, contrast, and balance guide user perception. Understanding these concepts is the first step to creating readable and effective interfaces."
+    },
+    "links": [
+      {
+        "title": "10 Usability Heuristics for User Interface Design",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Design principles",
+        "url": "https://en.wikipedia.org/wiki/Design_principles",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "color-typography": {
+    "it": {
+      "body": "L'uso consapevole di palette cromatiche e sistemi tipografici definisce l'accessibilità e l'identità del prodotto. Queste basi migliorano drasticamente l'esperienza di lettura e navigazione."
+    },
+    "en": {
+      "body": "Conscious use of color palettes and typography systems defines accessibility and product identity. These foundations drastically improve the reading and navigation experience."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs: Styling text",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/Styling_text",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Typography",
+        "url": "https://en.wikipedia.org/wiki/Typography",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "design-thinking": {
+    "it": {
+      "body": "Un approccio iterativo per risolvere problemi complessi mettendo l'utente al centro. Include fasi di empatia, definizione, ideazione, prototipazione e test."
+    },
+    "en": {
+      "body": "An iterative approach to solving complex problems by putting the user at the center. It includes empathy, define, ideate, prototype, and test phases."
+    },
+    "links": [
+      {
+        "title": "What is Design Thinking?",
+        "url": "https://www.interaction-design.org/literature/topics/design-thinking",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Design thinking",
+        "url": "https://it.wikipedia.org/wiki/Design_thinking",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "qualitative-methods": {
+    "it": {
+      "body": "Interviste e studi osservativi permettono di comprendere il 'perché' dietro i comportamenti degli utenti. Sono essenziali per scoprire i pain point nascosti."
+    },
+    "en": {
+      "body": "Interviews and observational studies allow you to understand the 'why' behind user behaviors. They are essential for uncovering hidden pain points."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Qualitative research",
+        "url": "https://en.wikipedia.org/wiki/Qualitative_research",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "personas": {
+    "it": {
+      "body": "Le personas rappresentano segmenti di utenti reali basati su dati raccolti, aiutando il team a mantenere una visione condivisa del target. Evitano di progettare per sé stessi."
+    },
+    "en": {
+      "body": "Personas represent real user segments based on collected data, helping the team maintain a shared view of the target. They prevent designing for yourself."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Persona (user experience)",
+        "url": "https://en.wikipedia.org/wiki/Persona_(user_experience)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ia-sitemap": {
+    "it": {
+      "body": "L'organizzazione dei contenuti è cruciale per la navigabilità del sito. Una buona IA permette all'utente di trovare ciò che cerca senza sforzo cognitivo."
+    },
+    "en": {
+      "body": "Organizing content is crucial for site navigability. Good IA allows the user to find what they are looking for without cognitive effort."
+    },
+    "links": [
+      {
+        "title": "Information Architecture Basics",
+        "url": "https://www.usability.gov/what-and-why/information-architecture.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Information architecture",
+        "url": "https://en.wikipedia.org/wiki/Information_architecture",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "wireframing": {
+    "it": {
+      "body": "Scheletri visivi che definiscono la struttura e il layout di un'interfaccia. Si concentrano sulla funzionalità prima di passare alla parte estetica."
+    },
+    "en": {
+      "body": "Visual skeletons that define the structure and layout of an interface. They focus on functionality before moving to aesthetics."
+    },
+    "links": [
+      {
+        "title": "What is wireframing?",
+        "url": "https://www.figma.com/resource-library/what-is-wireframing/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "accessibility": {
+    "it": {
+      "body": "Garantire che il prodotto digitale sia utilizzabile da chiunque, incluse le persone con disabilità. Seguire gli standard WCAG è un dovere etico e legale."
+    },
+    "en": {
+      "body": "Ensuring the digital product is usable by everyone, including people with disabilities. Following WCAG standards is an ethical and legal duty."
+    },
+    "links": [
+      {
+        "title": "WCAG Overview",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web accessibility",
+        "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "high-fidelity": {
+    "it": {
+      "body": "Simulano l'interazione reale finale per validare le scelte con gli stakeholder. Strumenti come Figma o Adobe XD sono lo standard industriale attuale."
+    },
+    "en": {
+      "body": "They simulate the final real-world interaction to validate choices with stakeholders. Tools like Figma or Adobe XD are the current industry standard."
+    },
+    "links": [
+      {
+        "title": "Figma Prototyping Guide",
+        "url": "https://help.figma.com/hc/en-us/categories/360002051613-Prototyping",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Prototype",
+        "url": "https://en.wikipedia.org/wiki/Prototype",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "design-systems": {
+    "it": {
+      "body": "Librerie di componenti riutilizzabili che garantiscono coerenza tra diverse piattaforme. Fondamentali per scalare il design in team numerosi."
+    },
+    "en": {
+      "body": "Reusable component libraries that ensure consistency across different platforms. Essential for scaling design in large teams."
+    },
+    "links": [
+      {
+        "title": "Carbon Design System",
+        "url": "https://www.carbondesignsystem.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Design system",
+        "url": "https://en.wikipedia.org/wiki/Design_system",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "usability-testing": {
+    "it": {
+      "body": "Testare i prototipi con utenti reali per identificare frustrazioni e colli di bottiglia. Fondamentale per basare le decisioni su dati reali piuttosto che su opinioni."
+    },
+    "en": {
+      "body": "Testing prototypes with real users to identify frustrations and bottlenecks. Fundamental to basing decisions on real data rather than opinions."
+    },
+    "links": [
+      {
+        "title": "Usability Testing 101",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Usability testing",
+        "url": "https://en.wikipedia.org/wiki/Usability_testing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dev-handoff": {
+    "it": {
+      "body": "Il passaggio del design agli sviluppatori richiede documentazione chiara e asset pronti. Una collaborazione fluida previene errori di implementazione."
+    },
+    "en": {
+      "body": "Passing design to developers requires clear documentation and ready-to-use assets. Fluid collaboration prevents implementation errors."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Progettazione (ingegneria del software)",
+        "url": "https://it.wikipedia.org/wiki/Progettazione_(ingegneria_del_software)",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

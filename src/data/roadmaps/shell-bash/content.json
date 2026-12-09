@@ -1,0 +1,177 @@
+{
+  "shell-intro": {
+    "it": {
+      "body": "Comprendere cos'è una shell e perché è fondamentale per l'interazione con sistemi Linux/Unix. Include la gestione dei processi e del terminale."
+    },
+    "en": {
+      "body": "Understand what a shell is and why it is essential for interacting with Linux/Unix systems. Includes process and terminal management."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Command-line interface",
+        "url": "https://en.wikipedia.org/wiki/Command-line_interface",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "file-system": {
+    "it": {
+      "body": "Manipolazione di file e directory, permessi e proprietà. Essenziale per muoversi agilmente all'interno di un sistema operativo."
+    },
+    "en": {
+      "body": "File and directory manipulation, permissions, and ownership. Essential for moving agilely within an operating system."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): File system",
+        "url": "https://it.wikipedia.org/wiki/File_system",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [linux]",
+        "url": "https://stackoverflow.com/questions/tagged/linux",
+        "kind": "forum"
+      },
+      {
+        "title": "Find all files containing a specific text (string) on Linux",
+        "url": "https://stackoverflow.com/questions/16956810/find-all-files-containing-a-specific-text-string-on-linux",
+        "kind": "forum"
+      }
+    ]
+  },
+  "variables-control": {
+    "it": {
+      "body": "Utilizzo di variabili d'ambiente, locali e strutture condizionali come if/else. Fondamentale per scrivere script dinamici."
+    },
+    "en": {
+      "body": "Use of environment and local variables, and conditional structures like if/else. Essential for writing dynamic scripts."
+    },
+    "links": [
+      {
+        "title": "Bash Beginners Guide",
+        "url": "https://tldp.org/LDP/Bash-Beginners-Guide/html/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Bash (Unix shell)",
+        "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "loops": {
+    "it": {
+      "body": "Automazione di attività ripetitive tramite cicli for e while. Strumenti indispensabili per elaborare batch di dati."
+    },
+    "en": {
+      "body": "Automating repetitive tasks using for and while loops. Indispensable tools for processing batches of data."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Struttura di controllo",
+        "url": "https://it.wikipedia.org/wiki/Struttura_di_controllo",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "functions": {
+    "it": {
+      "body": "Modularizzazione del codice tramite funzioni. Permette di creare script riutilizzabili e più facili da mantenere."
+    },
+    "en": {
+      "body": "Code modularization using functions. It allows you to create reusable and easier-to-maintain scripts."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Programmazione procedurale",
+        "url": "https://it.wikipedia.org/wiki/Programmazione_procedurale",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "regex-processing": {
+    "it": {
+      "body": "Uso avanzato di sed, awk e grep per filtrare ed estrarre dati. Fondamentale per l'analisi dei log e la trasformazione dati."
+    },
+    "en": {
+      "body": "Advanced use of sed, awk, and grep to filter and extract data. Crucial for log analysis and data transformation."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Espressione regolare",
+        "url": "https://it.wikipedia.org/wiki/Espressione_regolare",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cron-jobs": {
+    "it": {
+      "body": "Configurazione di cron job e systemd timers per automatizzare l'esecuzione periodica di script. Cruciale per operazioni di manutenzione."
+    },
+    "en": {
+      "body": "Configuring cron jobs and systemd timers to automate periodic script execution. Crucial for maintenance operations."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Crontab",
+        "url": "https://it.wikipedia.org/wiki/Crontab",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "signals": {
+    "it": {
+      "body": "Gestione corretta dei segnali (trap) e dei codici di uscita per rendere gli script robusti in ambiente di produzione."
+    },
+    "en": {
+      "body": "Correct signal handling (trap) and exit codes to make scripts robust in production environments."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Signal (IPC)",
+        "url": "https://en.wikipedia.org/wiki/Signal_(IPC)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "hardening": {
+    "it": {
+      "body": "Tecniche di Shellcheck, debug mode (-x) e scrittura di codice sicuro per evitare iniezioni o comportamenti imprevisti."
+    },
+    "en": {
+      "body": "Shellcheck techniques, debug mode (-x), and writing secure code to prevent injections or unexpected behavior."
+    },
+    "links": [
+      {
+        "title": "ShellCheck Documentation",
+        "url": "https://www.shellcheck.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Hardening (computing)",
+        "url": "https://en.wikipedia.org/wiki/Hardening_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "deployment": {
+    "it": {
+      "body": "Gestione di script su larga scala, packaging e integrazione in pipeline CI/CD. Come organizzare librerie di script condivise."
+    },
+    "en": {
+      "body": "Managing scripts at scale, packaging, and CI/CD pipeline integration. How to organize shared script libraries."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

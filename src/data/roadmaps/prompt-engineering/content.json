@@ -1,0 +1,222 @@
+{
+  "llm-intro": {
+    "it": {
+      "body": "Comprendere come i modelli linguistici generativi elaborano il testo e prevedono i token successivi. È la base necessaria per capire il comportamento deterministico e probabilistico del modello."
+    },
+    "en": {
+      "body": "Understand how generative language models process text and predict subsequent tokens. This is the foundational knowledge required to grasp the model's deterministic and probabilistic behavior."
+    },
+    "links": [
+      {
+        "title": "OpenAI GPT Guide",
+        "url": "https://platform.openai.com/docs/guides/gpt",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Modello linguistico di grandi dimensioni",
+        "url": "https://it.wikipedia.org/wiki/Modello_linguistico_di_grandi_dimensioni",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "prompt-structure": {
+    "it": {
+      "body": "Impara a comporre prompt efficaci utilizzando istruzioni, contesto, dati di input e indicatori di output desiderato. Una struttura chiara riduce drasticamente le allucinazioni."
+    },
+    "en": {
+      "body": "Learn how to compose effective prompts using instructions, context, input data, and desired output indicators. A clear structure drastically reduces hallucinations."
+    },
+    "links": [
+      {
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Prompt engineering",
+        "url": "https://it.wikipedia.org/wiki/Prompt_engineering",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "zero-few-shot": {
+    "it": {
+      "body": "Esplora come fornire esempi nel prompt per guidare il modello verso un formato o uno stile specifico. Il few-shot prompting è spesso più potente di una semplice istruzione."
+    },
+    "en": {
+      "body": "Explore how to provide examples in the prompt to steer the model towards a specific format or style. Few-shot prompting is often more powerful than simple instructions."
+    },
+    "links": [
+      {
+        "title": "Language Models are Few-Shot Learners",
+        "url": "https://arxiv.org/abs/2005.14165",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Prompt engineering",
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cot": {
+    "it": {
+      "body": "Incoraggia il modello a spiegare i passaggi logici prima di fornire la risposta finale. Questa tecnica migliora drasticamente le prestazioni in compiti di ragionamento complesso."
+    },
+    "en": {
+      "body": "Encourage the model to explain logical steps before providing the final answer. This technique drastically improves performance on complex reasoning tasks."
+    },
+    "links": [
+      {
+        "title": "Chain-of-Thought Prompting Elicits Reasoning",
+        "url": "https://arxiv.org/abs/2201.11903",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Prompt engineering",
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "delimiters": {
+    "it": {
+      "body": "Utilizza simboli come virgolette o tag XML per separare istruzioni e dati. Questo previene iniezioni di prompt e aiuta il modello a gestire input complessi."
+    },
+    "en": {
+      "body": "Use symbols like quotes or XML tags to separate instructions from data. This prevents prompt injections and helps the model handle complex inputs."
+    },
+    "links": [
+      {
+        "title": "Microsoft Azure Prompt Concepts",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Computer programming",
+        "url": "https://en.wikipedia.org/wiki/Computer_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [security]",
+        "url": "https://stackoverflow.com/questions/tagged/security",
+        "kind": "forum"
+      },
+      {
+        "title": "The definitive guide to form-based website authentication",
+        "url": "https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication",
+        "kind": "forum"
+      }
+    ]
+  },
+  "self-consistency": {
+    "it": {
+      "body": "Genera risposte multiple per lo stesso prompt e seleziona quella più frequente. È una strategia eccellente per migliorare l'accuratezza in problemi matematici."
+    },
+    "en": {
+      "body": "Generate multiple answers for the same prompt and select the most frequent one. It is an excellent strategy for improving accuracy in mathematical problems."
+    },
+    "links": [
+      {
+        "title": "Self-Consistency Improves Reasoning",
+        "url": "https://arxiv.org/abs/2203.11171",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Consistency (statistics)",
+        "url": "https://en.wikipedia.org/wiki/Consistency_(statistics)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [algorithms]",
+        "url": "https://stackoverflow.com/questions/tagged/algorithms",
+        "kind": "forum"
+      },
+      {
+        "title": "What is a plain English explanation of \"Big O\" notation?",
+        "url": "https://stackoverflow.com/questions/487258/what-is-a-plain-english-explanation-of-big-o-notation",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rag-intro": {
+    "it": {
+      "body": "Combina i LLM con fonti di dati esterne per rispondere con precisione su domini specifici. Fondamentale per evitare la conoscenza obsoleta del modello."
+    },
+    "en": {
+      "body": "Combine LLMs with external data sources to answer accurately on specific domains. Essential for avoiding the model's outdated knowledge."
+    },
+    "links": [
+      {
+        "title": "LangChain RAG Concepts",
+        "url": "https://python.langchain.com/docs/concepts/rag/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Retrieval-augmented generation",
+        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "prompt-chaining": {
+    "it": {
+      "body": "Scomponi processi complessi in una serie di piccoli prompt sequenziali. L'output di uno diventa l'input del successivo, migliorando il controllo e la manutenibilità."
+    },
+    "en": {
+      "body": "Break down complex processes into a series of small, sequential prompts. The output of one becomes the input for the next, improving control and maintainability."
+    },
+    "links": [
+      {
+        "title": "Anthropic Prompt Chaining",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chaining-prompts",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Pipeline (computing)",
+        "url": "https://en.wikipedia.org/wiki/Pipeline_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "jailbreak-defense": {
+    "it": {
+      "body": "Proteggi le tue applicazioni implementando filtri e validazioni per evitare che gli utenti manipolino le istruzioni di sistema del modello."
+    },
+    "en": {
+      "body": "Protect your applications by implementing filters and validations to prevent users from manipulating the model's system instructions."
+    },
+    "links": [
+      {
+        "title": "OWASP Top 10 for LLM",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Prompt injection",
+        "url": "https://en.wikipedia.org/wiki/Prompt_injection",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "evals": {
+    "it": {
+      "body": "Utilizza framework di testing per misurare la qualità delle risposte in modo quantitativo. Senza test, non è possibile scalare un sistema in produzione."
+    },
+    "en": {
+      "body": "Use testing frameworks to measure response quality quantitatively. Without testing, it is impossible to scale a system in production."
+    },
+    "links": [
+      {
+        "title": "OpenAI Evals",
+        "url": "https://github.com/openai/evals",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

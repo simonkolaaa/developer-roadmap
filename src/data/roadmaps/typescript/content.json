@@ -1,0 +1,332 @@
+{
+  "primitive-types": {
+    "it": {
+      "body": "Comprendere l'uso corretto di string, number, boolean e null/undefined. È il punto di partenza per eliminare errori di runtime comuni."
+    },
+    "en": {
+      "body": "Understand the correct usage of string, number, boolean and null/undefined. This is the starting point to eliminate common runtime errors."
+    },
+    "links": [
+      {
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): TypeScript",
+        "url": "https://it.wikipedia.org/wiki/TypeScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "interfaces-vs-types": {
+    "it": {
+      "body": "Analizzare le differenze strutturali tra interfacce e alias di tipo. Capire quando privilegiare l'una o l'altra definisce la qualità del codice."
+    },
+    "en": {
+      "body": "Analyze the structural differences between interfaces and type aliases. Understanding when to prefer one over the other defines code quality."
+    },
+    "links": [
+      {
+        "title": "Interfaces",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#interfaces",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Interface (object-oriented programming)",
+        "url": "https://en.wikipedia.org/wiki/Interface_(object-oriented_programming)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "union-intersection": {
+    "it": {
+      "body": "Combinare tipi diversi per creare modelli di dati flessibili. Essenziale per gestire risposte API eterogenee in sicurezza."
+    },
+    "en": {
+      "body": "Combine different types to create flexible data models. Essential for handling heterogeneous API responses safely."
+    },
+    "links": [
+      {
+        "title": "Union Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Algebraic data type",
+        "url": "https://en.wikipedia.org/wiki/Algebraic_data_type",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "generics": {
+    "it": {
+      "body": "Creare componenti riutilizzabili che mantengono la sicurezza dei tipi. È il pilastro fondamentale per scrivere librerie robuste."
+    },
+    "en": {
+      "body": "Create reusable components that maintain type safety. It is the fundamental pillar for writing robust libraries."
+    },
+    "links": [
+      {
+        "title": "Generics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Generic programming",
+        "url": "https://en.wikipedia.org/wiki/Generic_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript-generics]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript-generics",
+        "kind": "forum"
+      },
+      {
+        "title": "How to fix TS2322: \"could be instantiated with a different subtype of constraint 'object'\"",
+        "url": "https://stackoverflow.com/questions/56505560/how-to-fix-ts2322-could-be-instantiated-with-a-different-subtype-of-constraint",
+        "kind": "forum"
+      }
+    ]
+  },
+  "utility-types": {
+    "it": {
+      "body": "Sfruttare i tipi incorporati come Pick, Omit o Partial. Rendono le trasformazioni di dati molto più rapide e leggibili."
+    },
+    "en": {
+      "body": "Leverage built-in types like Pick, Omit or Partial. They make data transformations much faster and more readable."
+    },
+    "links": [
+      {
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Sistema dei tipi",
+        "url": "https://it.wikipedia.org/wiki/Sistema_dei_tipi",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "mapped-types": {
+    "it": {
+      "body": "Tecnica per creare nuovi tipi partendo da quelli esistenti, iterando sulle proprietà. Utile per validazioni o trasformazioni di form."
+    },
+    "en": {
+      "body": "A technique to create new types from existing ones by iterating over properties. Useful for form validations or transformations."
+    },
+    "links": [
+      {
+        "title": "Mapped Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Sistema dei tipi",
+        "url": "https://it.wikipedia.org/wiki/Sistema_dei_tipi",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "tsconfig": {
+    "it": {
+      "body": "Imparare a configurare il compilatore per bilanciare rigore e velocità. Fondamentale per progetti su larga scala."
+    },
+    "en": {
+      "body": "Learn how to configure the compiler to balance strictness and speed. Crucial for large-scale projects."
+    },
+    "links": [
+      {
+        "title": "TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Compilatore",
+        "url": "https://it.wikipedia.org/wiki/Compilatore",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [tsconfig]",
+        "url": "https://stackoverflow.com/questions/tagged/tsconfig",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I use paths in tsconfig.json?",
+        "url": "https://stackoverflow.com/questions/43281741/how-can-i-use-paths-in-tsconfig-json",
+        "kind": "forum"
+      }
+    ]
+  },
+  "eslint-prettier": {
+    "it": {
+      "body": "Integrare ESLint e Prettier per mantenere standard qualitativi elevati. Previene errori banali durante lo sviluppo."
+    },
+    "en": {
+      "body": "Integrate ESLint and Prettier to maintain high quality standards. Prevents trivial errors during development."
+    },
+    "links": [
+      {
+        "title": "typescript-eslint",
+        "url": "https://typescript-eslint.io/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Lint (software)",
+        "url": "https://it.wikipedia.org/wiki/Lint_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [eslint]",
+        "url": "https://stackoverflow.com/questions/tagged/eslint",
+        "kind": "forum"
+      },
+      {
+        "title": "Turning off an ESLint rule for a specific line",
+        "url": "https://stackoverflow.com/questions/27732209/turning-off-an-eslint-rule-for-a-specific-line",
+        "kind": "forum"
+      }
+    ]
+  },
+  "declaration-files": {
+    "it": {
+      "body": "Capire come descrivere librerie JavaScript esterne per TypeScript. Fondamentale per l'interoperabilità nell'ecosistema npm."
+    },
+    "en": {
+      "body": "Understand how to describe external JavaScript libraries for TypeScript. Essential for interoperability in the npm ecosystem."
+    },
+    "links": [
+      {
+        "title": "Declaration Files",
+        "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Direttiva di inclusione",
+        "url": "https://it.wikipedia.org/wiki/Direttiva_di_inclusione",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript-types]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript-types",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "it": {
+      "body": "Implementare pattern di iniezione delle dipendenze per testabilità e modularità. Essenziale in applicazioni backend complesse."
+    },
+    "en": {
+      "body": "Implement dependency injection patterns for testability and modularity. Essential in complex backend applications."
+    },
+    "links": [
+      {
+        "title": "Decorators",
+        "url": "https://www.typescriptlang.org/docs/handbook/decorators.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Dependency injection",
+        "url": "https://it.wikipedia.org/wiki/Dependency_injection",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [inversifyjs]",
+        "url": "https://stackoverflow.com/questions/tagged/inversifyjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Inversify.js - Reflect.hasOwnMetadata is not a function",
+        "url": "https://stackoverflow.com/questions/37534890/inversify-js-reflect-hasownmetadata-is-not-a-function",
+        "kind": "forum"
+      }
+    ]
+  },
+  "error-handling": {
+    "it": {
+      "body": "Strategie di tipizzazione per gestire eccezioni e stati di fallimento. Garantisce che il sistema sia prevedibile sotto sforzo."
+    },
+    "en": {
+      "body": "Typing strategies to handle exceptions and failure states. Ensures the system is predictable under stress."
+    },
+    "links": [
+      {
+        "title": "Type Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Exception handling",
+        "url": "https://en.wikipedia.org/wiki/Exception_handling",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  }
+}

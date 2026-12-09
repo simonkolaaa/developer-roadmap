@@ -1,0 +1,242 @@
+{
+  "linux-cli": {
+    "it": {
+      "body": "La conoscenza profonda della shell Bash e del file system Linux è fondamentale. Imparerai a gestire permessi, processi, servizi e la configurazione del sistema."
+    },
+    "en": {
+      "body": "Deep knowledge of the Bash shell and the Linux file system is essential. You will learn to manage permissions, processes, services, and system configuration."
+    },
+    "links": [
+      {
+        "title": "The Linux Kernel Documentation",
+        "url": "https://www.kernel.org/doc/html/latest/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Linux",
+        "url": "https://it.wikipedia.org/wiki/Linux",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "networking-basics": {
+    "it": {
+      "body": "Comprendere i modelli OSI, TCP/IP e come funzionano i protocolli HTTP/HTTPS è essenziale per il debug delle applicazioni. La conoscenza di DNS e load balancing completa il quadro."
+    },
+    "en": {
+      "body": "Understanding OSI models, TCP/IP, and how HTTP/HTTPS protocols work is essential for application debugging. Knowledge of DNS and load balancing completes the picture."
+    },
+    "links": [
+      {
+        "title": "How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Computer network",
+        "url": "https://en.wikipedia.org/wiki/Computer_network",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "scripting": {
+    "it": {
+      "body": "Saper scrivere script in Bash o Python permette di automatizzare attività ripetitive. Questa abilità è il cuore dell'approccio DevOps per eliminare i compiti manuali."
+    },
+    "en": {
+      "body": "Knowing how to write scripts in Bash or Python allows you to automate repetitive tasks. This skill is at the heart of the DevOps approach to eliminate manual work."
+    },
+    "links": [
+      {
+        "title": "Python Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Scripting language",
+        "url": "https://en.wikipedia.org/wiki/Scripting_language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "docker": {
+    "it": {
+      "body": "Docker permette di isolare le applicazioni in container leggeri, garantendo coerenza tra gli ambienti di sviluppo e produzione."
+    },
+    "en": {
+      "body": "Docker allows for isolating applications into lightweight containers, ensuring consistency between development and production environments."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "iac-terraform": {
+    "it": {
+      "body": "Strumenti come Terraform permettono di definire l'infrastruttura tramite codice, rendendola versionabile, riproducibile e facile da scalare."
+    },
+    "en": {
+      "body": "Tools like Terraform allow you to define infrastructure through code, making it versionable, reproducible, and easy to scale."
+    },
+    "links": [
+      {
+        "title": "Terraform Documentation",
+        "url": "https://www.terraform.io/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Infrastructure as code",
+        "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "configuration-management": {
+    "it": {
+      "body": "Strumenti come Ansible sono utilizzati per gestire le configurazioni dei server su larga scala. È spesso facoltativo in contesti cloud-native, ma utile per server legacy."
+    },
+    "en": {
+      "body": "Tools like Ansible are used to manage server configurations at scale. This is often optional in cloud-native contexts, but useful for legacy servers."
+    },
+    "links": [
+      {
+        "title": "Ansible Documentation",
+        "url": "https://docs.ansible.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Ansible (software)",
+        "url": "https://it.wikipedia.org/wiki/Ansible_(software)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "git": {
+    "it": {
+      "body": "Git è lo standard industriale per la gestione del codice sorgente. È fondamentale comprendere i flussi di lavoro (gitflow) e la gestione dei merge."
+    },
+    "en": {
+      "body": "Git is the industry standard for source code management. It is crucial to understand workflows (gitflow) and merge management."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Git",
+        "url": "https://en.wikipedia.org/wiki/Git",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cicd-tools": {
+    "it": {
+      "body": "Automatizzare il testing e il deploy tramite Jenkins, GitHub Actions o GitLab CI riduce il rischio di errori umani. Il focus è sulla velocità e la sicurezza dei rilasci."
+    },
+    "en": {
+      "body": "Automating testing and deployment via Jenkins, GitHub Actions, or GitLab CI reduces the risk of human error. The focus is on release speed and security."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "kubernetes": {
+    "it": {
+      "body": "Kubernetes è diventato lo standard per gestire container in produzione. Include concetti come Pod, Deployment, Service e Ingress controller."
+    },
+    "en": {
+      "body": "Kubernetes has become the standard for managing containers in production. It includes concepts like Pods, Deployments, Services, and Ingress controllers."
+    },
+    "links": [
+      {
+        "title": "Kubernetes Documentation",
+        "url": "https://kubernetes.io/docs/home/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Kubernetes",
+        "url": "https://it.wikipedia.org/wiki/Kubernetes",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cloud-providers": {
+    "it": {
+      "body": "Imparare le basi di AWS, Azure o GCP è vitale. Molti architetture utilizzano servizi gestiti per ridurre l'overhead operativo."
+    },
+    "en": {
+      "body": "Learning the basics of AWS, Azure, or GCP is vital. Most architectures use managed services to reduce operational overhead."
+    },
+    "links": [
+      {
+        "title": "AWS Documentation",
+        "url": "https://docs.aws.amazon.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "monitoring-logging": {
+    "it": {
+      "body": "Per capire cosa succede in un sistema distribuito servono metriche e log. Strumenti come Prometheus, Grafana e stack ELK sono fondamentali per la diagnostica."
+    },
+    "en": {
+      "body": "To understand what is happening in a distributed system, metrics and logs are needed. Tools like Prometheus, Grafana, and the ELK stack are crucial for diagnostics."
+    },
+    "links": [
+      {
+        "title": "Prometheus Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Observability",
+        "url": "https://en.wikipedia.org/wiki/Observability",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "devsecops": {
+    "it": {
+      "body": "Integrare la sicurezza nel ciclo di vita dello sviluppo tramite scansioni delle vulnerabilità e gestione dei segreti è una priorità crescente."
+    },
+    "en": {
+      "body": "Integrating security into the development lifecycle through vulnerability scanning and secret management is a growing priority."
+    },
+    "links": [
+      {
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): DevOps",
+        "url": "https://en.wikipedia.org/wiki/DevOps",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

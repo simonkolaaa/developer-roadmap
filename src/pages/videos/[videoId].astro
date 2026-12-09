@@ -1,25 +1,20 @@
 ---
 import VideoHeader from '../../components/VideoHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllVideos, type VideoFileType } from '../../lib/video';
+import { getAllVideos } from '../../lib/video';
+import { localizePath, t } from '../../i18n/ui';
 
-export interface Props {
-  video: VideoFileType;
-}
+export const prerender = false;
 
-export const prerender = true;
-
-export async function getStaticPaths() {
-  const videos = await getAllVideos();
-
-  return videos.map((video) => ({
-    params: { videoId: video.id },
-    props: { video },
-  }));
-}
-
+const lang = Astro.locals.lang ?? 'it';
 const { videoId } = Astro.params;
-const { video } = Astro.props;
+const videos = await getAllVideos();
+const video = videos.find((v) => v.id === videoId);
+
+if (!video) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
 ---
 
 <BaseLayout
@@ -39,20 +34,22 @@ const { video } = Astro.props;
 
       <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080812]/80 px-6 py-4">
         <div class="font-mono text-xs text-zinc-400">
-          VUOI APPROFONDIRE CON UNA MAPPA INTERATTIVA?
+          {lang === 'en'
+            ? 'WANT TO EXPLORE AN INTERACTIVE ROADMAP?'
+            : 'VUOI APPROFONDIRE CON UNA MAPPA INTERATTIVA?'}
         </div>
         <div class="flex flex-wrap gap-3">
           <a
-            href="/roadmaps"
+            href={localizePath('/roadmaps', lang)}
             class="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-mono text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:border-cyan-400 hover:bg-cyan-400/15"
           >
-            ESPLORA ROADMAPS →
+            {t(lang, 'nav.roadmaps')} →
           </a>
           <a
-            href="/ai"
+            href={localizePath('/ai', lang)}
             class="cursor-pointer rounded-full border border-purple-400/40 bg-purple-500/15 px-4 py-2 font-mono text-[11px] font-bold tracking-wider text-purple-200 uppercase transition-colors hover:bg-purple-500/30"
           >
-            GENERA CON AI →
+            {t(lang, 'home.createCta')} →
           </a>
         </div>
       </div>

@@ -1,0 +1,342 @@
+{
+  "architecture": {
+    "it": {
+      "body": "Comprendere come il processo postmaster gestisce le connessioni e come lavorano i processi backend. È fondamentale per capire la gestione della memoria e della CPU."
+    },
+    "en": {
+      "body": "Understand how the postmaster process manages connections and how backend processes work. It is essential for grasping memory and CPU management."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): PostgreSQL",
+        "url": "https://it.wikipedia.org/wiki/PostgreSQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "installation": {
+    "it": {
+      "body": "Imparare a compilare dai sorgenti o installare tramite package manager su diverse distribuzioni Linux. Configurare i parametri principali in postgresql.conf."
+    },
+    "en": {
+      "body": "Learn to compile from source or install via package managers on different Linux distributions. Configure core parameters in postgresql.conf."
+    },
+    "links": [
+      {
+        "title": "Installation from Source Code",
+        "url": "https://www.postgresql.org/docs/current/installation.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "types": {
+    "it": {
+      "body": "Padroneggiare i tipi di dati nativi e l'uso corretto di chiavi primarie, esterne e vincoli di check. La scelta dei tipi impatta significativamente sulle prestazioni."
+    },
+    "en": {
+      "body": "Master native data types and the correct use of primary keys, foreign keys, and check constraints. Data type selection significantly impacts performance."
+    },
+    "links": [
+      {
+        "title": "Data Types",
+        "url": "https://www.postgresql.org/docs/current/datatype.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data type",
+        "url": "https://en.wikipedia.org/wiki/Data_type",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "users": {
+    "it": {
+      "body": "Gestire utenti, gruppi e il sistema di permessi basato su GRANT/REVOKE. Implementare il principio del privilegio minimo per la sicurezza dei dati."
+    },
+    "en": {
+      "body": "Manage users, groups, and the permission system based on GRANT/REVOKE. Implement the principle of least privilege for data security."
+    },
+    "links": [
+      {
+        "title": "Database Roles",
+        "url": "https://www.postgresql.org/docs/current/database-roles.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Access control",
+        "url": "https://en.wikipedia.org/wiki/Access_control",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "backup": {
+    "it": {
+      "body": "Utilizzare strumenti come pg_dump per backup logici e pg_basebackup per snapshot fisici. Essenziale per garantire la resilienza contro guasti catastrofici."
+    },
+    "en": {
+      "body": "Use tools like pg_dump for logical backups and pg_basebackup for physical snapshots. Essential to ensure resilience against catastrophic failures."
+    },
+    "links": [
+      {
+        "title": "Backup and Restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Backup",
+        "url": "https://it.wikipedia.org/wiki/Backup",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "logs": {
+    "it": {
+      "body": "Configurare la rotazione dei log e analizzare i messaggi di errore. Monitorare le prestazioni tramite le statistiche interne del database."
+    },
+    "en": {
+      "body": "Configure log rotation and analyze error messages. Monitor performance using internal database statistics."
+    },
+    "links": [
+      {
+        "title": "Error Reporting and Logging",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-logging.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Logging (computing)",
+        "url": "https://en.wikipedia.org/wiki/Logging_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "indexing": {
+    "it": {
+      "body": "Comprendere quando usare B-tree, GIN o GiST per velocizzare le query. Analizzare l'impatto degli indici sulle operazioni di scrittura."
+    },
+    "en": {
+      "body": "Understand when to use B-tree, GIN, or GiST to speed up queries. Analyze the impact of indexes on write operations."
+    },
+    "links": [
+      {
+        "title": "Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Database index",
+        "url": "https://en.wikipedia.org/wiki/Database_index",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "query": {
+    "it": {
+      "body": "Imparare a interpretare l'output di EXPLAIN ANALYZE per identificare colli di bottiglia nel piano di esecuzione."
+    },
+    "en": {
+      "body": "Learn to interpret the output of EXPLAIN ANALYZE to identify bottlenecks in the execution plan."
+    },
+    "links": [
+      {
+        "title": "Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Query optimization",
+        "url": "https://en.wikipedia.org/wiki/Query_optimization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "vacuum": {
+    "it": {
+      "body": "Capire il funzionamento del Garbage Collector di Postgres per evitare il bloat delle tabelle e mantenere le prestazioni costanti."
+    },
+    "en": {
+      "body": "Understand the PostgreSQL Garbage Collector to avoid table bloat and maintain consistent performance."
+    },
+    "links": [
+      {
+        "title": "Routine Vacuuming",
+        "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Database tuning",
+        "url": "https://en.wikipedia.org/wiki/Database_tuning",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "replication": {
+    "it": {
+      "body": "Implementare replicazione sincrona e asincrona per distribuire il carico di lettura e garantire ridondanza."
+    },
+    "en": {
+      "body": "Implement synchronous and asynchronous replication to distribute read load and ensure redundancy."
+    },
+    "links": [
+      {
+        "title": "Log-Shipping Standby Servers",
+        "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Replication (computing)",
+        "url": "https://en.wikipedia.org/wiki/Replication_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "connection-pooling": {
+    "it": {
+      "body": "Gestire il numero limitato di connessioni simultanee usando PgBouncer o pgpool-II."
+    },
+    "en": {
+      "body": "Manage the limited number of simultaneous connections using PgBouncer or pgpool-II."
+    },
+    "links": [
+      {
+        "title": "PgBouncer Documentation",
+        "url": "https://www.pgbouncer.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Connection pool",
+        "url": "https://en.wikipedia.org/wiki/Connection_pool",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "encryption": {
+    "it": {
+      "body": "Implementare la crittografia SSL per le connessioni e l'uso di pgcrypto per dati sensibili a riposo."
+    },
+    "en": {
+      "body": "Implement SSL encryption for connections and use pgcrypto for sensitive data at rest."
+    },
+    "links": [
+      {
+        "title": "Secure TCP/IP Connections with SSL",
+        "url": "https://www.postgresql.org/docs/current/ssl-tcp.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Encryption",
+        "url": "https://en.wikipedia.org/wiki/Encryption",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rls": {
+    "it": {
+      "body": "Configurare politiche di accesso ai dati basate sulle identità degli utenti direttamente nel motore database."
+    },
+    "en": {
+      "body": "Configure data access policies based on user identities directly within the database engine."
+    },
+    "links": [
+      {
+        "title": "Row Security Policies",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data control language",
+        "url": "https://en.wikipedia.org/wiki/Data_control_language",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  }
+}

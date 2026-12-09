@@ -1,0 +1,377 @@
+{
+  "app-router": {
+    "it": {
+      "body": "Il cuore del framework moderno basato sulle React Server Components. Gestisce il routing e il rendering in modo dichiarativo."
+    },
+    "en": {
+      "body": "The core of the modern framework based on React Server Components. It handles routing and rendering declaratively."
+    },
+    "links": [
+      {
+        "title": "Next.js App Router Documentation",
+        "url": "https://nextjs.org/docs/app",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Framework per applicazioni web",
+        "url": "https://it.wikipedia.org/wiki/Framework_per_applicazioni_web",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [next.js]",
+        "url": "https://stackoverflow.com/questions/tagged/next.js",
+        "kind": "forum"
+      },
+      {
+        "title": "React 18: Hydration failed because the initial UI does not match what was rendered on the ",
+        "url": "https://stackoverflow.com/questions/71706064/react-18-hydration-failed-because-the-initial-ui-does-not-match-what-was-render",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rendering-strategies": {
+    "it": {
+      "body": "Comprendere le differenze tra Server-Side Rendering (SSR), Static Site Generation (SSG) e Incremental Static Regeneration."
+    },
+    "en": {
+      "body": "Understand the differences between Server-Side Rendering (SSR), Static Site Generation (SSG), and Incremental Static Regeneration."
+    },
+    "links": [
+      {
+        "title": "Rendering in Next.js",
+        "url": "https://nextjs.org/docs/app/building-your-application/rendering",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Server web",
+        "url": "https://it.wikipedia.org/wiki/Server_web",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-fetching": {
+    "it": {
+      "body": "Tecniche per recuperare dati sia lato server che client, utilizzando l'API nativa fetch e il caching avanzato."
+    },
+    "en": {
+      "body": "Techniques for fetching data on both server and client sides, using the native fetch API and advanced caching."
+    },
+    "links": [
+      {
+        "title": "Data Fetching Documentation",
+        "url": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [fetch]",
+        "url": "https://stackoverflow.com/questions/tagged/fetch",
+        "kind": "forum"
+      },
+      {
+        "title": "PDO::fetchAll vs. PDO::fetch in a loop",
+        "url": "https://stackoverflow.com/questions/2770630/pdofetchall-vs-pdofetch-in-a-loop",
+        "kind": "forum"
+      }
+    ]
+  },
+  "tailwind-css": {
+    "it": {
+      "body": "Integrare Tailwind per uno stile rapido e manutenibile. È il metodo preferito nella documentazione ufficiale."
+    },
+    "en": {
+      "body": "Integrate Tailwind for rapid and maintainable styling. It is the preferred method in the official documentation."
+    },
+    "links": [
+      {
+        "title": "Styling with Tailwind",
+        "url": "https://nextjs.org/docs/app/building-your-application/styling/tailwind-css",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): CSS",
+        "url": "https://it.wikipedia.org/wiki/CSS",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "image-optimization": {
+    "it": {
+      "body": "Utilizzare il componente next/image per servire immagini performanti con ridimensionamento automatico."
+    },
+    "en": {
+      "body": "Use the next/image component to serve high-performance images with automatic resizing."
+    },
+    "links": [
+      {
+        "title": "next/image API",
+        "url": "https://nextjs.org/docs/app/api-reference/components/image",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Image compression",
+        "url": "https://en.wikipedia.org/wiki/Image_compression",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "fonts": {
+    "it": {
+      "body": "Gestire i font web in modo performante evitando i layout shift con next/font."
+    },
+    "en": {
+      "body": "Manage web fonts performantly avoiding layout shifts with next/font."
+    },
+    "links": [
+      {
+        "title": "Optimizing Fonts",
+        "url": "https://nextjs.org/docs/app/building-your-application/optimizing/fonts",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web typography",
+        "url": "https://en.wikipedia.org/wiki/Web_typography",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "route-handlers": {
+    "it": {
+      "body": "Creare endpoint API personalizzati utilizzando lo standard Web Request e Response."
+    },
+    "en": {
+      "body": "Create custom API endpoints using the standard Web Request and Response objects."
+    },
+    "links": [
+      {
+        "title": "Route Handlers",
+        "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "server-actions": {
+    "it": {
+      "body": "Eseguire mutazioni dati direttamente nel server senza creare API endpoint separati."
+    },
+    "en": {
+      "body": "Execute data mutations directly on the server without creating separate API endpoints."
+    },
+    "links": [
+      {
+        "title": "Server Actions",
+        "url": "https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Client–server model",
+        "url": "https://en.wikipedia.org/wiki/Client%E2%80%93server_model",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "middleware": {
+    "it": {
+      "body": "Eseguire codice prima del completamento di una richiesta. Ideale per autenticazione e redirect."
+    },
+    "en": {
+      "body": "Execute code before a request is completed. Ideal for authentication and redirects."
+    },
+    "links": [
+      {
+        "title": "Middleware Documentation",
+        "url": "https://nextjs.org/docs/app/building-your-application/routing/middleware",
+        "kind": "doc"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Capire il funzionamento della Data Cache e del Full Route Cache per massimizzare la velocità."
+    },
+    "en": {
+      "body": "Understand how Data Cache and Full Route Cache work to maximize speed."
+    },
+    "links": [
+      {
+        "title": "Caching in Next.js",
+        "url": "https://nextjs.org/docs/app/building-your-application/caching",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Web cache",
+        "url": "https://it.wikipedia.org/wiki/Web_cache",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [caching]",
+        "url": "https://stackoverflow.com/questions/tagged/caching",
+        "kind": "forum"
+      },
+      {
+        "title": "Ignore files that have already been committed to a Git repository",
+        "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Configurare test unitari e di integrazione usando Vitest, Jest o Playwright."
+    },
+    "en": {
+      "body": "Configure unit and integration tests using Vitest, Jest, or Playwright."
+    },
+    "links": [
+      {
+        "title": "Testing Next.js",
+        "url": "https://nextjs.org/docs/app/building-your-application/testing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [jestjs]",
+        "url": "https://stackoverflow.com/questions/tagged/jestjs",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I run a single test using Jest?",
+        "url": "https://stackoverflow.com/questions/42827054/how-do-i-run-a-single-test-using-jest",
+        "kind": "forum"
+      }
+    ]
+  },
+  "seo": {
+    "it": {
+      "body": "Gestione dinamica dei meta tag e sitemap per migliorare il posizionamento sui motori di ricerca."
+    },
+    "en": {
+      "body": "Dynamic meta tag management and sitemaps to improve search engine rankings."
+    },
+    "links": [
+      {
+        "title": "SEO Metadata",
+        "url": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Ottimizzazione per i motori di ricerca",
+        "url": "https://it.wikipedia.org/wiki/Ottimizzazione_per_i_motori_di_ricerca",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [seo]",
+        "url": "https://stackoverflow.com/questions/tagged/seo",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the purpose of the \"role\" attribute in HTML?",
+        "url": "https://stackoverflow.com/questions/10403138/what-is-the-purpose-of-the-role-attribute-in-html",
+        "kind": "forum"
+      }
+    ]
+  },
+  "vercel-deployment": {
+    "it": {
+      "body": "La piattaforma ottimizzata per Next.js con supporto automatico per Edge Functions e Serverless."
+    },
+    "en": {
+      "body": "The optimized platform for Next.js with automatic support for Edge Functions and Serverless."
+    },
+    "links": [
+      {
+        "title": "Deploying Next.js",
+        "url": "https://nextjs.org/docs/pages/building-your-application/deploying",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [vercel]",
+        "url": "https://stackoverflow.com/questions/tagged/vercel",
+        "kind": "forum"
+      },
+      {
+        "title": "Error: Image Optimization using Next.js default loader is not compatible with `next export",
+        "url": "https://stackoverflow.com/questions/65487914/error-image-optimization-using-next-js-default-loader-is-not-compatible-with-n",
+        "kind": "forum"
+      }
+    ]
+  },
+  "self-hosting": {
+    "it": {
+      "body": "Opzioni per ospitare Next.js in infrastrutture proprie tramite Docker o server Node.js."
+    },
+    "en": {
+      "body": "Options for hosting Next.js in your own infrastructure via Docker or Node.js servers."
+    },
+    "links": [
+      {
+        "title": "Docker Support",
+        "url": "https://nextjs.org/docs/pages/building-your-application/deploying#docker-image",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "monorepo": {
+    "it": {
+      "body": "Organizzazione di progetti Next.js all'interno di monorepo con Turborepo."
+    },
+    "en": {
+      "body": "Organizing Next.js projects within monorepos using Turborepo."
+    },
+    "links": [
+      {
+        "title": "Turborepo Documentation",
+        "url": "https://turbo.build/repo/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Monorepo",
+        "url": "https://en.wikipedia.org/wiki/Monorepo",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [turborepo]",
+        "url": "https://stackoverflow.com/questions/tagged/turborepo",
+        "kind": "forum"
+      },
+      {
+        "title": "share env variable beween turborepo monorepo project",
+        "url": "https://stackoverflow.com/questions/70528983/share-env-variable-beween-turborepo-monorepo-project",
+        "kind": "forum"
+      }
+    ]
+  }
+}

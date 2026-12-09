@@ -1,0 +1,312 @@
+{
+  "networking": {
+    "it": {
+      "body": "Comprendere come i dati viaggiano in rete è cruciale. Analizza le differenze tra HTTP, TCP/IP e la comunicazione basata su socket."
+    },
+    "en": {
+      "body": "Understanding how data moves across networks is crucial. Analyze the differences between HTTP, TCP/IP, and socket-based communication."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "latency-throughput": {
+    "it": {
+      "body": "Distinguere questi due concetti è la base per ottimizzare le prestazioni. Impara a misurare i tempi di risposta rispetto alla capacità di carico totale."
+    },
+    "en": {
+      "body": "Distinguishing between these two concepts is key to optimizing performance. Learn to measure response times versus total load capacity."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Latency (engineering)",
+        "url": "https://en.wikipedia.org/wiki/Latency_(engineering)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [performance]",
+        "url": "https://stackoverflow.com/questions/tagged/performance",
+        "kind": "forum"
+      },
+      {
+        "title": "Why is conditional processing of a sorted array faster than of an unsorted array?",
+        "url": "https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dns-load-balancing": {
+    "it": {
+      "body": "Scopri come il traffico viene distribuito tra più server. Il bilanciamento del carico è essenziale per garantire alta disponibilità."
+    },
+    "en": {
+      "body": "Discover how traffic is distributed among multiple servers. Load balancing is essential to ensure high availability."
+    },
+    "links": [
+      {
+        "title": "NGINX Load Balancing Guide",
+        "url": "https://www.nginx.com/resources/glossary/load-balancing/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Load balancing (computing)",
+        "url": "https://en.wikipedia.org/wiki/Load_balancing_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "relational-databases": {
+    "it": {
+      "body": "Comprendi quando utilizzare RDBMS per mantenere l'integrità dei dati tramite transazioni ACID. La normalizzazione è fondamentale."
+    },
+    "en": {
+      "body": "Understand when to use RDBMS to maintain data integrity through ACID transactions. Database normalization is fundamental."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "nosql-databases": {
+    "it": {
+      "body": "Esplora i sistemi NoSQL per casi d'uso che richiedono alta scalabilità orizzontale o schemi flessibili. Confronta modelli documento, chiave-valore e grafi."
+    },
+    "en": {
+      "body": "Explore NoSQL systems for use cases requiring high horizontal scalability or flexible schemas. Compare document, key-value, and graph models."
+    },
+    "links": [
+      {
+        "title": "MongoDB Documentation",
+        "url": "https://docs.mongodb.com/manual/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): NoSQL",
+        "url": "https://it.wikipedia.org/wiki/NoSQL",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Il caching riduce drasticamente la latenza. Approfondisci le tecniche come Write-through, Write-back e le strategie di invalidazione."
+    },
+    "en": {
+      "body": "Caching drastically reduces latency. Dive into techniques like Write-through, Write-back, and invalidation strategies."
+    },
+    "links": [
+      {
+        "title": "Redis Eviction Policies",
+        "url": "https://redis.io/docs/manual/eviction/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Cache (computing)",
+        "url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [caching]",
+        "url": "https://stackoverflow.com/questions/tagged/caching",
+        "kind": "forum"
+      },
+      {
+        "title": "Ignore files that have already been committed to a Git repository",
+        "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
+        "kind": "forum"
+      }
+    ]
+  },
+  "microservices": {
+    "it": {
+      "body": "Valuta i pro e i contro della scomposizione di un sistema in servizi indipendenti. La gestione della comunicazione è la sfida principale."
+    },
+    "en": {
+      "body": "Evaluate the pros and cons of breaking down a system into independent services. Managing communication is the main challenge."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Microservices",
+        "url": "https://en.wikipedia.org/wiki/Microservices",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [microservices]",
+        "url": "https://stackoverflow.com/questions/tagged/microservices",
+        "kind": "forum"
+      },
+      {
+        "title": "Difference between Microservices Architecture and SOA",
+        "url": "https://stackoverflow.com/questions/25501098/difference-between-microservices-architecture-and-soa",
+        "kind": "forum"
+      }
+    ]
+  },
+  "event-driven": {
+    "it": {
+      "body": "Sfrutta i messaggi asincroni per disaccoppiare i componenti del sistema. Utilizza code di messaggi per gestire picchi di traffico."
+    },
+    "en": {
+      "body": "Leverage asynchronous messaging to decouple system components. Use message queues to handle traffic spikes."
+    },
+    "links": [
+      {
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Event-driven architecture",
+        "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "api-design": {
+    "it": {
+      "body": "Progettare API RESTful o gRPC robuste richiede attenzione al versionamento e alla sicurezza. La coerenza è la chiave del successo."
+    },
+    "en": {
+      "body": "Designing robust RESTful or gRPC APIs requires attention to versioning and security. Consistency is key to success."
+    },
+    "links": [
+      {
+        "title": "gRPC Introduction",
+        "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "sharding": {
+    "it": {
+      "body": "Distribuisci i dati su più database per evitare colli di bottiglia. È una tecnica avanzata per gestire enormi dataset."
+    },
+    "en": {
+      "body": "Distribute data across multiple databases to avoid bottlenecks. It is an advanced technique to handle massive datasets."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Shard (database architecture)",
+        "url": "https://en.wikipedia.org/wiki/Shard_(database_architecture)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cap-theorem": {
+    "it": {
+      "body": "Comprendi il compromesso tra Consistenza, Disponibilità e Tolleranza alle partizioni nei sistemi distribuiti. Nessun sistema può garantire tutti e tre."
+    },
+    "en": {
+      "body": "Understand the tradeoff between Consistency, Availability, and Partition Tolerance in distributed systems. No system can guarantee all three."
+    },
+    "links": [
+      {
+        "title": "Google Cloud CAP Theorem Guide",
+        "url": "https://cloud.google.com/blog/products/databases/5-tips-for-dealing-with-the-cap-theorem",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CAP theorem",
+        "url": "https://en.wikipedia.org/wiki/CAP_theorem",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "consistency": {
+    "it": {
+      "body": "In sistemi distribuiti, la consistenza immediata non è sempre possibile. Impara come gestire l'aggiornamento asincrono tra repliche."
+    },
+    "en": {
+      "body": "In distributed systems, immediate consistency is not always possible. Learn how to handle asynchronous updates between replicas."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Eventual consistency",
+        "url": "https://en.wikipedia.org/wiki/Eventual_consistency",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "monitoring": {
+    "it": {
+      "body": "Osservare il sistema è vitale. Implementa log, metriche e tracing per identificare i problemi prima degli utenti."
+    },
+    "en": {
+      "body": "Observing the system is vital. Implement logs, metrics, and tracing to identify issues before users do."
+    },
+    "links": [
+      {
+        "title": "Prometheus Documentation",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Monitoring (medicine)",
+        "url": "https://en.wikipedia.org/wiki/Monitoring_(medicine)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "security": {
+    "it": {
+      "body": "La sicurezza deve essere integrata fin dall'inizio. Considera autenticazione, autorizzazione e protezione contro attacchi DDoS."
+    },
+    "en": {
+      "body": "Security must be integrated from the start. Consider authentication, authorization, and protection against DDoS attacks."
+    },
+    "links": [
+      {
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Sicurezza informatica",
+        "url": "https://it.wikipedia.org/wiki/Sicurezza_informatica",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [security]",
+        "url": "https://stackoverflow.com/questions/tagged/security",
+        "kind": "forum"
+      },
+      {
+        "title": "The definitive guide to form-based website authentication",
+        "url": "https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication",
+        "kind": "forum"
+      }
+    ]
+  }
+}

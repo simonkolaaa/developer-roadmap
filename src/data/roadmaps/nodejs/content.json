@@ -1,0 +1,307 @@
+{
+  "event-loop": {
+    "it": {
+      "body": "Comprendere come Node.js gestisce le operazioni non bloccanti attraverso l'event loop è fondamentale. Fondamentale padroneggiare Promises e async/await per scrivere codice pulito."
+    },
+    "en": {
+      "body": "Understanding how Node.js handles non-blocking operations via the event loop is critical. Mastering Promises and async/await is essential for writing clean code."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Node.js",
+        "url": "https://it.wikipedia.org/wiki/Node.js",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [node.js]",
+        "url": "https://stackoverflow.com/questions/tagged/node.js",
+        "kind": "forum"
+      },
+      {
+        "title": "What's the difference between tilde(~) and caret(^) in package.json?",
+        "url": "https://stackoverflow.com/questions/22343224/whats-the-difference-between-tilde-and-caret-in-package-json",
+        "kind": "forum"
+      }
+    ]
+  },
+  "module-system": {
+    "it": {
+      "body": "Gestione delle dipendenze tramite CommonJS e le moderne specifiche ES Modules. Essenziale saper gestire il file package.json e il versionamento semantico."
+    },
+    "en": {
+      "body": "Dependency management through CommonJS and modern ES Modules. Knowing how to handle package.json and semantic versioning is essential."
+    },
+    "links": [
+      {
+        "title": "Modules: CommonJS modules",
+        "url": "https://nodejs.org/api/modules.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CommonJS",
+        "url": "https://en.wikipedia.org/wiki/CommonJS",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [npm]",
+        "url": "https://stackoverflow.com/questions/tagged/npm",
+        "kind": "forum"
+      },
+      {
+        "title": "What's the difference between tilde(~) and caret(^) in package.json?",
+        "url": "https://stackoverflow.com/questions/22343224/whats-the-difference-between-tilde-and-caret-in-package-json",
+        "kind": "forum"
+      }
+    ]
+  },
+  "buffer-streams": {
+    "it": {
+      "body": "Gestione efficiente dei dati binari e di grandi quantità di informazioni tramite stream. Indispensabile per operazioni di I/O ad alte prestazioni."
+    },
+    "en": {
+      "body": "Efficiently handling binary data and large amounts of information using streams. Indispensable for high-performance I/O operations."
+    },
+    "links": [
+      {
+        "title": "Stream API",
+        "url": "https://nodejs.org/api/stream.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Stream (computing)",
+        "url": "https://en.wikipedia.org/wiki/Stream_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "express-fastify": {
+    "it": {
+      "body": "Scelta tra Express.js per la flessibilità o Fastify per la performance. Entrambi permettono di creare API robuste con middleware."
+    },
+    "en": {
+      "body": "Choosing between Express.js for flexibility or Fastify for performance. Both allow building robust APIs with middleware."
+    },
+    "links": [
+      {
+        "title": "Fastify Documentation",
+        "url": "https://fastify.dev/docs/latest/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Express.js",
+        "url": "https://it.wikipedia.org/wiki/Express.js",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [express]",
+        "url": "https://stackoverflow.com/questions/tagged/express",
+        "kind": "forum"
+      },
+      {
+        "title": "Writing to files in Node.js",
+        "url": "https://stackoverflow.com/questions/2496710/writing-to-files-in-node-js",
+        "kind": "forum"
+      }
+    ]
+  },
+  "http-protocol": {
+    "it": {
+      "body": "Approfondimento dei metodi HTTP, codici di stato e headers. Fondamentale per interagire correttamente tra client e server."
+    },
+    "en": {
+      "body": "Deep dive into HTTP methods, status codes, and headers. Essential for correct interaction between client and server."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "sql-databases": {
+    "it": {
+      "body": "Integrazione con PostgreSQL o MySQL utilizzando ORM come Prisma o TypeORM. Fondamentale per gestire dati relazionali con integrità."
+    },
+    "en": {
+      "body": "Integration with PostgreSQL or MySQL using ORMs like Prisma or TypeORM. Essential for managing relational data with integrity."
+    },
+    "links": [
+      {
+        "title": "Prisma Documentation",
+        "url": "https://www.prisma.io/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "nosql-databases": {
+    "it": {
+      "body": "Utilizzo di MongoDB o Redis per esigenze di schemi flessibili o caching ad alta velocità. Ottimo per applicazioni real-time."
+    },
+    "en": {
+      "body": "Using MongoDB or Redis for flexible schema requirements or high-speed caching. Great for real-time applications."
+    },
+    "links": [
+      {
+        "title": "MongoDB Documentation",
+        "url": "https://www.mongodb.com/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): NoSQL",
+        "url": "https://it.wikipedia.org/wiki/NoSQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [mongodb]",
+        "url": "https://stackoverflow.com/questions/tagged/mongodb",
+        "kind": "forum"
+      },
+      {
+        "title": "How to query MongoDB with \"like\"",
+        "url": "https://stackoverflow.com/questions/3305561/how-to-query-mongodb-with-like",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Implementazione di unit test, integrazione e end-to-end con Jest o Vitest. Garantisce la stabilità del software nel tempo."
+    },
+    "en": {
+      "body": "Implementing unit, integration, and end-to-end tests with Jest or Vitest. Ensures software stability over time."
+    },
+    "links": [
+      {
+        "title": "Jest Documentation",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [jestjs]",
+        "url": "https://stackoverflow.com/questions/tagged/jestjs",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I run a single test using Jest?",
+        "url": "https://stackoverflow.com/questions/42827054/how-do-i-run-a-single-test-using-jest",
+        "kind": "forum"
+      }
+    ]
+  },
+  "security": {
+    "it": {
+      "body": "Protezione contro attacchi comuni come SQL Injection, XSS e gestione sicura dell'autenticazione tramite JWT o OAuth2."
+    },
+    "en": {
+      "body": "Protection against common attacks like SQL Injection, XSS, and secure management of authentication using JWT or OAuth2."
+    },
+    "links": [
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Sicurezza informatica",
+        "url": "https://it.wikipedia.org/wiki/Sicurezza_informatica",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dockerization": {
+    "it": {
+      "body": "Creazione di immagini Docker ottimizzate per Node.js. Fondamentale per garantire coerenza tra ambiente locale e produzione."
+    },
+    "en": {
+      "body": "Creating optimized Docker images for Node.js. Essential for ensuring consistency between local and production environments."
+    },
+    "links": [
+      {
+        "title": "Docker Overview",
+        "url": "https://docs.docker.com/get-started/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "microservices": {
+    "it": {
+      "body": "Introduzione ai pattern di comunicazione tra servizi, come gRPC, Message Brokers e architetture event-driven."
+    },
+    "en": {
+      "body": "Introduction to service communication patterns, such as gRPC, Message Brokers, and event-driven architectures."
+    },
+    "links": [
+      {
+        "title": "gRPC Documentation",
+        "url": "https://grpc.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Microservices",
+        "url": "https://en.wikipedia.org/wiki/Microservices",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [microservices]",
+        "url": "https://stackoverflow.com/questions/tagged/microservices",
+        "kind": "forum"
+      },
+      {
+        "title": "Difference between Microservices Architecture and SOA",
+        "url": "https://stackoverflow.com/questions/25501098/difference-between-microservices-architecture-and-soa",
+        "kind": "forum"
+      }
+    ]
+  }
+}

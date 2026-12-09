@@ -3,46 +3,42 @@ type RoadmapOpenGraphQuery = {
   resourceId: string;
 };
 
-export function getOpenGraphImageUrl(
-  params: RoadmapOpenGraphQuery,
-  query?: Record<string, string>,
-) {
-  if (params.group === 'roadmap' || params.group === 'best-practice') {
-    return `/roadmaps/${params.resourceId}.png`;
+export function getOpenGraphImageUrl(params: RoadmapOpenGraphQuery) {
+  if (params.group === 'roadmap') {
+    return `/og/roadmap/${params.resourceId}`;
+  }
+  if (params.group === 'best-practice') {
+    return `/og/best-practice/${params.resourceId}`;
   }
   return `/img/og-img.png`;
 }
 
 export async function getDefaultOpenGraphImageBuffer() {
-  const defaultImageUrl = `${import.meta.env.DEV ? 'http://localhost:3000' : 'https://developer-roadmap-simonkolaa.vercel.app'}/img/og-img.png`;
-  return fetch(defaultImageUrl).then((response) => response.arrayBuffer());
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#030307"/>
+    <text x="80" y="290" fill="#F8FAFC" font-family="sans-serif" font-size="64" font-weight="bold">SIMON KOLA // NEXUS</text>
+    <text x="80" y="360" fill="#22D3EE" font-family="monospace" font-size="28">INTERACTIVE DEVELOPER ROADMAPS</text>
+  </svg>`;
+  return Buffer.from(svg, 'utf8');
 }
 
 export async function getResourceOpenGraph(
   type: 'roadmap' | 'guide' | 'best-practice',
   resourceId: string,
-  query?: Record<string, string>,
 ) {
-  const apiUrl = import.meta.env.PUBLIC_API_URL;
-  if (!apiUrl || apiUrl === 'undefined') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-      <rect width="1200" height="630" fill="#05050A"/>
-      <text x="80" y="300" fill="#F8FAFC" font-family="sans-serif" font-size="64" font-weight="bold">SIMON KOLA // NEXUS</text>
-      <text x="80" y="380" fill="#A78BFA" font-family="monospace" font-size="36">${resourceId.toUpperCase()} ROADMAP</text>
-    </svg>`;
-  }
-
-  const url = new URL(`${apiUrl}/v1-open-graph`);
-  url.searchParams.set('type', type);
-  url.searchParams.set('resourceId', resourceId);
-  url.searchParams.set('variant', 'image');
-  if (query) {
-    Object.entries(query).forEach(([key, value]) => {
-      url.searchParams.set(key, value);
-    });
-  }
-
-  const response = await fetch(url.toString());
-
-  return response.text();
+  const safeId = resourceId.replace(/[<>&"']/g, '').toUpperCase();
+  const safeType = type.replace(/[<>&"']/g, '').toUpperCase();
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="630" fill="#05050A"/>
+    <rect width="1200" height="630" fill="url(#g)"/>
+    <text x="80" y="210" fill="#22D3EE" font-family="monospace" font-size="24">NEXUS // ${safeType}</text>
+    <text x="80" y="310" fill="#F8FAFC" font-family="sans-serif" font-size="68" font-weight="bold">${safeId}</text>
+    <text x="80" y="390" fill="#A78BFA" font-family="monospace" font-size="28">SIMON KOLA // INTERACTIVE BLUEPRINT</text>
+  </svg>`;
 }

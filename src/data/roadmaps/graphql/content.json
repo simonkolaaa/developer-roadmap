@@ -1,0 +1,367 @@
+{
+  "what-is-graphql": {
+    "it": {
+      "body": "GraphQL è un linguaggio di query per API e un runtime lato server. Permette ai client di richiedere esattamente i dati necessari, riducendo l'over-fetching."
+    },
+    "en": {
+      "body": "GraphQL is a query language for APIs and a server-side runtime. It allows clients to request exactly what they need, reducing over-fetching."
+    },
+    "links": [
+      {
+        "title": "Introduction to GraphQL",
+        "url": "https://graphql.org/learn/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GraphQL",
+        "url": "https://it.wikipedia.org/wiki/GraphQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "schema-type-system": {
+    "it": {
+      "body": "Il cuore di GraphQL è lo Schema, che definisce le capacità del server tramite tipi, campi e relazioni. È fortemente tipizzato per garantire la sicurezza del contratto dati."
+    },
+    "en": {
+      "body": "The core of GraphQL is the Schema, which defines server capabilities through types, fields, and relationships. It is strongly typed to ensure data contract safety."
+    },
+    "links": [
+      {
+        "title": "Schemas and Types",
+        "url": "https://graphql.org/learn/schema/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "queries-mutations": {
+    "it": {
+      "body": "Le operazioni di lettura avvengono tramite le Query, mentre le modifiche allo stato del server si effettuano con le Mutation. Sono le fondamenta del ciclo di vita dei dati."
+    },
+    "en": {
+      "body": "Read operations are performed via Queries, while server state changes are handled by Mutations. They are the foundation of the data lifecycle."
+    },
+    "links": [
+      {
+        "title": "Queries and Mutations",
+        "url": "https://graphql.org/learn/queries/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Create, read, update and delete",
+        "url": "https://en.wikipedia.org/wiki/Create%2C_read%2C_update_and_delete",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "resolvers": {
+    "it": {
+      "body": "I resolver sono funzioni che recuperano i dati per ogni campo definito nello schema. Devono essere progettati per gestire chiamate efficienti verso il database o altri servizi."
+    },
+    "en": {
+      "body": "Resolvers are functions that fetch data for each field defined in the schema. They must be designed to handle efficient calls to databases or other services."
+    },
+    "links": [
+      {
+        "title": "Resolvers",
+        "url": "https://www.apollographql.com/docs/apollo-server/data/resolvers/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dataloaders": {
+    "it": {
+      "body": "Dataloader risolve il problema N+1, accumulando le richieste di dati in un singolo ciclo di esecuzione. È essenziale per mantenere le performance elevate."
+    },
+    "en": {
+      "body": "Dataloader solves the N+1 problem by batching data requests into a single execution tick. It is essential for maintaining high performance."
+    },
+    "links": [
+      {
+        "title": "Dataloader Documentation",
+        "url": "https://github.com/graphql/dataloader",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [dataloader]",
+        "url": "https://stackoverflow.com/questions/tagged/dataloader",
+        "kind": "forum"
+      },
+      {
+        "title": "Pytorch. How does pin_memory work in Dataloader?",
+        "url": "https://stackoverflow.com/questions/55563376/pytorch-how-does-pin-memory-work-in-dataloader",
+        "kind": "forum"
+      }
+    ]
+  },
+  "subscriptions": {
+    "it": {
+      "body": "Le Subscription permettono di trasmettere aggiornamenti in tempo reale dal server al client, solitamente implementate tramite WebSockets."
+    },
+    "en": {
+      "body": "Subscriptions allow streaming real-time updates from server to client, typically implemented using WebSockets."
+    },
+    "links": [
+      {
+        "title": "Subscriptions",
+        "url": "https://graphql.org/learn/subscriptions/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): WebSocket",
+        "url": "https://it.wikipedia.org/wiki/WebSocket",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql-subscriptions]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql-subscriptions",
+        "kind": "forum"
+      },
+      {
+        "title": "Stitching secure subscriptions using makeRemoteExecutableSchema",
+        "url": "https://stackoverflow.com/questions/51023178/stitching-secure-subscriptions-using-makeremoteexecutableschema",
+        "kind": "forum"
+      }
+    ]
+  },
+  "apollo-client": {
+    "it": {
+      "body": "Il client più diffuso per gestire lo stato locale e remoto. Offre caching avanzato e integrazione fluida con framework come React."
+    },
+    "en": {
+      "body": "The most popular client to manage local and remote state. It offers advanced caching and seamless integration with frameworks like React."
+    },
+    "links": [
+      {
+        "title": "Apollo Client Docs",
+        "url": "https://www.apollographql.com/docs/react/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [apollo-client]",
+        "url": "https://stackoverflow.com/questions/tagged/apollo-client",
+        "kind": "forum"
+      },
+      {
+        "title": "Handling errors with react-apollo useMutation hook",
+        "url": "https://stackoverflow.com/questions/59465864/handling-errors-with-react-apollo-usemutation-hook",
+        "kind": "forum"
+      }
+    ]
+  },
+  "fragments": {
+    "it": {
+      "body": "I frammenti permettono di riutilizzare porzioni di query su componenti differenti. Migliorano la manutenibilità del codice frontend."
+    },
+    "en": {
+      "body": "Fragments allow reusing portions of queries across different components. They improve frontend code maintainability."
+    },
+    "links": [
+      {
+        "title": "Fragments Documentation",
+        "url": "https://graphql.org/learn/queries/#fragments",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-management": {
+    "it": {
+      "body": "Gestire lo stato locale insieme ai dati remoti di GraphQL. Spesso implica l'uso di client locali o store dedicati."
+    },
+    "en": {
+      "body": "Managing local state alongside remote GraphQL data. Often implies using local client stores or dedicated state management libraries."
+    },
+    "links": [
+      {
+        "title": "Local State Management",
+        "url": "https://www.apollographql.com/docs/react/local-state/local-state-management/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [react-apollo]",
+        "url": "https://stackoverflow.com/questions/tagged/react-apollo",
+        "kind": "forum"
+      },
+      {
+        "title": "How to disable cache in apollo-link or apollo-client?",
+        "url": "https://stackoverflow.com/questions/47879016/how-to-disable-cache-in-apollo-link-or-apollo-client",
+        "kind": "forum"
+      }
+    ]
+  },
+  "federation": {
+    "it": {
+      "body": "Permette di comporre più microservizi GraphQL in un unico super-grafo. È la soluzione standard per le architetture a microservizi."
+    },
+    "en": {
+      "body": "Allows composing multiple GraphQL microservices into a single supergraph. It is the standard solution for microservice architectures."
+    },
+    "links": [
+      {
+        "title": "Apollo Federation",
+        "url": "https://www.apollographql.com/docs/federation/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [apollo-federation]",
+        "url": "https://stackoverflow.com/questions/tagged/apollo-federation",
+        "kind": "forum"
+      },
+      {
+        "title": "Inter-service communication between Apollo Federation subgraphs",
+        "url": "https://stackoverflow.com/questions/71628520/inter-service-communication-between-apollo-federation-subgraphs",
+        "kind": "forum"
+      }
+    ]
+  },
+  "security": {
+    "it": {
+      "body": "Proteggere il server da query malevole o troppo onerose. Include l'analisi della complessità della query e l'implementazione del rate limiting."
+    },
+    "en": {
+      "body": "Protecting the server from malicious or overly expensive queries. Includes query complexity analysis and rate limiting implementation."
+    },
+    "links": [
+      {
+        "title": "GraphQL Security",
+        "url": "https://graphql.org/learn/security/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Strategie per il testing unitario dei resolver e il testing di integrazione dello schema completo. Fondamentale per il refactoring sicuro."
+    },
+    "en": {
+      "body": "Strategies for unit testing resolvers and integration testing the entire schema. Crucial for safe refactoring."
+    },
+    "links": [
+      {
+        "title": "Testing GraphQL",
+        "url": "https://www.apollographql.com/docs/apollo-server/testing/testing/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [jest]",
+        "url": "https://stackoverflow.com/questions/tagged/jest",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I run a single test using Jest?",
+        "url": "https://stackoverflow.com/questions/42827054/how-do-i-run-a-single-test-using-jest",
+        "kind": "forum"
+      }
+    ]
+  },
+  "performance-monitoring": {
+    "it": {
+      "body": "Analizzare i tempi di risposta dei resolver e identificare i colli di bottiglia nel grafo tramite tool di tracing."
+    },
+    "en": {
+      "body": "Analyzing resolver response times and identifying graph bottlenecks using tracing tools."
+    },
+    "links": [
+      {
+        "title": "Monitoring GraphQL",
+        "url": "https://www.apollographql.com/docs/graphos/metrics/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [apollo-studio]",
+        "url": "https://stackoverflow.com/questions/tagged/apollo-studio",
+        "kind": "forum"
+      },
+      {
+        "title": "Why am I still getting CORS issues with Apollo studio after setting the headers?",
+        "url": "https://stackoverflow.com/questions/72119035/why-am-i-still-getting-cors-issues-with-apollo-studio-after-setting-the-headers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Implementare il caching a livello di HTTP o tramite layer intermedi. Migliora drasticamente la latenza per dati spesso richiesti."
+    },
+    "en": {
+      "body": "Implementing caching at the HTTP level or via intermediate layers. Drastically improves latency for frequently requested data."
+    },
+    "links": [
+      {
+        "title": "Caching in GraphQL",
+        "url": "https://www.apollographql.com/docs/apollo-server/performance/caching/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  }
+}

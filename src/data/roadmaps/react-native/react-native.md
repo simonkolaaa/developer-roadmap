@@ -1,58 +1,31 @@
 ---
-order: 13
-briefTitle: 'React Native'
-briefDescription: 'Step by step guide to becoming a React Native Developer in 2025'
-title: 'React Native Developer'
-description: 'Step by step guide to becoming a React Native developer in 2025'
-pdfUrl: '/pdfs/roadmaps/react-native.pdf'
-renderer: 'editor'
-hasTopics: true
+title:
+  it: "React Native"
+  en: "React Native"
+brief:
+  it: "App mobile cross-platform con React Native, Expo, navigazione e moduli nativi."
+  en: "Cross-platform mobile apps with React Native, Expo, navigation, and native modules."
+description:
+  it: "Un percorso strutturato per padroneggiare lo sviluppo di applicazioni mobile cross-platform utilizzando React Native."
+  en: "A structured path to master cross-platform mobile application development using React Native."
+group: "Mobile Development"
+otherGroups: []
+type: "skill"
+order: 62
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 2600
-schema:
-  headline: 'React Native Roadmap'
-  description: 'Learn how to become a React Native Developer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/react-native.png'
-  datePublished: '2023-06-27'
-  dateModified: '2023-06-27'
-seo:
-  title: 'React Native Developer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for react native development. Learn to become a modern React Native developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'guide to becoming a react native developer'
-    - 'guide to becoming a react native developer'
-    - 'react native developer'
-    - 'react native engineer'
-    - 'react native skills'
-    - 'guide to react native'
-    - 'react native roadmap'
-    - 'react native roadmap 2025'
-    - 'react native skills'
-    - 'react native skills test'
-    - 'skills for react native'
-    - 'what is react native'
-    - 'react native quiz'
-    - 'react native interview questions'
-    - 'react native engineer roadmap'
-    - 'react native engineer roadmap 2025'
-    - 'react native developer roadmap'
-    - 'react native developer roadmap 2025'
-    - 'become a react native developer'
-    - 'react native developer career path'
-    - 'modern react native developer'
-relatedRoadmaps:
-  - 'javascript'
-  - 'react'
-  - 'frontend'
-  - 'flutter'
-  - 'android'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["react","typescript","android","ios"]
+faqs:
+  - q:
+      it: "È meglio iniziare con Expo o con la CLI standard?"
+      en: "Is it better to start with Expo or the standard CLI?"
+    a:
+      it: "Oggi Expo è fortemente consigliato anche per progetti complessi, grazie alla sua maturità e facilità di integrazione con codice nativo custom."
+      en: "Today Expo is highly recommended even for complex projects, thanks to its maturity and ease of integration with custom native code."
+  - q:
+      it: "TypeScript è davvero necessario in React Native?"
+      en: "Is TypeScript really necessary in React Native?"
+    a:
+      it: "Sì, fornisce sicurezza di tipo fondamentale quando si lavora con oggetti complessi provenienti da API o moduli nativi, riducendo drasticamente i bug runtime."
+      en: "Yes, it provides fundamental type safety when working with complex objects from APIs or native modules, drastically reducing runtime bugs."
 ---

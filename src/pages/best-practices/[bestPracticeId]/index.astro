@@ -1,134 +1,101 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import {
-  type BestPracticeFileType,
-  type BestPracticeFrontmatter,
-  getAllBestPractices,
-} from '../../../lib/best-practice';
-import { getAllBestPracticeTopicFiles } from '../../../lib/best-practice-topic';
+import { RoadmapRenderer } from '../../../components/Roadmap/RoadmapRenderer';
 import { MarkFavorite } from '../../../components/FeaturedItems/MarkFavorite';
+import { getBestPractice } from '../../../lib/roadmaps';
+import { localizePath, t } from '../../../i18n/ui';
 
-export const prerender = true;
+export const prerender = false;
 
-export async function getStaticPaths() {
-  const bestPractices = await getAllBestPractices();
+const lang = Astro.locals.lang ?? 'it';
+const { bestPracticeId } = Astro.params;
 
-  return bestPractices.map((bestPractice: BestPracticeFileType) => ({
-    params: { bestPracticeId: bestPractice.id },
-    props: {
-      bestPractice,
-    },
-  }));
+if (!bestPracticeId) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
 }
 
-interface Params extends Record<string, string | undefined> {
-  bestPracticeId: string;
+const bp = await getBestPractice(bestPracticeId);
+if (!bp) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
 }
 
-interface Props {
-  bestPractice: BestPracticeFileType;
-}
-
-const { bestPracticeId } = Astro.params as Params;
-const { bestPractice } = Astro.props as Props;
-const bestPracticeData = bestPractice.frontmatter as BestPracticeFrontmatter;
-
-const allTopicFiles = await getAllBestPracticeTopicFiles();
-const topicsForThisPractice = Object.values(allTopicFiles).filter(
-  (t) => t.bestPracticeId === bestPracticeId
-);
+const { frontmatter, tree, content } = bp;
+const displayTitle = frontmatter.title[lang];
+const displayDesc = frontmatter.description[lang];
 ---
 
 <BaseLayout
-  permalink={`/best-practices/${bestPracticeId}`}
-  title={`${bestPracticeData.title} | Simon Kola Best Practices`}
-  briefTitle={bestPracticeData.briefTitle}
-  description={bestPracticeData.seo?.description || bestPracticeData.description}
-  keywords={bestPracticeData.seo?.keywords || []}
-  resourceId={bestPracticeId}
+  permalink={`/best-practices/${bp.slug}`}
+  title={`${displayTitle} | Simon Kola Best Practices`}
+  description={displayDesc}
+  resourceId={bp.slug}
   resourceType="best-practice"
 >
   <main class="min-h-screen bg-[#030307] pt-28 pb-28 text-zinc-100 sm:pt-36">
-    <!-- Top Header -->
-    <header class="mx-auto mb-12 max-w-[1440px] border-b border-white/10 px-4 pb-10 sm:px-8">
+    <header class="mx-auto mb-10 max-w-[1400px] border-b border-white/10 px-4 pb-8 sm:px-8">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
           <a
-            href="/best-practices"
+            href={localizePath('/best-practices', lang)}
             class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-bold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
           >
-            ← TUTTE LE BEST PRACTICES
+            ← {t(lang, 'nav.bestPractices')}
           </a>
           <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 font-bold text-purple-300">
-            {topicsForThisPractice.length} LINEE GUIDA TECNICHE
+            {tree.sections.reduce((acc, s) => acc + s.topics.length, 0)} CHECKS
           </span>
         </div>
 
-        <div class="flex items-center gap-3">
-          {
-            bestPracticeData.pdfUrl && (
-              <a
-                href={bestPracticeData.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-[10px] font-bold tracking-wider text-zinc-200 uppercase transition-colors hover:border-cyan-400 hover:text-white"
-              >
-                SCARICA PDF ↗
-              </a>
-            )
-          }
-          <MarkFavorite
-            resourceId={bestPracticeId}
-            resourceType="best-practice"
-            client:only="react"
-          />
-        </div>
+        <MarkFavorite
+          resourceId={bp.slug}
+          resourceType="best-practice"
+          client:only="react"
+        />
       </div>
 
       <h1 class="font-display mb-3 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
-        {bestPracticeData.title}
+        {displayTitle}
       </h1>
       <p class="max-w-3xl text-base leading-relaxed font-light text-zinc-400 sm:text-lg">
-        {bestPracticeData.description}
+        {displayDesc}
       </p>
     </header>
 
-    <!-- Interactive Accordion / Guide Matrix of All Best Practice Rules -->
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
-      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {
-          topicsForThisPractice.map((topic, index) => {
-            const ContentComp = topic.file.Content;
-            const slugId =
-              topic.url.split('/').filter(Boolean).pop() || `rule-${index}`;
-            const num = String(index + 1).padStart(2, '0');
-            return (
-              <details
-                id={slugId}
-                class="group rounded-2xl border border-white/10 bg-[#080812]/90 transition-all duration-300 open:border-cyan-400/50 open:bg-[#0B0B18] open:shadow-[0_15px_50px_rgba(6,182,212,0.12)]"
-              >
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 select-none">
-                  <div class="flex items-center gap-3.5">
-                    <span class="font-mono text-xs font-bold text-cyan-400 tabular-nums">
-                      [{num}]
-                    </span>
-                    <h2 class="font-display text-base font-bold text-white transition-colors group-hover:text-cyan-200 sm:text-lg">
-                      {topic.heading || slugId.replace(/-/g, ' ')}
-                    </h2>
-                  </div>
-                  <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-zinc-400 transition-transform duration-300 group-open:rotate-180 group-open:border-cyan-400/40 group-open:text-cyan-300">
+    <div class="mx-auto max-w-[1400px] px-3 sm:px-8">
+      <RoadmapRenderer
+        slug={`bp-${bp.slug}`}
+        roadmapTitle={displayTitle}
+        tree={tree}
+        content={content}
+        lang={lang}
+        basePath="/best-practices"
+        client:load
+      />
+
+      {frontmatter.faqs && frontmatter.faqs.length > 0 && (
+        <section class="mt-14 rounded-3xl border border-white/10 bg-[#080814] p-6 sm:p-8">
+          <h2 class="mb-5 text-xl font-bold text-white uppercase">
+            {t(lang, 'roadmap.faqs')}
+          </h2>
+          <div class="space-y-3">
+            {frontmatter.faqs.map((faq) => (
+              <details class="group rounded-2xl border border-white/10 bg-black/40 p-5 open:border-purple-400/50">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+                  <span>{faq.q[lang]}</span>
+                  <span class="font-mono text-xs text-cyan-400 transition-transform group-open:rotate-180">
                     ▼
                   </span>
                 </summary>
-
-                <div class="border-t border-white/10 px-6 py-5 prose prose-invert prose-sm max-w-none prose-headings:font-display prose-a:text-cyan-400">
-                  <ContentComp />
-                </div>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                  {faq.a[lang]}
+                </p>
               </details>
-            );
-          })
-        }
-      </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </main>
 </BaseLayout>

@@ -3,25 +3,37 @@ import SimplePageHeader from '../../components/SimplePageHeader.astro';
 import { VideoListItem } from '../../components/FeaturedVideos/VideoListItem';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllVideos } from '../../lib/video';
+import { t } from '../../i18n/ui';
 
+export const prerender = false;
+
+const lang = Astro.locals.lang ?? 'it';
 const videos = await getAllVideos();
 ---
 
 <BaseLayout
-  title="Video Tecnici & Masterclass | Simon Kola"
-  description="Lezioni visive e dimostrazioni architetturali su Software Engineering, System Design, Cloud e Sicurezza."
+  title={`${t(lang, 'nav.videos')} | Simon Kola`}
+  description={
+    lang === 'en'
+      ? 'Visual masterclasses and architectural deep-dives on Software Engineering, System Design, Cloud, and Security.'
+      : 'Lezioni visive e dimostrazioni architetturali su Software Engineering, System Design, Cloud e Sicurezza.'
+  }
   permalink="/videos"
 >
   <SimplePageHeader
-    badge="ARCHIVE // 41 VISUAL MASTERCLASSES"
-    title="Video Illustrati & System Design"
-    description="Approfondimenti visivi ad alta densità concettuale per padroneggiare architetture distribuite, sicurezza, database e pattern ingegneristici."
+    badge={`ARCHIVE // ${videos.length} VISUAL MASTERCLASSES`}
+    title={t(lang, 'home.videosHeading')}
+    description={
+      lang === 'en'
+        ? 'High-density visual deep-dives to master distributed architectures, security, databases, and engineering patterns.'
+        : 'Approfondimenti visivi ad alta densità concettuale per padroneggiare architetture distribuite, sicurezza, database e pattern ingegneristici.'
+    }
   />
 
   <main class="min-h-screen bg-[#030307] py-12 pb-28">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {videos.map((video, idx) => <VideoListItem video={video} index={idx} />)}
+        {videos.map((video, idx) => <VideoListItem video={video} index={idx} lang={lang} />)}
       </div>
     </div>
   </main>

@@ -1,61 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/linux.json'
-pdfUrl: '/pdfs/roadmaps/linux.pdf'
-order: 14
-briefTitle: 'Linux'
-renderer: 'editor'
-briefDescription: 'Step by step guide to learning Linux in 2025'
-title: 'Linux Roadmap'
-description: 'Step by step guide to learning Linux in 2025'
+title:
+  it: "Linux"
+  en: "Linux"
+brief:
+  it: "Basi del kernel, filesystem, systemd, permessi, rete e diagnostica di sistema."
+  en: "Kernel basics, filesystem, systemd, permissions, networking, and troubleshooting."
+description:
+  it: "Un percorso formativo completo per padroneggiare Linux, dalle basi del sistema operativo fino all'amministrazione avanzata e all'architettura di sistemi in produzione."
+  en: "A comprehensive training path to master Linux, from operating system fundamentals to advanced administration and production-grade system architecture."
+group: "DevOps"
+otherGroups: []
+type: "skill"
+order: 55
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2470
-schema:
-  headline: 'Linux Roadmap'
-  description: 'Learn how to use Linux with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/linux.png'
-  datePublished: '2024-04-24'
-  dateModified: '2024-04-24'
-seo:
-  title: 'Linux Roadmap'
-  description: 'Step by step guide to learn Linux in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'step by step guide for linux'
-    - 'linux for beginners'
-    - 'how to learn linux'
-    - 'use linux in production'
-    - 'guide to learning linux'
-    - 'linux roadmap 2024'
-    - 'linux roadmap 2025'
-    - 'linux'
-    - 'linux tutorial'
-    - 'linux roadmap'
-    - 'linux learning path'
-    - 'linux learning roadmap'
-    - 'linux learning guide'
-    - 'linux skills'
-    - 'linux for development'
-    - 'linux for development skills'
-    - 'linux for development skills test'
-    - 'linux learning guide'
-    - 'become a linux expert'
-    - 'linux career path'
-    - 'learn linux for development'
-    - 'what is linux'
-    - 'linux quiz'
-    - 'linux interview questions'
-relatedRoadmaps:
-  - 'devops'
-  - 'backend'
-  - 'docker'
-  - 'cyber-security'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["shell-bash","docker","cybersecurity"]
+faqs:
+  - q:
+      it: "Perché studiare Linux se esistono i container?"
+      en: "Why study Linux if containers exist?"
+    a:
+      it: "I container girano comunque su un kernel Linux. Conoscere le basi del sistema ti permette di risolvere problemi di rete, permessi e performance che spesso bloccano i container."
+      en: "Containers still run on a Linux kernel. Knowing the OS fundamentals allows you to troubleshoot network, permission, and performance issues that often block containers."
+  - q:
+      it: "Qual è la distribuzione migliore per iniziare?"
+      en: "Which distribution is best to start with?"
+    a:
+      it: "Ubuntu o Debian sono ottime scelte grazie alla vasta documentazione. L'importante è imparare la riga di comando, poiché i concetti di base sono comuni a tutte."
+      en: "Ubuntu or Debian are excellent choices due to their extensive documentation. The important part is learning the command line, as core concepts are common to all."
 ---

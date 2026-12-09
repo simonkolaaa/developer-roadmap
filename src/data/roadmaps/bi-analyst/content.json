@@ -1,0 +1,272 @@
+{
+  "sql-fundamentals": {
+    "it": {
+      "body": "Il linguaggio SQL è il pilastro fondamentale. Devi padroneggiare join complesse, aggregazioni, window functions e l'ottimizzazione delle query per estrarre dati in modo efficiente."
+    },
+    "en": {
+      "body": "SQL is the core pillar. You must master complex joins, aggregations, window functions, and query optimization to extract data efficiently."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/current/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Structured Query Language",
+        "url": "https://it.wikipedia.org/wiki/Structured_Query_Language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "excel-mastery": {
+    "it": {
+      "body": "Excel rimane lo strumento più versatile per analisi rapide. Conoscere le tabelle pivot, i grafici dinamici e le formule di ricerca è indispensabile per la manipolazione immediata."
+    },
+    "en": {
+      "body": "Excel remains the most versatile tool for quick analysis. Knowing pivot tables, dynamic charts, and lookup formulas is indispensable for immediate data manipulation."
+    },
+    "links": [
+      {
+        "title": "Excel Help Center",
+        "url": "https://support.microsoft.com/en-us/excel",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Microsoft Excel",
+        "url": "https://it.wikipedia.org/wiki/Microsoft_Excel",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-modeling": {
+    "it": {
+      "body": "Capire come organizzare i dati è cruciale per la scalabilità. Studia lo schema a stella e lo schema a fiocco di neve per ottimizzare il reporting."
+    },
+    "en": {
+      "body": "Understanding how to organize data is crucial for scalability. Study star and snowflake schemas to optimize your reporting."
+    },
+    "links": [
+      {
+        "title": "Relational Data Modeling",
+        "url": "https://docs.microsoft.com/en-us/azure/architecture/data-guide/relational-data/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Modellazione dei dati",
+        "url": "https://it.wikipedia.org/wiki/Modellazione_dei_dati",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "bi-tools": {
+    "it": {
+      "body": "La visualizzazione trasforma i numeri in insight. Devi saper creare dashboard interattive che comunichino efficacemente il valore aziendale agli stakeholder."
+    },
+    "en": {
+      "body": "Visualization turns numbers into insights. You must learn to build interactive dashboards that effectively communicate business value to stakeholders."
+    },
+    "links": [
+      {
+        "title": "Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Intelligence economica",
+        "url": "https://it.wikipedia.org/wiki/Intelligence_economica",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-storytelling": {
+    "it": {
+      "body": "Non basta mostrare i dati, bisogna raccontare una storia. L'obiettivo è guidare le decisioni aziendali attraverso la narrazione dei trend e degli outlier."
+    },
+    "en": {
+      "body": "It is not enough to show data, you must tell a story. The goal is to drive business decisions by narrating trends and outliers."
+    },
+    "links": [
+      {
+        "title": "Tableau Data Storytelling Guide",
+        "url": "https://www.tableau.com/learn/articles/data-storytelling",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data and information visualization",
+        "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ux-design": {
+    "it": {
+      "body": "Una dashboard deve essere intuitiva. Applica i principi di psicologia cognitiva per ridurre il carico cognitivo dell'utente finale."
+    },
+    "en": {
+      "body": "A dashboard must be intuitive. Apply cognitive psychology principles to reduce the end-user's cognitive load."
+    },
+    "links": [
+      {
+        "title": "Nielsen Norman Group Articles",
+        "url": "https://www.nngroup.com/articles/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): User experience design",
+        "url": "https://it.wikipedia.org/wiki/User_experience_design",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "etl-processes": {
+    "it": {
+      "body": "L'estrazione, la trasformazione e il caricamento dei dati sono il cuore del lavoro di BI. Devi gestire la pulizia e l'integrazione di dati provenienti da diverse fonti."
+    },
+    "en": {
+      "body": "Extract, Transform, and Load (ETL) processes are the heart of BI. You must handle data cleaning and integration from various sources."
+    },
+    "links": [
+      {
+        "title": "AWS Glue Documentation",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Extract, transform, load",
+        "url": "https://it.wikipedia.org/wiki/Extract%2C_transform%2C_load",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-warehousing": {
+    "it": {
+      "body": "Studia come centralizzare i dati in un'unica fonte di verità. Conoscere le architetture moderne come Snowflake o BigQuery è un enorme vantaggio competitivo."
+    },
+    "en": {
+      "body": "Study how to centralize data into a single source of truth. Knowing modern architectures like Snowflake or BigQuery is a huge competitive advantage."
+    },
+    "links": [
+      {
+        "title": "BigQuery Documentation",
+        "url": "https://cloud.google.com/bigquery/docs/introduction",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Data warehouse",
+        "url": "https://it.wikipedia.org/wiki/Data_warehouse",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dbt-tool": {
+    "it": {
+      "body": "dbt è lo standard attuale per trasformare i dati all'interno del warehouse. Permette di usare SQL per documentare e testare le trasformazioni."
+    },
+    "en": {
+      "body": "dbt is the current standard for transforming data within the warehouse. It allows you to use SQL to document and test transformations."
+    },
+    "links": [
+      {
+        "title": "dbt Documentation",
+        "url": "https://docs.getdbt.com/docs/introduction",
+        "kind": "doc"
+      }
+    ]
+  },
+  "python-bi": {
+    "it": {
+      "body": "Python automatizza compiti ripetitivi e permette analisi avanzate. Impara le librerie Pandas, NumPy e Matplotlib per la manipolazione dati."
+    },
+    "en": {
+      "body": "Python automates repetitive tasks and enables advanced analysis. Learn Pandas, NumPy, and Matplotlib libraries for data manipulation."
+    },
+    "links": [
+      {
+        "title": "Pandas Documentation",
+        "url": "https://pandas.pydata.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Python (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "statistics": {
+    "it": {
+      "body": "La statistica aiuta a dare senso alle fluttuazioni dei dati. Comprendi medie, mediane, deviazioni standard e distribuzioni per evitare conclusioni errate."
+    },
+    "en": {
+      "body": "Statistics helps make sense of data fluctuations. Understand means, medians, standard deviations, and distributions to avoid erroneous conclusions."
+    },
+    "links": [
+      {
+        "title": "Stat Trek Guide",
+        "url": "https://stattrek.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Descriptive statistics",
+        "url": "https://en.wikipedia.org/wiki/Descriptive_statistics",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "r-language": {
+    "it": {
+      "body": "R è eccellente per l'analisi statistica profonda e la ricerca scientifica sui dati. Molto utile in contesti accademici o di data science pura."
+    },
+    "en": {
+      "body": "R is excellent for deep statistical analysis and scientific data research. Very useful in academic or pure data science contexts."
+    },
+    "links": [
+      {
+        "title": "R Project Documentation",
+        "url": "https://www.r-project.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): R (programming language)",
+        "url": "https://en.wikipedia.org/wiki/R_(programming_language)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-governance": {
+    "it": {
+      "body": "La qualità e la sicurezza del dato sono fondamentali. Impara come gestire i permessi di accesso e il ciclo di vita dei dati in azienda."
+    },
+    "en": {
+      "body": "Data quality and security are paramount. Learn how to manage access permissions and data lifecycles within the enterprise."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Data governance",
+        "url": "https://en.wikipedia.org/wiki/Data_governance",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ml-integration": {
+    "it": {
+      "body": "Il BI Analyst moderno deve sapere quando integrare modelli predittivi. Impara i concetti base di regressione e classificazione per previsioni future."
+    },
+    "en": {
+      "body": "The modern BI Analyst must know when to integrate predictive models. Learn basic regression and classification concepts for future forecasts."
+    },
+    "links": [
+      {
+        "title": "Scikit-Learn Documentation",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Apprendimento automatico",
+        "url": "https://it.wikipedia.org/wiki/Apprendimento_automatico",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

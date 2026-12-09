@@ -1,59 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/design-system.json'
-pdfUrl: '/pdfs/roadmaps/design-system.pdf'
-order: 13
-briefTitle: 'Design System'
-briefDescription: 'Step by step guide to building a modern Design System'
-title: 'Design System'
-renderer: 'editor'
-description: 'Learn how to create a design system with this step by step guide'
+title:
+  it: "Design System"
+  en: "Design System"
+brief:
+  it: "Design token, componenti accessibili, governance, documentazione e handoff Figma-codice."
+  en: "Design tokens, accessible UI primitives, governance, documentation, and Figma-to-code."
+description:
+  it: "Una roadmap completa per padroneggiare la creazione, la manutenzione e l'adozione di un Design System scalabile in contesti aziendali."
+  en: "A comprehensive roadmap to master the creation, maintenance, and adoption of a scalable Design System within enterprise environments."
+group: "Design"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 121
+source: "community"
 isNew: false
-hasTopics: true
-note: '**Note:** System Design is a different topic, visit [System Design roadmap](/system-design) for that.'
-dimensions:
-  width: 968
-  height: 2900
-schema:
-  headline: 'Design System Roadmap'
-  description: 'Learn how to create a Design System with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/design-system.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-19'
-seo:
-  title: 'Design System Roadmap'
-  description: 'Learn how to create a design system or become a design system engineer with this step by step guide with resources.'
-  keywords:
-    - 'guide to create a design system'
-    - 'guide to becoming a design system engineer'
-    - 'design system engineer'
-    - 'design system engineer 2025'
-    - 'design system skills'
-    - 'guide to design system'
-    - 'design system roadmap'
-    - 'design system skills 2025'
-    - 'design system skills test'
-    - 'skills for design system'
-    - 'what is design system'
-    - 'design system quiz'
-    - 'design system interview questions'
-    - 'design system engineer roadmap'
-    - 'design system engineer roadmap 2025'
-    - 'become a design system engineer'
-    - 'design system engineer career path'
-    - 'design system engineer'
-    - 'modern design system engineer'
-relatedRoadmaps:
-  - 'frontend'
-  - 'javascript'
-  - 'react'
-  - 'nodejs'
-  - 'software-architect'
-  - 'system-design'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["ux-design","css","react"]
+faqs:
+  - q:
+      it: "Perché un design system è più utile di una semplice UI library?"
+      en: "Why is a design system more useful than a simple UI library?"
+    a:
+      it: "Un design system include principi, documentazione e linee guida che permettono al team di collaborare, non solo componenti riutilizzabili."
+      en: "A design system includes principles, documentation, and guidelines that enable team collaboration, not just reusable components."
+  - q:
+      it: "È obbligatorio usare Figma per gestire i token?"
+      en: "Is it mandatory to use Figma to manage tokens?"
+    a:
+      it: "Non è obbligatorio, ma è altamente raccomandato per mantenere la sincronizzazione tra design e codice tramite strumenti come Tokens Studio."
+      en: "It is not mandatory, but highly recommended to maintain synchronization between design and code using tools like Tokens Studio."
 ---

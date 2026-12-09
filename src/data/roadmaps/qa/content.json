@@ -1,0 +1,402 @@
+{
+  "testing-types": {
+    "it": {
+      "body": "Comprendere la differenza tra test funzionali, non funzionali, unitari, di integrazione e di sistema. È la base per pianificare una strategia di test efficace."
+    },
+    "en": {
+      "body": "Understand the difference between functional, non-functional, unit, integration, and system tests. It is the foundation for planning an effective testing strategy."
+    },
+    "links": [
+      {
+        "title": "ISTQB Syllabus",
+        "url": "https://istqb.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [software-testing]",
+        "url": "https://stackoverflow.com/questions/tagged/software-testing",
+        "kind": "forum"
+      },
+      {
+        "title": "What's the difference between a mock & stub?",
+        "url": "https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub",
+        "kind": "forum"
+      }
+    ]
+  },
+  "sdlc-stlc": {
+    "it": {
+      "body": "Studiare come il ciclo di vita del test si integra con quello dello sviluppo software. Conoscere le metodologie Agile e Scrum è fondamentale."
+    },
+    "en": {
+      "body": "Study how the software testing life cycle integrates with software development. Knowing Agile and Scrum methodologies is essential."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Systems development life cycle",
+        "url": "https://en.wikipedia.org/wiki/Systems_development_life_cycle",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [agile]",
+        "url": "https://stackoverflow.com/questions/tagged/agile",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I delete a Discipline in EPF Composer 1.5?",
+        "url": "https://stackoverflow.com/questions/71332/how-do-i-delete-a-discipline-in-epf-composer-1-5",
+        "kind": "forum"
+      }
+    ]
+  },
+  "bug-management": {
+    "it": {
+      "body": "Imparare a scrivere report di bug chiari, riproducibili e professionali. L'uso corretto dei tool di gestione è cruciale per la comunicazione col team."
+    },
+    "en": {
+      "body": "Learn how to write clear, reproducible, and professional bug reports. Using the right management tools is crucial for team communication."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Bug tracking system",
+        "url": "https://it.wikipedia.org/wiki/Bug_tracking_system",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [bug-tracking]",
+        "url": "https://stackoverflow.com/questions/tagged/bug-tracking",
+        "kind": "forum"
+      },
+      {
+        "title": "Where can I find and submit bug reports on Google's Chrome browser?",
+        "url": "https://stackoverflow.com/questions/40703/where-can-i-find-and-submit-bug-reports-on-googles-chrome-browser",
+        "kind": "forum"
+      }
+    ]
+  },
+  "http-basics": {
+    "it": {
+      "body": "Analizzare come funzionano le richieste e le risposte HTTP, i codici di stato e le intestazioni. Essenziale per il test delle API."
+    },
+    "en": {
+      "body": "Analyze how HTTP requests and responses, status codes, and headers work. Essential for API testing."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs - HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dom-selectors": {
+    "it": {
+      "body": "Comprendere la struttura del DOM e come utilizzare selettori CSS e XPath per identificare elementi in un'interfaccia. Fondamentale per Selenium o Playwright."
+    },
+    "en": {
+      "body": "Understand the DOM structure and how to use CSS selectors and XPath to identify UI elements. Fundamental for Selenium or Playwright."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs - DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Document Object Model",
+        "url": "https://it.wikipedia.org/wiki/Document_Object_Model",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [css-selectors]",
+        "url": "https://stackoverflow.com/questions/tagged/css-selectors",
+        "kind": "forum"
+      },
+      {
+        "title": "Is there a CSS parent selector?",
+        "url": "https://stackoverflow.com/questions/1014861/is-there-a-css-parent-selector",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dev-tools": {
+    "it": {
+      "body": "Saper usare il pannello Network e Console dei browser per debuggare applicazioni web. È lo strumento quotidiano più potente del QA."
+    },
+    "en": {
+      "body": "Know how to use browser Network and Console panels to debug web applications. It is the QA's most powerful daily tool."
+    },
+    "links": [
+      {
+        "title": "Chrome DevTools Documentation",
+        "url": "https://developer.chrome.com/docs/devtools/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web development tools",
+        "url": "https://en.wikipedia.org/wiki/Web_development_tools",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [google-chrome-devtools]",
+        "url": "https://stackoverflow.com/questions/tagged/google-chrome-devtools",
+        "kind": "forum"
+      },
+      {
+        "title": "How does Facebook disable the browser's integrated Developer Tools?",
+        "url": "https://stackoverflow.com/questions/21692646/how-does-facebook-disable-the-browsers-integrated-developer-tools",
+        "kind": "forum"
+      }
+    ]
+  },
+  "automation-tools": {
+    "it": {
+      "body": "Imparare a scrivere script di automazione per il frontend. Playwright e Cypress sono attualmente gli standard industriali più utilizzati."
+    },
+    "en": {
+      "body": "Learn to write frontend automation scripts. Playwright and Cypress are currently the most widely used industry standards."
+    },
+    "links": [
+      {
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Test automation",
+        "url": "https://en.wikipedia.org/wiki/Test_automation",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [playwright]",
+        "url": "https://stackoverflow.com/questions/tagged/playwright",
+        "kind": "forum"
+      },
+      {
+        "title": "How to check if an element exists on the page in Playwright.js",
+        "url": "https://stackoverflow.com/questions/64784781/how-to-check-if-an-element-exists-on-the-page-in-playwright-js",
+        "kind": "forum"
+      }
+    ]
+  },
+  "api-testing": {
+    "it": {
+      "body": "Validare i servizi backend tramite REST API utilizzando strumenti come Postman o librerie dedicate. Cruciale per verificare la logica di business."
+    },
+    "en": {
+      "body": "Validate backend services via REST APIs using tools like Postman or dedicated libraries. Crucial for verifying business logic."
+    },
+    "links": [
+      {
+        "title": "Postman Learning Center",
+        "url": "https://learning.postman.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postman]",
+        "url": "https://stackoverflow.com/questions/tagged/postman",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does my JavaScript code receive a \"No 'Access-Control-Allow-Origin' header is present ",
+        "url": "https://stackoverflow.com/questions/20035101/why-does-my-javascript-code-receive-a-no-access-control-allow-origin-header-i",
+        "kind": "forum"
+      }
+    ]
+  },
+  "bdd": {
+    "it": {
+      "body": "Approccio che unisce business e tecnici tramite la definizione di scenari in linguaggio naturale. Utile in contesti aziendali molto strutturati."
+    },
+    "en": {
+      "body": "An approach that bridges business and technical teams via natural language scenario definitions. Useful in highly structured corporate environments."
+    },
+    "links": [
+      {
+        "title": "Cucumber Documentation",
+        "url": "https://cucumber.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Behavior-driven development",
+        "url": "https://it.wikipedia.org/wiki/Behavior-driven_development",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [cucumber]",
+        "url": "https://stackoverflow.com/questions/tagged/cucumber",
+        "kind": "forum"
+      },
+      {
+        "title": "iOS Tests/Specs TDD/BDD and Integration & Acceptance Testing",
+        "url": "https://stackoverflow.com/questions/4114083/ios-tests-specs-tdd-bdd-and-integration-acceptance-testing",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git-versioning": {
+    "it": {
+      "body": "Gestire il proprio codice di automazione tramite Git. È indispensabile per la collaborazione all'interno del team di sviluppo."
+    },
+    "en": {
+      "body": "Manage your automation code via Git. Essential for collaboration within the development team."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "ci-pipelines": {
+    "it": {
+      "body": "Configurare pipeline in Jenkins o GitHub Actions per eseguire test automatici a ogni commit. Garantisce feedback rapido."
+    },
+    "en": {
+      "body": "Configure pipelines in Jenkins or GitHub Actions to run automated tests on every commit. Ensures rapid feedback."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "docker-basics": {
+    "it": {
+      "body": "Isolare l'ambiente di test usando Docker per garantire coerenza tra locale e server. Evita il classico problema 'sul mio pc funziona'."
+    },
+    "en": {
+      "body": "Isolate the test environment using Docker to ensure consistency between local and server. Avoids the classic 'works on my machine' issue."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "perf-testing": {
+    "it": {
+      "body": "Simulare un alto traffico per verificare la stabilità del sistema. Utile per identificare colli di bottiglia prima del rilascio."
+    },
+    "en": {
+      "body": "Simulate high traffic to verify system stability. Useful to identify bottlenecks before release."
+    },
+    "links": [
+      {
+        "title": "k6 Documentation",
+        "url": "https://k6.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Load testing",
+        "url": "https://en.wikipedia.org/wiki/Load_testing",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [jmeter]",
+        "url": "https://stackoverflow.com/questions/tagged/jmeter",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I install jmeter on a Mac?",
+        "url": "https://stackoverflow.com/questions/22610316/how-do-i-install-jmeter-on-a-mac",
+        "kind": "forum"
+      }
+    ]
+  },
+  "security-basics": {
+    "it": {
+      "body": "Conoscere le vulnerabilità comuni come SQL Injection e XSS. Il QA deve saper testare la sicurezza di base dell'applicazione."
+    },
+    "en": {
+      "body": "Know common vulnerabilities like SQL Injection and XSS. QA must be able to perform basic application security testing."
+    },
+    "links": [
+      {
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Application security",
+        "url": "https://en.wikipedia.org/wiki/Application_security",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [owasp]",
+        "url": "https://stackoverflow.com/questions/tagged/owasp",
+        "kind": "forum"
+      },
+      {
+        "title": "Why is it common to put CSRF prevention tokens in cookies?",
+        "url": "https://stackoverflow.com/questions/20504846/why-is-it-common-to-put-csrf-prevention-tokens-in-cookies",
+        "kind": "forum"
+      }
+    ]
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "html5": {
+    "it": {
+      "body": "Impara la struttura dei documenti e l'uso corretto dei tag semantici per l'accessibilità e la SEO. La semantica è fondamentale per rendere il contenuto leggibile dalle macchine."
+    },
+    "en": {
+      "body": "Learn document structure and correct usage of semantic tags for accessibility and SEO. Semantics are crucial for making content machine-readable."
+    },
+    "links": [
+      {
+        "title": "MDN HTML Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): HTML5",
+        "url": "https://it.wikipedia.org/wiki/HTML5",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "css3": {
+    "it": {
+      "body": "Padroneggia il modello a scatola, Flexbox e CSS Grid per creare interfacce responsive. Questi strumenti sono lo standard moderno per il posizionamento degli elementi."
+    },
+    "en": {
+      "body": "Master the box model, Flexbox, and CSS Grid to create responsive interfaces. These tools are the modern standard for element positioning."
+    },
+    "links": [
+      {
+        "title": "MDN CSS Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): CSS",
+        "url": "https://it.wikipedia.org/wiki/CSS",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [css]",
+        "url": "https://stackoverflow.com/questions/tagged/css",
+        "kind": "forum"
+      },
+      {
+        "title": "How to disable text selection highlighting",
+        "url": "https://stackoverflow.com/questions/826782/how-to-disable-text-selection-highlighting",
+        "kind": "forum"
+      }
+    ]
+  },
+  "http-basics": {
+    "it": {
+      "body": "Comprendi come il browser comunica con il server tramite richieste HTTP e codici di stato. È essenziale per il debugging e il consumo di API."
+    },
+    "en": {
+      "body": "Understand how browsers communicate with servers via HTTP requests and status codes. This is essential for debugging and API consumption."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "es6plus": {
+    "it": {
+      "body": "Studia le nuove funzionalità come destrutturazione, spread operator, moduli e arrow functions. Queste caratteristiche migliorano drasticamente la leggibilità del codice."
+    },
+    "en": {
+      "body": "Study new features like destructuring, spread operators, modules, and arrow functions. These features drastically improve code readability."
+    },
+    "links": [
+      {
+        "title": "MDN JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): ECMAScript",
+        "url": "https://it.wikipedia.org/wiki/ECMAScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [javascript]",
+        "url": "https://stackoverflow.com/questions/tagged/javascript",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I remove a specific item from an array in JavaScript?",
+        "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "async-programming": {
+    "it": {
+      "body": "Gestisci operazioni asincrone utilizzando Promises e la sintassi async/await. Gestire il flusso di dati non bloccante è un pilastro del frontend."
+    },
+    "en": {
+      "body": "Handle asynchronous operations using Promises and the async/await syntax. Managing non-blocking data flow is a frontend pillar."
+    },
+    "links": [
+      {
+        "title": "MDN Async JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [javascript]",
+        "url": "https://stackoverflow.com/questions/tagged/javascript",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I remove a specific item from an array in JavaScript?",
+        "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dom-manipulation": {
+    "it": {
+      "body": "Impara come interagire con il Document Object Model per aggiornare l'interfaccia dinamicamente. È importante comprendere l'impatto di queste operazioni sulle performance."
+    },
+    "en": {
+      "body": "Learn how to interact with the Document Object Model to update the interface dynamically. It is important to understand the impact on performance."
+    },
+    "links": [
+      {
+        "title": "MDN DOM Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Document Object Model",
+        "url": "https://it.wikipedia.org/wiki/Document_Object_Model",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [dom]",
+        "url": "https://stackoverflow.com/questions/tagged/dom",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I check if an element is hidden in jQuery?",
+        "url": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+        "kind": "forum"
+      }
+    ]
+  },
+  "react": {
+    "it": {
+      "body": "Impara a creare componenti riutilizzabili e a gestire lo stato dell'applicazione. È la libreria più richiesta sul mercato lavorativo attuale."
+    },
+    "en": {
+      "body": "Learn to create reusable components and manage application state. It is the most requested library in the current job market."
+    },
+    "links": [
+      {
+        "title": "React Official Docs",
+        "url": "https://react.dev",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): React (software)",
+        "url": "https://en.wikipedia.org/wiki/React_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-management": {
+    "it": {
+      "body": "Esplora librerie come Redux o React Query per gestire dati globali e cache lato client. Aiuta a mantenere la coerenza dei dati nell'app."
+    },
+    "en": {
+      "body": "Explore libraries like Redux or React Query to handle global data and client-side caching. This helps maintain data consistency in the app."
+    },
+    "links": [
+      {
+        "title": "TanStack Query Docs",
+        "url": "https://tanstack.com/query/latest",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State management",
+        "url": "https://en.wikipedia.org/wiki/State_management",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redux]",
+        "url": "https://stackoverflow.com/questions/tagged/redux",
+        "kind": "forum"
+      },
+      {
+        "title": "Why use Redux over Facebook Flux?",
+        "url": "https://stackoverflow.com/questions/32461229/why-use-redux-over-facebook-flux",
+        "kind": "forum"
+      }
+    ]
+  },
+  "bundlers": {
+    "it": {
+      "body": "Comprendi come i moduli JavaScript vengono raggruppati e ottimizzati per la produzione. Vite è oggi la scelta standard per la velocità di sviluppo."
+    },
+    "en": {
+      "body": "Understand how JavaScript modules are bundled and optimized for production. Vite is currently the standard choice for development speed."
+    },
+    "links": [
+      {
+        "title": "Vite Documentation",
+        "url": "https://vitejs.dev/guide/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Webpack",
+        "url": "https://en.wikipedia.org/wiki/Webpack",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [webpack]",
+        "url": "https://stackoverflow.com/questions/tagged/webpack",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "typescript": {
+    "it": {
+      "body": "Aggiungi tipizzazione statica al tuo codice JavaScript per ridurre i bug in fase di runtime. È diventato indispensabile nei progetti enterprise."
+    },
+    "en": {
+      "body": "Add static typing to your JavaScript code to reduce runtime bugs. It has become indispensable in enterprise projects."
+    },
+    "links": [
+      {
+        "title": "TypeScript Documentation",
+        "url": "https://www.typescriptlang.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): TypeScript",
+        "url": "https://it.wikipedia.org/wiki/TypeScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Implementa test unitari e di integrazione per garantire che la tua applicazione sia stabile. La qualità del software inizia con la copertura dei test."
+    },
+    "en": {
+      "body": "Implement unit and integration tests to ensure your application is stable. Software quality starts with test coverage."
+    },
+    "links": [
+      {
+        "title": "Vitest Documentation",
+        "url": "https://vitest.dev/guide/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [jestjs]",
+        "url": "https://stackoverflow.com/questions/tagged/jestjs",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I run a single test using Jest?",
+        "url": "https://stackoverflow.com/questions/42827054/how-do-i-run-a-single-test-using-jest",
+        "kind": "forum"
+      }
+    ]
+  },
+  "cicd": {
+    "it": {
+      "body": "Automatizza il processo di rilascio utilizzando strumenti come GitHub Actions. Assicurati che ogni modifica sia testata e distribuita correttamente."
+    },
+    "en": {
+      "body": "Automate the release process using tools like GitHub Actions. Ensure that every change is tested and deployed correctly."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

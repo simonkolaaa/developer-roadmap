@@ -9,7 +9,9 @@ import { Toaster } from '../components/Toast';
 import { CustomCursor } from '../components/CustomCursor';
 import { Preloader } from '../components/Preloader';
 import ArtDirectorStudio from '../components/ArtDirectorStudio';
+import { CinematicRuntime } from '../components/CinematicRuntime';
 import { cn } from '../lib/classname';
+import { localizePath } from '../i18n/ui';
 
 import { ViewTransitions } from 'astro:transitions';
 
@@ -28,11 +30,20 @@ export interface Props {
   noIndex?: boolean;
 }
 
+const lang = Astro.locals.lang ?? 'it';
+const rawPath = Astro.locals.originalPathname ?? Astro.url.pathname;
+const siteOrigin = (Astro.site?.toString() || 'https://my-dev-roadmap.vercel.app').replace(/\/$/, '');
+const itUrl = `${siteOrigin}${localizePath(rawPath, 'it')}`;
+const enUrl = `${siteOrigin}${localizePath(rawPath, 'en')}`;
+
 const {
   title = 'SIMON KOLA // NEXUS — Interactive Developer Roadmaps & AI',
   htmlClassName,
   bodyClassName,
-  description = 'Ecosistema interattivo di roadmap ingegneristiche, grafi nodali e generatore AI per sviluppatori e software architect.',
+  description =
+    lang === 'en'
+      ? 'Independent interactive ecosystem of engineering roadmaps, concept graphs, and AI synthesis for developers and software architects.'
+      : 'Ecosistema indipendente e interattivo di roadmap ingegneristiche, grafi nodali e generatore AI per sviluppatori e software architect.',
   keywords = [
     'roadmap',
     'developer',
@@ -47,13 +58,16 @@ const {
 ---
 
 <!doctype html>
-<html lang="it" class={cn('dark', htmlClassName)}>
+<html lang={lang} class={cn('dark', htmlClassName)}>
   <head>
     <ViewTransitions />
     <meta charset="UTF-8" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="alternate" hreflang="it" href={itUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={itUrl} />
     {
       keywords && keywords.length > 0 && (
         <meta name="keywords" content={keywords.join(', ')} />
@@ -64,7 +78,7 @@ const {
       name="viewport"
       content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"
     />
-    <meta http-equiv="Content-Language" content="it" />
+    <meta http-equiv="Content-Language" content={lang} />
 
     <link rel="icon" href="/manifest/favicon.ico" type="image/x-icon" />
     <meta name="theme-color" content="#030307" />
@@ -72,7 +86,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -98,9 +112,10 @@ const {
     </slot>
 
     <Toaster client:only="react" />
-    <CommandMenu client:idle />
+    <CommandMenu lang={lang} client:idle />
     <CustomCursor client:only="react" />
     <ArtDirectorStudio client:only="react" />
+    <CinematicRuntime client:only="react" />
     <PageProgress client:idle />
 
     <slot name="after-footer" />

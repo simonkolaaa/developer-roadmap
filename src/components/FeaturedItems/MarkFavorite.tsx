@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
-import type { ResourceType } from '../../lib/resource-progress';
 import { FavoriteIcon } from './FavoriteIcon';
 import { useToast } from '../../hooks/use-toast';
 import { cn } from '../../lib/classname';
+
+export type ResourceType = 'roadmap' | 'best-practice';
 
 type MarkFavoriteType = {
   resourceType: ResourceType;

@@ -1,54 +1,31 @@
 ---
-pdfUrl: '/pdfs/roadmaps/engineering-manager.pdf'
-jsonUrl: '/jsons/roadmaps/engineering-manager.json'
-order: 20
-title: 'Engineering Manager'
-description: 'Everything you need to know to become a Engineering Manager.'
-briefTitle: 'Engineering Manager'
-briefDescription: 'Everything you need to know to become a Engineering Manager.'
-hasTopics: true
-isHidden: false
-isUpcoming: false
+title:
+  it: "Engineering Manager"
+  en: "Engineering Manager"
+brief:
+  it: "Gestione dei team, hiring, processi di delivery, strategia tecnica e mentoring."
+  en: "People leadership, hiring, delivery processes, technical strategy, and mentoring."
+description:
+  it: "Roadmap completa per il percorso di Engineering Manager, focalizzata sulla transizione dal ruolo tecnico al management, leadership di team e strategia ingegneristica."
+  en: "Comprehensive roadmap for the Engineering Manager role, focusing on the transition from technical roles to management, team leadership, and engineering strategy."
+group: "Management"
+otherGroups: []
+type: "role"
+order: 101
+source: "community"
 isNew: false
-partner:
-  description: 'Ready-to use free on/offboarding templates for new employees'
-  link: 'https://www.silo.team/book-a-demo-silo-team?utm_source=affiliate1&utm_medium=referral&utm_campaign=free_onboarding_checklist'
-  linkText: 'silo.team'
-dimensions:
-  width: 968
-  height: 3950
-schema:
-  headline: 'Engineering Manager'
-  description: 'Learn what engineering management is, what engineering managers do and how to become one using our community-driven roadmap.'
-  datePublished: '2024-11-18'
-  dateModified: '2024-11-18'
-  imageUrl: 'https://roadmap.sh/roadmaps/engineering-manager.png'
-seo:
-  title: 'Engineering Manager'
-  description: 'Learn what engineering management is, what engineering managers do and how to become one using our community-driven roadmap.'
-  keywords:
-    - 'engineering manager'
-    - 'engineering manager roadmap'
-    - 'engineering manager roadmap 2025'
-    - 'Engineering Management'
-    - 'become an Engineering Manager'
-    - 'tech leadership'
-    - 'software engineering manager'
-    - 'management skills'
-    - 'technical leadership'
-    - 'career roadmap'
-relatedRoadmaps:
-  - 'backend'
-  - 'software-architect'
-  - 'system-design'
-  - 'software-design-architecture'
-  - 'product-manager'
-sitemap:
-  priority: 1
-  changefreq: monthly
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
-renderer: editor
+related: ["software-architect","product-manager","code-review"]
+faqs:
+  - q:
+      it: "Qual è la differenza principale tra un Tech Lead e un Engineering Manager?"
+      en: "What is the main difference between a Tech Lead and an Engineering Manager?"
+    a:
+      it: "Il Tech Lead si concentra sull'architettura e la qualità tecnica, mentre l'Engineering Manager si focalizza sulla crescita delle persone e sul successo del team."
+      en: "A Tech Lead focuses on architecture and technical quality, while an Engineering Manager focuses on people growth and overall team success."
+  - q:
+      it: "Devo continuare a scrivere codice come Engineering Manager?"
+      en: "Should I keep writing code as an Engineering Manager?"
+    a:
+      it: "Non è obbligatorio, ma mantenere un contatto con il codice aiuta a comprendere le sfide del team. Si consiglia di dedicare tempo solo se non trascura le attività di gestione."
+      en: "It is not mandatory, but keeping in touch with the code helps understand team challenges. It is recommended only if it doesn't neglect management tasks."
 ---

@@ -1,0 +1,296 @@
+{
+  "syntax-basics": {
+    "it": {
+      "body": "Apprendi la sintassi di base, le differenze tra val e var, e l'inferenza di tipo. Comprendere la gestione sicura del null è fondamentale fin dall'inizio."
+    },
+    "en": {
+      "body": "Learn basic syntax, the differences between val and var, and type inference. Understanding safe null handling is crucial from the start."
+    },
+    "links": [
+      {
+        "title": "Basic Syntax",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Kotlin",
+        "url": "https://en.wikipedia.org/wiki/Kotlin",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the equivalent of Java static methods in Kotlin?",
+        "url": "https://stackoverflow.com/questions/40352684/what-is-the-equivalent-of-java-static-methods-in-kotlin",
+        "kind": "forum"
+      }
+    ]
+  },
+  "control-flow": {
+    "it": {
+      "body": "Utilizza espressioni come when e if per gestire la logica condizionale in modo espressivo. Impara a iterare su collezioni e range in modo idiomatico."
+    },
+    "en": {
+      "body": "Use expressions like when and if to handle conditional logic expressively. Learn to iterate over collections and ranges idiomatically."
+    },
+    "links": [
+      {
+        "title": "Control Flow",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Struttura di controllo",
+        "url": "https://it.wikipedia.org/wiki/Struttura_di_controllo",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the equivalent of Java static methods in Kotlin?",
+        "url": "https://stackoverflow.com/questions/40352684/what-is-the-equivalent-of-java-static-methods-in-kotlin",
+        "kind": "forum"
+      }
+    ]
+  },
+  "functions": {
+    "it": {
+      "body": "Esplora come definire funzioni di alto livello e usare le espressioni lambda. La programmazione funzionale è al cuore della potenza di Kotlin."
+    },
+    "en": {
+      "body": "Explore how to define higher-order functions and use lambda expressions. Functional programming is at the heart of Kotlin's power."
+    },
+    "links": [
+      {
+        "title": "Lambdas and Higher-Order Functions",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Anonymous function",
+        "url": "https://en.wikipedia.org/wiki/Anonymous_function",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "classes-interfaces": {
+    "it": {
+      "body": "Approfondisci il modello a oggetti di Kotlin con classi, costruttori e interfacce. Scopri l'eleganza dei data class per rappresentare entità di dati."
+    },
+    "en": {
+      "body": "Deep dive into Kotlin's object model with classes, constructors, and interfaces. Discover the elegance of data classes for representing data entities."
+    },
+    "links": [
+      {
+        "title": "Classes and Inheritance",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Object-oriented programming",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the equivalent of Java static methods in Kotlin?",
+        "url": "https://stackoverflow.com/questions/40352684/what-is-the-equivalent-of-java-static-methods-in-kotlin",
+        "kind": "forum"
+      }
+    ]
+  },
+  "advanced-classes": {
+    "it": {
+      "body": "Gestisci la complessità con sealed classes, object declaration e classi annidate. Queste caratteristiche migliorano la robustezza del codice."
+    },
+    "en": {
+      "body": "Manage complexity with sealed classes, object declarations, and nested classes. These features enhance code robustness."
+    },
+    "links": []
+  },
+  "generics": {
+    "it": {
+      "body": "Comprendi la varianza, in e out, per scrivere codice riutilizzabile e type-safe. È un pilastro fondamentale per creare librerie flessibili."
+    },
+    "en": {
+      "body": "Understand variance, in and out, to write reusable and type-safe code. It is a fundamental pillar for creating flexible libraries."
+    },
+    "links": [
+      {
+        "title": "Generics",
+        "url": "https://kotlinlang.org/docs/generics.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Generic programming",
+        "url": "https://en.wikipedia.org/wiki/Generic_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin-generics]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin-generics",
+        "kind": "forum"
+      },
+      {
+        "title": "How to Sort a List&lt;T&gt; by a property in the object",
+        "url": "https://stackoverflow.com/questions/3309188/how-to-sort-a-listt-by-a-property-in-the-object",
+        "kind": "forum"
+      }
+    ]
+  },
+  "collections": {
+    "it": {
+      "body": "Sfrutta la ricca libreria delle collezioni di Kotlin, incluse le operazioni trasformative come map, filter e fold. Ottimizza la manipolazione dei dati."
+    },
+    "en": {
+      "body": "Leverage Kotlin's rich collection library, including transformative operations like map, filter, and fold. Optimize data manipulation."
+    },
+    "links": [
+      {
+        "title": "Collections",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Collection (abstract data type)",
+        "url": "https://en.wikipedia.org/wiki/Collection_(abstract_data_type)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "coroutines": {
+    "it": {
+      "body": "La gestione della concorrenza diventa semplice grazie alle coroutine. Impara a usare i suspending functions per scrivere codice asincrono in modo sequenziale."
+    },
+    "en": {
+      "body": "Concurrency management becomes easy with coroutines. Learn to use suspending functions to write asynchronous code sequentially."
+    },
+    "links": [
+      {
+        "title": "Coroutines Basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Coroutine",
+        "url": "https://en.wikipedia.org/wiki/Coroutine",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin-coroutines]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin-coroutines",
+        "kind": "forum"
+      },
+      {
+        "title": "What does a suspend function mean in Kotlin coroutines?",
+        "url": "https://stackoverflow.com/questions/47871868/what-does-a-suspend-function-mean-in-kotlin-coroutines",
+        "kind": "forum"
+      }
+    ]
+  },
+  "flow": {
+    "it": {
+      "body": "Gestisci flussi di dati asincroni reattivi con Flow. Ideale per scenari in cui occorre elaborare sequenze di eventi nel tempo."
+    },
+    "en": {
+      "body": "Handle reactive asynchronous data streams with Flow. Ideal for scenarios where you need to process sequences of events over time."
+    },
+    "links": [
+      {
+        "title": "Asynchronous Flow",
+        "url": "https://kotlinlang.org/docs/flow.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [kotlin-flow]",
+        "url": "https://stackoverflow.com/questions/tagged/kotlin-flow",
+        "kind": "forum"
+      },
+      {
+        "title": "Kotlin Flow vs Android LiveData",
+        "url": "https://stackoverflow.com/questions/58773453/kotlin-flow-vs-android-livedata",
+        "kind": "forum"
+      }
+    ]
+  },
+  "di": {
+    "it": {
+      "body": "Implementa un'architettura modulare usando framework di DI come Koin o Hilt. Fondamentale per mantenere il codice testabile e manutenibile."
+    },
+    "en": {
+      "body": "Implement modular architecture using DI frameworks like Koin or Hilt. Essential for keeping code testable and maintainable."
+    },
+    "links": [
+      {
+        "title": "Koin Framework",
+        "url": "https://insert-koin.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Dependency injection",
+        "url": "https://it.wikipedia.org/wiki/Dependency_injection",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [dependency-injection]",
+        "url": "https://stackoverflow.com/questions/tagged/dependency-injection",
+        "kind": "forum"
+      },
+      {
+        "title": "What is dependency injection?",
+        "url": "https://stackoverflow.com/questions/130794/what-is-dependency-injection",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Scrivi test efficaci con JUnit 5 e MockK. Verifica la logica di business in isolamento per garantire la qualità del rilascio."
+    },
+    "en": {
+      "body": "Write effective tests with JUnit 5 and MockK. Verify business logic in isolation to ensure release quality."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Unit testing",
+        "url": "https://it.wikipedia.org/wiki/Unit_testing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "serialization": {
+    "it": {
+      "body": "Utilizza Kotlinx Serialization per convertire facilmente oggetti in JSON o altri formati. È la scelta preferita per i servizi moderni."
+    },
+    "en": {
+      "body": "Use Kotlinx Serialization to easily convert objects to JSON or other formats. It is the preferred choice for modern services."
+    },
+    "links": [
+      {
+        "title": "Kotlin Serialization",
+        "url": "https://kotlinlang.org/docs/serialization.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Serialization",
+        "url": "https://en.wikipedia.org/wiki/Serialization",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

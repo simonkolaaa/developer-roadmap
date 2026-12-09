@@ -1,0 +1,222 @@
+{
+  "llm-basics": {
+    "it": {
+      "body": "Comprendere come i modelli trasformatori elaborano il linguaggio e generano risposte. È essenziale conoscere la differenza tra modelli base, instruct e chat."
+    },
+    "en": {
+      "body": "Understand how transformer models process language and generate responses. It is essential to know the difference between base, instruct, and chat models."
+    },
+    "links": [
+      {
+        "title": "OpenAI Text Generation Guide",
+        "url": "https://platform.openai.com/docs/guides/text-generation",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Modello linguistico di grandi dimensioni",
+        "url": "https://it.wikipedia.org/wiki/Modello_linguistico_di_grandi_dimensioni",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "it": {
+      "body": "Tecniche per ottimizzare l'interazione con l'agente. Include tecniche di Chain-of-Thought e Few-shot prompting per migliorare la precisione."
+    },
+    "en": {
+      "body": "Techniques to optimize agent interaction. Includes Chain-of-Thought and Few-shot prompting techniques to improve accuracy."
+    },
+    "links": [
+      {
+        "title": "Prompt Engineering Guide",
+        "url": "https://www.promptingguide.ai/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Prompt engineering",
+        "url": "https://it.wikipedia.org/wiki/Prompt_engineering",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "agentic-paradigm": {
+    "it": {
+      "body": "Definizione di agente autonomo: pianificazione, memoria e capacità di utilizzare strumenti. Differenze tra agenti single-turn e multi-turn."
+    },
+    "en": {
+      "body": "Defining an autonomous agent: planning, memory, and tool-use capabilities. Differences between single-turn and multi-turn agents."
+    },
+    "links": [
+      {
+        "title": "LLM Powered Autonomous Agents",
+        "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Intelligent agent",
+        "url": "https://en.wikipedia.org/wiki/Intelligent_agent",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "orchestration-frameworks": {
+    "it": {
+      "body": "Utilizzo di librerie per gestire il flusso di lavoro dell'agente. Essenziali per definire catene e grafi di esecuzione complessi."
+    },
+    "en": {
+      "body": "Using libraries to manage agent workflows. Essential for defining complex execution chains and graphs."
+    },
+    "links": [
+      {
+        "title": "LangChain Documentation",
+        "url": "https://python.langchain.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Software framework",
+        "url": "https://en.wikipedia.org/wiki/Software_framework",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "tool-calling": {
+    "it": {
+      "body": "Permettere all'agente di interagire con il mondo esterno tramite API. Il modello definisce quando e come invocare funzioni specifiche."
+    },
+    "en": {
+      "body": "Allowing the agent to interact with the external world via APIs. The model determines when and how to call specific functions."
+    },
+    "links": [
+      {
+        "title": "Anthropic Tool Use Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Application programming interface",
+        "url": "https://it.wikipedia.org/wiki/Application_programming_interface",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "memory-systems": {
+    "it": {
+      "body": "Gestione della memoria a breve e lungo termine tramite database vettoriali. Fondamentale per mantenere il contesto in sessioni prolungate."
+    },
+    "en": {
+      "body": "Managing short and long-term memory using vector databases. Crucial for maintaining context over extended sessions."
+    },
+    "links": [
+      {
+        "title": "Pinecone Vector Database Guide",
+        "url": "https://www.pinecone.io/learn/vector-database/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Vector database",
+        "url": "https://en.wikipedia.org/wiki/Vector_database",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "vector-embeddings": {
+    "it": {
+      "body": "Trasformazione di dati non strutturati in rappresentazioni matematiche. È il cuore della ricerca semantica nei sistemi RAG."
+    },
+    "en": {
+      "body": "Transforming unstructured data into mathematical representations. It is the heart of semantic search in RAG systems."
+    },
+    "links": [
+      {
+        "title": "OpenAI Embeddings Documentation",
+        "url": "https://platform.openai.com/docs/guides/embeddings",
+        "kind": "doc"
+      }
+    ]
+  },
+  "advanced-rag": {
+    "it": {
+      "body": "Tecniche per migliorare il recupero delle informazioni come reranking e query expansion. Riduce le allucinazioni e migliora l'accuratezza."
+    },
+    "en": {
+      "body": "Techniques to improve information retrieval such as reranking and query expansion. It reduces hallucinations and improves accuracy."
+    },
+    "links": [
+      {
+        "title": "LlamaIndex Documentation",
+        "url": "https://docs.llamaindex.ai/en/stable/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Retrieval-augmented generation",
+        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "evals": {
+    "it": {
+      "body": "Misurare la qualità delle risposte dell'agente tramite metriche oggettive. Utilizzo di LLM-as-a-judge per automatizzare il testing."
+    },
+    "en": {
+      "body": "Measuring agent response quality through objective metrics. Using LLM-as-a-judge to automate testing."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "observability": {
+    "it": {
+      "body": "Tracciamento delle chiamate e del flusso logico dell'agente in produzione. Essenziale per identificare colli di bottiglia e comportamenti anomali."
+    },
+    "en": {
+      "body": "Tracking calls and agent logical flow in production. Essential for identifying bottlenecks and anomalous behaviors."
+    },
+    "links": [
+      {
+        "title": "LangSmith Documentation",
+        "url": "https://docs.smith.langchain.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Observability",
+        "url": "https://en.wikipedia.org/wiki/Observability",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "deployment-strategies": {
+    "it": {
+      "body": "Hosting di agenti tramite serverless o container. Gestione della latenza e dei costi di inferenza per sistemi ad alto traffico."
+    },
+    "en": {
+      "body": "Hosting agents via serverless or containers. Managing latency and inference costs for high-traffic systems."
+    },
+    "links": [
+      {
+        "title": "FastAPI Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "safety-security": {
+    "it": {
+      "body": "Mitigazione dei rischi come il prompt injection e l'esecuzione non autorizzata di codice. Implementazione di guardrails robusti."
+    },
+    "en": {
+      "body": "Mitigating risks like prompt injection and unauthorized code execution. Implementing robust guardrails."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Sicurezza informatica",
+        "url": "https://it.wikipedia.org/wiki/Sicurezza_informatica",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

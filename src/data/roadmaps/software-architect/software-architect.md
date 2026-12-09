@@ -1,75 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/software-architect.json'
-pdfUrl: '/pdfs/roadmaps/software-architect.pdf'
-renderer: 'editor'
-order: 8
-briefTitle: 'Software Architect'
-briefDescription: 'Step by step guide to become a Software Architect in 2025'
-title: 'Software Architect'
-description: 'Step by step guide to becoming a Software Architect in 2025'
+title:
+  it: "Software Architect"
+  en: "Software Architect"
+brief:
+  it: "Trade-off architetturali, microservizi, sistemi event-driven e leadership tecnica."
+  en: "Architectural trade-offs, microservices, event-driven systems, and technical leadership."
+description:
+  it: "Roadmap completa per diventare un Software Architect, coprendo dai fondamentali di ingegneria del software fino alla progettazione di sistemi distribuiti scalabili e resilienti."
+  en: "A comprehensive roadmap to become a Software Architect, covering everything from software engineering fundamentals to designing scalable and resilient distributed systems."
+group: "Computer Science"
+otherGroups: []
+type: "role"
+order: 84
+source: "community"
 isNew: false
-hasTopics: true
-partner:
-  description: 'Ready-to use free on/offboarding templates for new employees'
-  link: 'https://www.silo.team/book-a-demo-silo-team?utm_source=affiliate1&utm_medium=referral&utm_campaign=free_onboarding_checklist'
-  linkText: 'silo.team'
-courses:
-  - title: 'Complete Course to Master SQL'
-    description: 'Learn SQL from scratch with this comprehensive course'
-    link: 'https://roadmap.sh/courses/sql'
-    features:
-      - '55+ Lessons'
-      - 'AI Tutor'
-      - 'Coding Environment'
-      - 'Quizzes'
-      - 'Certification'
-    instructor:
-      name: 'Kamran Ahmed'
-      image: 'https://github.com/kamranahmedse.png'
-      title: 'Founder - roadmap.sh'
-dimensions:
-  width: 968
-  height: 2525
-schema:
-  headline: 'Software Architect Roadmap'
-  description: 'Learn to become a Software Architect with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/software-architect.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'Software Architect Roadmap'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for Software Architect. Learn to become a modern software architect by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'solution architect roadmap'
-    - 'solution architect roadmap 2025'
-    - 'enterprise architect roadmap'
-    - 'guide to becoming a software architect'
-    - 'db administrator roadmap'
-    - 'software architect roadmap 2025'
-    - 'software architect roadmap'
-    - 'software architect roadmap 2025'
-    - 'software architect skills'
-    - 'db administrator skills'
-    - 'become software architect'
-    - 'modern software architect skills'
-    - 'software architect skills test'
-    - 'skills for software architect'
-    - 'learn software architect'
-    - 'what is software architect'
-    - 'software architect quiz'
-    - 'software architect interview questions'
-relatedRoadmaps:
-  - 'backend'
-  - 'software-design-architecture'
-  - 'python'
-  - 'golang'
-  - 'java'
-  - 'devops'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["system-design","software-design-architecture","engineering-manager"]
+faqs:
+  - q:
+      it: "Qual è la differenza principale tra un Senior Developer e un Software Architect?"
+      en: "What is the main difference between a Senior Developer and a Software Architect?"
+    a:
+      it: "Un Senior Developer si concentra sull'eccellenza del codice e sulla risoluzione di ticket, mentre un Architetto valuta l'impatto a lungo termine, i costi e il compromesso tra diverse soluzioni tecnologiche."
+      en: "A Senior Developer focuses on code excellence and ticket resolution, whereas an Architect evaluates long-term impact, costs, and the trade-offs between different technological solutions."
+  - q:
+      it: "È obbligatorio conoscere il Cloud per essere un Architetto?"
+      en: "Is it mandatory to know Cloud to be an Architect?"
+    a:
+      it: "Nel mercato attuale, sì. Quasi tutti i sistemi moderni sono basati su infrastrutture cloud, quindi la comprensione dei servizi gestiti e della scalabilità è essenziale."
+      en: "In the current market, yes. Almost all modern systems are based on cloud infrastructure, so understanding managed services and scalability is essential."
 ---

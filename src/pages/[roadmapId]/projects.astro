@@ -1,90 +1,86 @@
 ---
-import RoadmapHeader from '../../components/RoadmapHeader.astro';
-import { EmptyProjects } from '../../components/Projects/EmptyProjects';
-import { ProjectsList } from '../../components/Projects/ProjectsList';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getOpenGraphImageUrl } from '../../lib/open-graph';
-import { projectApi } from '../../api/project';
-import { officialRoadmapDetails } from '../../queries/official-roadmap';
-import { listOfficialProjects } from '../../queries/official-project';
+import { getRoadmap } from '../../lib/roadmaps';
+import { listProjectsForRoadmap } from '../../lib/local-projects';
+import { localizePath, t } from '../../i18n/ui';
 
 export const prerender = false;
 
-interface Params extends Record<string, string | undefined> {
-  roadmapId: string;
-}
+const lang = Astro.locals.lang ?? 'it';
+const { roadmapId } = Astro.params;
 
-const { roadmapId } = Astro.params as Params;
-const roadmapData = await officialRoadmapDetails(roadmapId);
-if (!roadmapData) {
+if (!roadmapId) {
   Astro.response.status = 404;
-  Astro.response.statusText = 'Not found';
   return Astro.rewrite('/404');
 }
 
-// update og for projects
-const ogImageUrl =
-  roadmapData?.openGraph?.image ||
-  getOpenGraphImageUrl({
-    group: 'roadmap',
-    resourceId: roadmapId,
-  });
+const roadmap = await getRoadmap(roadmapId);
+if (!roadmap) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
 
-const descriptionNoun: Record<string, string> = {
-  'AI and Data Scientist': 'AI and Data Science',
-  'Game Developer': 'Game Development',
-  'Technical Writer': 'Technical Writing',
-  'Product Manager': 'Product Management',
-};
-
-const title = `${roadmapData.title.card} Projects`;
-const description = `Project ideas to take you from beginner to advanced in ${descriptionNoun[roadmapData.title.card] || roadmapData.title.card}`;
-
-// `Seeking backend projects to enhance your skills? Explore our top 20 project ideas, from simple apps to complex systems. Start building today!`
-const seoTitle = `${roadmapData.title.card} Projects`;
-const nounTitle =
-  descriptionNoun[roadmapData?.title.card] || roadmapData.title.card;
-const seoDescription = `Seeking ${nounTitle.toLowerCase()} projects to enhance your skills? Explore our top 20 project ideas, from simple apps to complex systems. Start building today!`;
-
-const projects = await listOfficialProjects({ roadmapId });
-const userCounts: Record<string, number> = {};
+const projects = listProjectsForRoadmap(roadmap.slug);
+const title = `${roadmap.frontmatter.title[lang]} — ${t(lang, 'roadmap.projects')}`;
 ---
 
 <BaseLayout
-  permalink={`/${roadmapId}/projects`}
-  title={seoTitle}
-  description={seoDescription}
-  briefTitle={roadmapData.title.card}
-  ogImageUrl={ogImageUrl}
-  keywords={roadmapData.seo.keywords}
+  permalink={`/${roadmap.slug}/projects`}
+  title={`${title} | SIMON KOLA // NEXUS`}
+  description={roadmap.frontmatter.description[lang]}
   noIndex={projects.length === 0}
-  resourceId={roadmapId}
-  resourceType='roadmap'
 >
-  <div class='bg-gray-50'>
-    <RoadmapHeader
-      title={title}
-      description={description}
-      partner={roadmapData.partner}
-      roadmapId={roadmapId}
-      isForkable={true}
-      activeTab='projects'
-      projectCount={projects.length}
-      coursesCount={roadmapData.courses?.length || 0}
-      hasAIChat={true}
-    />
+  <main class="min-h-screen bg-[#05050B] pt-28 pb-24 text-zinc-100 sm:pt-36">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-8">
+      <div class="mb-8 border-b border-white/10 pb-6">
+        <a
+          href={localizePath(`/${roadmap.slug}`, lang)}
+          class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs font-bold text-cyan-300 hover:border-cyan-400/50 hover:text-white"
+        >
+          ← {t(lang, 'roadmap.backToRoadmap')}
+        </a>
+        <h1 class="font-display text-3xl font-black tracking-tight text-white uppercase sm:text-5xl">
+          {title}
+        </h1>
+      </div>
 
-    <div class='container'>
-      {projects.length === 0 && <EmptyProjects client:load />}
-      {
-        projects.length > 0 && (
-          <ProjectsList
-            projects={projects}
-            userCounts={userCounts || {}}
-            client:load
-          />
-        )
-      }
+      {projects.length === 0 ? (
+        <div class="rounded-3xl border border-white/10 bg-[#080814] p-10 text-center text-zinc-400">
+          {lang === 'en'
+            ? 'No practice projects linked to this roadmap yet.'
+            : 'Nessun progetto pratico collegato a questa roadmap.'}
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((proj) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080814]/90 p-6 transition-colors hover:border-cyan-400/50">
+              <div>
+                <div class="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                  <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 text-purple-300">
+                    {proj.difficulty}
+                  </span>
+                  <span class="text-zinc-500">{proj.nature}</span>
+                </div>
+                <h2 class="font-display mb-2 text-lg font-bold text-white">
+                  {proj.title}
+                </h2>
+                <p class="text-sm leading-relaxed text-zinc-400">
+                  {proj.description}
+                </p>
+              </div>
+              {proj.skills.length > 0 && (
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {proj.skills.map((s) => (
+                    <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
     </div>
-  </div>
+  </main>
 </BaseLayout>

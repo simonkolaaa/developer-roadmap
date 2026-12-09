@@ -1,0 +1,262 @@
+{
+  "hashing-signatures": {
+    "it": {
+      "body": "Comprendere come le funzioni di hash (SHA-256) garantiscono l'integrità dei dati e come la crittografia a chiave pubblica abilita le firme digitali."
+    },
+    "en": {
+      "body": "Understand how hash functions (SHA-256) ensure data integrity and how public-key cryptography enables digital signatures."
+    },
+    "links": [
+      {
+        "title": "US Secure Hash Algorithms",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6234",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Cryptographic hash function",
+        "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "p2p-networks": {
+    "it": {
+      "body": "Studiare la comunicazione tra nodi in una rete distribuita senza un'autorità centrale, fondamentale per il consenso."
+    },
+    "en": {
+      "body": "Study node communication in a distributed network without a central authority, essential for consensus mechanisms."
+    },
+    "links": [
+      {
+        "title": "libp2p Documentation",
+        "url": "https://libp2p.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Peer-to-peer",
+        "url": "https://it.wikipedia.org/wiki/Peer-to-peer",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "consensus-algos": {
+    "it": {
+      "body": "Analizzare il funzionamento di Proof of Work (PoW) e Proof of Stake (PoS) per la validazione delle transazioni."
+    },
+    "en": {
+      "body": "Analyze the mechanics of Proof of Work (PoW) and Proof of Stake (PoS) for transaction validation."
+    },
+    "links": [
+      {
+        "title": "Ethereum Consensus Mechanisms",
+        "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Consensus (computer science)",
+        "url": "https://en.wikipedia.org/wiki/Consensus_(computer_science)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "solidity-lang": {
+    "it": {
+      "body": "Imparare il linguaggio principale per scrivere smart contract sulla EVM, gestendo stato, eventi e modificatori."
+    },
+    "en": {
+      "body": "Learn the primary language for writing smart contracts on the EVM, managing state, events, and modifiers."
+    },
+    "links": [
+      {
+        "title": "Solidity Documentation",
+        "url": "https://docs.soliditylang.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Solidity",
+        "url": "https://en.wikipedia.org/wiki/Solidity",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "evm-internals": {
+    "it": {
+      "body": "Approfondire come l'Ethereum Virtual Machine esegue il bytecode e gestisce il gas per le transazioni."
+    },
+    "en": {
+      "body": "Deep dive into how the Ethereum Virtual Machine executes bytecode and manages gas for transactions."
+    },
+    "links": [
+      {
+        "title": "Ethereum EVM Overview",
+        "url": "https://ethereum.org/en/developers/docs/evm/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Ethereum",
+        "url": "https://en.wikipedia.org/wiki/Ethereum",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "security-best-practices": {
+    "it": {
+      "body": "Conoscere le vulnerabilità comuni come reentrancy attack e imparare a scrivere codice sicuro."
+    },
+    "en": {
+      "body": "Know common vulnerabilities like reentrancy attacks and learn how to write secure code."
+    },
+    "links": [
+      {
+        "title": "Smart Contract Best Practices",
+        "url": "https://consensys.github.io/smart-contract-best-practices/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Smart contract",
+        "url": "https://it.wikipedia.org/wiki/Smart_contract",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "web3-libraries": {
+    "it": {
+      "body": "Integrare smart contract in applicazioni web usando Ethers.js o Viem per interagire con la blockchain."
+    },
+    "en": {
+      "body": "Integrate smart contracts into web apps using Ethers.js or Viem to interact with the blockchain."
+    },
+    "links": [
+      {
+        "title": "Ethers.js Documentation",
+        "url": "https://docs.ethers.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web3",
+        "url": "https://en.wikipedia.org/wiki/Web3",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "frontend-frameworks": {
+    "it": {
+      "body": "Connettere wallet come MetaMask alle applicazioni frontend costruite con React o Next.js."
+    },
+    "en": {
+      "body": "Connect wallets like MetaMask to frontend applications built with React or Next.js."
+    },
+    "links": [
+      {
+        "title": "Wagmi Documentation",
+        "url": "https://wagmi.sh/react/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): React (software)",
+        "url": "https://en.wikipedia.org/wiki/React_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [reactjs]",
+        "url": "https://stackoverflow.com/questions/tagged/reactjs",
+        "kind": "forum"
+      },
+      {
+        "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
+        "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "kind": "forum"
+      }
+    ]
+  },
+  "ipfs-storage": {
+    "it": {
+      "body": "Utilizzare IPFS o Arweave per memorizzare dati off-chain in modo persistente e decentralizzato."
+    },
+    "en": {
+      "body": "Use IPFS or Arweave to store off-chain data in a persistent and decentralized way."
+    },
+    "links": [
+      {
+        "title": "IPFS Docs",
+        "url": "https://docs.ipfs.tech/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): InterPlanetary File System",
+        "url": "https://it.wikipedia.org/wiki/InterPlanetary_File_System",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "rollups": {
+    "it": {
+      "body": "Capire come le soluzioni Layer 2 riducono i costi del gas tramite raggruppamento delle transazioni."
+    },
+    "en": {
+      "body": "Understand how Layer 2 solutions reduce gas costs through transaction batching."
+    },
+    "links": [
+      {
+        "title": "Ethereum L2 Overview",
+        "url": "https://ethereum.org/en/layer-2/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "bridges": {
+    "it": {
+      "body": "Studiare l'architettura dei bridge per trasferire asset e messaggi tra diverse reti blockchain."
+    },
+    "en": {
+      "body": "Study bridge architectures to transfer assets and messages across different blockchain networks."
+    },
+    "links": [
+      {
+        "title": "LayerZero Documentation",
+        "url": "https://docs.layerzero.network/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "node-providers": {
+    "it": {
+      "body": "Utilizzare servizi come Infura o Alchemy per evitare la gestione diretta dei nodi in produzione."
+    },
+    "en": {
+      "body": "Use services like Infura or Alchemy to avoid direct node management in production."
+    },
+    "links": [
+      {
+        "title": "Alchemy Documentation",
+        "url": "https://docs.alchemy.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ci-cd-contracts": {
+    "it": {
+      "body": "Automatizzare il testing e il deploy dei contratti utilizzando framework come Hardhat o Foundry."
+    },
+    "en": {
+      "body": "Automate contract testing and deployment using frameworks like Hardhat or Foundry."
+    },
+    "links": [
+      {
+        "title": "Foundry Book",
+        "url": "https://book.getfoundry.sh/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

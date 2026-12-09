@@ -1,77 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/php.json'
-pdfUrl: '/pdfs/roadmaps/php.pdf'
-order: 20
-briefTitle: 'PHP'
-briefDescription: 'Step by step guide to learning PHP in 2025'
-title: 'PHP Roadmap'
-description: 'Step by step guide to learning PHP in 2025'
-renderer: 'editor'
+title:
+  it: "PHP"
+  en: "PHP"
+brief:
+  it: "PHP 8+ moderno, Composer, OOP, sicurezza e architettura web."
+  en: "Modern PHP 8+, Composer, OOP, security, and web architecture."
+description:
+  it: "Un percorso completo per padroneggiare il linguaggio PHP, partendo dalle basi sintattiche fino allo sviluppo di architetture enterprise moderne e scalabili."
+  en: "A comprehensive roadmap to master the PHP language, starting from syntactic foundations up to the development of modern and scalable enterprise architectures."
+group: "Languages / Platforms"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 46
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 3260
-courses:
-  - title: 'Complete Course to Master SQL'
-    description: 'Learn SQL from scratch with this comprehensive course'
-    link: 'https://roadmap.sh/courses/sql'
-    features:
-      - '55+ Lessons'
-      - 'AI Tutor'
-      - 'Coding Environment'
-      - 'Quizzes'
-      - 'Certification'
-    instructor:
-      name: 'Kamran Ahmed'
-      image: 'https://github.com/kamranahmedse.png'
-      title: 'Founder - roadmap.sh'
-schema:
-  headline: 'PHP Roadmap'
-  description: 'Learn how to use PHP with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/php.png'
-  datePublished: '2024-12-10'
-  dateModified: '2024-12-10'
-seo:
-  title: 'PHP Roadmap'
-  description: 'Step by step guide to learn PHP in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'php tutorial'
-    - 'php tutorial 2025'
-    - 'step by step guide for php'
-    - 'php for beginners'
-    - 'how to learn php'
-    - 'use php in production'
-    - 'php roadmap 2024'
-    - 'php roadmap 2025'
-    - 'guide to learning php'
-    - 'php roadmap'
-    - 'php learning path'
-    - 'php learning roadmap'
-    - 'php'
-    - 'php learning guide'
-    - 'php skills'
-    - 'php for development'
-    - 'php for development skills'
-    - 'php for development skills test'
-    - 'php learning guide'
-    - 'become a php expert'
-    - 'php career path'
-    - 'learn php for development'
-    - 'what is php'
-    - 'php quiz'
-    - 'php interview questions'
-relatedRoadmaps:
-  - 'devops'
-  - 'backend'
-  - 'system-design'
-  - 'linux'
-  - 'software-design-architecture'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["laravel","backend","sql"]
+faqs:
+  - q:
+      it: "PHP è ancora un linguaggio rilevante oggi?"
+      en: "Is PHP still a relevant language today?"
+    a:
+      it: "Assolutamente sì. PHP alimenta oltre il 75% dei siti web globali e con l'avvento di PHP 8.x e framework come Laravel, è tornato ad essere estremamente performante e moderno."
+      en: "Absolutely yes. PHP powers over 75% of global websites, and with the advent of PHP 8.x and frameworks like Laravel, it has returned to being extremely performant and modern."
+  - q:
+      it: "È necessario imparare prima l'HTML per iniziare con PHP?"
+      en: "Is it necessary to learn HTML before starting with PHP?"
+    a:
+      it: "Sì, essendo PHP un linguaggio server-side che spesso genera output HTML, una solida base di HTML e CSS è indispensabile per vedere i risultati del tuo lavoro."
+      en: "Yes, since PHP is a server-side language that often generates HTML output, a solid foundation of HTML and CSS is essential to see the results of your work."
 ---

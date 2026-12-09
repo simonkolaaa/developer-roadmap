@@ -1,22 +1,30 @@
 import { useIsMounted } from '../../hooks/use-is-mounted';
 import { MarkFavorite } from '../FeaturedItems/MarkFavorite';
-import type { GroupType } from './RoadmapsPage';
 import { ArrowUpRight } from 'lucide-react';
+import { localizePath, t, type Lang } from '../../i18n/ui';
+
+export interface RoadmapCardItem {
+  slug: string;
+  title: string;
+  link: string;
+  type: 'role' | 'skill' | 'best-practice';
+  source?: 'personal' | 'community' | 'ai' | 'custom';
+}
 
 type RoadmapCardProps = {
-  roadmap: GroupType['roadmaps'][number];
+  roadmap: RoadmapCardItem;
+  lang: Lang;
 };
 
-export function RoadmapCard(props: RoadmapCardProps) {
-  const { roadmap } = props;
+export function RoadmapCard({ roadmap, lang }: RoadmapCardProps) {
   const isMounted = useIsMounted();
-  const cleanId = roadmap.link.split('?')[0].split('/').filter(Boolean).pop() || roadmap.title;
+  const href = localizePath(roadmap.link, lang);
 
   return (
     <a
-      key={roadmap.link}
-      className="awwwards-list-item group relative flex items-center justify-between overflow-hidden rounded-xl border border-white/8 bg-[#0A0A18] p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-500/50 hover:bg-[#101028] hover:shadow-[0_0_25px_rgba(139,92,246,0.18)] cursor-pointer"
-      href={roadmap.link}
+      href={href}
+      style={{ viewTransitionName: `roadmap-card-${roadmap.slug}` }}
+      className="awwwards-list-item group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-xl border border-white/8 bg-[#0A0A18] p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-500/50 hover:bg-[#101028] hover:shadow-[0_0_25px_rgba(139,92,246,0.18)]"
     >
       <div className="absolute inset-y-0 left-0 w-0.5 bg-gradient-to-b from-violet-500 to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -24,21 +32,30 @@ export function RoadmapCard(props: RoadmapCardProps) {
         <span className="font-semibold text-slate-200 transition-colors group-hover:text-white">
           {roadmap.title}
         </span>
-        <span className="font-mono text-[9px] tracking-widest text-slate-500 uppercase group-hover:text-violet-400">
-          {roadmap.type === 'role'
-            ? '// ROLE'
-            : roadmap.type === 'best-practice'
-              ? '// BEST PRACTICE'
-              : '// SKILL'}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[9px] tracking-widest text-slate-500 uppercase group-hover:text-violet-400">
+            {roadmap.type === 'role'
+              ? `// ${t(lang, 'roadmaps.role')}`
+              : roadmap.type === 'best-practice'
+                ? `// ${t(lang, 'roadmaps.bestPractice')}`
+                : `// ${t(lang, 'roadmaps.skill')}`}
+          </span>
+          {roadmap.source === 'personal' && (
+            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-[8px] font-bold text-cyan-300 uppercase">
+              {t(lang, 'roadmaps.personal')}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex items-center gap-2">
         {isMounted && (
           <div className="text-slate-500 transition-colors group-hover:text-violet-400">
             <MarkFavorite
-              resourceId={cleanId}
-              resourceType={roadmap.type === 'best-practice' ? 'best-practice' : 'roadmap'}
+              resourceId={roadmap.slug}
+              resourceType={
+                roadmap.type === 'best-practice' ? 'best-practice' : 'roadmap'
+              }
               className="data-[is-favorite=true]:opacity-100"
             />
           </div>

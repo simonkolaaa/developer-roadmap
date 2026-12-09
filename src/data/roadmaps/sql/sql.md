@@ -1,76 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/sql.json'
-pdfUrl: '/pdfs/roadmaps/sql.pdf'
-order: 0.5
-renderer: 'editor'
-briefTitle: 'SQL'
-briefDescription: 'Step by step guide to learning SQL in 2025'
-title: 'SQL Roadmap'
-description: 'Step by step guide to learning SQL in 2025'
+title:
+  it: "SQL"
+  en: "SQL"
+brief:
+  it: "Query, join, aggregazioni, indici, transazioni e ottimizzazione delle query."
+  en: "Queries, joins, aggregations, indexes, transactions, and query optimization."
+description:
+  it: "Un percorso strutturato per padroneggiare il linguaggio SQL, dalle query di base alla progettazione avanzata di basi di dati relazionali, ottimizzazione delle prestazioni e gestione in produzione."
+  en: "A structured path to master SQL, from basic queries to advanced relational database design, performance optimization, and production-level management."
+group: "Languages / Platforms"
+otherGroups: ["Databases","Web Development"]
+type: "skill"
+order: 48
+source: "community"
 isNew: false
-hasTopics: true
-courses:
-  - title: 'Complete Course to Master SQL'
-    description: 'Learn SQL from scratch with this comprehensive course'
-    link: 'https://roadmap.sh/courses/sql'
-    features:
-      - '55+ Lessons'
-      - 'AI Tutor'
-      - 'Coding Environment'
-      - 'Quizzes'
-      - 'Certification'
-    instructor:
-      name: 'Kamran Ahmed'
-      image: 'https://github.com/kamranahmedse.png'
-      title: 'Founder - roadmap.sh'
-dimensions:
-  width: 968
-  height: 2270
-schema:
-  headline: 'SQL Roadmap'
-  description: 'Comprehensive roadmap to learn SQL from scratch in 2025. From basic syntax to advanced querying, this step-by-step guide will equip you with the skills needed to excel in database management and data analysis.'
-  imageUrl: 'https://roadmap.sh/roadmaps/sql.png'
-  datePublished: '2023-07-10'
-  dateModified: '2023-07-10'
-seo:
-  title: 'SQL Roadmap'
-  description: 'Comprehensive roadmap to learn SQL from scratch in 2025. From basic syntax to advanced querying, this step-by-step guide will equip you with the skills needed to excel in database management and data analysis.'
-  ogImageUrl: 'https://roadmap.sh/og-images/sql-roadmap.png'
-  keywords:
-    - 'sql'
-    - 'sql tutorial'
-    - 'sql for beginners'
-    - 'how to learn sql'
-    - 'step by step guide for sql'
-    - 'use sql in production'
-    - 'guide to learning sql'
-    - 'sql roadmap'
-    - 'sql roadmap 2024'
-    - 'sql roadmap 2025'
-    - 'sql learning path'
-    - 'sql learning roadmap'
-    - 'sql learning guide'
-    - 'sql skills'
-    - 'sql for development'
-    - 'sql for development skills'
-    - 'sql for development skills test'
-    - 'sql learning guide'
-    - 'become a sql expert'
-    - 'sql career path'
-    - 'learn sql for development'
-    - 'what is sql'
-    - 'sql quiz'
-    - 'sql interview questions'
-relatedRoadmaps:
-  - 'postgresql-dba'
-  - 'backend'
-  - 'devops'
-  - 'cpp'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["postgresql-dba","sviluppo-web-database","data-analyst"]
+faqs:
+  - q:
+      it: "Qual è la differenza tra SQL e NoSQL?"
+      en: "What is the difference between SQL and NoSQL?"
+    a:
+      it: "SQL gestisce dati strutturati con schemi fissi in tabelle relazionali, mentre NoSQL è orientato a modelli di dati flessibili come documenti, grafi o coppie chiave-valore, ideali per scalabilità orizzontale."
+      en: "SQL handles structured data with fixed schemas in relational tables, while NoSQL is oriented towards flexible data models like documents, graphs, or key-value pairs, ideal for horizontal scalability."
+  - q:
+      it: "È meglio usare ORM o query SQL scritte a mano?"
+      en: "Is it better to use ORM or raw SQL queries?"
+    a:
+      it: "Gli ORM velocizzano lo sviluppo, ma le query scritte a mano (raw) sono necessarie per ottimizzare operazioni complesse che l'ORM potrebbe gestire in modo inefficiente."
+      en: "ORMs speed up development, but raw SQL queries are necessary to optimize complex operations that the ORM might handle inefficiently."
 ---

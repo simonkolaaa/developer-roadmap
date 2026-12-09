@@ -1,0 +1,217 @@
+{
+  "python-stack": {
+    "it": {
+      "body": "Python è il linguaggio standard. È necessario padroneggiare strutture dati, librerie di manipolazione come NumPy e Pandas, e l'ambiente di sviluppo."
+    },
+    "en": {
+      "body": "Python is the industry standard. Mastery of data structures, manipulation libraries like NumPy and Pandas, and development environment setup is essential."
+    },
+    "links": [
+      {
+        "title": "Python 3 Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Python (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "math-essentials": {
+    "it": {
+      "body": "Comprendere l'algebra lineare, il calcolo infinitesimale e la statistica di base è fondamentale per capire come funzionano gli algoritmi di apprendimento."
+    },
+    "en": {
+      "body": "Understanding linear algebra, calculus, and basic statistics is fundamental to grasp how machine learning algorithms operate under the hood."
+    },
+    "links": [
+      {
+        "title": "NumPy Documentation",
+        "url": "https://numpy.org/doc/stable/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Linear algebra",
+        "url": "https://en.wikipedia.org/wiki/Linear_algebra",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "git-basics": {
+    "it": {
+      "body": "Il controllo di versione con Git permette di gestire esperimenti e collaborazioni in team in modo professionale."
+    },
+    "en": {
+      "body": "Version control with Git allows for managing experiments and team collaboration in a professional environment."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Git",
+        "url": "https://en.wikipedia.org/wiki/Git",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "supervised-learning": {
+    "it": {
+      "body": "Imparare algoritmi di regressione e classificazione utilizzando librerie come Scikit-Learn per risolvere problemi predittivi standard."
+    },
+    "en": {
+      "body": "Learn regression and classification algorithms using libraries like Scikit-Learn to solve standard predictive modeling problems."
+    },
+    "links": [
+      {
+        "title": "Scikit-Learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Supervised learning",
+        "url": "https://en.wikipedia.org/wiki/Supervised_learning",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "unsupervised-learning": {
+    "it": {
+      "body": "Tecniche di clustering e riduzione della dimensionalità per estrarre pattern significativi da dati non etichettati."
+    },
+    "en": {
+      "body": "Clustering and dimensionality reduction techniques to extract meaningful patterns from unlabeled data."
+    },
+    "links": [
+      {
+        "title": "Clustering Scikit-Learn",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Unsupervised learning",
+        "url": "https://en.wikipedia.org/wiki/Unsupervised_learning",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "eval-metrics": {
+    "it": {
+      "body": "È essenziale saper misurare la bontà di un modello tramite metriche come precision, recall, F1-score e curve ROC."
+    },
+    "en": {
+      "body": "It is crucial to measure model performance using metrics such as precision, recall, F1-score, and ROC curves."
+    },
+    "links": [
+      {
+        "title": "Model Evaluation Guide",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Evaluation of binary classifiers",
+        "url": "https://en.wikipedia.org/wiki/Evaluation_of_binary_classifiers",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "neural-nets": {
+    "it": {
+      "body": "Studiare il funzionamento dei perceptron, backpropagation e le principali architetture (CNN, RNN, Transformers)."
+    },
+    "en": {
+      "body": "Study the mechanisms of perceptrons, backpropagation, and core architectures like CNNs, RNNs, and Transformers."
+    },
+    "links": [
+      {
+        "title": "PyTorch Documentation",
+        "url": "https://pytorch.org/docs/stable/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Apprendimento profondo",
+        "url": "https://it.wikipedia.org/wiki/Apprendimento_profondo",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "frameworks": {
+    "it": {
+      "body": "Scegliere tra PyTorch o TensorFlow per costruire, addestrare e ottimizzare modelli di rete neurale profondi."
+    },
+    "en": {
+      "body": "Choose between PyTorch or TensorFlow to build, train, and optimize deep neural network models."
+    },
+    "links": [
+      {
+        "title": "TensorFlow Core",
+        "url": "https://www.tensorflow.org/guide",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): TensorFlow",
+        "url": "https://it.wikipedia.org/wiki/TensorFlow",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "model-deployment": {
+    "it": {
+      "body": "Trasformare un modello in un microservizio tramite API REST o gRPC utilizzando Docker e Kubernetes."
+    },
+    "en": {
+      "body": "Serving models as microservices via REST or gRPC APIs using Docker and Kubernetes."
+    },
+    "links": [
+      {
+        "title": "FastAPI Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "model-monitoring": {
+    "it": {
+      "body": "Utilizzare strumenti per tracciare gli esperimenti e monitorare la deriva (drift) del modello una volta in produzione."
+    },
+    "en": {
+      "body": "Using tools to track experiments and monitor model performance drift once in production."
+    },
+    "links": [
+      {
+        "title": "MLflow Documentation",
+        "url": "https://mlflow.org/docs/latest/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Concept drift",
+        "url": "https://it.wikipedia.org/wiki/Concept_drift",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

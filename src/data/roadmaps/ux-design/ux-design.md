@@ -1,54 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/ux-design.json'
-pdfUrl: '/pdfs/roadmaps/ux-design.pdf'
-renderer: 'editor'
-order: 12
-briefTitle: 'UX Design'
-briefDescription: 'Step by step guide to becoming a UX Designer in 2025'
-title: 'UX Design'
-description: 'Step by step guide to becoming a UX Designer in 2025'
+title:
+  it: "UX Design"
+  en: "UX Design"
+brief:
+  it: "User research, architettura dell’informazione, wireframing, prototipazione e test di usabilità."
+  en: "User research, information architecture, wireframing, prototyping, and usability testing."
+description:
+  it: "Una roadmap completa per padroneggiare l'UX Design, trasformando l'empatia verso l'utente in architetture digitali coerenti e funzionali."
+  en: "A comprehensive roadmap to master UX Design, transforming user empathy into coherent and functional digital architectures."
+group: "Design"
+otherGroups: []
+type: "role"
+order: 120
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2900
-schema:
-  headline: 'UX Design Roadmap'
-  description: 'Learn all about UX Design with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/ux-design.png'
-  datePublished: '2023-04-26'
-  dateModified: '2023-04-26'
-seo:
-  title: 'UX Design Roadmap: Step by Step guide to learn UX Design in 2025'
-  description: 'Learn how to become a UX Designer in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'guide to learn ux design'
-    - 'guide to becoming a ux designer'
-    - 'ux designer'
-    - 'ux designer 2025'
-    - 'ux design skills'
-    - 'guide to ux design'
-    - 'ux design roadmap'
-    - 'latest ux design roadmap'
-    - 'ux design roadmap 2025'
-    - 'ux design skills test'
-    - 'skills for ux design'
-    - 'what is ux design'
-    - 'ux design quiz'
-    - 'ux design interview questions'
-    - 'ux designer roadmap'
-    - 'become a ux designer'
-    - 'ux designer career path'
-    - 'ux designer'
-    - 'modern ux designer'
-relatedRoadmaps:
-  - 'design-system'
-  - 'frontend'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["design-system","frontend","product-manager"]
+faqs:
+  - q:
+      it: "Qual è la differenza tra UI e UX?"
+      en: "What is the difference between UI and UX?"
+    a:
+      it: "La UX (User Experience) riguarda l'intero percorso dell'utente e la risoluzione dei problemi, mentre la UI (User Interface) si concentra sulla parte visuale e interattiva."
+      en: "UX (User Experience) concerns the entire user journey and problem-solving, whereas UI (User Interface) focuses on the visual and interactive parts."
+  - q:
+      it: "Devo saper programmare per fare UX Design?"
+      en: "Do I need to know how to code to be a UX Designer?"
+    a:
+      it: "Non è obbligatorio, ma conoscere i limiti e le possibilità del codice (HTML/CSS) ti rende un professionista molto più efficace e comunicativo verso i developer."
+      en: "It is not mandatory, but understanding the limits and possibilities of code (HTML/CSS) makes you a much more effective professional when communicating with developers."
 ---

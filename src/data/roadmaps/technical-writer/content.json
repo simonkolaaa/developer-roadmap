@@ -1,0 +1,297 @@
+{
+  "tech-writing-principles": {
+    "it": {
+      "body": "Imparare le basi della chiarezza, brevità e precisione. È essenziale mantenere un tono coerente e orientato all'utente finale."
+    },
+    "en": {
+      "body": "Learn the basics of clarity, brevity, and precision. It is essential to maintain a consistent tone oriented towards the end-user."
+    },
+    "links": [
+      {
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing/overview",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Technical communication",
+        "url": "https://en.wikipedia.org/wiki/Technical_communication",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "style-guides": {
+    "it": {
+      "body": "Comprendere l'importanza di standard come Google o Microsoft Style Guide. Aiutano a mantenere l'uniformità nelle pubblicazioni."
+    },
+    "en": {
+      "body": "Understand the importance of standards like Google or Microsoft Style Guide. They help maintain uniformity across publications."
+    },
+    "links": [
+      {
+        "title": "Google Developer Documentation Style Guide",
+        "url": "https://developers.google.com/style",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Style guide",
+        "url": "https://en.wikipedia.org/wiki/Style_guide",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "audience-analysis": {
+    "it": {
+      "body": "Identificare i diversi destinatari, dagli sviluppatori agli utenti business. Adattare il linguaggio in base al livello tecnico dell'utente."
+    },
+    "en": {
+      "body": "Identify different audiences, from developers to business users. Adapt language based on the user's technical proficiency."
+    },
+    "links": [
+      {
+        "title": "The Documentation System",
+        "url": "https://documentation.divio.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Audience analysis",
+        "url": "https://en.wikipedia.org/wiki/Audience_analysis",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "markdown": {
+    "it": {
+      "body": "Il linguaggio standard per la documentazione moderna. È leggero, leggibile e facilmente convertibile in formati complessi."
+    },
+    "en": {
+      "body": "The standard language for modern documentation. It is lightweight, readable, and easily convertible into complex formats."
+    },
+    "links": [
+      {
+        "title": "Markdown Guide",
+        "url": "https://www.markdownguide.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Markdown",
+        "url": "https://it.wikipedia.org/wiki/Markdown",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "restructuredtext": {
+    "it": {
+      "body": "Molto utilizzato nel mondo Python per la documentazione tecnica complessa. Offre maggiore estensibilità rispetto a Markdown."
+    },
+    "en": {
+      "body": "Widely used in the Python ecosystem for complex technical documentation. It offers more extensibility than Markdown."
+    },
+    "links": [
+      {
+        "title": "Sphinx reStructuredText Primer",
+        "url": "https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): ReStructuredText",
+        "url": "https://it.wikipedia.org/wiki/ReStructuredText",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "xml-json-yaml": {
+    "it": {
+      "body": "Essenziale per descrivere configurazioni e API. La comprensione di questi formati è vitale per documentare file di setup."
+    },
+    "en": {
+      "body": "Essential for describing configurations and APIs. Understanding these formats is vital for documenting setup files."
+    },
+    "links": [
+      {
+        "title": "YAML Official Specification",
+        "url": "https://yaml.org/spec/1.2.2/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-workflow": {
+    "it": {
+      "body": "Gestire la documentazione nello stesso repository del codice. Permette tracciabilità e gestione dei contributi tramite pull request."
+    },
+    "en": {
+      "body": "Managing documentation in the same repository as the code. It allows traceability and contribution management via pull requests."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Git",
+        "url": "https://en.wikipedia.org/wiki/Git",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "static-site-generators": {
+    "it": {
+      "body": "Utilizzare tool come Hugo, Docusaurus o Jekyll per trasformare i file di testo in siti web statici navigabili."
+    },
+    "en": {
+      "body": "Use tools like Hugo, Docusaurus, or Jekyll to transform text files into navigable static websites."
+    },
+    "links": [
+      {
+        "title": "Docusaurus Documentation",
+        "url": "https://docusaurus.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Static web page",
+        "url": "https://en.wikipedia.org/wiki/Static_web_page",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ci-cd-docs": {
+    "it": {
+      "body": "Automatizzare il rilascio della documentazione ad ogni push. Assicura che i testi siano sempre sincronizzati col codice."
+    },
+    "en": {
+      "body": "Automating documentation release on every push. Ensures that text is always synchronized with the code."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [github-actions]",
+        "url": "https://stackoverflow.com/questions/tagged/github-actions",
+        "kind": "forum"
+      },
+      {
+        "title": "How to get the current branch within GitHub Actions?",
+        "url": "https://stackoverflow.com/questions/58033366/how-to-get-the-current-branch-within-github-actions",
+        "kind": "forum"
+      }
+    ]
+  },
+  "openapi": {
+    "it": {
+      "body": "Lo standard per definire interfacce REST. Permette di generare automaticamente documentazione interattiva tramite Swagger."
+    },
+    "en": {
+      "body": "The standard for defining REST interfaces. It allows for automatic generation of interactive documentation via Swagger."
+    },
+    "links": [
+      {
+        "title": "OpenAPI Specification Documentation",
+        "url": "https://swagger.io/specification/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): OpenAPI Specification",
+        "url": "https://en.wikipedia.org/wiki/OpenAPI_Specification",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [openapi]",
+        "url": "https://stackoverflow.com/questions/tagged/openapi",
+        "kind": "forum"
+      },
+      {
+        "title": "How to define a property that can be string or null in OpenAPI (Swagger)?",
+        "url": "https://stackoverflow.com/questions/48111459/how-to-define-a-property-that-can-be-string-or-null-in-openapi-swagger",
+        "kind": "forum"
+      }
+    ]
+  },
+  "api-testing": {
+    "it": {
+      "body": "Verificare che gli esempi di codice nella documentazione siano corretti e funzionanti chiamando le API reali."
+    },
+    "en": {
+      "body": "Verify that code examples in documentation are correct and functional by calling the actual APIs."
+    },
+    "links": [
+      {
+        "title": "Postman Learning Center",
+        "url": "https://learning.postman.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postman]",
+        "url": "https://stackoverflow.com/questions/tagged/postman",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does my JavaScript code receive a \"No 'Access-Control-Allow-Origin' header is present ",
+        "url": "https://stackoverflow.com/questions/20035101/why-does-my-javascript-code-receive-a-no-access-control-allow-origin-header-i",
+        "kind": "forum"
+      }
+    ]
+  },
+  "uml-diagrams": {
+    "it": {
+      "body": "Rappresentare flussi, classi e architetture di sistema visivamente. Strumenti come PlantUML o Mermaid sono eccellenti."
+    },
+    "en": {
+      "body": "Represent flows, classes, and system architectures visually. Tools like PlantUML or Mermaid are excellent."
+    },
+    "links": [
+      {
+        "title": "Mermaid Documentation",
+        "url": "https://mermaid.js.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Unified Modeling Language",
+        "url": "https://it.wikipedia.org/wiki/Unified_Modeling_Language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "screen-capture": {
+    "it": {
+      "body": "Creare screenshot chiari, anonimizzare dati sensibili e annotare correttamente le immagini per guide tutorial."
+    },
+    "en": {
+      "body": "Create clear screenshots, mask sensitive data, and properly annotate images for tutorial guides."
+    },
+    "links": [
+      {
+        "title": "ShareX Documentation",
+        "url": "https://www.getsharex.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Screenshot",
+        "url": "https://it.wikipedia.org/wiki/Screenshot",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

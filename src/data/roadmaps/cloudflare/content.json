@@ -1,0 +1,257 @@
+{
+  "dns-management": {
+    "it": {
+      "body": "Impara a configurare i record DNS su Cloudflare e a gestire il proxy (arancione vs grigio) per filtrare il traffico. Comprendi come funziona il sistema DNS distribuito a livello globale."
+    },
+    "en": {
+      "body": "Learn to configure DNS records on Cloudflare and manage the proxy (orange vs gray) to filter traffic. Understand how the global distributed DNS system works."
+    },
+    "links": [
+      {
+        "title": "Cloudflare DNS Documentation",
+        "url": "https://developers.cloudflare.com/dns/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Domain Name System",
+        "url": "https://it.wikipedia.org/wiki/Domain_Name_System",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cdn-caching": {
+    "it": {
+      "body": "Esplora come Cloudflare utilizza la cache per accelerare la consegna dei contenuti statici. Configura le regole di Page Rules per ottimizzare la memorizzazione temporanea."
+    },
+    "en": {
+      "body": "Explore how Cloudflare uses caching to accelerate static content delivery. Configure Page Rules to optimize temporary storage."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Cache Documentation",
+        "url": "https://developers.cloudflare.com/cache/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Rete di distribuzione dei contenuti",
+        "url": "https://it.wikipedia.org/wiki/Rete_di_distribuzione_dei_contenuti",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ssl-tls": {
+    "it": {
+      "body": "Configura i certificati SSL gratuiti o personalizzati per garantire connessioni sicure HTTPS. Comprendi le diverse modalità di cifratura tra l'edge e l'origine."
+    },
+    "en": {
+      "body": "Configure free or custom SSL certificates to ensure secure HTTPS connections. Understand the different encryption modes between the edge and the origin."
+    },
+    "links": [
+      {
+        "title": "Cloudflare SSL Documentation",
+        "url": "https://developers.cloudflare.com/ssl/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Transport Layer Security",
+        "url": "https://it.wikipedia.org/wiki/Transport_Layer_Security",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "waf-rules": {
+    "it": {
+      "body": "Proteggi le tue applicazioni da minacce comuni come SQL Injection e Cross-Site Scripting. Crea regole firewall personalizzate basate su geolocalizzazione o pattern di richiesta."
+    },
+    "en": {
+      "body": "Protect your applications from common threats like SQL Injection and Cross-Site Scripting. Create custom firewall rules based on geolocation or request patterns."
+    },
+    "links": [
+      {
+        "title": "Cloudflare WAF Documentation",
+        "url": "https://developers.cloudflare.com/waf/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web application firewall",
+        "url": "https://en.wikipedia.org/wiki/Web_application_firewall",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ddos-protection": {
+    "it": {
+      "body": "Analizza come Cloudflare blocca attacchi volumetrici su larga scala. Configura la soglia di protezione per mitigare attacchi a livello 3, 4 e 7."
+    },
+    "en": {
+      "body": "Analyze how Cloudflare blocks large-scale volumetric attacks. Configure protection thresholds to mitigate Layer 3, 4, and 7 attacks."
+    },
+    "links": [
+      {
+        "title": "Cloudflare DDoS Documentation",
+        "url": "https://developers.cloudflare.com/ddos-protection/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Denial-of-service attack",
+        "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "bot-management": {
+    "it": {
+      "body": "Identifica e blocca il traffico automatizzato malevolo preservando quello buono. Utilizza gli score di reputazione bot per automatizzare le risposte."
+    },
+    "en": {
+      "body": "Identify and block malicious automated traffic while preserving good traffic. Use bot reputation scores to automate responses."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Bot Management",
+        "url": "https://developers.cloudflare.com/bots/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Internet bot",
+        "url": "https://en.wikipedia.org/wiki/Internet_bot",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "workers": {
+    "it": {
+      "body": "Esegui codice JavaScript o WebAssembly direttamente nell'infrastruttura edge di Cloudflare. Ideale per logica applicativa a bassa latenza e manipolazione HTTP."
+    },
+    "en": {
+      "body": "Run JavaScript or WebAssembly code directly on Cloudflare's edge infrastructure. Ideal for low-latency application logic and HTTP manipulation."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Workers Documentation",
+        "url": "https://developers.cloudflare.com/workers/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Edge computing",
+        "url": "https://it.wikipedia.org/wiki/Edge_computing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "kv-storage": {
+    "it": {
+      "body": "Un database chiave-valore a consistenza eventuale distribuito globalmente per i tuoi script Workers. Perfetto per configurazioni, sessioni e caching dati."
+    },
+    "en": {
+      "body": "A globally distributed, eventually consistent key-value store for your Workers scripts. Perfect for configurations, sessions, and data caching."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Workers KV Documentation",
+        "url": "https://developers.cloudflare.com/kv/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Key–value database",
+        "url": "https://en.wikipedia.org/wiki/Key%E2%80%93value_database",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "durable-objects": {
+    "it": {
+      "body": "Fornisce stato persistente e coordinamento forte per applicazioni Workers. Fondamentale per chat, giochi multiplayer o collaborative editing."
+    },
+    "en": {
+      "body": "Provides persistent state and strong coordination for Workers applications. Essential for chat, multiplayer games, or collaborative editing."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Durable Objects Documentation",
+        "url": "https://developers.cloudflare.com/durable-objects/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Calcolo distribuito",
+        "url": "https://it.wikipedia.org/wiki/Calcolo_distribuito",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "access": {
+    "it": {
+      "body": "Sostituisci la VPN tradizionale con un controllo dell'accesso basato sull'identità. Gestisci chi può accedere a risorse aziendali specifiche."
+    },
+    "en": {
+      "body": "Replace traditional VPN with identity-based access control. Manage who can access specific corporate resources."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Zero Trust Documentation",
+        "url": "https://developers.cloudflare.com/cloudflare-one/applications/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tunnel": {
+    "it": {
+      "body": "Esponi servizi locali al mondo senza aprire porte sul firewall. Crea un tunnel sicuro e criptato verso l'edge di Cloudflare."
+    },
+    "en": {
+      "body": "Expose local services to the world without opening ports on the firewall. Create a secure, encrypted tunnel to the Cloudflare edge."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Tunnel Documentation",
+        "url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Tunneling protocol",
+        "url": "https://en.wikipedia.org/wiki/Tunneling_protocol",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "api-automation": {
+    "it": {
+      "body": "Gestisci interamente la tua configurazione tramite la API REST di Cloudflare. Integra le modifiche DNS o WAF nel tuo workflow di CI/CD."
+    },
+    "en": {
+      "body": "Manage your entire configuration via the Cloudflare REST API. Integrate DNS or WAF changes into your CI/CD workflow."
+    },
+    "links": [
+      {
+        "title": "Cloudflare API Documentation",
+        "url": "https://developers.cloudflare.com/api/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "terraform": {
+    "it": {
+      "body": "Utilizza il provider Terraform per gestire le risorse Cloudflare come codice. Garantisce coerenza e replicabilità tra diversi ambienti."
+    },
+    "en": {
+      "body": "Use the Terraform provider to manage Cloudflare resources as code. Ensures consistency and reproducibility across different environments."
+    },
+    "links": [
+      {
+        "title": "Cloudflare Terraform Provider",
+        "url": "https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Infrastructure as code",
+        "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

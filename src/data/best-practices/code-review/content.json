@@ -1,0 +1,641 @@
+{
+  "address-author-concerns": {
+    "it": {
+      "body": "Durante la revisione del codice, è fondamentale che i revisori rispondano a qualsiasi domanda o dubbio sollevato dall'autore. Questo favorisce un ambiente di apprendimento collaborativo e garantisce una comprensione condivisa delle modifiche."
+    },
+    "en": {
+      "body": "In the code review process, it is essential for the reviewers not only to provide constructive feedback but also to address any questions or concerns that the author of the code may have. This enables a collaborative learning environment and ensures that both the author and the reviewer have a shared understanding of the code changes, resulting in a better final product. To make sure any questions or concerns are addressed, consider the following tips:\n\n- Encourage open communication: Foster a culture where the author feels comfortable asking question..."
+    },
+    "links": []
+  },
+  "address-feedback-received": {
+    "it": {
+      "body": "È importante affrontare tutti i feedback ricevuti dai membri del team, che si tratti di dubbi, domande o suggerimenti di miglioramento. In questo modo si garantisce che il codice rispetti gli standard di qualità e si costruisce un clima di fiducia."
+    },
+    "en": {
+      "body": "As you work through the code review process, it's important to address all the feedback you've received from your team members, be it concerns, questions, or suggestions for improvements. Doing so not only ensures that your code meets the quality and performance standards, but also builds trust and credibility with your peers. In this section, we'll discuss how to effectively address each piece of feedback, keep track of the review process, and create an open, collaborative environment for learning and growth.\n\nTo make sure that you've addressed all t..."
+    },
+    "links": []
+  },
+  "adequate-review-time": {
+    "it": {
+      "body": "Prevedere tempo a sufficienza per le code review è essenziale per mantenere un codice di alta qualità e favorire la condivisione delle conoscenze. Assegnare la giusta priorità a questa attività nel flusso di lavoro del team previene rilasci difettosi."
+    },
+    "en": {
+      "body": "As the author of this guide on the best practices for code reviews, I would like to emphasize the importance of providing adequate time for code reviews and ensuring that it is a priority. Code reviews are essential to maintaining high-quality code, fostering collaboration, and sharing knowledge among team members. Therefore, it is crucial to allocate sufficient time and prioritize code reviews in your team's workflow. Here are a few tips to make sure that you're giving code reviews the attention they deserve:\n\n- Schedule regular time slots for code r..."
+    },
+    "links": []
+  },
+  "adhere-guidelines": {
+    "it": {
+      "body": "Verificare che il codice rispetti gli standard di progetto garantisce la coerenza e la manutenibilità dell'intera base di codice. È importante controllare lo stile, l'architettura e i pattern di design concordati."
+    },
+    "en": {
+      "body": "Double-checking that the code adheres to the project's coding standards and best practices is essential to maintain consistency, readability, and maintainability of the codebase. It ensures that individual developer preferences do not negatively impact the overall quality of the project. As you conduct a code review, it's crucial to verify that the submitted code follows the agreed-upon guidelines in terms of style, architecture, and design patterns. Here are some tips to help you ensure adherence to coding standards and best practices during a code r..."
+    },
+    "links": []
+  },
+  "architecture-understanding": {
+    "it": {
+      "body": "Avere solida padronanza della struttura e dei pattern di design permette di identificare potenziali problemi critici. Questo consente di fornire feedback mirati per migliorare la qualità complessiva del software."
+    },
+    "en": {
+      "body": "In the process of code review, it is crucial to have a solid understanding of the codebase and its architecture. Familiarizing yourself with the overall structure, design patterns, and key components ensures that you can identify potential issues and provide meaningful feedback to improve the quality of the code. To make sure you have a good grasp of the codebase and its architecture, consider the following tips:\n\n- Review project documentation: Start by going through any available documentation, including architectural diagrams, API documentation, an..."
+    },
+    "links": []
+  },
+  "author-feedback-welcomed": {
+    "it": {
+      "body": "Accogliere i commenti dell'autore e adattare il proprio punto di vista quando necessario facilita un processo di revisione produttivo. Questo approccio stimola il dialogo costruttivo e la crescita professionale di tutto il team."
+    },
+    "en": {
+      "body": "Being open to feedback from the author and willing to make adjustments to your feedback if necessary, plays an important role in facilitating a productive and collaborative code review process. This approach enables constructive dialogue, improves understanding between team members, and contributes to the overall growth of both the reviewers and the author. Here are some tips to ensure you're open to feedback and flexible in making adjustments:\n\n- Encourage two-way communication: Make it clear to the author that you're open to discussing your suggesti..."
+    },
+    "links": []
+  },
+  "celebrate-success": {
+    "it": {
+      "body": "Riconoscere il duro lavoro e il successo di una modifica al codice rafforza un ambiente di lavoro positivo e collaborativo. Condividere questi traguardi con il team motiva gli sviluppatori."
+    },
+    "en": {
+      "body": "A crucial yet often overlooked aspect of code review is to acknowledge and celebrate a successful code change. Behind every code change lies the hard work and dedication of the developer, and recognizing their effort goes a long way in fostering a positive and collaborative environment within the team. Here are a few tips to ensure you don't miss out on celebrating successful code changes:\n\n- Share the achievement: Acknowledge the developer's work by sharing it with the team, either during a team meeting or by simply sending a message to the group cha..."
+    },
+    "links": []
+  },
+  "change-functioning": {
+    "it": {
+      "body": "Validare il codice anche dopo il rilascio in ambiente live assicura che le modifiche funzionino correttamente senza causare interruzioni impreviste. L'uso di monitoraggi automatizzati riduce drasticamente i rischi per gli utenti finali."
+    },
+    "en": {
+      "body": "Verifying the change is a crucial step in the code review process that ensures the recently merged changes work correctly and do not cause any unexpected disruptions when deployed to the live production environment. Rigorous testing before deployment helps minimize the risks, but having an additional layer of validation post-deployment provides you with the confidence that your code changes are working as intended while interacting with real users and production data. To make sure of this, consider the following tips:\n\n- Implement automated monitoring..."
+    },
+    "links": []
+  },
+  "changes-ready": {
+    "it": {
+      "body": "Presentare codice pronto per la revisione fa risparmiare tempo prezioso sia all'autore che al revisore. È necessario testare accuratamente ogni scenario prima di sottomettere la richiesta di merge."
+    },
+    "en": {
+      "body": "I cannot emphasize enough the significance of submitting a well-prepared code change for review. This not only saves time for the reviewer and the author but also helps maintain high-quality code in the repository. Here are some essential tips to make sure that your code changes are complete and review-ready:\n\n- Verify that you have thoroughly tested your changes in different scenarios to confirm that they work as expected and do not introduce any new issues."
+    },
+    "links": []
+  },
+  "clear-feedback": {
+    "it": {
+      "body": "Offrire indicazioni specifiche e azionabili aiuta lo sviluppatore a comprendere rapidamente le modifiche richieste. Motivare le proprie osservazioni contribuisce alla crescita del team e alla qualità del software."
+    },
+    "en": {
+      "body": "In a code review, providing clear and actionable feedback is essential to ensure that the developer can easily understand the suggestions and make improvements accordingly. This involves offering specific recommendations for enhancement, addressing potential issues, and articulating the reasoning behind your concerns. By doing so, you not only help the developer to learn and grow, but you also contribute to the overall quality of the codebase. In this section, we will delve into some practical tips on how to make sure you provide clear and actionable..."
+    },
+    "links": []
+  },
+  "code-guide-best-practices-adherence": {
+    "it": {
+      "body": "Valutare la conformità del codice agli standard stabiliti garantisce efficienza, sicurezza e manutenibilità nel lungo periodo. Ogni modifica deve essere coerente con le direttive architetturali definite."
+    },
+    "en": {
+      "body": "Ensuring that code changes adhere to the project's coding standards and best practices is a critical aspect of a successful code review. This involves evaluating the quality and consistency of the code, as well as making sure that the changes are efficient, secure, and maintainable. In this section, we will provide you with some tips on how to assess adherence to coding standards and best practices during the code review process.\n\n- Familiarize yourself with the project's coding guidelines and best practices: Before diving into the review, read and un..."
+    },
+    "links": []
+  },
+  "code-review-purpose": {
+    "it": {
+      "body": "La code review non serve solo a rispettare le scadenze, ma è una pratica chiave per prevenire errori e condividere conoscenza. Comunicare chiaramente questi obiettivi allinea le priorità dell'intero team."
+    },
+    "en": {
+      "body": "Code review is not merely a task to meet deadlines, but a crucial practice for maintaining code quality, sharing knowledge, and preventing errors. Ensuring that all team members understand the goals and benefits of code reviews is vital to fostering a collaborative and supportive environment. To achieve this, consider the following tips:\n\n- Communicate the objectives: Clearly outline the primary objectives of code reviews during team meetings, emphasizing the focus on quality, knowledge sharing, and continuous improvement. - Establish a code review po..."
+    },
+    "links": []
+  },
+  "collaborate-reviewer-author": {
+    "it": {
+      "body": "La revisione deve essere vista come un lavoro di squadra volto al miglioramento comune e non come una critica personale. Mantenere canali di comunicazione aperti previene incomprensioni e attriti."
+    },
+    "en": {
+      "body": "In the code review process, it is essential to foster a collaborative environment where both the reviewer and the author work together to resolve any issues or concerns that arise. A successful review is not about pointing out mistakes or asserting authority, but rather about working together towards the common goal of improving the quality of the code. To ensure a smooth and effective collaboration, consider the following tips:\n\n- Maintain open communication: Keep the lines of communication open and encourage a healthy discussion. Be open to receivin..."
+    },
+    "links": []
+  },
+  "complex-tasks-breakage": {
+    "it": {
+      "body": "Dividere le attività grandi in Pull Request più piccole e gestibili velocizza i tempi di revisione e riduce la probabilità di errori. Task modulari sono più semplici da testare e comprendere."
+    },
+    "en": {
+      "body": "Tackling large and complex tasks in software development can be overwhelming and time-consuming, not to mention the challenges it brings during the code review process. By breaking down these tasks into smaller, more manageable PRs (Pull Requests), we can ensure a smoother, faster, and more accurate code review. Smaller PRs are easier to understand, test, and merge which speeds up the development cycle and results in better code quality. Here are some tips to making sure your tasks are broken down into smaller PRs:\n\n- Modularize your code - Make sure..."
+    },
+    "links": []
+  },
+  "conflict-resolution": {
+    "it": {
+      "body": "Disaaccordi tecnici sono naturali durante lo sviluppo software e richiedono un processo di risoluzione ben definito. Affrontare le divergenze in modo strutturato permette di mantenere un ambiente collaborativo e sereno."
+    },
+    "en": {
+      "body": "In the world of software development, code reviews are crucial for maintaining code quality and ensuring that everyone on the team is on the same page. However, it is natural for developers to have different opinions and perspectives on the best way to solve a particular problem. To maintain a healthy collaborative environment, it is essential to have a well-defined process for conflict resolution during code reviews. With a predefined process in place, the entire team is well-equipped to navigate through any disagreements amicably and prevent them fr..."
+    },
+    "links": []
+  },
+  "consistency-everywhere": {
+    "it": {
+      "body": "La coerenza è vitale perché garantisce che il codice si integri perfettamente nel progetto, mantenendo una struttura chiara e facilmente manutenibile. Assicura inoltre che il sistema resti stabile e affidabile durante l'evoluzione, facilitando la comprensione del lavoro altrui."
+    },
+    "en": {
+      "body": "Consistency is vital because it ensures that your code integrates seamlessly with the rest of the project and maintains a coherent structure that is easy to understand and maintain. It also ensures that the system remains stable and reliable over time as it evolves. To achieve consistency, we recommend the following tips: familiarize yourself with the project's design patterns and conventions, consider the impact of changes on the entire system, work closely with other team members to ensure alignment, and always prioritize consistency and maintainabi..."
+    },
+    "links": []
+  },
+  "continuous-improvement-over-perfection": {
+    "it": {
+      "body": "È importante cercare risultati migliori senza bloccarsi nell'inseguimento di un ideale impraticabile. Durante la code review, l'obiettivo deve essere quello di imparare e migliorarsi costantemente, accettando che il codice può essere sempre perfezionato."
+    },
+    "en": {
+      "body": "It is important to always strive for better results without getting bogged down in the pursuit of an impractical ideal. In code review, this means recognizing that not every submission will be flawless, and that even seasoned developers can have room for enhancements. The goal should be to continuously learn and improve, rather than aiming for an unattainable level of perfection. Here are some tips to help foster a mindset of continuous improvement during code review:\n\n- Embrace a growth mindset: Understand that everyone, including yourself, can learn..."
+    },
+    "links": []
+  },
+  "cross-functional-knowledge": {
+    "it": {
+      "body": "Revisionare aree del codice meno familiari permette di acquisire una visione d'insieme più ampia del sistema. Questa pratica favorisce la qualità del software, facilita la condivisione delle competenze e migliora la collaborazione tra i membri del team."
+    },
+    "en": {
+      "body": "Encouraging reviewing code in unknown-areas for cross-functional knowledge not only helps the reviewer gain insights into different sections of the project but also enables the team to have a broader understanding of the system as a whole. This practice can be highly beneficial in improving code quality, knowledge sharing, and collaboration among team members.\n\nTo ensure this practice is followed, we provide you with the following tips:"
+    },
+    "links": []
+  },
+  "definition-of-done": {
+    "it": {
+      "body": "La 'Definition of Done' (DoD) è un elemento cruciale per definire i criteri necessari per considerare conclusa un'attività. Documentare chiaramente questi requisiti elimina ogni ambiguità e permette al team di valutare il codice basandosi su obiettivi condivisi."
+    },
+    "en": {
+      "body": "\"Definition of Done\" (DoD) is a crucial element that helps streamline the development process and effectively communicate the criteria for completing a task, feature or project. Ensuring that the DoD is documented and clear for everyone involved is an essential part of conducting a successful code review. By providing a detailed and precise description of the intended outcome, team members can evaluate the code based on the agreed-upon objectives, eliminating any ambiguity or confusion.\n\nTo make sure the Definition of Done is clear to everyone, consid..."
+    },
+    "links": []
+  },
+  "determine-review-level": {
+    "it": {
+      "body": "Valutare la profondità della revisione in base all'impatto delle modifiche è fondamentale per un processo efficiente. Questo approccio permette di allocare correttamente le risorse, mantenendo alta la stabilità del software sviluppato."
+    },
+    "en": {
+      "body": "Determining the appropriate level of review needed based on the scope and impact of the code change is crucial to ensure a smooth and efficient code review process. This aspect is particularly important as it helps allocate resources and time effectively while still maintaining the quality and stability of the developed software.\n\nTo make sure you determine the accurate level of review needed, consider the following tips:"
+    },
+    "links": []
+  },
+  "document-new-feature": {
+    "it": {
+      "body": "Aggiornare la documentazione a ogni nuova funzionalità o modifica è essenziale per garantire trasparenza. Una documentazione ben mantenuta aiuta i revisori a comprendere rapidamente lo scopo e l'impatto del codice, migliorando la qualità complessiva."
+    },
+    "en": {
+      "body": "It is important to keep your project's documentation up-to-date with every new feature or modifications made in your codebase. Comprehensive and well-maintained documentation plays a crucial role in the overall code review process, as it provides a clear understanding of the changes, their purpose, and their potential impact. This helps reviewers to efficiently assess the quality and relevance of your work. As the author of this guide, let me share some tips on how to ensure proper documentation during code review:\n\n- Identify the need for documentati..."
+    },
+    "links": []
+  },
+  "document-process": {
+    "it": {
+      "body": "Standardizzare il processo di revisione garantisce coerenza e leggibilità in tutta la base di codice. Stabilire linee guida chiare permette al team di avere aspettative uniformi, migliorando la collaborazione e velocizzando lo sviluppo."
+    },
+    "en": {
+      "body": "Documenting and standardizing the code review process is a vital aspect of software development, as it ensures consistency, maintainability, and readability throughout your codebase. By establishing a well-documented and standardized process, your team will have clear expectations and guidelines to follow during code reviews, leading to better collaboration and faster development cycles. To ensure that your code review process is properly documented and standardized, consider the following tips:\n\n- Create a central document outlining the code review p..."
+    },
+    "links": []
+  },
+  "encourage-participation": {
+    "it": {
+      "body": "Stimolare il team a partecipare attivamente alle revisioni è la chiave per sviluppare software di alta qualità. Questo scambio continuo permette di condividere conoscenze, prevenire problemi futuri e costruire un gruppo di lavoro più coeso."
+    },
+    "en": {
+      "body": "Encouraging team members to participate in code reviews is an essential best practice to ensure the delivery of high-quality software. Code reviews provide a platform for developers to learn from each other, share knowledge, and collaboratively improve their codebase. By fostering a culture of active involvement in code reviews, you can enhance the team's overall skill set, catch potential issues before they escalate, and ultimately, build a stronger and more cohesive development team. Here are some valuable tips on how you can make sure your team act..."
+    },
+    "links": []
+  },
+  "failing-text-bug": {
+    "it": {
+      "body": "Scrivere un test che fallisce prima di correggere un bug assicura che il problema sia stato correttamente identificato e risolto. Questa pratica previene regressioni future e garantisce una maggiore robustezza del sistema."
+    },
+    "en": {
+      "body": "A failing test is a valuable addition to the development process, as it ensures that developers can identify the root cause of the issue and verify that their changes effectively resolve the problem. This practice not only helps in improving code quality but also aids in avoiding regression in the future. To ensure you follow this best practice, below are some tips on how you can write a failing test for a bug fix:\n\n- Understand the bug: Analyze the issue report and, if possible, reproduce the bug locally to gain a clear understanding of the problem a..."
+    },
+    "links": []
+  },
+  "follow-guidelines": {
+    "it": {
+      "body": "Rispettare gli standard di programmazione e le convenzioni del team è essenziale per mantenere un codice uniforme e leggibile. L'adozione di regole comuni riduce le incomprensioni e facilita il processo di revisione per tutti i partecipanti."
+    },
+    "en": {
+      "body": "In software development, following the coding standards and any other team guidelines is a crucial aspect of maintaining a consistent and highly readable codebase. Establishing a level of uniformity in your code allows your teammates to easily understand your work and minimize miscommunications during the code review process. To ensure you adhere to this best practice, consider the following tips:\n\n- Familiarize yourself with your team's coding standards and guidelines: These standards may include rules for naming conventions, file structures, indenta..."
+    },
+    "links": []
+  },
+  "impact-of-change": {
+    "it": {
+      "body": "È cruciale valutare come le modifiche proposte possano influenzare altre parti del sistema. Essere consapevoli degli effetti collaterali aiuta i revisori a prevenire bug imprevisti e a mantenere la stabilità dell'architettura complessiva."
+    },
+    "en": {
+      "body": "In software development, it's crucial to consider the impact that any proposed changes to the code might have on other parts of the system. Modifications in one area might inadvertently affect the behavior of seemingly unrelated components, leading to unexpected issues and bugs. As the code reviewer, it is your responsibility to be mindful of potential side effects and to ensure that the proposed changes promote stability and maintainability. In this section, we will discuss strategies you can employ to evaluate the impact of changes on the overall sy..."
+    },
+    "links": []
+  },
+  "implement-changes-explanations": {
+    "it": {
+      "body": "Accogliere i feedback è importante, ma è altrettanto fondamentale spiegare le proprie scelte tecniche se necessario. Una comunicazione chiara sulle motivazioni dietro al codice favorisce una collaborazione costruttiva e professionale."
+    },
+    "en": {
+      "body": "In the code review process, it is crucial to not only accept feedback but also to implement the suggested changes and provide clear explanations when needed. It demonstrates your willingness to collaborate and your commitment to enhance the quality of your code. In this section, we will discuss the importance of implementing these suggestions and provide tips on how to effectively communicate any additional context or reasons behind your approach.\n\n- Be open to feedback and be willing to accept constructive criticism that will improve your code."
+    },
+    "links": []
+  },
+  "index": {
+    "it": {
+      "body": "Documento di riferimento contenente le best practice per la code review."
+    },
+    "en": {
+      "body": "Best practice guideline: index."
+    },
+    "links": []
+  },
+  "knowledge-sharing": {
+    "it": {
+      "body": "Le code review sono un'opportunità preziosa per la crescita professionale e lo scambio di competenze. Incoraggiare domande e discussioni aperte aiuta il team a migliorare collettivamente e ad apprendere nuove soluzioni tecniche."
+    },
+    "en": {
+      "body": "Code reviews are not just about ensuring high-quality code, they are also a platform for knowledge sharing, learning, and personal development within your development team. An effective code review process encourages the collective growth of team members by providing them with constructive feedback, alternative solutions, and best practices. In this section, we will discuss some key tips on how to use code reviews as an opportunity for knowledge sharing and learning.\n\n- Encourage open discussion and questions: Create a safe environment where team memb..."
+    },
+    "links": []
+  },
+  "learn-context-reqs": {
+    "it": {
+      "body": "Prima di revisionare il codice, è fondamentale comprendere appieno i requisiti e il contesto operativo della modifica. Questo permette di valutare criticamente se la soluzione proposta sia davvero in linea con gli obiettivi del progetto."
+    },
+    "en": {
+      "body": "In the software development process, understanding the requirements and the context of the changes being made is crucial for successful code reviews. Being aware of these aspects ensures that the reviewer can effectively evaluate how well the proposed changes meet the requirements and align with the software's overall design and purpose. It also helps in identifying potential issues and improvements that may have been overlooked. To make sure you understand the requirements and the context, consider the following tips:\n\n- Analyze the related documenta..."
+    },
+    "links": []
+  },
+  "list-review-risks-issues": {
+    "it": {
+      "body": "Durante il processo di code review è essenziale identificare i potenziali rischi o problemi derivanti dalle modifiche al codice. Essere proattivi nel rilevare queste criticità permette di risparmiare tempo ed evitare problemi futuri. Si consiglia vivamente di stilare un elenco completo di tutti i rischi potenziali durante la revisione."
+    },
+    "en": {
+      "body": "In the code review process, it is essential to identify potential risks or issues that could emerge due to the changes in the code. Being proactive in detecting these possibilities can save time and effort, and prevent future problems. As the author of this guide, I would like to emphasize the importance of making a list of all possible risks or issues during a code review.\n\nTo effectively analyze potential risks, consider these tips:"
+    },
+    "links": []
+  },
+  "merge-approved-code": {
+    "it": {
+      "body": "Un passaggio fondamentale della code review è l'integrazione del codice approvato nel branch principale o di feature. Questa fase garantisce la stabilità della base di codice e favorisce una collaborazione fluida tra i membri del team. Assicurati sempre di eseguire test locali e verifiche tramite la pipeline CI prima di procedere al merge."
+    },
+    "en": {
+      "body": "In the code review process, one essential step is merging the approved code change into the main or feature branch. This involves integrating the changes made on a separate branch or fork, which were reviewed and approved by your peers, into a single unified branch. This step not only helps maintain the stability of the codebase but also ensures a seamless collaboration amongst team members. To guarantee the success of this phase, follow the tips below:\n\n- Always perform a test run: Before you merge, ensure that the tests pass locally and in the CI sy..."
+    },
+    "links": []
+  },
+  "monitor-performance": {
+    "it": {
+      "body": "Il monitoraggio delle prestazioni e della funzionalità delle modifiche è cruciale per preservare l'efficienza complessiva del sistema. Questa pratica di quality assurance aiuta a individuare tempestivamente i problemi, riducendo il rischio di criticità bloccanti. Segui le linee guida per analizzare l'impatto prestazionale del nuovo codice."
+    },
+    "en": {
+      "body": "Monitoring the performance and functionality of code changes is a crucial aspect of the code review process that ensures the seamless integration of new modifications without compromising on the overall system's efficiency. As an integral part of quality assurance, this practice helps to identify and address potential issues early on, minimizing the risk of disruptive performance problems down the line.\n\nHere are some tips to help you monitor the performance of code changes:"
+    },
+    "links": []
+  },
+  "monitor-reviews": {
+    "it": {
+      "body": "Valutando e perfezionando costantemente il processo, ti assicuri che tutto il team adotti le best practice. Questo approccio conduce a una collaborazione più efficiente, cicli di sviluppo più rapidi e una qualità del codice superiore. Stabilisci linee guida chiare in base ai requisiti del progetto e all'esperienza del team."
+    },
+    "en": {
+      "body": "By continually evaluating and refining the process, you ensure that all team members are on board with the best practices and are benefiting from each other's expertise. This leads to more efficient collaboration, faster development cycles, and better code quality. To ensure you are constantly monitoring and improving your code review process, consider the following tips:\n\n- Set clear expectations and guidelines for conducting code reviews, taking into account your project requirements and team members' expertise."
+    },
+    "links": []
+  },
+  "nitpick-comments": {
+    "it": {
+      "body": "È consigliabile lasciare commenti per suggerire miglioramenti e garantire la manutenibilità del codice. Tuttavia, è importante distinguere tra revisioni critiche e suggerimenti minori non bloccanti. Per questi ultimi si utilizza comunemente il prefisso \"Nit\", indicando che si tratta di un punto marginale."
+    },
+    "en": {
+      "body": "I highly recommend leaving comments to suggest improvements, as this helps ensure high quality and maintainable code. However, it is important to differentiate between critical revisions and those elements that have room for improvement but can be considered as \"nice to have.\" To indicate these less critical suggestions, we use the prefix \"Nit.\" They convey that your suggestion is a minor point and helps the developer understand the reviewer's perspective on the importance of the suggestion. This allows them to prioritize their revisions effectively...."
+    },
+    "links": []
+  },
+  "no-one-way-process": {
+    "it": {
+      "body": "Le code review non devono essere un processo unidirezionale in cui il revisore si limita a elencare i problemi. Devono invece rappresentare un'opportunità di dialogo per condividere conoscenze e migliorare collettivamente il codice. Mantieni sempre un tono rispettoso e costruttivo durante il feedback."
+    },
+    "en": {
+      "body": "Code reviews should not be treated as a one-way process where a reviewer simply lists out the issues to be fixed. Instead, they should serve as an opportunity to engage in meaningful discussions, share knowledge, and work collectively towards improving code quality. This approach helps establish a positive environment for code review and fosters stronger relationships within the development team. Here are some tips to ensure effective communication and collaboration during code review:\n\n- Maintain a respectful and constructive tone while providing fee..."
+    },
+    "links": []
+  },
+  "note-questions-for-review": {
+    "it": {
+      "body": "Annotare dubbi o perplessità durante la lettura del codice aumenta l'efficienza e migliora la comunicazione nel team. Questa pratica consente di arrivare preparati alla riunione di revisione con un elenco chiaro di punti da discutere. Organizza gli appunti in modo logico e usa esempi specifici."
+    },
+    "en": {
+      "body": "Taking notes on any questions or concerns about the change during a code review is essential for increasing efficiency and enabling better communication among team members. This practice allows you to be prepared with a clear list of points to discuss during the review meeting. In this section of the guide, we will outline various tips to help you make the most of this best practice in your code review process, such as setting aside time for note-taking, organizing your notes in a clear and logical manner, and using specific examples to illustrate you..."
+    },
+    "links": []
+  },
+  "open-mind-author": {
+    "it": {
+      "body": "Approcciare la code review con apertura mentale e disponibilità all'apprendimento favorisce la crescita professionale e un clima lavorativo positivo. Accetta i consigli dei colleghi come opportunità di miglioramento continuo. Questo atteggiamento contribuisce a costruire un prodotto software solido."
+    },
+    "en": {
+      "body": "In the software development world, code reviews are an essential component of a successful and productive team. They provide valuable insights to improve code quality, encourage collaboration, and foster a learning environment. It is vital to approach the review process with an open mind and be willing to learn from and collaborate with other team members. This not only helps you grow as a developer but also contributes to building a positive work atmosphere. In this section, we will discuss some useful tips on maintaining an open-minded attitude duri..."
+    },
+    "links": []
+  },
+  "open-mind-reviewer": {
+    "it": {
+      "body": "Affronta ogni sessione di revisione con l'obiettivo di fornire feedback costruttivi e collaborare con gli altri sviluppatori. Questo atteggiamento crea un ambiente positivo in cui condividere idee e promuovere migliori pratiche di codifica. L'obiettivo comune è rilasciare un prodotto efficiente e robusto."
+    },
+    "en": {
+      "body": "In the code review process, it's essential to approach each session with an open mind, with the intention of providing constructive feedback and collaborating with others to improve the overall quality of the code. This mindset helps create a positive environment where team members can learn from each other, share ideas, and develop better coding practices. Remember that everyone's ultimate goal is to build a robust and efficient product together. To ensure you are effectively contributing to this process, consider the following tips:\n\n- Be respectful..."
+    },
+    "links": []
+  },
+  "pair-programming-reviews": {
+    "it": {
+      "body": "Il pair programming è una tecnica agile eccellente per gestire modifiche complesse e favorire la condivisione di competenze tra sviluppatori. Lavorando in due sulla stessa postazione si garantisce una revisione dettagliata del codice. Questa pratica riduce i difetti e accelera la diffusione del know-how tecnico."
+    },
+    "en": {
+      "body": "When there are a lot of changes to review, it can be difficult to keep track of everything. Pair programming is a great way to ensure that all changes are reviewed and discussed in detail. It also helps to foster collaboration and knowledge sharing between developers. In this section, we will discuss the benefits of pair programming and provide tips on how to make the most of this technique.\n\nPair programming is an agile software development technique in which two developers work together at the same computer. One developer writes the code while the o..."
+    },
+    "links": []
+  },
+  "positive-feedback-criticism": {
+    "it": {
+      "body": "Bilanciare feedback positivi e critiche costruttive è essenziale per mantenere un ambiente di lavoro sano e collaborativo. Riconoscere le buone pratiche aumenta il morale del team e incentivamente lo sviluppo di codice manutenibile. Evita di scoraggiare gli sviluppatori promuovendo al contempo la loro crescita."
+    },
+    "en": {
+      "body": "In any code review process, providing positive feedback alongside constructive criticism is essential for creating a healthy and collaborative work environment. Recognizing and reinforcing good practices not only boosts team morale, but also encourages the development of robust and maintainable code. As an integral part of the code review process, it is crucial to balance our feedback to avoid discouraging developers and to promote their growth. In this guide, we will discuss some tips to ensure that you provide positive feedback effectively during co..."
+    },
+    "links": []
+  },
+  "potential-issues-review": {
+    "it": {
+      "body": "Prevenire problemi di prestazioni, sicurezza e scalabilità fa risparmiare tempo prezioso e assicura la manutenibilità del software. Durante la revisione, analizza la complessità degli algoritmi, verifica la gestione della memoria e valida gli input utente. Adottare queste precauzioni garantisce soluzioni stabili ed efficienti."
+    },
+    "en": {
+      "body": "Being proactive about potential performance, security and scalability issues can save significant time and effort, as well as ensure that your code is optimized for growth and adaptability. To make sure that you are addressing these concerns during the review, consider the following tips: analyze the complexity of any algorithms used, ensure proper memory management, validate user inputs, and plan for future enhancements. By keeping these factors in mind, you can effectively contribute to building a stable and efficient software solution."
+    },
+    "links": []
+  },
+  "potential-issues-reviewer": {
+    "it": {
+      "body": "Il revisore ha la responsabilità di individuare vulnerabilità, colli di bottiglia prestazionali o problemi di scalabilità nel codice. Discutere queste criticità con l'autore e proporre miglioramenti concreti garantisce la qualità finale del software. Questo processo previene malfunzionamenti in scenari di alto utilizzo."
+    },
+    "en": {
+      "body": "Code reviews are a crucial part of ensuring the quality, maintainability, and efficiency of software. One particularly important aspect of a code review is identifying potential performance, security, and scalability concerns. This involves examining the submitted code for any areas where it may not perform well, exhibit vulnerabilities, or have difficulty handling increased usage. As a code reviewer, it is your responsibility to discuss these concerns with the author and offer suggestions for improvement. This ensures the final product is not only fu..."
+    },
+    "links": []
+  },
+  "prepare-list": {
+    "it": {
+      "body": "Creare una lista di controllo basata sui requisiti o sulle user stories aiuta a ottimizzare il processo di revisione. Questo approccio previene omissioni, migliora la qualità del codice e riduce la necessità di interventi correttivi successivi. Una checklist strutturata rende il lavoro di review più sistematico."
+    },
+    "en": {
+      "body": "In a code review process, it's essential to ensure that all the requirements or user stories for a specific feature or bug fix have been adequately addressed in the code changes submitted for review. To achieve this, preparing a checklist of items or requirements to be covered in the changes can help streamline the review process and ensure that nothing is missed. This not only improves the overall quality of the code but also saves time and effort in potential rework. In this section, we will go over some tips on how to create a list of items that sh..."
+    },
+    "links": []
+  },
+  "prioritize-feedback": {
+    "it": {
+      "body": "Affrontare per prime le questioni più critiche ottimizza il tempo degli sviluppatori e innalza la qualità del prodotto. Categorizza le tue osservazioni in base all'impatto sul codice, distinguendo tra priorità alta, media e bassa. In questo modo il team saprà esattamente quali interventi eseguire tempestivamente."
+    },
+    "en": {
+      "body": "Tackling the most important issues first ensures that the developer's time is well-spent in addressing high-impact concerns, resulting in a higher quality product with fewer critical issues. As the author of this guide, I would like to share some practical tips to ensure that you prioritize your feedback effectively:\n\n- Clearly define the goals and objectives of the code review process, so you can align your feedback with those priorities. - Categorize your observations into 'high', 'medium', and 'low' priority, based on the impact they have on the co..."
+    },
+    "links": []
+  },
+  "professional-feedback": {
+    "it": {
+      "body": "Durante la revisione del lavoro altrui, è fondamentale esprimere suggerimenti con tatto ed empatia, assicurando che la comunicazione resti costruttiva. Concentrati sempre sul codice e non sulla persona per favorire una dinamica di gruppo positiva."
+    },
+    "en": {
+      "body": "When engaged in reviewing your peers' work, it's crucial to approach each comment and suggestion with tact and empathy, ensuring that your communication remains constructive and free from personal attacks or derogatory remarks. To make sure you abide by this best practice and foster a positive team dynamic, here are some tips to guide your feedback approach:\n\n- Focus on the code, not the person: Address the code changes and avoid directing comments towards the individual who submitted the code."
+    },
+    "links": []
+  },
+  "proper-description-pr": {
+    "it": {
+      "body": "Fornire un titolo chiaro, una descrizione dettagliata e i contesti necessari aiuta i revisori a comprendere rapidamente lo scopo delle modifiche. Usa sempre un titolo conciso che riassuma la funzionalità introdotta o la correzione apportata."
+    },
+    "en": {
+      "body": "Providing a proper title, description, screenshots, relevant links, and configuration changes helps reviewers quickly grasp the purpose, functionality, and any other important context associated with the changes introduced by the PR. To ensure the quality and effectiveness of your PR documentation, follow these helpful tips:\n\n- **Title**: Choose a clear and concise title, summarizing the main purpose or functionality added by the changes."
+    },
+    "links": []
+  },
+  "quality-code-overall": {
+    "it": {
+      "body": "Il tuo ruolo non è solo trovare bug, ma valutare se il codice sia leggibile, manutenibile e adattabile. Verifica che siano rispettate le convenzioni di stile e che i nomi di variabili e funzioni siano chiari ed esplicativi."
+    },
+    "en": {
+      "body": "As a code reviewer, your role is not limited to just identifying bugs and potential errors. You must also assess whether the code is easy to understand, modify, and adapt to various scenarios. To ensure that you cover all aspects of this crucial evaluation, here are some tips to help you examine code quality:\n\n- Readability: Check if the code uses meaningful variable and function names, proper indentation, and clear comments. Make sure it follows the established coding conventions of its programming language."
+    },
+    "links": []
+  },
+  "re-run-tests-verify": {
+    "it": {
+      "body": "È essenziale eseguire i test dopo ogni modifica per garantire la stabilità e l'affidabilità del software. Mantieni la suite di test sempre aggiornata per individuare tempestivamente eventuali regressioni introdotte nel codice."
+    },
+    "en": {
+      "body": "In the code review process, it is essential to ensure that all tests pass before merging changes into the main codebase. This practice, often referred to as \"run the tests again and ensure they all pass,\" is vital for maintaining the stability, reliability, and quality of your software. By running tests after making changes or approving code, you can catch potential issues that may have been introduced during the development process. Below are some tips to help you verify that all tests pass effectively:\n\n- Keep your test suite up-to-date: As new feat..."
+    },
+    "links": []
+  },
+  "recognition-rewards": {
+    "it": {
+      "body": "Premiare chi fornisce feedback di qualità costante è fondamentale per mantenere un ambiente di sviluppo efficiente. Il riconoscimento dell'impegno incoraggia il team a contribuire seriamente al miglioramento continuo della codebase."
+    },
+    "en": {
+      "body": "Recognizing and rewarding individuals who consistently provide quality feedback during code reviews is a vital aspect of nurturing a healthy and efficient software development environment. When team members feel appreciated for their valuable input, they are more likely to take code reviews seriously and continue contributing to improve the codebase. In this section, we will discuss various techniques and approaches to ensure that those who consistently offer high-quality feedback are duly acknowledged and rewarded for their efforts. This recognition..."
+    },
+    "links": []
+  },
+  "resolve-conflicts-timely": {
+    "it": {
+      "body": "Le divergenze di opinione sono naturali, ma è cruciale risolverle rapidamente per evitare blocchi nel flusso di lavoro. Promuovi una comunicazione aperta per affrontare i disaccordi in modo costruttivo e senza inutili ritardi."
+    },
+    "en": {
+      "body": "When working on collaborative projects, conflicting opinions on various aspects of the code are unavoidable. It's crucial to resolve these differences in a timely manner to keep the development process moving forward smoothly; allowing a pull request (PR) to sit idle due to disagreement can cause unnecessary delays and foster resentment among team members. To ensure conflicting opinions are addressed promptly and constructively, consider the following tips:\n\n- Foster Open Communication: Encourage team members to share their thoughts and opinions openl..."
+    },
+    "links": []
+  },
+  "review-docs-design": {
+    "it": {
+      "body": "Non limitarti al codice sorgente: analizza sempre la documentazione e le specifiche di design correlate. Questo garantisce che l'implementazione sia coerente con il piano originale e facilmente comprensibile per tutto il team."
+    },
+    "en": {
+      "body": "In the process of code review, it is of utmost importance to not only focus on the source code but also to review any associated documentation or design specifications related to the change. This ensures that the implementation adheres to the initial plan and provides a comprehensive understanding of the proposed modifications. To make sure you follow this best practice effectively, consider the following tips:\n\n- Familiarize yourself with the project's documentation standards and guidelines to evaluate if the submitted documents comply with these exp..."
+    },
+    "links": []
+  },
+  "review-docs-updated": {
+    "it": {
+      "body": "Una documentazione accurata è essenziale per facilitare la manutenzione futura e ridurre gli errori. Rendi lo standard aziendale l'aggiornamento obbligatorio della documentazione contestualmente a ogni modifica significativa del codice."
+    },
+    "en": {
+      "body": "Proper documentation serves as a guide for future developers, allowing them to easily understand, maintain and enhance the existing codebase. In addition, good documentation can also save time, mitigate confusion, and reduce errors among team members. To make sure that the relevant documentation is up-to-date and precise, follow these tips:\n\n- Require updated documentation as part of the code review process: Make it a standard practice for developers to submit updates to the relevant documentation along with their code changes."
+    },
+    "links": []
+  },
+  "review-tests": {
+    "it": {
+      "body": "Valutare la qualità dei test è un aspetto critico per garantire l'affidabilità del software. Verifica che i casi di test coprano sia le funzionalità ordinarie che gli scenari limite per assicurare una copertura completa."
+    },
+    "en": {
+      "body": "One of the essential aspects of code review is evaluating the tests accompanying the code changes. Ensuring these tests adequately cover functionality and edge cases is crucial for maintaining the reliability and stability of the software. This involves examining the structure and design of tests, as well as the effectiveness in confirming the code behaves as expected. It is vital for a code reviewer to focus on whether the tests cover all possible scenarios and comprehensively test the code change, from regular usage to potential edge cases that may..."
+    },
+    "links": []
+  },
+  "review-updated-code": {
+    "it": {
+      "body": "È necessario riesaminare il codice dopo le modifiche per verificare che i suggerimenti forniti siano stati recepiti correttamente. Questo passaggio assicura la qualità finale e promuove lo scambio di conoscenze tra i membri del team."
+    },
+    "en": {
+      "body": "In the process of conducting a code review, it is crucial to verify that the changes suggested during the review have been implemented accurately and effectively. To ensure this, you need to re-examine the updated code and check if it complies with the recommendations provided in the review. This step is not only important for maintaining the code's quality and functionality, but also for reinforcing the purpose of code review as a means of collaboration and knowledge-sharing between team members. To effectively verify the implementation of suggested..."
+    },
+    "links": []
+  },
+  "run-tests-ensure-passing": {
+    "it": {
+      "body": "Eseguire i test dopo le modifiche è una best practice fondamentale per prevenire errori inattesi. Con l'aumentare della complessità del progetto, tale verifica diventa indispensabile per mantenere l'integrità del sistema."
+    },
+    "en": {
+      "body": "Running the tests and ensuring that they all pass after making changes is a crucial aspect of \"code review\" best practices. This step helps in maintaining the quality of the code by making sure that any code modifications do not lead to unexpected errors or issues. As the codebase grows larger and more complex, it becomes increasingly imperative to verify that all tests are passing after any updates.\n\nTo make sure that all tests pass after making changes, follow these tips:"
+    },
+    "links": []
+  },
+  "seek-feedback": {
+    "it": {
+      "body": "Incoraggia gli sviluppatori a cercare pareri durante le fasi iniziali dello sviluppo, prima ancora di una revisione formale. Questa proattività promuove una cultura di apprendimento continuo e aiuta a identificare precocemente eventuali criticità."
+    },
+    "en": {
+      "body": "In the software development process, it is essential for developers to use efficient and effective practices to ensure that their code is of high quality. One such practice is encouraging authors to seek feedback during the development phase, even before submitting a formal code review. This proactiveness fosters a culture of continuous learning, open communication, and shared ownership. It also helps in identifying issues early on, which greatly improves the overall health of the codebase.\n\nTo ensure that early feedback is sought and implemented, her..."
+    },
+    "links": []
+  },
+  "seek-team-members-feedback": {
+    "it": {
+      "body": "Quando hai dubbi su una porzione di codice, richiedere il supporto dei membri del team è un approccio collaborativo vincente. Coinvolgi chi possiede competenze specifiche per migliorare la qualità del lavoro e favorire la condivisione del sapere."
+    },
+    "en": {
+      "body": "Seeking feedback from other team members is an essential aspect of the code review process when you are unsure about the changes made in the code. This collaborative approach not only helps in improving the quality of the code but also promotes knowledge sharing and learning among team members. To ensure that you effectively seek feedback, follow these tips:\n\n- Don't hesitate to ask questions and present your doubts or concerns about the code changes openly. - Reach out to team members with specific expertise in the area of the code in question to gai..."
+    },
+    "links": []
+  },
+  "self-review": {
+    "it": {
+      "body": "Revisionare autonomamente il proprio codice permette di individuare errori in autonomia e risparmiare tempo prezioso ai colleghi. Un'analisi critica preliminare dimostra rispetto per il lavoro altrui e professionalità."
+    },
+    "en": {
+      "body": "Reviewing your code by yourself not only helps you spot potential issues and make improvements, but it also saves time for your peers and shows respect for the collective effort. By thoroughly examining your work with a critical eye, you contribute to maintaining a high-quality and efficient code review process.\n\nTo ensure that you review your code effectively, follow these tips:"
+    },
+    "links": []
+  },
+  "set-clear-expectations": {
+    "it": {
+      "body": "Stabilire scadenze realistiche per le revisioni è fondamentale per mantenere costante il ritmo del progetto. Definire tempi certi previene colli di bottiglia e facilita una comunicazione più fluida all'interno del team."
+    },
+    "en": {
+      "body": "In a collaborative development environment, it is essential to establish clear expectations for code review turnaround times to ensure the smooth progression of your project. Defining reasonable timeframes for reviewing and addressing comments made during code reviews helps maintain momentum in the development process, prevents unnecessary delays, and facilitates better communication between team members. In this section, we will provide some useful tips on how to set appropriate expectations and make sure that code reviews are being conducted effecti..."
+    },
+    "links": []
+  },
+  "short-term-long-term-considerations": {
+    "it": {
+      "body": "In una code review equilibrata è fondamentale bilanciare le esigenze immediate, come correzioni di bug e prestazioni, con obiettivi a lungo termine. Assicurati che il codice rimanga manutenibile, scalabile e coerente con la visione architettonica complessiva del progetto."
+    },
+    "en": {
+      "body": "In a well-balanced code review, it is essential to keep both short-term and long-term considerations in mind. Short-term considerations focus on the immediate impact of the changes, such as bug fixes, performance improvements, and adherence to coding standards. On the other hand, long-term considerations are aimed at ensuring the code remains maintainable, scalable, and aligned with the broader architectural vision. As a code reviewer, it is your responsibility to strike a balance between these two aspects, making sure your feedback addresses immediat..."
+    },
+    "links": []
+  },
+  "style-guide-preferences": {
+    "it": {
+      "body": "Adottare uno stile di programmazione definito è essenziale per mantenere il codice leggibile e uniforme. Standardizzare le convenzioni riduce le discussioni non necessarie durante le revisioni e facilita l'inserimento di nuovi membri nel team."
+    },
+    "en": {
+      "body": "Having a definitive style guide for style preferences is an essential part of maintaining a codebase that is easy to read, understand, and maintain. A well-defined style guide ensures that all developers are following a consistent set of standards when writing their code, which ultimately leads to a more unified and robust software and saving time and discussions in code reviews. This not only helps developers catch potential bugs and issues more efficiently but also makes onboarding new team members much easier. To make sure your team adheres to a co..."
+    },
+    "links": []
+  },
+  "submit-re-review": {
+    "it": {
+      "body": "Dopo aver apportato le modifiche richieste, è pratica corretta sottoporre il codice a una nuova analisi per validare le correzioni. Questo processo assicura che gli interventi siano efficaci e conformi agli standard, favorendo l'apprendimento continuo all'interno del team."
+    },
+    "en": {
+      "body": "When modifications or updates are suggested during a review, it's not uncommon for developers to submit their revised code for a second review. This is to ensure that the changes made are acceptable, efficient, and adhere to the team's coding standards. It also provides another opportunity for peer feedback, which is crucial in ironing out any remaining issues and accelerating team learning. To make the most of this process, keep in mind the following tips to help streamline the second review and ensure the updated code is on the right track:\n\n- Addre..."
+    },
+    "links": []
+  },
+  "team-wide-style-followed": {
+    "it": {
+      "body": "Il ruolo del revisore è verificare la conformità al manuale di stile condiviso anziché imporre preferenze personali. Una guida condivisa garantisce coerenza, riduce le incoerenze stilistiche e promuove un ambiente di lavoro collaborativo."
+    },
+    "en": {
+      "body": "To achieve this, I recommend adopting a team-wide style guide, which serves as the authoritative reference for code styling within the project. As a reviewer, your role is to verify the changes against this guide, rather than imposing your personal preferences. This helps to reduce inconsistencies and foster a collaborative environment. To ensure the effective implementation of the style guide, consider the following tips:\n\n- Create a clear and concise style guide that covers all major aspects of code styling, such as naming conventions, indentation,..."
+    },
+    "links": []
+  },
+  "tested-in-dev": {
+    "it": {
+      "body": "Prima del merge nel repository principale, è indispensabile verificare che il codice sia stato testato correttamente in un ambiente di sviluppo. Questo permette di rilevare tempestivamente eventuali effetti collaterali o comportamenti imprevisti."
+    },
+    "en": {
+      "body": "In a code review, it is essential to verify that the code change has been properly tested in a development environment before it is merged into the main codebase. This not only helps to detect potential issues early in the development process but also ensures that the changes function as intended without causing any unexpected behavior or side effects. To make sure that the code has been adequately tested in a development environment, follow these tips:\n\n- Examine the test results: Ensure that the developer has shared the test results alongside the co..."
+    },
+    "links": []
+  },
+  "trends-issues-finding": {
+    "it": {
+      "body": "Le sessioni di code review regolari offrono l'occasione di discutere problematiche comuni o tendenze emergenti nel codice. Tale confronto favorisce la condivisione delle competenze e migliora costantemente le dinamiche e la qualità del lavoro del team."
+    },
+    "en": {
+      "body": "Regular code review sessions play a crucial role in maintaining code quality and ensuring that team members share valuable knowledge. During these sessions, attendees discuss broader trends or issues that arise during the review process, helping them learn from each other's experience and expertise. This collaborative environment not only fosters better code but also improves overall team dynamics. To get the most out of these sessions, consider some of the following tips:\n\n- Schedule recurring code review meetings to ensure that the team consistently..."
+    },
+    "links": []
+  },
+  "update-docs-changes": {
+    "it": {
+      "body": "Ogni modifica al codice deve essere accompagnata dal relativo aggiornamento della documentazione tecnica. Mantenere la documentazione sincronizzata evita confusione e garantisce che le informazioni rimangano affidabili per tutto il team."
+    },
+    "en": {
+      "body": "In the process of improving and modifying code, it is crucial to keep the documentation up to date to ensure that other developers and users can understand and utilize the software efficiently. \"Updating any documentation that may have been made obsolete through the changes\" means that whenever there is an alteration in the code, related documentation should also be revised accordingly. This practice helps maintain the coherence between the code and its documentation, and avoids confusion that could arise from contradicting or outdated information. To..."
+    },
+    "links": []
+  },
+  "update-review-changes-docs": {
+    "it": {
+      "body": "Assicurati che ogni intervento sul codice sia riflesso accuratamente nei commenti e nei documenti di progetto. Mantenere commenti chiari e aggiornati facilita la collaborazione e garantisce la manutenibilità a lungo termine del software."
+    },
+    "en": {
+      "body": "As a vital aspect of the code review process, it is essential to ensure that any changes made to the codebase are accurately reflected in the associated documentation and code comments. Consistently updating these elements helps maintain clear understanding, facilitates collaboration, and boosts a project's long-term maintainability. Below are some tips on making sure you thoroughly update documentation and code comments during a review:\n\n- Cross-reference changes: Whenever a code change is made, always verify if there are any related comments, docume..."
+    },
+    "links": []
+  },
+  "use-automation": {
+    "it": {
+      "body": "L'impiego di strumenti di analisi statica, linter e formattatori permette di identificare e risolvere problemi automaticamente prima della revisione umana. L'automazione migliora la qualità del codice e ottimizza drasticamente i tempi del processo di review."
+    },
+    "en": {
+      "body": "Automation can make a significant impact in code reviews. By using tools such as linters, sniffers, and other static analysis tools, you can quickly identify and fix issues before they make their way into the main codebase. This not only improves code quality but also speeds up the overall review process. To make the most of this, ensure that your development environment is set up with the right tools and configurations, allowing you to enjoy the best of both worlds: maintaining code quality standards while optimizing your review process.\n\nTips for le..."
+    },
+    "links": []
+  },
+  "verify-changes-addressed": {
+    "it": {
+      "body": "È cruciale accertarsi che tutti i suggerimenti forniti durante la revisione siano stati correttamente recepiti dall'autore. Mantenere una lista di controllo aiuta a monitorare lo stato delle correzioni e garantisce che ogni punto sia stato adeguatamente discusso e risolto."
+    },
+    "en": {
+      "body": "In the code review process, it is crucial to ensure that all feedback provided by reviewers has been adequately addressed by the author. This step not only helps in enhancing the quality of the code but also fosters collaboration and ensures that issues and improvements are effectively discussed and resolved. To make sure that all feedback has been addressed, follow these tips:\n\n- Maintain a checklist: Create a list of all the feedback items received during the review process, categorizing them based on their severity or relevance. - Take ownership: A..."
+    },
+    "links": []
+  },
+  "write-automated-tests": {
+    "it": {
+      "body": "I test automatizzati sono fondamentali per garantire la stabilità del software e verificare che le funzionalità operino come atteso dopo ogni modifica. Integrare la scrittura di test nel processo di revisione aumenta la sicurezza nel rilasciare nuove porzioni di codice."
+    },
+    "en": {
+      "body": "Writing automated tests is an essential best practice that plays a monumental role in assuring the software's overall quality and stability. Automated tests not only exercise specific elements of your code, but they also ensure that your code functions correctly by systematically pinpointing issues that may not surface during casual usage. Incorporating automated testing into your code review process is indispensable, as it allows you to confidently approve code changes knowing that they perform as expected.\n\nTo make sure you're following this practic..."
+    },
+    "links": []
+  }
+}

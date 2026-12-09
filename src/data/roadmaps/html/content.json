@@ -1,0 +1,377 @@
+{
+  "html-syntax": {
+    "it": {
+      "body": "Comprendere la struttura del documento, i tag, gli elementi e gli attributi. È il punto di partenza essenziale per creare qualsiasi pagina web valida."
+    },
+    "en": {
+      "body": "Understand document structure, tags, elements, and attributes. It is the essential starting point for creating any valid web page."
+    },
+    "links": [
+      {
+        "title": "HTML Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): HTML",
+        "url": "https://it.wikipedia.org/wiki/HTML",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "document-types": {
+    "it": {
+      "body": "Gestire il doctype, l'elemento head e i meta tag necessari per la codifica dei caratteri e la configurazione del viewport."
+    },
+    "en": {
+      "body": "Manage the doctype, the head element, and meta tags required for character encoding and viewport configuration."
+    },
+    "links": [
+      {
+        "title": "Document Structure",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Meta element",
+        "url": "https://en.wikipedia.org/wiki/Meta_element",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "text-formatting": {
+    "it": {
+      "body": "Utilizzare correttamente intestazioni, paragrafi, elenchi e formattazione dei testi per una gerarchia visiva chiara."
+    },
+    "en": {
+      "body": "Correctly use headings, paragraphs, lists, and text formatting to establish a clear visual hierarchy."
+    },
+    "links": [
+      {
+        "title": "Text Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): List (abstract data type)",
+        "url": "https://en.wikipedia.org/wiki/List_(abstract_data_type)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "semantic-html": {
+    "it": {
+      "body": "Utilizzare elementi come <header>, <main>, <section> e <article> per definire la struttura logica e rendere il contenuto leggibile dai crawler."
+    },
+    "en": {
+      "body": "Use elements like <header>, <main>, <section>, and <article> to define logical structure and make content readable by crawlers."
+    },
+    "links": [
+      {
+        "title": "Semantics",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Semantic HTML",
+        "url": "https://en.wikipedia.org/wiki/Semantic_HTML",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html5]",
+        "url": "https://stackoverflow.com/questions/tagged/html5",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "accessibility-aria": {
+    "it": {
+      "body": "Implementare pratiche per utenti con disabilità, usando attributi ARIA solo dove strettamente necessario per migliorare l'esperienza con screen reader."
+    },
+    "en": {
+      "body": "Implement practices for users with disabilities, using ARIA attributes only when strictly necessary to enhance the screen reader experience."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): WAI-ARIA",
+        "url": "https://it.wikipedia.org/wiki/WAI-ARIA",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [accessibility]",
+        "url": "https://stackoverflow.com/questions/tagged/accessibility",
+        "kind": "forum"
+      },
+      {
+        "title": "How can you program if you're blind?",
+        "url": "https://stackoverflow.com/questions/118984/how-can-you-program-if-youre-blind",
+        "kind": "forum"
+      }
+    ]
+  },
+  "forms-validation": {
+    "it": {
+      "body": "Creare form interattivi, gestire i tipi di input e implementare la validazione nativa dei dati per migliorare l'esperienza utente."
+    },
+    "en": {
+      "body": "Build interactive forms, manage input types, and implement native data validation to improve the user experience."
+    },
+    "links": [
+      {
+        "title": "HTML Forms",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/Forms",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): HTML form",
+        "url": "https://en.wikipedia.org/wiki/HTML_form",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "images-and-alt": {
+    "it": {
+      "body": "Gestire l'integrazione di immagini, formati moderni come WebP e l'importanza critica del testo alternativo per l'accessibilità."
+    },
+    "en": {
+      "body": "Manage image integration, modern formats like WebP, and the critical importance of alt text for accessibility."
+    },
+    "links": [
+      {
+        "title": "Images in HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): WebP",
+        "url": "https://it.wikipedia.org/wiki/WebP",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html]",
+        "url": "https://stackoverflow.com/questions/tagged/html",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "video-audio": {
+    "it": {
+      "body": "Integrare contenuti multimediali nativi utilizzando i tag <video> e <audio> con sottotitoli e controlli personalizzati."
+    },
+    "en": {
+      "body": "Integrate native multimedia content using the <video> and <audio> tags with subtitles and custom controls."
+    },
+    "links": [
+      {
+        "title": "Video and Audio Content",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): HTML5 video",
+        "url": "https://it.wikipedia.org/wiki/HTML5_video",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html5-video]",
+        "url": "https://stackoverflow.com/questions/tagged/html5-video",
+        "kind": "forum"
+      },
+      {
+        "title": "Detect when an HTML5 video finishes",
+        "url": "https://stackoverflow.com/questions/2741493/detect-when-an-html5-video-finishes",
+        "kind": "forum"
+      }
+    ]
+  },
+  "svg-integration": {
+    "it": {
+      "body": "Inserire grafiche vettoriali direttamente nel DOM per ottenere icone scalabili e manipolabili tramite CSS o JavaScript."
+    },
+    "en": {
+      "body": "Embed vector graphics directly into the DOM to get scalable icons that can be manipulated via CSS or JavaScript."
+    },
+    "links": [
+      {
+        "title": "SVG on the Web",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Adding_vector_graphics_to_the_web",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Scalable Vector Graphics",
+        "url": "https://it.wikipedia.org/wiki/Scalable_Vector_Graphics",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [svg]",
+        "url": "https://stackoverflow.com/questions/tagged/svg",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I change the color of an 'svg' element?",
+        "url": "https://stackoverflow.com/questions/22252472/how-can-i-change-the-color-of-an-svg-element",
+        "kind": "forum"
+      }
+    ]
+  },
+  "meta-tags-seo": {
+    "it": {
+      "body": "Ottimizzare il sito per i motori di ricerca utilizzando correttamente i meta tag di descrizione, open graph e twitter card."
+    },
+    "en": {
+      "body": "Optimize the site for search engines by correctly using description meta tags, open graph, and twitter cards."
+    },
+    "links": [
+      {
+        "title": "Head Metadata",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/The_head_metadata_in_HTML",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Ottimizzazione per i motori di ricerca",
+        "url": "https://it.wikipedia.org/wiki/Ottimizzazione_per_i_motori_di_ricerca",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [seo]",
+        "url": "https://stackoverflow.com/questions/tagged/seo",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the purpose of the \"role\" attribute in HTML?",
+        "url": "https://stackoverflow.com/questions/10403138/what-is-the-purpose-of-the-role-attribute-in-html",
+        "kind": "forum"
+      }
+    ]
+  },
+  "resource-hints": {
+    "it": {
+      "body": "Utilizzare preload, prefetch e dns-prefetch per migliorare significativamente la velocità di caricamento delle pagine."
+    },
+    "en": {
+      "body": "Use preload, prefetch, and dns-prefetch to significantly improve page loading speed."
+    },
+    "links": [
+      {
+        "title": "Preload",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preload",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web performance",
+        "url": "https://en.wikipedia.org/wiki/Web_performance",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [performance]",
+        "url": "https://stackoverflow.com/questions/tagged/performance",
+        "kind": "forum"
+      },
+      {
+        "title": "Why is conditional processing of a sorted array faster than of an unsorted array?",
+        "url": "https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array",
+        "kind": "forum"
+      }
+    ]
+  },
+  "web-apis": {
+    "it": {
+      "body": "Sfruttare le API integrate come Geolocation, Drag and Drop o Web Storage per applicazioni web moderne."
+    },
+    "en": {
+      "body": "Leverage built-in APIs like Geolocation, Drag and Drop, or Web Storage for modern web applications."
+    },
+    "links": [
+      {
+        "title": "Web APIs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web API",
+        "url": "https://en.wikipedia.org/wiki/Web_API",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [html5]",
+        "url": "https://stackoverflow.com/questions/tagged/html5",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does HTML think “chucknorris” is a color?",
+        "url": "https://stackoverflow.com/questions/8318911/why-does-html-think-chucknorris-is-a-color",
+        "kind": "forum"
+      }
+    ]
+  },
+  "security-headers": {
+    "it": {
+      "body": "Comprendere le basi del Content Security Policy (CSP) per proteggere le applicazioni da attacchi XSS comuni."
+    },
+    "en": {
+      "body": "Understand the basics of Content Security Policy (CSP) to protect applications from common XSS attacks."
+    },
+    "links": [
+      {
+        "title": "CSP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Content Security Policy",
+        "url": "https://en.wikipedia.org/wiki/Content_Security_Policy",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [security]",
+        "url": "https://stackoverflow.com/questions/tagged/security",
+        "kind": "forum"
+      },
+      {
+        "title": "The definitive guide to form-based website authentication",
+        "url": "https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication",
+        "kind": "forum"
+      }
+    ]
+  }
+}

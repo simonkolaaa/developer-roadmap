@@ -1,0 +1,297 @@
+{
+  "python-programming": {
+    "it": {
+      "body": "Python è il linguaggio di riferimento per l'intelligenza artificiale grazie al suo ecosistema di librerie. È essenziale padroneggiare strutture dati, programmazione orientata agli oggetti e scrittura di codice pulito."
+    },
+    "en": {
+      "body": "Python is the reference language for artificial intelligence thanks to its library ecosystem. It is essential to master data structures, object-oriented programming, and clean code writing."
+    },
+    "links": [
+      {
+        "title": "Python Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Python (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "linear-algebra": {
+    "it": {
+      "body": "Vettori, matrici e trasformazioni lineari sono alla base di quasi ogni algoritmo di machine learning. Il calcolo differenziale permette invece di comprendere i processi di ottimizzazione."
+    },
+    "en": {
+      "body": "Vectors, matrices, and linear transformations form the basis of almost every machine learning algorithm. Differential calculus enables the understanding of optimization processes."
+    },
+    "links": [
+      {
+        "title": "NumPy Documentation",
+        "url": "https://numpy.org/doc/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Linear algebra",
+        "url": "https://en.wikipedia.org/wiki/Linear_algebra",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "probability-statistics": {
+    "it": {
+      "body": "La statistica è fondamentale per analizzare i dati, formulare ipotesi e validare i modelli predittivi. I concetti di distribuzioni, test di ipotesi e inferenza sono pane quotidiano."
+    },
+    "en": {
+      "body": "Statistics is fundamental for analyzing data, formulating hypotheses, and validating predictive models. Concepts of distributions, hypothesis testing, and inference are everyday tools."
+    },
+    "links": [
+      {
+        "title": "SciPy Documentation",
+        "url": "https://docs.scipy.org/doc/scipy/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Probability and statistics",
+        "url": "https://en.wikipedia.org/wiki/Probability_and_statistics",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-wrangling": {
+    "it": {
+      "body": "La pulizia e la trasformazione dei dati grezzi richiedono l'uso intensivo di librerie come Pandas e NumPy. Questa fase rappresenta spesso la parte più lunga e critica di un progetto."
+    },
+    "en": {
+      "body": "Cleaning and transforming raw data require intensive use of libraries like Pandas and NumPy. This phase often represents the longest and most critical part of a project."
+    },
+    "links": [
+      {
+        "title": "Pandas Documentation",
+        "url": "https://pandas.pydata.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Pandas",
+        "url": "https://it.wikipedia.org/wiki/Pandas",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "sql-databases": {
+    "it": {
+      "body": "I dati risiedono spesso in database relazionali ed è necessario saper estrarre informazioni tramite query SQL complesse. Conoscere i JOIN, le aggregazioni e le viste è obbligatorio."
+    },
+    "en": {
+      "body": "Data often resides in relational databases and knowing how to extract information using complex SQL queries is necessary. Understanding JOINs, aggregations, and views is mandatory."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Structured Query Language",
+        "url": "https://it.wikipedia.org/wiki/Structured_Query_Language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-visualization": {
+    "it": {
+      "body": "Comunicare i risultati attraverso grafici chiari è vitale per il business e per l'analisi esplorativa. Strumenti come Matplotlib e Seaborn permettono di creare visualizzazioni efficaci."
+    },
+    "en": {
+      "body": "Communicating results through clear charts is vital for business and exploratory analysis. Tools like Matplotlib and Seaborn allow the creation of effective visualizations."
+    },
+    "links": [
+      {
+        "title": "Matplotlib Documentation",
+        "url": "https://matplotlib.org/stable/contents.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data and information visualization",
+        "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "supervised-learning": {
+    "it": {
+      "body": "Modelli come regressione lineare, alberi di decisione e foreste casuali permettono di prevedere valori continui o categorie. Scikit-learn è la libreria di riferimento per implementare questi algoritmi."
+    },
+    "en": {
+      "body": "Models like linear regression, decision trees, and random forests allow predicting continuous values or categories. Scikit-learn is the reference library for implementing these algorithms."
+    },
+    "links": [
+      {
+        "title": "Scikit-learn Documentation",
+        "url": "https://scikit-learn.org/stable/documentation.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Supervised learning",
+        "url": "https://en.wikipedia.org/wiki/Supervised_learning",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "unsupervised-learning": {
+    "it": {
+      "body": "Quando non si hanno etichette nei dati, si usano tecniche di clustering come K-Means o algoritmi di riduzione della dimensionalità come la PCA per scoprire strutture nascoste."
+    },
+    "en": {
+      "body": "When data has no labels, clustering techniques like K-Means or dimensionality reduction algorithms like PCA are used to discover hidden structures."
+    },
+    "links": [
+      {
+        "title": "Scikit-learn Unsupervised Learning",
+        "url": "https://scikit-learn.org/stable/unsupervised_learning.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Unsupervised learning",
+        "url": "https://en.wikipedia.org/wiki/Unsupervised_learning",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "model-evaluation": {
+    "it": {
+      "body": "Non basta addestrare un modello, bisogna valutarlo correttamente usando metriche adeguate e tecniche di cross-validation. L'iperparameter tuning serve a massimizzare le prestazioni."
+    },
+    "en": {
+      "body": "Training a model is not enough; it must be evaluated correctly using appropriate metrics and cross-validation techniques. Hyperparameter tuning is used to maximize performance."
+    },
+    "links": [
+      {
+        "title": "Optuna Documentation",
+        "url": "https://optuna.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Hyperparameter optimization",
+        "url": "https://en.wikipedia.org/wiki/Hyperparameter_optimization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "neural-networks-basics": {
+    "it": {
+      "body": "Le reti neurali artificiali imitano il funzionamento del cervello umano attraverso strati di neuroni interconnessi. PyTorch o TensorFlow sono i framework essenziali da conoscere."
+    },
+    "en": {
+      "body": "Artificial neural networks mimic the functioning of the human brain through layers of interconnected neurons. PyTorch or TensorFlow are the essential frameworks to know."
+    },
+    "links": [
+      {
+        "title": "PyTorch Documentation",
+        "url": "https://pytorch.org/docs/stable/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Neural network (machine learning)",
+        "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "computer-vision": {
+    "it": {
+      "body": "Le reti convoluzionali (CNN) permettono alle macchine di interpretare immagini e video. Vengono impiegate in compiti di classificazione, object detection e segmentazione."
+    },
+    "en": {
+      "body": "Convolutional networks (CNNs) allow machines to interpret images and videos. They are used in classification, object detection, and segmentation tasks."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Visione artificiale",
+        "url": "https://it.wikipedia.org/wiki/Visione_artificiale",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "nlp": {
+    "it": {
+      "body": "L'elaborazione del linguaggio naturale consente l'analisi del testo, la traduzione automatica e la generazione di contenuti. I modelli basati su Transformer dominano questo settore."
+    },
+    "en": {
+      "body": "Natural language processing enables text analysis, machine translation, and content generation. Transformer-based models dominate this field."
+    },
+    "links": [
+      {
+        "title": "Hugging Face Documentation",
+        "url": "https://huggingface.co/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Elaborazione del linguaggio naturale",
+        "url": "https://it.wikipedia.org/wiki/Elaborazione_del_linguaggio_naturale",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "llm-rag": {
+    "it": {
+      "body": "I Large Language Models (LLM) possono essere integrati tramite tecniche come il Retrieval-Augmented Generation (RAG) per fornire risposte basate su dati aziendali specifici."
+    },
+    "en": {
+      "body": "Large Language Models (LLMs) can be integrated using techniques like Retrieval-Augmented Generation (RAG) to provide answers based on specific business data."
+    },
+    "links": [
+      {
+        "title": "LangChain Documentation",
+        "url": "https://python.langchain.com/docs/get_started/introduction",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Modello linguistico di grandi dimensioni",
+        "url": "https://it.wikipedia.org/wiki/Modello_linguistico_di_grandi_dimensioni",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "mlops-deployment": {
+    "it": {
+      "body": "Portare un modello in produzione richiede competenze di MLOps, inclusi il monitoraggio delle performance, il versionamento dei dati con strumenti come MLflow e la containerizzazione."
+    },
+    "en": {
+      "body": "Bringing a model into production requires MLOps skills, including performance monitoring, data versioning with tools like MLflow, and containerization."
+    },
+    "links": [
+      {
+        "title": "MLflow Documentation",
+        "url": "https://mlflow.org/docs/latest/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): MLOps",
+        "url": "https://it.wikipedia.org/wiki/MLOps",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "model-serving": {
+    "it": {
+      "body": "I modelli addestrati devono essere esposti tramite API robuste e scalabili. Framework come FastAPI permettono di servire inferenze in tempo reale in modo efficiente."
+    },
+    "en": {
+      "body": "Trained models must be exposed via robust and scalable APIs. Frameworks like FastAPI allow serving real-time inferences efficiently."
+    },
+    "links": [
+      {
+        "title": "FastAPI Documentation",
+        "url": "https://fastapi.tiangolo.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Web API",
+        "url": "https://en.wikipedia.org/wiki/Web_API",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

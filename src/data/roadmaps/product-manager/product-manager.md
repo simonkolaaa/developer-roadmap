@@ -1,57 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/product-manager.json'
-pdfUrl: '/pdfs/roadmaps/product-manager.pdf'
-order: 19
-renderer: editor
-title: 'Product Manager'
-description: 'Everything you need to know to become a Product Manager.'
-briefTitle: 'Product Manager'
-briefDescription: 'Everything you need to know to become a Product Manager.'
-hasTopics: true
-isHidden: false
-isUpcoming: false
+title:
+  it: "Product Manager"
+  en: "Product Manager"
+brief:
+  it: "Product discovery, roadmapping, user research, metriche e delivery trasversale."
+  en: "Product discovery, roadmapping, user research, metrics, and cross-functional delivery."
+description:
+  it: "Una guida completa per Product Manager, che copre dalle fondamenta della gestione del prodotto fino all'architettura software e alle strategie di crescita."
+  en: "A comprehensive roadmap for Product Managers, covering everything from the fundamentals of product management to software architecture and growth strategies."
+group: "Management"
+otherGroups: []
+type: "role"
+order: 100
+source: "community"
 isNew: false
-partner:
-  description: 'Ready-to use free on/offboarding templates for new employees'
-  link: 'https://www.silo.team/book-a-demo-silo-team?utm_source=affiliate1&utm_medium=referral&utm_campaign=free_onboarding_checklist'
-  linkText: 'silo.team'
-dimensions:
-  width: 968
-  height: 5200
-schema:
-  headline: 'Product Manager'
-  description: 'Learn what product management is, what product managers do and how to become one using our community-driven roadmap.'
-  datePublished: '2024-06-10'
-  dateModified: '2024-06-27'
-  imageUrl: 'https://roadmap.sh/roadmaps/product-manager.png'
-seo:
-  title: 'Product Manager'
-  description: 'Learn what product management is, what product managers do and how to become one using our community-driven roadmap.'
-  keywords:
-    - 'product manager roadmap 2024'
-    - 'product manager roadmap 2025'
-    - 'guide to becoming a product manager'
-    - 'product manager roadmap'
-    - 'product manager skills'
-    - 'product manager skills 2025'
-    - 'product manager'
-    - 'become a product manager'
-    - 'product manager career path'
-    - 'skills for product manager'
-    - 'learn product manager'
-    - 'what is product manager'
-relatedRoadmaps:
-  - 'ux-design'
-  - 'data-analyst'
-  - 'api-design'
-  - 'design-system'
-  - 'software-architect'
-  - 'engineering-manager'
-sitemap:
-  priority: 1
-  changefreq: monthly
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["ux-design","engineering-manager","data-analyst"]
+faqs:
+  - q:
+      it: "È necessario avere un background tecnico per diventare un Product Manager?"
+      en: "Is a technical background necessary to become a Product Manager?"
+    a:
+      it: "Non è obbligatorio, ma una solida comprensione dei principi tecnici aiuta molto a comunicare con il team di sviluppo e valutare la fattibilità."
+      en: "It is not mandatory, but a solid understanding of technical principles greatly helps in communicating with the dev team and evaluating feasibility."
+  - q:
+      it: "Qual è la differenza principale tra un Product Manager e un Project Manager?"
+      en: "What is the main difference between a Product Manager and a Project Manager?"
+    a:
+      it: "Il Product Manager si concentra sul 'cosa' e sul 'perché' (visione e strategia), mentre il Project Manager si concentra sul 'come' e sul 'quando' (consegna e timeline)."
+      en: "The Product Manager focuses on the 'what' and 'why' (vision and strategy), while the Project Manager focuses on the 'how' and 'when' (delivery and timeline)."
 ---

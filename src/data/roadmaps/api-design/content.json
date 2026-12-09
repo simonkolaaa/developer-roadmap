@@ -1,0 +1,342 @@
+{
+  "http-basics": {
+    "it": {
+      "body": "Comprendere i metodi, i codici di stato e la semantica dei verbi HTTP è essenziale per la comunicazione client-server. È la base su cui poggia l'intero web moderno."
+    },
+    "en": {
+      "body": "Understanding HTTP methods, status codes, and request semantics is essential for client-server communication. It is the foundation upon which the modern web is built."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Documentation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rest-principles": {
+    "it": {
+      "body": "Apprendere lo stile architetturale REST, inclusa l'importanza dell'indipendenza dal client e dell'uso corretto delle risorse URI. È il paradigma standard per la maggior parte delle API."
+    },
+    "en": {
+      "body": "Learn the REST architectural style, including the importance of client independence and correct URI resource usage. It is the standard paradigm for most APIs."
+    },
+    "links": [
+      {
+        "title": "REST API Tutorial",
+        "url": "https://restfulapi.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "data-formats": {
+    "it": {
+      "body": "Scegliere tra JSON, XML o Protocol Buffers in base alle esigenze di performance e interoperabilità. La serializzazione corretta dei dati garantisce efficienza nel payload."
+    },
+    "en": {
+      "body": "Choose between JSON, XML, or Protocol Buffers based on performance and interoperability needs. Correct data serialization ensures payload efficiency."
+    },
+    "links": [
+      {
+        "title": "JSON Official Website",
+        "url": "https://www.json.org/json-en.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): JavaScript Object Notation",
+        "url": "https://it.wikipedia.org/wiki/JavaScript_Object_Notation",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [json]",
+        "url": "https://stackoverflow.com/questions/tagged/json",
+        "kind": "forum"
+      },
+      {
+        "title": "Which JSON content type do I use?",
+        "url": "https://stackoverflow.com/questions/477816/which-json-content-type-do-i-use",
+        "kind": "forum"
+      }
+    ]
+  },
+  "naming-conventions": {
+    "it": {
+      "body": "Definire convenzioni di nomenclatura coerenti per risorse ed endpoint, utilizzando nomi plurali e casing standard. Una nomenclatura chiara riduce drasticamente l'ambiguità per gli sviluppatori consumatori."
+    },
+    "en": {
+      "body": "Define consistent naming conventions for resources and endpoints, using plural nouns and standard casing. Clear naming drastically reduces ambiguity for consuming developers."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Naming convention (programming)",
+        "url": "https://en.wikipedia.org/wiki/Naming_convention_(programming)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [api-design]",
+        "url": "https://stackoverflow.com/questions/tagged/api-design",
+        "kind": "forum"
+      },
+      {
+        "title": "When do I use path parameters vs. query parameters in a RESTful API?",
+        "url": "https://stackoverflow.com/questions/30967822/when-do-i-use-path-parameters-vs-query-parameters-in-a-restful-api",
+        "kind": "forum"
+      }
+    ]
+  },
+  "versioning": {
+    "it": {
+      "body": "Implementare strategie di versionamento come URI, Query Parameter o Header-based per gestire i cambiamenti senza rompere le integrazioni esistenti."
+    },
+    "en": {
+      "body": "Implement versioning strategies like URI, Query Parameter, or Header-based to manage changes without breaking existing integrations."
+    },
+    "links": [
+      {
+        "title": "API Versioning Best Practices",
+        "url": "https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Software versioning",
+        "url": "https://en.wikipedia.org/wiki/Software_versioning",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [api-versioning]",
+        "url": "https://stackoverflow.com/questions/tagged/api-versioning",
+        "kind": "forum"
+      },
+      {
+        "title": "How do you manage the underlying codebase for a versioned API?",
+        "url": "https://stackoverflow.com/questions/29871744/how-do-you-manage-the-underlying-codebase-for-a-versioned-api",
+        "kind": "forum"
+      }
+    ]
+  },
+  "error-handling": {
+    "it": {
+      "body": "Progettare risposte di errore standardizzate che includano messaggi leggibili e codici di stato HTTP appropriati. Una gestione errori robusta aiuta il debugging immediato."
+    },
+    "en": {
+      "body": "Design standardized error responses that include human-readable messages and appropriate HTTP status codes. Robust error handling aids immediate debugging."
+    },
+    "links": [
+      {
+        "title": "RFC 7807 Problem Details",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7807",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Error code",
+        "url": "https://en.wikipedia.org/wiki/Error_code",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [error-handling]",
+        "url": "https://stackoverflow.com/questions/tagged/error-handling",
+        "kind": "forum"
+      },
+      {
+        "title": "Does a finally block always get executed in Java?",
+        "url": "https://stackoverflow.com/questions/65035/does-a-finally-block-always-get-executed-in-java",
+        "kind": "forum"
+      }
+    ]
+  },
+  "auth-mechanisms": {
+    "it": {
+      "body": "Studiare protocolli come OAuth2 e OpenID Connect per garantire accessi sicuri. È fondamentale proteggere le API da accessi non autorizzati."
+    },
+    "en": {
+      "body": "Study protocols like OAuth2 and OpenID Connect to ensure secure access. It is crucial to protect APIs from unauthorized access."
+    },
+    "links": [
+      {
+        "title": "OAuth 2.0 Official Site",
+        "url": "https://oauth.net/2/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): OAuth",
+        "url": "https://it.wikipedia.org/wiki/OAuth",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [oauth-2.0]",
+        "url": "https://stackoverflow.com/questions/tagged/oauth-2.0",
+        "kind": "forum"
+      },
+      {
+        "title": "Why Does OAuth v2 Have Both Access and Refresh Tokens?",
+        "url": "https://stackoverflow.com/questions/3487991/why-does-oauth-v2-have-both-access-and-refresh-tokens",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rate-limiting": {
+    "it": {
+      "body": "Implementare limitazioni per proteggere il sistema da abusi o attacchi DoS. Controllare il traffico garantisce la disponibilità costante per tutti gli utenti."
+    },
+    "en": {
+      "body": "Implement limitations to protect the system from abuse or DoS attacks. Controlling traffic ensures constant availability for all users."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Rate limiting",
+        "url": "https://en.wikipedia.org/wiki/Rate_limiting",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rate-limiting]",
+        "url": "https://stackoverflow.com/questions/tagged/rate-limiting",
+        "kind": "forum"
+      },
+      {
+        "title": "Examples of HTTP API Rate Limiting HTTP Response headers",
+        "url": "https://stackoverflow.com/questions/16022624/examples-of-http-api-rate-limiting-http-response-headers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "api-spec": {
+    "it": {
+      "body": "Utilizzare strumenti come OpenAPI o Swagger per documentare automaticamente l'interfaccia. La documentazione deve essere sempre sincronizzata con l'implementazione."
+    },
+    "en": {
+      "body": "Use tools like OpenAPI or Swagger to document the interface automatically. Documentation must always be in sync with the implementation."
+    },
+    "links": [
+      {
+        "title": "OpenAPI Specification Docs",
+        "url": "https://swagger.io/specification/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): OpenAPI Specification",
+        "url": "https://en.wikipedia.org/wiki/OpenAPI_Specification",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [openapi]",
+        "url": "https://stackoverflow.com/questions/tagged/openapi",
+        "kind": "forum"
+      },
+      {
+        "title": "How to define a property that can be string or null in OpenAPI (Swagger)?",
+        "url": "https://stackoverflow.com/questions/48111459/how-to-define-a-property-that-can-be-string-or-null-in-openapi-swagger",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing-api": {
+    "it": {
+      "body": "Scrivere test di integrazione e unit test per verificare il contratto dell'API. Automatizzare i test riduce il rischio di regressioni durante lo sviluppo."
+    },
+    "en": {
+      "body": "Write integration and unit tests to verify the API contract. Automating tests reduces the risk of regressions during development."
+    },
+    "links": [
+      {
+        "title": "Postman API Testing Guide",
+        "url": "https://www.postman.com/api-platform/api-testing/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "graphql": {
+    "it": {
+      "body": "Comprendere quando utilizzare GraphQL per evitare over-fetching e under-fetching dei dati. È un'ottima alternativa a REST per interfacce frontend complesse."
+    },
+    "en": {
+      "body": "Understand when to use GraphQL to avoid data over-fetching and under-fetching. It is a great alternative to REST for complex frontend interfaces."
+    },
+    "links": [
+      {
+        "title": "GraphQL Official Documentation",
+        "url": "https://graphql.org/learn/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GraphQL",
+        "url": "https://it.wikipedia.org/wiki/GraphQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Sfruttare le intestazioni HTTP per migliorare le performance. Il caching riduce la latenza e diminuisce il carico sul database di backend."
+    },
+    "en": {
+      "body": "Leverage HTTP headers to improve performance. Caching reduces latency and decreases the load on the backend database."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Web cache",
+        "url": "https://it.wikipedia.org/wiki/Web_cache",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [caching]",
+        "url": "https://stackoverflow.com/questions/tagged/caching",
+        "kind": "forum"
+      },
+      {
+        "title": "Ignore files that have already been committed to a Git repository",
+        "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
+        "kind": "forum"
+      }
+    ]
+  }
+}

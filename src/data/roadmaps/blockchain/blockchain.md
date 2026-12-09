@@ -1,61 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/blockchain.json'
-pdfUrl: '/pdfs/roadmaps/blockchain.pdf'
-order: 6
-renderer: 'editor'
-briefTitle: 'Blockchain'
-briefDescription: 'Step by step guide to becoming a blockchain developer in 2025'
-title: 'Blockchain Developer'
-description: 'Step by step guide to becoming a blockchain developer in 2025.'
+title:
+  it: "Blockchain Developer"
+  en: "Blockchain Developer"
+brief:
+  it: "Crittografia, consenso, smart contract, EVM/Solidity, audit di sicurezza e dApp."
+  en: "Cryptography, consensus, smart contracts, EVM/Solidity, security audits, and dApps."
+description:
+  it: "Roadmap completa per diventare uno sviluppatore Blockchain, partendo dai concetti crittografici fondamentali fino alla progettazione di architetture decentralizzate complesse."
+  en: "A comprehensive roadmap to becoming a Blockchain Developer, starting from core cryptographic concepts to designing complex decentralized architectures."
+group: "Blockchain"
+otherGroups: []
+type: "role"
+order: 130
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2250
-schema:
-  headline: 'Blockchain Developer Roadmap'
-  description: 'Learn how to become a Blockchain Developer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/blockchain.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'Blockchain Developer Roadmap: Learn to become a blockchain developer'
-  description: 'Learn to become a blockchain developer using this roadmap. Community driven, articles, resources, guides, interview questions, quizzes for modern backend development.'
-  keywords:
-    - 'blockchain roadmap 2025'
-    - 'web3 developer roadmap'
-    - 'web3 developer roadmap 2025'
-    - 'web3 roadmap'
-    - 'blockchain developer roadmap 2025'
-    - 'guide to becoming a blockchain developer'
-    - 'blockchain roadmap'
-    - 'blockchain engineer'
-    - 'blockchain skills'
-    - 'blockchain development'
-    - 'javascript developer'
-    - 'blockchain development skills'
-    - 'blockchain development skills test'
-    - 'blockchain engineer roadmap'
-    - 'blockchain developer roadmap'
-    - 'become a blockchain developer'
-    - 'blockchain developer career path'
-    - 'skills for blockchain development'
-    - 'learn blockchain development'
-    - 'what is blockchain development'
-    - 'blockchain developer quiz'
-    - 'blockchain developer interview questions'
-relatedRoadmaps:
-  - 'computer-science'
-  - 'linux'
-  - 'software-architect'
-  - 'frontend'
-  - 'backend'
-  - 'nodejs'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
+related: ["cybersecurity","rust","computer-science"]
+faqs:
+  - q:
+      it: "È necessaria una laurea in informatica per diventare Blockchain Developer?"
+      en: "Is a computer science degree necessary to become a Blockchain Developer?"
+    a:
+      it: "Non è strettamente necessaria, ma una solida comprensione di algoritmi, crittografia e strutture dati è fondamentale per avere successo."
+      en: "It is not strictly necessary, but a solid grasp of algorithms, cryptography, and data structures is essential for success."
+  - q:
+      it: "Quale linguaggio dovrei imparare per primo?"
+      en: "Which language should I learn first?"
+    a:
+      it: "Solidity è lo standard industriale per la maggior parte delle DApp, quindi è il punto di partenza consigliato."
+      en: "Solidity is the industry standard for most DApps, so it is the recommended starting point."
 ---

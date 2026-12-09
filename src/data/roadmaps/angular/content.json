@@ -1,0 +1,322 @@
+{
+  "ts-basics": {
+    "it": {
+      "body": "Essendo il linguaggio nativo di Angular, padroneggiare interfacce, generici ed enumerazioni è fondamentale per la tipizzazione sicura. La comprensione del compilatore TS e del decoratore è il primo passo verso Angular."
+    },
+    "en": {
+      "body": "As the native language for Angular, mastering interfaces, generics, and enums is crucial for type safety. Understanding the TS compiler and decorators is the first step toward Angular."
+    },
+    "links": [
+      {
+        "title": "TypeScript Documentation",
+        "url": "https://www.typescriptlang.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): TypeScript",
+        "url": "https://it.wikipedia.org/wiki/TypeScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rxjs-core": {
+    "it": {
+      "body": "Angular si basa intensamente su RxJS per gestire i flussi di dati asincroni. Comprendere Observable, Observer e gli operatori principali è indispensabile per la gestione dello stato e delle chiamate HTTP."
+    },
+    "en": {
+      "body": "Angular relies heavily on RxJS to handle asynchronous data streams. Understanding Observables, Observers, and core operators is indispensable for state management and HTTP calls."
+    },
+    "links": [
+      {
+        "title": "RxJS Guide",
+        "url": "https://rxjs.dev/guide/overview",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rxjs]",
+        "url": "https://stackoverflow.com/questions/tagged/rxjs",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between Promises and Observables?",
+        "url": "https://stackoverflow.com/questions/37364973/what-is-the-difference-between-promises-and-observables",
+        "kind": "forum"
+      }
+    ]
+  },
+  "es-next": {
+    "it": {
+      "body": "Conoscere le novità introdotte in ES6 come arrow functions, destructuring e moduli è essenziale per scrivere codice Angular moderno e manutenibile."
+    },
+    "en": {
+      "body": "Knowing features introduced in ES6 like arrow functions, destructuring, and modules is essential to write modern and maintainable Angular code."
+    },
+    "links": [
+      {
+        "title": "MDN JavaScript Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): ECMAScript",
+        "url": "https://it.wikipedia.org/wiki/ECMAScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [javascript]",
+        "url": "https://stackoverflow.com/questions/tagged/javascript",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I remove a specific item from an array in JavaScript?",
+        "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "components-directives": {
+    "it": {
+      "body": "Sono i mattoni fondamentali dell'interfaccia utente. Impara a gestire il ciclo di vita, il data binding e la creazione di direttive personalizzate per estendere il comportamento del DOM."
+    },
+    "en": {
+      "body": "These are the building blocks of the user interface. Learn to manage lifecycle, data binding, and creating custom directives to extend DOM behavior."
+    },
+    "links": [
+      {
+        "title": "Angular Components Guide",
+        "url": "https://angular.dev/guide/components",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Angular (web framework)",
+        "url": "https://en.wikipedia.org/wiki/Angular_(web_framework)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [angular]",
+        "url": "https://stackoverflow.com/questions/tagged/angular",
+        "kind": "forum"
+      },
+      {
+        "title": "Can't bind to 'ngModel' since it isn't a known property of 'input'",
+        "url": "https://stackoverflow.com/questions/38892771/cant-bind-to-ngmodel-since-it-isnt-a-known-property-of-input",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "it": {
+      "body": "Il sistema di DI di Angular permette di gestire le dipendenze in modo modulare. È fondamentale per creare servizi riutilizzabili e testabili all'interno dell'applicazione."
+    },
+    "en": {
+      "body": "Angular's DI system allows managing dependencies in a modular way. It is crucial for creating reusable and testable services throughout the application."
+    },
+    "links": [
+      {
+        "title": "Angular DI Guide",
+        "url": "https://angular.dev/guide/di",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Dependency injection",
+        "url": "https://it.wikipedia.org/wiki/Dependency_injection",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [angular-dependency-injection]",
+        "url": "https://stackoverflow.com/questions/tagged/angular-dependency-injection",
+        "kind": "forum"
+      },
+      {
+        "title": "APP_INITIALIZER raises \"Cannot instantiate cyclic dependency! ApplicationRef_\" when used w",
+        "url": "https://stackoverflow.com/questions/39767019/app-initializer-raises-cannot-instantiate-cyclic-dependency-applicationref-w",
+        "kind": "forum"
+      }
+    ]
+  },
+  "angular-router": {
+    "it": {
+      "body": "Gestire le rotte permette di creare Single Page Application complesse. Include la protezione delle rotte tramite Guards e il caricamento dei moduli in modo pigro (Lazy Loading)."
+    },
+    "en": {
+      "body": "Handling routes allows creating complex Single Page Applications. This includes protecting routes with Guards and implementing Lazy Loading for modules."
+    },
+    "links": [
+      {
+        "title": "Angular Router Guide",
+        "url": "https://angular.dev/guide/routing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Instradamento",
+        "url": "https://it.wikipedia.org/wiki/Instradamento",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [angular-router]",
+        "url": "https://stackoverflow.com/questions/tagged/angular-router",
+        "kind": "forum"
+      },
+      {
+        "title": "Send data through routing paths in Angular",
+        "url": "https://stackoverflow.com/questions/44864303/send-data-through-routing-paths-in-angular",
+        "kind": "forum"
+      }
+    ]
+  },
+  "forms": {
+    "it": {
+      "body": "Angular offre due approcci: Template-driven e Reactive Forms. Questi ultimi sono raccomandati per applicazioni complesse che richiedono validazioni dinamiche."
+    },
+    "en": {
+      "body": "Angular provides two approaches: Template-driven and Reactive Forms. The latter is recommended for complex applications requiring dynamic validations."
+    },
+    "links": [
+      {
+        "title": "Angular Forms Guide",
+        "url": "https://angular.dev/guide/forms",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): HTML form",
+        "url": "https://en.wikipedia.org/wiki/HTML_form",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [angular-reactive-forms]",
+        "url": "https://stackoverflow.com/questions/tagged/angular-reactive-forms",
+        "kind": "forum"
+      },
+      {
+        "title": "How to find the invalid controls in Angular(v2 onwards) reactive form",
+        "url": "https://stackoverflow.com/questions/45220073/how-to-find-the-invalid-controls-in-angularv2-onwards-reactive-form",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-management": {
+    "it": {
+      "body": "Per applicazioni enterprise, gestire lo stato globale è necessario. Esplora librerie come NgRx o l'uso di semplici Service con RxJS o Signals."
+    },
+    "en": {
+      "body": "For enterprise applications, managing global state is necessary. Explore libraries like NgRx or the usage of simple Services with RxJS or Signals."
+    },
+    "links": [
+      {
+        "title": "NgRx Documentation",
+        "url": "https://ngrx.io/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State management",
+        "url": "https://en.wikipedia.org/wiki/State_management",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [ngrx]",
+        "url": "https://stackoverflow.com/questions/tagged/ngrx",
+        "kind": "forum"
+      },
+      {
+        "title": "TypeError: Cannot assign to read only property '0' of object '[object Array]' in typescrip",
+        "url": "https://stackoverflow.com/questions/64957735/typeerror-cannot-assign-to-read-only-property-0-of-object-object-array-in",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Garantire la qualità richiede test solidi. Jasmine e Karma sono lo standard per gli unit test, mentre Playwright o Cypress sono eccellenti per i test end-to-end."
+    },
+    "en": {
+      "body": "Ensuring quality requires solid tests. Jasmine and Karma are the standard for unit tests, while Playwright or Cypress are excellent for end-to-end testing."
+    },
+    "links": [
+      {
+        "title": "Angular Testing Guide",
+        "url": "https://angular.dev/guide/testing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [angular-testing]",
+        "url": "https://stackoverflow.com/questions/tagged/angular-testing",
+        "kind": "forum"
+      },
+      {
+        "title": "Angular 2 Testing - Async function call - when to use",
+        "url": "https://stackoverflow.com/questions/40126729/angular-2-testing-async-function-call-when-to-use",
+        "kind": "forum"
+      }
+    ]
+  },
+  "performance": {
+    "it": {
+      "body": "Ottimizzare le prestazioni significa ridurre il bundle size e migliorare il Change Detection. Impara a usare OnPush strategy e il lazy loading."
+    },
+    "en": {
+      "body": "Optimizing performance means reducing bundle size and improving Change Detection. Learn to use OnPush strategy and lazy loading."
+    },
+    "links": [
+      {
+        "title": "Angular Performance Guide",
+        "url": "https://angular.dev/guide/performance",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Program optimization",
+        "url": "https://en.wikipedia.org/wiki/Program_optimization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "deployment": {
+    "it": {
+      "body": "La configurazione per la produzione richiede build ottimizzate. Integra la tua pipeline con Docker e piattaforme cloud per automatizzare il rilascio."
+    },
+    "en": {
+      "body": "Production configuration requires optimized builds. Integrate your pipeline with Docker and cloud platforms to automate releases."
+    },
+    "links": [
+      {
+        "title": "Angular Deployment Guide",
+        "url": "https://angular.dev/guide/deployment",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "technical-writing": {
+    "it": {
+      "body": "Impara a documentare API e guide tecniche in modo chiaro e accessibile. La capacità di tradurre concetti complessi in testi leggibili è il cuore del ruolo."
+    },
+    "en": {
+      "body": "Learn to document APIs and technical guides clearly and accessibly. The ability to translate complex concepts into readable text is at the heart of the role."
+    },
+    "links": [
+      {
+        "title": "Google Technical Writing Courses",
+        "url": "https://developers.google.com/tech-writing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Technical writing",
+        "url": "https://en.wikipedia.org/wiki/Technical_writing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "git-workflow": {
+    "it": {
+      "body": "Fondamentale per collaborare su progetti open source. Comprendi i flussi di lavoro, la gestione delle pull request e la revisione del codice."
+    },
+    "en": {
+      "body": "Essential for collaborating on open source projects. Understand workflows, pull request management, and code review."
+    },
+    "links": [
+      {
+        "title": "Git Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "public-speaking": {
+    "it": {
+      "body": "Sviluppa abilità di presentazione per webinar, conferenze e meetups. La comunicazione verbale efficace amplifica il tuo impatto sulla community."
+    },
+    "en": {
+      "body": "Develop presentation skills for webinars, conferences, and meetups. Effective verbal communication amplifies your impact on the community."
+    },
+    "links": [
+      {
+        "title": "TED Talks",
+        "url": "https://www.ted.com/talks",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Public speaking",
+        "url": "https://en.wikipedia.org/wiki/Public_speaking",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "rest-apis": {
+    "it": {
+      "body": "Comprendi come progettare e consumare API. È il linguaggio comune con cui i tuoi utenti interagiranno con il prodotto."
+    },
+    "en": {
+      "body": "Understand how to design and consume APIs. It is the common language with which your users will interact with the product."
+    },
+    "links": [
+      {
+        "title": "REST API Tutorial",
+        "url": "https://restfulapi.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "http-protocol": {
+    "it": {
+      "body": "Conosci i metodi, gli status code e gli header. Una solida base di rete aiuta a fare debugging tempestivo per gli sviluppatori della tua community."
+    },
+    "en": {
+      "body": "Know the methods, status codes, and headers. A solid networking foundation helps in timely debugging for your community developers."
+    },
+    "links": [
+      {
+        "title": "MDN HTTP Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "auth-mechanisms": {
+    "it": {
+      "body": "Impara le basi di OAuth2 e JWT. Essenziale per mostrare agli utenti come integrare la sicurezza nelle loro applicazioni."
+    },
+    "en": {
+      "body": "Learn the basics of OAuth2 and JWT. Essential for showing users how to integrate security into their applications."
+    },
+    "links": []
+  },
+  "community-platforms": {
+    "it": {
+      "body": "Gestisci spazi come Discord, Slack o forum dedicati. Impara a moderare le discussioni e a favorire un ambiente inclusivo."
+    },
+    "en": {
+      "body": "Manage spaces like Discord, Slack, or dedicated forums. Learn to moderate discussions and foster an inclusive environment."
+    },
+    "links": [
+      {
+        "title": "CMX Hub",
+        "url": "https://cmxhub.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Online community",
+        "url": "https://en.wikipedia.org/wiki/Online_community",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "developer-experience": {
+    "it": {
+      "body": "Analizza i punti di frizione nell'adozione del prodotto. Migliorare l'esperienza di chi usa il tuo software è il tuo obiettivo primario."
+    },
+    "en": {
+      "body": "Analyze friction points in product adoption. Improving the experience of those using your software is your primary goal."
+    },
+    "links": [
+      {
+        "title": "DX Tips",
+        "url": "https://dx.tips/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Developer experience",
+        "url": "https://en.wikipedia.org/wiki/Developer_experience",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "metrics-devrel": {
+    "it": {
+      "body": "Misura l'engagement, la crescita della community e l'adozione delle API. I dati giustificano le tue iniziative presso il management."
+    },
+    "en": {
+      "body": "Measure engagement, community growth, and API adoption. Data justifies your initiatives to management."
+    },
+    "links": [
+      {
+        "title": "DevRel.net",
+        "url": "https://devrel.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Performance indicator",
+        "url": "https://en.wikipedia.org/wiki/Performance_indicator",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "blogging-strategy": {
+    "it": {
+      "body": "Produci tutorial, case study e documentazione. La qualità del contenuto determina l'autorità tecnica che la tua azienda proietta all'esterno."
+    },
+    "en": {
+      "body": "Produce tutorials, case studies, and documentation. Content quality determines the technical authority your company projects externally."
+    },
+    "links": [
+      {
+        "title": "Google Search Central",
+        "url": "https://developers.google.com/search/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Content marketing",
+        "url": "https://it.wikipedia.org/wiki/Content_marketing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "video-production": {
+    "it": {
+      "body": "Crea video educativi per YouTube o LinkedIn. I formati visivi sono estremamente efficaci per spiegare passaggi tecnici complessi."
+    },
+    "en": {
+      "body": "Create educational videos for YouTube or LinkedIn. Visual formats are extremely effective for explaining complex technical steps."
+    },
+    "links": [
+      {
+        "title": "YouTube Creator Academy",
+        "url": "https://creatoracademy.youtube.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Montaggio video",
+        "url": "https://it.wikipedia.org/wiki/Montaggio_video",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cloud-services": {
+    "it": {
+      "body": "Comprendi le basi di AWS, Azure o GCP. Spesso dovrai aiutare gli utenti a implementare soluzioni basate sul cloud."
+    },
+    "en": {
+      "body": "Understand the basics of AWS, Azure, or GCP. You will often need to help users deploy cloud-based solutions."
+    },
+    "links": [
+      {
+        "title": "AWS Learning",
+        "url": "https://aws.amazon.com/getting-started/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "containerization": {
+    "it": {
+      "body": "Semplifica la riproducibilità degli ambienti. Fornire file Dockerfile o immagini pronte facilita enormemente la vita ai tuoi utenti."
+    },
+    "en": {
+      "body": "Simplify environmental reproducibility. Providing Dockerfiles or ready-to-use images makes life significantly easier for your users."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  }
+}

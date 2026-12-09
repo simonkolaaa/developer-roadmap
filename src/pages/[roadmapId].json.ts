@@ -1,28 +1,21 @@
 import type { APIRoute } from 'astro';
-import { officialRoadmapDetails } from '../queries/official-roadmap';
+import { getRoadmap } from '../lib/roadmaps';
 
 export const prerender = false;
 
 export const GET: APIRoute = async function ({ params }) {
   const { roadmapId } = params;
-
   if (!roadmapId) {
-    return new Response('Roadmap ID is required', {
-      status: 400,
-    });
+    return new Response('Roadmap ID is required', { status: 400 });
   }
 
-  const roadmapJson = await officialRoadmapDetails(roadmapId);
-  if (!roadmapJson) {
-    return new Response('Roadmap not found', {
-      status: 404,
-    });
+  const roadmap = await getRoadmap(roadmapId);
+  if (!roadmap) {
+    return new Response('Roadmap not found', { status: 404 });
   }
 
-  return new Response(JSON.stringify(roadmapJson), {
+  return new Response(JSON.stringify(roadmap), {
     status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
   });
 };

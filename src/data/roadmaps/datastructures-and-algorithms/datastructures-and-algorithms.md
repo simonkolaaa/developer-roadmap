@@ -1,50 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/datastructures-and-algorithms.json'
-pdfUrl: '/pdfs/roadmaps/datastructures-and-algorithms.pdf'
-order: 18
-renderer: 'editor'
-briefTitle: 'Data Structures & Algorithms'
-briefDescription: 'Step by step guide to learn Data Structures and Algorithms in 2025'
-title: 'Data Structures & Algorithms'
-description: 'Step by step guide to learn Data Structures and Algorithms in 2025'
-hasTopics: true
+title:
+  it: "Strutture Dati e Algoritmi"
+  en: "Data Structures & Algorithms"
+brief:
+  it: "Analisi di complessità, alberi, grafi, programmazione dinamica e algoritmi classici."
+  en: "Complexity analysis, trees, graphs, dynamic programming, and classic algorithms."
+description:
+  it: "Una guida completa per padroneggiare le strutture dati fondamentali e gli algoritmi essenziali, pilastri fondamentali per ogni ingegnere del software."
+  en: "A comprehensive guide to mastering fundamental data structures and essential algorithms, the core pillars for every software engineer."
+group: "Computer Science"
+otherGroups: []
+type: "skill"
+order: 81
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 2525
-schema:
-  headline: 'Data Structures and Algorithms Roadmap'
-  description: 'Learn about Data Structures and Algorithms with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/datastructures-and-algorithms.png'
-  datePublished: '2024-02-20'
-  dateModified: '2024-02-20'
-seo:
-  title: 'Data Structures and Algorithms Roadmap'
-  description: 'Learn about Data Structures and Algorithms using this roadmap. Community driven, articles, resources, guides, interview questions, quizzes for modern data structure and algorithms.'
-  keywords:
-    - 'dsa'
-    - 'dsa roadmap'
-    - 'dsa roadmap 2025'
-    - 'learn data structures'
-    - 'learn algorithms'
-    - 'datastructures and algorithms roadmap 2025'
-    - 'datastructures and algorithms engineer'
-    - 'data structures roadmap'
-    - 'data structures roadmap 2025'
-    - 'algorithms roadmap'
-    - 'algorithms roadmap 2025'
-    - 'self-taught datastructures and algorithms'
-relatedRoadmaps:
-  - 'computer-science'
-  - 'python'
-  - 'cpp'
-  - 'linux'
-  - 'rust'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["fondamenti-programmazione","computer-science","cpp"]
+faqs:
+  - q:
+      it: "Perché studiare algoritmi se esistono le librerie standard?"
+      en: "Why study algorithms if standard libraries exist?"
+    a:
+      it: "Conoscere il funzionamento interno ti permette di scegliere la struttura dati giusta, evitando colli di bottiglia architetturali che le sole librerie non risolvono."
+      en: "Knowing the internals allows you to choose the right data structure, avoiding architectural bottlenecks that libraries alone cannot solve."
+  - q:
+      it: "Qual è il linguaggio migliore per imparare queste strutture?"
+      en: "What is the best language to learn these structures?"
+    a:
+      it: "Linguaggi come C++ o Java sono ottimi per comprendere la gestione della memoria, ma Python è eccellente per la prototipazione rapida dei concetti."
+      en: "Languages like C++ or Java are great for understanding memory management, while Python is excellent for rapid prototyping of concepts."
 ---

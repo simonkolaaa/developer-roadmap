@@ -1,61 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/angular.json'
-pdfUrl: '/pdfs/roadmaps/angular.pdf'
-renderer: 'editor'
-order: 4
-briefTitle: 'Angular'
-briefDescription: 'Step by step guide to become a Angular Developer in 2025'
-title: 'Angular Developer'
-description: 'Everything that is there to learn about Angular and the ecosystem in 2025.'
-hasTopics: true
-dimensions:
-  width: 968
-  height: 3330
-schema:
-  headline: 'Angular Developer Roadmap'
-  description: 'Learn how to become a Angular Developer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/angular.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'Angular Developer Roadmap: Learn to become a Angular developer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for angular development. Learn to become a modern Angular developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'guide to becoming a angular developer'
-    - 'angular developer roadmap'
-    - 'angular roadmap'
-    - 'angular roadmap 2025'
-    - 'become angular developer'
-    - 'angular developer skills'
-    - 'angular skills test'
-    - 'skills for angular development'
-    - 'learn angular development'
-    - 'what is angular'
-    - 'angular quiz'
-    - 'angular interview questions'
-    - 'future of angular development'
-    - 'angular learning path'
-    - 'angular tutorial'
-    - 'angular for beginners'
-    - 'how to learn angular'
-    - 'angular fundamentals'
-    - 'angular developer career'
-    - 'frontend developer angular'
-    - 'typescript for angular'
-    - 'angular architecture 2025'
-relatedRoadmaps:
-  - 'frontend'
-  - 'javascript'
-  - 'react'
-  - 'vue'
-  - 'nodejs'
-relatedQuestions:
-  - 'javascript'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+title:
+  it: "Angular Developer"
+  en: "Angular Developer"
+brief:
+  it: "Signals, RxJS, dependency injection, routing e applicazioni Angular enterprise."
+  en: "Signals, RxJS, dependency injection, routing, and enterprise Angular apps."
+description:
+  it: "Roadmap completa per diventare un Angular Developer professionista, partendo dai concetti fondamentali fino alle tecniche di architettura enterprise e ottimizzazione per la produzione."
+  en: "A comprehensive roadmap to become a professional Angular Developer, covering everything from core concepts to enterprise architecture and production optimization techniques."
+group: "Frameworks"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 32
+source: "community"
+isNew: false
+related: ["typescript","frontend","javascript"]
+faqs:
+  - q:
+      it: "Qual è la differenza principale tra Angular e AngularJS?"
+      en: "What is the main difference between Angular and AngularJS?"
+    a:
+      it: "AngularJS è la versione 1.x basata su JavaScript, mentre Angular (v2+) è una riscrittura completa basata su TypeScript e orientata a componenti."
+      en: "AngularJS is the 1.x version based on JavaScript, while Angular (v2+) is a complete rewrite based on TypeScript and component-oriented."
+  - q:
+      it: "È obbligatorio usare NgRx per gestire lo stato?"
+      en: "Is it mandatory to use NgRx for state management?"
+    a:
+      it: "No, per applicazioni piccole o medie i servizi Angular con Signals o RxJS sono spesso più che sufficienti e riducono la complessità del codice."
+      en: "No, for small to medium applications, Angular services with Signals or RxJS are often sufficient and reduce code complexity."
 ---

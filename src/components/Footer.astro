@@ -1,4 +1,12 @@
 ---
+import { localizePath, t } from '../i18n/ui';
+import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
+import { getAllVideos } from '../lib/video';
+
+const lang = Astro.locals.lang ?? 'it';
+const roadmapCount = listRoadmaps().length;
+const bpCount = listBestPractices().length;
+const videoCount = (await getAllVideos()).length;
 ---
 
 <footer class="border-t border-white/10 bg-[#04040A] text-zinc-400">
@@ -7,7 +15,7 @@
       <!-- Brand Column -->
       <div class="md:col-span-5">
         <a
-          href="/"
+          href={localizePath('/', lang)}
           class="group inline-flex items-center gap-2.5"
           aria-label="Home — Simon Kola NEXUS"
         >
@@ -37,14 +45,12 @@
         </a>
 
         <p class="mt-4 max-w-sm text-sm leading-relaxed font-light text-zinc-400">
-          Ecosistema interattivo di roadmap ingegneristiche, grafi nodali,
-          appunti universitari e sintesi AI per sviluppatori e architetti del
-          software.
+          {t(lang, 'footer.tagline')}
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-2">
           {
-            ['Astro 5', 'React 18', 'WebGL GLSL', 'Tailwind v4', 'Mermaid Graph'].map(
+            ['Astro 5', 'React 19', 'WebGL GLSL', 'Lenis + GSAP', 'Gemini / Ollama'].map(
               (tech) => (
                 <span class="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] font-bold tracking-wider text-zinc-300 uppercase">
                   {tech}
@@ -58,66 +64,59 @@
       <!-- Navigation Column -->
       <div class="md:col-span-2">
         <p class="mb-4 font-mono text-[10px] font-bold tracking-[0.22em] text-white uppercase">
-          Piattaforma
+          {lang === 'en' ? 'Platform' : 'Piattaforma'}
         </p>
         <nav class="flex flex-col gap-2.5 text-sm">
-          <a href="/" class="transition-colors hover:text-cyan-300">Home</a>
-          <a href="/roadmaps" class="transition-colors hover:text-cyan-300">
-            Tutte le Roadmaps (96)
+          <a href={localizePath('/', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.home')}
           </a>
-          <a href="/ai" class="transition-colors hover:text-cyan-300">
-            Generatore AI
+          <a href={localizePath('/roadmaps', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.roadmaps')} ({roadmapCount})
           </a>
-          <a href="/best-practices" class="transition-colors hover:text-cyan-300">
-            Best Practices
+          <a href={localizePath('/ai', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.ai')}
           </a>
-          <a href="/videos" class="transition-colors hover:text-cyan-300">
-            Video Tecnici (41)
+          <a href={localizePath('/my-roadmap', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.myRoadmaps')}
           </a>
-          <a href="/changelog" class="transition-colors hover:text-cyan-300">
-            Changelog
+          <a href={localizePath('/best-practices', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.bestPractices')} ({bpCount})
           </a>
-          <a href="/about" class="transition-colors hover:text-cyan-300">
-            About &amp; Contatti
+          <a href={localizePath('/videos', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.videos')} ({videoCount})
+          </a>
+          <a href={localizePath('/changelog', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.changelog')}
+          </a>
+          <a href={localizePath('/about', lang)} class="transition-colors hover:text-cyan-300">
+            {t(lang, 'nav.about')}
           </a>
         </nav>
       </div>
 
-      <!-- Featured Italian Tracks -->
+      <!-- Featured Personal Tracks -->
       <div class="md:col-span-3">
         <p class="mb-4 font-mono text-[10px] font-bold tracking-[0.22em] text-white uppercase">
-          Percorsi in Italiano
+          {lang === 'en' ? 'Personal Paths' : 'Percorsi Personali'}
         </p>
         <nav class="flex flex-col gap-2.5 text-sm">
-          <a href="/ai-engineer" class="transition-colors hover:text-purple-300">
-            AI &amp; Data Science
+          <a href={localizePath('/fondamenti-programmazione', lang)} class="transition-colors hover:text-purple-300">
+            {lang === 'en' ? 'Programming Fundamentals' : 'Fondamenti di Programmazione'}
           </a>
-          <a
-            href="/frontend-avanzato"
-            class="transition-colors hover:text-purple-300"
-          >
-            Frontend Avanzato &amp; WebGL
+          <a href={localizePath('/programmazione-oggetti', lang)} class="transition-colors hover:text-purple-300">
+            {lang === 'en' ? 'Object-Oriented Programming' : 'Programmazione a Oggetti'}
           </a>
-          <a
-            href="/backend-nodejs"
-            class="transition-colors hover:text-purple-300"
-          >
-            Backend &amp; Microservizi
+          <a href={localizePath('/sviluppo-web-database', lang)} class="transition-colors hover:text-purple-300">
+            {lang === 'en' ? 'Web & Database Architecture' : 'Sviluppo Web & Database'}
           </a>
-          <a
-            href="/cybersecurity"
-            class="transition-colors hover:text-purple-300"
-          >
-            Cybersecurity &amp; Ethical Hacking
+          <a href={localizePath('/maturita', lang)} class="transition-colors hover:text-purple-300">
+            {lang === 'en' ? 'State Exam Review' : 'Esame di Maturità'}
           </a>
-          <a
-            href="/software-architect"
-            class="transition-colors hover:text-purple-300"
-          >
-            Software Architecture
+          <a href={localizePath('/cybersecurity', lang)} class="transition-colors hover:text-purple-300">
+            Cybersecurity &amp; Zero-Trust
           </a>
-          <a href="/full-stack" class="transition-colors hover:text-purple-300">
-            Percorso Universitario &amp; CS
+          <a href={localizePath('/frontend-avanzato', lang)} class="transition-colors hover:text-purple-300">
+            {lang === 'en' ? 'Advanced Frontend & WebGL' : 'Frontend Avanzato & WebGL'}
           </a>
         </nav>
       </div>
@@ -142,7 +141,7 @@
             rel="noopener noreferrer"
             class="transition-colors hover:text-white"
           >
-            Portfolio Personale ↗
+            Portfolio ↗
           </a>
         </nav>
       </div>
@@ -150,10 +149,9 @@
 
     <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-zinc-500 sm:flex-row">
       <p>
-        &copy; {new Date().getFullYear()} SIMON KOLA // NEXUS. Tutti i diritti
-        riservati.
+        &copy; {new Date().getFullYear()} SIMON KOLA // NEXUS v2.
       </p>
-      <p>AWWWARDS EDITION // INTERACTIVE BLUEPRINT ENGINE</p>
+      <p>INDEPENDENT INTERACTIVE ROADMAP ENGINE</p>
     </div>
   </div>
 </footer>

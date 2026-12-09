@@ -1,20 +1,22 @@
 import type { VideoFileType } from '../../lib/video';
 import { Play, Clock, ArrowUpRight } from 'lucide-react';
+import { localizePath, type Lang } from '../../i18n/ui';
 
 export interface VideoListItemProps {
   video: VideoFileType;
   index?: number;
+  lang?: Lang;
 }
 
 export function VideoListItem(props: VideoListItemProps) {
-  const { video, index = 0 } = props;
+  const { video, index = 0, lang = 'it' } = props;
   const { frontmatter, id } = video;
-  const indexNum = String(frontmatter.order || index + 1).padStart(2, '0');
+  const indexNum = String((frontmatter as any).order || index + 1).padStart(2, '0');
 
   return (
     <a
       className="group relative flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080811]/90 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-[#0D0D1C] hover:shadow-[0_14px_35px_rgba(139,92,246,0.15)]"
-      href={`/videos/${id}`}
+      href={localizePath(`/videos/${id}`, lang)}
       data-cursor="view"
     >
       {/* Bottom accent bar */}

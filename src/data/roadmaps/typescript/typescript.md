@@ -1,54 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/typescript.json'
-pdfUrl: '/pdfs/roadmaps/typescript.pdf'
-order: 6
-renderer: 'editor'
-briefTitle: 'TypeScript'
-briefDescription: 'Everything you need to learn about TypeScript in 2025'
-title: 'TypeScript'
-description: 'Everything you need to learn about TypeScript in 2025'
-hasTopics: true
+title:
+  it: "TypeScript"
+  en: "TypeScript"
+brief:
+  it: "Tipizzazione statica, generics, type narrowing, utility types e configurazione."
+  en: "Static typing, generics, type narrowing, utility types, and tooling."
+description:
+  it: "Roadmap completa per padroneggiare TypeScript, partendo dai concetti fondamentali della tipizzazione statica fino all'architettura di sistemi complessi in produzione."
+  en: "Comprehensive roadmap to master TypeScript, starting from fundamental static typing concepts up to complex system architecture in production environments."
+group: "Languages / Platforms"
+otherGroups: ["Web Development","Mobile Development"]
+type: "skill"
+order: 44
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 2050
-schema:
-  headline: 'TypeScript Roadmap'
-  description: 'Learn everything about TypeScript with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/typescript.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'TypeScript Roadmap: Learn to become a TypeScript developer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for typescript development. Learn to become a modern TypeScript developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'typescript roadmap 2024'
-    - 'typescript roadmap 2025'
-    - 'typescript developer roadmap 2024'
-    - 'typescript developer roadmap 2025'
-    - 'guide to becoming a typescript developer'
-    - 'guide to learning typescript'
-    - 'typescript developer roadmap'
-    - 'typescript roadmap'
-    - 'become typescript developer'
-    - 'typescript developer skills'
-    - 'typescript skills test'
-    - 'skills for typescript development'
-    - 'learn typescript development'
-    - 'what is typescript'
-    - 'typescript quiz'
-    - 'typescript interview questions'
-relatedRoadmaps:
-  - 'frontend'
-  - 'backend'
-  - 'javascript'
-  - 'nodejs'
-  - 'react'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["javascript","react","nodejs"]
+faqs:
+  - q:
+      it: "TypeScript sostituisce JavaScript?"
+      en: "Does TypeScript replace JavaScript?"
+    a:
+      it: "No, TypeScript è un superset di JavaScript che aggiunge tipizzazione statica, trasformandosi poi in JS puro per l'esecuzione."
+      en: "No, TypeScript is a superset of JavaScript that adds static typing, eventually transpiling to pure JS for execution."
+  - q:
+      it: "È sempre necessario usare 'any'?"
+      en: "Is it always necessary to use 'any'?"
+    a:
+      it: "L'uso di 'any' dovrebbe essere evitato il più possibile perché disabilita i controlli di sicurezza, vanificando i benefici di TypeScript."
+      en: "The use of 'any' should be avoided as much as possible because it disables safety checks, negating the benefits of TypeScript."
 ---

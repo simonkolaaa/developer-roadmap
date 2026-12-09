@@ -1,10 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
+import { localizePath, t } from '../i18n/ui';
+
+export const prerender = false;
+
+const lang = Astro.locals.lang ?? 'it';
+const roadmaps = listRoadmaps();
+const personalCount = roadmaps.filter((r) => r.frontmatter.source === 'personal').length;
+const totalCount = roadmaps.length + listBestPractices().length;
 ---
 
 <BaseLayout
-  title="About // Simon Kola — Creative Technologist & Software Architect"
-  description="Il manifesto e l'architettura dietro l'ecosistema di roadmap interattive di Simon Kola."
+  title={`${t(lang, 'nav.about')} // Simon Kola — NEXUS`}
+  description={t(lang, 'footer.tagline')}
   permalink="/about"
 >
   <main class="relative min-h-screen overflow-hidden bg-[#030307] pt-28 pb-28 text-zinc-200 sm:pt-36">
@@ -13,83 +22,109 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-8">
       <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-300 uppercase">
         <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-        <span>MANIFESTO // SIMON KOLA NEXUS</span>
+        <span>MANIFESTO // SIMON KOLA NEXUS v2</span>
       </div>
 
       <h1 class="font-display mb-8 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
-        ARCHITETTURA DELLA{' '}
+        {lang === 'en' ? 'ARCHITECTURE OF ' : 'ARCHITETTURA DELLA '}
         <span class="bg-gradient-to-r from-purple-400 via-cyan-300 to-lime-300 bg-clip-text text-transparent">
-          CONOSCENZA
+          {lang === 'en' ? 'KNOWLEDGE' : 'CONOSCENZA'}
         </span>
       </h1>
 
       <div class="space-y-6 rounded-3xl border border-white/10 bg-[#080812]/90 p-7 text-base leading-relaxed font-light text-zinc-300 shadow-[0_25px_90px_rgba(0,0,0,0.8)] sm:p-10 sm:text-lg">
-        <p>
-          Benvenuto su <strong class="font-semibold text-white">SIMON KOLA // NEXUS</strong>.
-          Questo spazio nasce come laboratorio interattivo per tracciare percorsi
-          ingegneristici, strutturare appunti di architettura del software e
-          condividere mappe mentali verificabili su Frontend, Backend, AI
-          Engineering, Cloud Native e Cybersecurity.
-        </p>
-
-        <p>
-          A differenza dei cataloghi statici tradizionali, ogni roadmap è
-          progettata come un <strong class="text-cyan-300">grafo logico interattivo</strong>:
-          puoi ispezionare ogni singolo nodo, consultare la documentazione
-          tecnica integrata, salvare i tuoi progressi direttamente nel browser e
-          generare nuovi percorsi su misura tramite il motore{' '}
-          <a href="/ai" class="font-medium text-purple-400 underline hover:text-purple-300">
-            AI Blueprint Synthesis
-          </a>.
-        </p>
+        {lang === 'en' ? (
+          <>
+            <p>
+              Welcome to <strong class="font-semibold text-white">SIMON KOLA // NEXUS</strong>.
+              This platform is an independent interactive workshop for engineering
+              roadmaps, personal Obsidian study vaults (<code>IT_notes</code>),
+              and verifiable learning graphs across Software Engineering, AI,
+              Cloud Native, and Cybersecurity.
+            </p>
+            <p>
+              Every blueprint is rendered locally with an autonomous node engine:
+              inspect any topic, open linked notes, track progress directly in
+              your browser, or build custom paths manually, via{' '}
+              <a href={localizePath('/ai', lang)} class="font-medium text-purple-400 underline hover:text-purple-300">
+                Gemini AI or local Ollama
+              </a>.
+            </p>
+            <p class="text-sm text-zinc-400">
+              Visual graph layout and learning path structure originally inspired by the open-source{' '}
+              <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">
+                roadmap.sh
+              </a>{' '}
+              project, rebuilt independently with original content, local personal vaults, and zero external runtime coupling.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              Benvenuto su <strong class="font-semibold text-white">SIMON KOLA // NEXUS</strong>.
+              Questa piattaforma è un ecosistema indipendente e interattivo per
+              tracciare percorsi ingegneristici, integrare appunti personali
+              (<code>IT_notes</code>) e condividere mappe tecniche su Software
+              Engineering, AI, Cloud Native e Cybersecurity.
+            </p>
+            <p>
+              Ogni roadmap è renderizzata in autonomia senza dipendenze esterne a
+              runtime: puoi esplorare i nodi, aprire gli appunti collegati,
+              salvare i progressi nel browser e generare nuove mappe manualmente o
+              tramite{' '}
+              <a href={localizePath('/ai', lang)} class="font-medium text-purple-400 underline hover:text-purple-300">
+                Gemini AI e Ollama locale
+              </a>.
+            </p>
+            <p class="text-sm text-zinc-400">
+              Impostazione visiva ispirata al progetto open-source{' '}
+              <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">
+                roadmap.sh
+              </a>
+              , ricostruita in totale autonomia con contenuti originali, dati personali e zero chiamate alle loro API.
+            </p>
+          </>
+        )}
 
         <div class="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-3">
           <div class="rounded-2xl border border-white/10 bg-black/40 p-5">
-            <div class="font-display text-3xl font-black text-cyan-400">96+</div>
+            <div class="font-display text-3xl font-black text-cyan-400">{totalCount}</div>
             <div class="mt-1 font-mono text-[10px] tracking-widest text-zinc-400 uppercase">
-              BLUEPRINTS INTERATTIVI
+              {lang === 'en' ? 'INTERACTIVE BLUEPRINTS' : 'BLUEPRINT INTERATTIVI'}
             </div>
           </div>
           <div class="rounded-2xl border border-white/10 bg-black/40 p-5">
-            <div class="font-display text-3xl font-black text-purple-400">12</div>
+            <div class="font-display text-3xl font-black text-purple-400">{personalCount}</div>
             <div class="mt-1 font-mono text-[10px] tracking-widest text-zinc-400 uppercase">
-              PERCORSI D&apos;AUTORE IN ITALIANO
+              {lang === 'en' ? 'PERSONAL TRACKS' : 'PERCORSI PERSONALI'}
             </div>
           </div>
           <div class="rounded-2xl border border-white/10 bg-black/40 p-5">
             <div class="font-display text-3xl font-black text-lime-300">100%</div>
             <div class="mt-1 font-mono text-[10px] tracking-widest text-zinc-400 uppercase">
-              OPEN &amp; LOCAL PROGRESS
+              LOCAL-FIRST &amp; BILINGUAL
             </div>
           </div>
         </div>
 
         <div class="border-t border-white/10 pt-6">
           <h2 class="font-display mb-3 text-xl font-bold text-white uppercase">
-            Link &amp; Contatti
+            {lang === 'en' ? 'Links & Contacts' : 'Link & Contatti'}
           </h2>
           <div class="flex flex-wrap gap-3">
-            <a
-              href="https://simonkolaaa.github.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cursor-pointer rounded-full border border-cyan-400/40 bg-cyan-400/10 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase transition-all hover:bg-cyan-400/20 hover:text-white"
-            >
-              SITO WEB PERSONALE ↗
-            </a>
             <a
               href="https://github.com/simonkolaaa"
               target="_blank"
               rel="noopener noreferrer"
               class="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all hover:bg-white/15"
             >
-              PROFILO GITHUB (@simonkolaaa) ↗
+              GITHUB (@simonkolaaa) ↗
             </a>
             <a
-              href="/roadmaps"
+              href={localizePath('/roadmaps', lang)}
               class="cursor-pointer rounded-full border border-purple-400/40 bg-purple-500/15 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-purple-200 uppercase transition-all hover:bg-purple-500/30"
             >
-              ESPLORA TUTTE LE ROADMAPS →
+              {t(lang, 'nav.roadmaps')} →
             </a>
           </div>
         </div>

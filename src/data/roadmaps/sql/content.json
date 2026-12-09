@@ -1,0 +1,265 @@
+{
+  "select-basics": {
+    "it": {
+      "body": "Impara a recuperare dati dalle tabelle usando le clausole fondamentali come SELECT, FROM e WHERE. È essenziale per estrarre informazioni specifiche filtrando i record in base a criteri definiti."
+    },
+    "en": {
+      "body": "Learn to retrieve data from tables using fundamental clauses like SELECT, FROM, and WHERE. It is essential for extracting specific information by filtering records based on defined criteria."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Query Language Overview",
+        "url": "https://www.postgresql.org/docs/current/queries-overview.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Structured Query Language",
+        "url": "https://it.wikipedia.org/wiki/Structured_Query_Language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "aggregations": {
+    "it": {
+      "body": "Utilizza le funzioni di aggregazione come COUNT, SUM e AVG per sintetizzare dati complessi. Il raggruppamento tramite GROUP BY permette di analizzare insiemi di dati categorizzati."
+    },
+    "en": {
+      "body": "Use aggregate functions like COUNT, SUM, and AVG to summarize complex data. Grouping via GROUP BY allows you to analyze categorized data sets."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Aggregate function",
+        "url": "https://en.wikipedia.org/wiki/Aggregate_function",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "joins-fundamentals": {
+    "it": {
+      "body": "Comprendi come relazionare tabelle diverse utilizzando INNER e LEFT JOIN. Queste operazioni sono il cuore della normalizzazione e della gestione di basi di dati relazionali."
+    },
+    "en": {
+      "body": "Understand how to relate different tables using INNER and LEFT JOIN. These operations are the heart of normalization and relational database management."
+    },
+    "links": [
+      {
+        "title": "Microsoft SQL Server Joins Documentation",
+        "url": "https://docs.microsoft.com/en-us/sql/relational-databases/performance/joins",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Join (SQL)",
+        "url": "https://it.wikipedia.org/wiki/Join_(SQL)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "ddl-basics": {
+    "it": {
+      "body": "Impara a definire la struttura dello schema mediante i comandi CREATE, ALTER e DROP. La progettazione corretta delle tabelle garantisce integrità e performance nel lungo periodo."
+    },
+    "en": {
+      "body": "Learn to define schema structure using CREATE, ALTER, and DROP commands. Correct table design ensures integrity and long-term performance."
+    },
+    "links": [
+      {
+        "title": "SQLite CREATE TABLE Documentation",
+        "url": "https://www.sqlite.org/lang_createtable.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data definition language",
+        "url": "https://en.wikipedia.org/wiki/Data_definition_language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dml-basics": {
+    "it": {
+      "body": "Gestisci il ciclo di vita dei dati inserendo, aggiornando o eliminando record tramite INSERT, UPDATE e DELETE. È fondamentale applicare i vincoli di integrità referenziale."
+    },
+    "en": {
+      "body": "Manage the data lifecycle by inserting, updating, or deleting records via INSERT, UPDATE, and DELETE. It is crucial to apply referential integrity constraints."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Data Manipulation",
+        "url": "https://www.postgresql.org/docs/current/dml.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Linguaggio di manipolazione dei dati",
+        "url": "https://it.wikipedia.org/wiki/Linguaggio_di_manipolazione_dei_dati",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "constraints": {
+    "it": {
+      "body": "Proteggi la qualità dei dati usando chiavi primarie, esterne, vincoli NOT NULL e CHECK. L'integrità è il baluardo contro dati inconsistenti."
+    },
+    "en": {
+      "body": "Protect data quality using primary keys, foreign keys, NOT NULL, and CHECK constraints. Integrity is the bulwark against inconsistent data."
+    },
+    "links": []
+  },
+  "subqueries": {
+    "it": {
+      "body": "Utilizza sotto-query e CTE (WITH clause) per scrivere interrogazioni complesse e leggibili. Sono indispensabili per analisi gerarchiche e computazioni in più passaggi."
+    },
+    "en": {
+      "body": "Use subqueries and CTEs (WITH clause) to write complex and readable queries. They are indispensable for hierarchical analysis and multi-step computations."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL WITH Queries",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Hierarchical and recursive queries in SQL",
+        "url": "https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "window-functions": {
+    "it": {
+      "body": "Le funzioni finestra come ROW_NUMBER, RANK e LAG permettono di eseguire calcoli su un set di righe correlate. Evitano l'uso di join complessi per operazioni di aggregazione temporale."
+    },
+    "en": {
+      "body": "Window functions like ROW_NUMBER, RANK, and LAG allow performing calculations on a set of related rows. They avoid complex joins for time-based aggregation."
+    },
+    "links": [
+      {
+        "title": "MySQL Window Functions",
+        "url": "https://dev.mysql.com/doc/refman/8.0/en/window-functions.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Window function (SQL)",
+        "url": "https://en.wikipedia.org/wiki/Window_function_(SQL)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "set-operators": {
+    "it": {
+      "body": "Combina i risultati di più query usando UNION, INTERSECT e EXCEPT. Sono essenziali per confrontare dataset differenti o unificare report."
+    },
+    "en": {
+      "body": "Combine results from multiple queries using UNION, INTERSECT, and EXCEPT. These are essential to compare different datasets or consolidate reports."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL UNION Clause",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "indexing-strategy": {
+    "it": {
+      "body": "Ottimizza la velocità di lettura creando indici appropriati (B-Tree, Hash, GIN). Comprendere quando un indice è utile previene degradi prestazionali severi."
+    },
+    "en": {
+      "body": "Optimize read speed by creating appropriate indexes (B-Tree, Hash, GIN). Understanding when an index is useful prevents severe performance degradation."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Database index",
+        "url": "https://en.wikipedia.org/wiki/Database_index",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "execution-plans": {
+    "it": {
+      "body": "Analizza i piani di esecuzione (EXPLAIN ANALYZE) per identificare colli di bottiglia nelle query. Questa competenza è necessaria per diagnosticare query lente in produzione."
+    },
+    "en": {
+      "body": "Analyze execution plans (EXPLAIN ANALYZE) to identify bottlenecks in queries. This skill is necessary to diagnose slow queries in production."
+    },
+    "links": [
+      {
+        "title": "Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Query plan",
+        "url": "https://en.wikipedia.org/wiki/Query_plan",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "normalisation": {
+    "it": {
+      "body": "Bilancia la teoria della normalizzazione (3NF) con le necessità pratiche di lettura veloce (denormalizzazione). Una scelta sbagliata può compromettere la scalabilità del database."
+    },
+    "en": {
+      "body": "Balance normalization theory (3NF) with practical read-heavy requirements (denormalization). A wrong choice can compromise database scalability."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Database normalization",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "transactions": {
+    "it": {
+      "body": "Garantisci l'integrità atomica delle operazioni tramite transazioni (BEGIN, COMMIT, ROLLBACK). Le proprietà ACID sono fondamentali per applicazioni finanziarie o mission-critical."
+    },
+    "en": {
+      "body": "Ensure atomic operation integrity using transactions (BEGIN, COMMIT, ROLLBACK). ACID properties are fundamental for financial or mission-critical applications."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Transactions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): ACID",
+        "url": "https://it.wikipedia.org/wiki/ACID",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "views-stored-procs": {
+    "it": {
+      "body": "Incapsula la logica di business nel database usando viste e stored procedure. Questo approccio favorisce il riuso e la sicurezza dei dati."
+    },
+    "en": {
+      "body": "Encapsulate business logic in the database using views and stored procedures. This approach promotes data reuse and security."
+    },
+    "links": [
+      {
+        "title": "MySQL Stored Procedures",
+        "url": "https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Stored procedure",
+        "url": "https://it.wikipedia.org/wiki/Stored_procedure",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "backups-security": {
+    "it": {
+      "body": "Gestisci correttamente i permessi utente (GRANT/REVOKE) e le strategie di backup fisico e logico. La sicurezza dei dati non è opzionale in alcun sistema enterprise."
+    },
+    "en": {
+      "body": "Manage user permissions (GRANT/REVOKE) and backup strategies (physical and logical) properly. Data security is never optional in any enterprise system."
+    },
+    "links": []
+  }
+}

@@ -1,60 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/react.json'
-pdfUrl: '/pdfs/roadmaps/react.pdf'
-renderer: 'editor'
-order: 2
-briefTitle: 'React'
-briefDescription: 'Step by step guide to become a React Developer in 2025'
-title: 'React Developer'
-description: 'Everything that is there to learn about React and the ecosystem in 2025.'
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2140
-schema:
-  headline: 'React Developer Roadmap'
-  description: 'Learn to become a React developer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/react.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-seo:
-  title: 'React Developer Roadmap: Learn to become a React developer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for react development. Learn to become a modern React developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'react roadmap 2024'
-    - 'react roadmap 2025'
-    - 'react developer roadmap 2024'
-    - 'react developer roadmap 2025'
-    - 'react.js roadmap 2025'
-    - 'react.js developer roadmap 2025'
-    - 'guide to becoming a react developer'
-    - 'react developer roadmap'
-    - 'react roadmap'
-    - 'become react developer'
-    - 'react developer skills'
-    - 'react skills test'
-    - 'skills for react development'
-    - 'learn react development'
-    - 'what is react'
-    - 'react library roadmap'
-    - 'react quiz'
-    - 'react quiz 2025'
-    - 'react interview questions'
-relatedRoadmaps:
-  - 'frontend'
-  - 'typescript'
-  - 'javascript'
-  - 'angular'
-  - 'vue'
-  - 'nodejs'
-relatedQuestions:
-  - 'react'
-  - 'javascript'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+title:
+  it: "React Developer"
+  en: "React Developer"
+brief:
+  it: "Componenti, hook, ciclo di rendering, stato ed ecosistema React."
+  en: "Components, hooks, rendering lifecycle, state, and ecosystem."
+description:
+  it: "Un percorso formativo completo per evolvere da sviluppatore JavaScript a professionista esperto di React, focalizzato su performance, architettura e best practice moderne."
+  en: "A comprehensive learning path to evolve from a JavaScript developer to a seasoned React professional, focusing on performance, architecture, and modern best practices."
+group: "Frameworks"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 30
+source: "community"
+isNew: false
+related: ["javascript","typescript","nextjs","frontend"]
+faqs:
+  - q:
+      it: "È meglio iniziare con le Classi o gli Hooks?"
+      en: "Should I start with Classes or Hooks?"
+    a:
+      it: "Oggi si devono usare esclusivamente gli Hooks. Le Classi sono considerate legacy e non offrono i vantaggi di leggibilità e riusabilità degli Hook."
+      en: "Today you must use Hooks exclusively. Classes are considered legacy and do not offer the readability and reusability benefits of Hooks."
+  - q:
+      it: "React è difficile da imparare?"
+      en: "Is React hard to learn?"
+    a:
+      it: "La curva di apprendimento è moderata se si ha una buona base di JavaScript moderno (ES6+). La sfida principale sta nel pensare in modo dichiarativo."
+      en: "The learning curve is moderate if you have a strong foundation in modern JavaScript (ES6+). The main challenge lies in thinking declaratively."
 ---

@@ -1,0 +1,326 @@
+{
+  "solid": {
+    "it": {
+      "body": "I cinque principi fondamentali per creare software manutenibile e scalabile. Aiutano a ridurre l'accoppiamento e migliorare la coesione del codice."
+    },
+    "en": {
+      "body": "The five fundamental principles for creating maintainable and scalable software. They help in reducing coupling and improving code cohesion."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): SOLID",
+        "url": "https://en.wikipedia.org/wiki/SOLID",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "design-patterns": {
+    "it": {
+      "body": "Soluzioni riutilizzabili per problemi comuni nella progettazione software. Include pattern creazionali, strutturali e comportamentali."
+    },
+    "en": {
+      "body": "Reusable solutions to common problems in software design. It includes creational, structural, and behavioral patterns."
+    },
+    "links": [
+      {
+        "title": "Refactoring Guru Patterns",
+        "url": "https://refactoring.guru/design-patterns",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Software design pattern",
+        "url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "clean-code": {
+    "it": {
+      "body": "Tecniche per scrivere codice leggibile, semplice e facile da testare. Si concentra su naming convenzionale e funzioni piccole."
+    },
+    "en": {
+      "body": "Techniques for writing readable, simple, and testable code. Focuses on conventional naming and small, focused functions."
+    },
+    "links": [
+      {
+        "title": "Google Engineering Practices",
+        "url": "https://testing.googleblog.com/2017/08/code-health-respecting-abstractions.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "monolith": {
+    "it": {
+      "body": "Comprendere l'architettura monolitica e quando modularizzare il codice per evitare il debito tecnico."
+    },
+    "en": {
+      "body": "Understanding monolithic architecture and when to modularize code to prevent technical debt."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Monolithic application",
+        "url": "https://en.wikipedia.org/wiki/Monolithic_application",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "microservices": {
+    "it": {
+      "body": "Suddividere il sistema in piccoli servizi indipendenti comunicanti tramite rete. Richiede gestione della coerenza dei dati."
+    },
+    "en": {
+      "body": "Breaking down the system into small, independent services communicating over the network. Requires data consistency management."
+    },
+    "links": [
+      {
+        "title": "Microservices Pattern Language",
+        "url": "https://microservices.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Microservices",
+        "url": "https://en.wikipedia.org/wiki/Microservices",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [microservices]",
+        "url": "https://stackoverflow.com/questions/tagged/microservices",
+        "kind": "forum"
+      },
+      {
+        "title": "Difference between Microservices Architecture and SOA",
+        "url": "https://stackoverflow.com/questions/25501098/difference-between-microservices-architecture-and-soa",
+        "kind": "forum"
+      }
+    ]
+  },
+  "event-driven": {
+    "it": {
+      "body": "Sistemi basati sullo scambio di eventi asincroni per migliorare la reattività e il disaccoppiamento tra componenti."
+    },
+    "en": {
+      "body": "Systems based on asynchronous event exchanges to improve responsiveness and decoupling between components."
+    },
+    "links": [
+      {
+        "title": "AWS Architecture Center",
+        "url": "https://aws.amazon.com/event-driven-architecture/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Event-driven architecture",
+        "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "database-design": {
+    "it": {
+      "body": "Scelta tra database relazionali (SQL) e non-relazionali (NoSQL) in base ai requisiti di coerenza e scalabilità."
+    },
+    "en": {
+      "body": "Choosing between relational (SQL) and non-relational (NoSQL) databases based on consistency and scalability requirements."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Database design",
+        "url": "https://en.wikipedia.org/wiki/Database_design",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Ottimizzazione delle performance tramite memoria veloce per ridurre il carico sul database e latenza di rete."
+    },
+    "en": {
+      "body": "Performance optimization using fast memory to reduce database load and network latency."
+    },
+    "links": [
+      {
+        "title": "Redis Documentation",
+        "url": "https://redis.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Cache (computing)",
+        "url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [caching]",
+        "url": "https://stackoverflow.com/questions/tagged/caching",
+        "kind": "forum"
+      },
+      {
+        "title": "Ignore files that have already been committed to a Git repository",
+        "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
+        "kind": "forum"
+      }
+    ]
+  },
+  "event-sourcing": {
+    "it": {
+      "body": "Memorizzare lo stato del sistema come sequenza di eventi invece dello stato corrente."
+    },
+    "en": {
+      "body": "Storing system state as a sequence of events instead of the current state."
+    },
+    "links": []
+  },
+  "rest-api": {
+    "it": {
+      "body": "Progettazione di interfacce web basate su risorse HTTP. Fondamentale per la comunicazione tra servizi."
+    },
+    "en": {
+      "body": "Designing web interfaces based on HTTP resources. Essential for service-to-service communication."
+    },
+    "links": [
+      {
+        "title": "RESTful API Design",
+        "url": "https://restfulapi.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "graphql": {
+    "it": {
+      "body": "Linguaggio di query per API che permette di richiedere esattamente i dati necessari, riducendo l'over-fetching."
+    },
+    "en": {
+      "body": "Query language for APIs that allows requesting exactly the data needed, reducing over-fetching."
+    },
+    "links": [
+      {
+        "title": "GraphQL Official Guide",
+        "url": "https://graphql.org/learn/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GraphQL",
+        "url": "https://it.wikipedia.org/wiki/GraphQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "grpc": {
+    "it": {
+      "body": "Framework moderno ad alte prestazioni basato su Protocol Buffers per comunicazioni RPC tra servizi."
+    },
+    "en": {
+      "body": "High-performance modern framework based on Protocol Buffers for RPC communication between services."
+    },
+    "links": [
+      {
+        "title": "gRPC Official Documentation",
+        "url": "https://grpc.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GRPC",
+        "url": "https://it.wikipedia.org/wiki/GRPC",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "load-balancing": {
+    "it": {
+      "body": "Tecnica per distribuire il traffico su più server garantendo alta disponibilità e ridondanza."
+    },
+    "en": {
+      "body": "Technique for distributing traffic across multiple servers ensuring high availability and redundancy."
+    },
+    "links": [
+      {
+        "title": "NGINX Load Balancing",
+        "url": "https://nginx.org/en/docs/http/load_balancing.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Load balancing (computing)",
+        "url": "https://en.wikipedia.org/wiki/Load_balancing_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "containerization": {
+    "it": {
+      "body": "Packaging delle applicazioni per garantire coerenza tra ambienti di sviluppo, test e produzione."
+    },
+    "en": {
+      "body": "Packaging applications to ensure consistency across development, test, and production environments."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "observability": {
+    "it": {
+      "body": "Monitoraggio, logging e tracing per comprendere il comportamento del sistema in produzione."
+    },
+    "en": {
+      "body": "Monitoring, logging, and tracing to understand system behavior in production."
+    },
+    "links": [
+      {
+        "title": "OpenTelemetry Documentation",
+        "url": "https://opentelemetry.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Observability",
+        "url": "https://en.wikipedia.org/wiki/Observability",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

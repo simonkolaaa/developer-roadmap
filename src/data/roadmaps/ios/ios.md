@@ -1,49 +1,31 @@
 ---
-pdfUrl: '/pdfs/roadmaps/ios.pdf'
-order: 5
-briefTitle: 'iOS'
-briefDescription: 'Step by step guide to becoming an iOS Developer in 2025'
-title: 'iOS Developer'
-description: 'Step by step guide to becoming an iOS developer in 2025'
-hasTopics: true
+title:
+  it: "iOS Developer"
+  en: "iOS Developer"
+brief:
+  it: "Swift, SwiftUI, UIKit, concorrenza, persistenza e distribuzione su App Store."
+  en: "Swift, SwiftUI, UIKit, concurrency, persistence, and App Store distribution."
+description:
+  it: "Percorso completo per diventare uno sviluppatore iOS professionale, coprendo i fondamenti del linguaggio, l'ecosistema UIKit/SwiftUI e le pratiche di architettura avanzata."
+  en: "A complete path to becoming a professional iOS developer, covering language fundamentals, the UIKit/SwiftUI ecosystem, and advanced architectural practices."
+group: "Mobile Development"
+otherGroups: []
+type: "role"
+order: 61
+source: "community"
 isNew: false
-dimensions:
-  width: 968
-  height: 3990
-schema:
-  headline: 'iOS Developer Roadmap'
-  description: 'Learn how to become a iOS Developer with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/ios.png'
-  datePublished: '2023-01-24'
-  dateModified: '2023-10-24'
-seo:
-  title: 'iOS Developer Roadmap: Learn to become an iOS developer'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for ios development. Learn to become a modern iOS developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'guide to becoming an ios developer'
-    - 'ios developer roadmap'
-    - 'ios developer roadmap 2025'
-    - 'ios roadmap'
-    - 'ios roadmap 2025'
-    - 'become ios developer'
-    - 'ios developer skills'
-    - 'ios skills test'
-    - 'skills for ios development'
-    - 'learn ios development'
-    - 'apple developer roadmap'
-    - 'what is ios'
-    - 'ios quiz'
-    - 'ios interview questions'
-relatedRoadmaps:
-  - 'react-native'
-  - 'flutter'
-  - 'rust'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'role-roadmap'
-renderer: 'editor'
+related: ["swift-ui","flutter","react-native"]
+faqs:
+  - q:
+      it: "È necessario conoscere sia UIKit che SwiftUI?"
+      en: "Is it necessary to know both UIKit and SwiftUI?"
+    a:
+      it: "Sì, sebbene SwiftUI sia il futuro, molte applicazioni esistenti sono scritte in UIKit. Saper gestire entrambi ti rende un professionista completo."
+      en: "Yes, although SwiftUI is the future, many existing applications are written in UIKit. Being able to handle both makes you a well-rounded professional."
+  - q:
+      it: "Quale hardware è indispensabile per lo sviluppo?"
+      en: "What hardware is essential for development?"
+    a:
+      it: "È necessario un Mac con chip Apple Silicon (M1/M2/M3) per far girare Xcode in modo fluido e compilare le app rapidamente."
+      en: "A Mac with Apple Silicon (M1/M2/M3) chip is necessary to run Xcode smoothly and compile apps quickly."
 ---

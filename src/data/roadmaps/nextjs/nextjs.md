@@ -1,62 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/nextjs.json'
-pdfUrl: '/pdfs/roadmaps/nextjs.pdf'
-renderer: 'editor'
-order: 23
-briefTitle: 'Next.js'
-briefDescription: 'Learn everything you need to master Next.js'
-title: 'Next.js'
-description: 'Learn everything you need to master Next.js'
-hasTopics: true
+title:
+  it: "Next.js"
+  en: "Next.js"
+brief:
+  it: "App Router, Server Components, SSR/ISR, data fetching e deploy su edge."
+  en: "App Router, Server Components, SSR/ISR, data fetching, and edge deployment."
+description:
+  it: "Roadmap completa per padroneggiare Next.js, dal rendering di base alle architetture complesse di produzione."
+  en: "Complete roadmap to master Next.js, from basic rendering to complex production architectures."
+group: "Frameworks"
+otherGroups: ["Web Development"]
+type: "skill"
+order: 33
+source: "community"
 isNew: true
-dimensions:
-  width: 968
-  height: 3100
-schema:
-  headline: 'Next.js Roadmap'
-  description: 'Learn Next.js with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/nextjs.png'
-  datePublished: '2025-08-26'
-  dateModified: '2025-08-26'
-seo:
-  title: 'Next.js Roadmap: Master Next.js Framework'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for learning Next.js. Master the Next.js framework by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'next.js roadmap 2025'
-    - 'nextjs roadmap 2025'
-    - 'learn next.js 2025'
-    - 'nextjs learning path 2025'
-    - 'guide to learning next.js'
-    - 'next.js learning roadmap'
-    - 'nextjs roadmap'
-    - 'master next.js framework'
-    - 'next.js skills'
-    - 'next.js skills test'
-    - 'next.js concepts'
-    - 'learn next.js'
-    - 'what is next.js'
-    - 'next.js framework roadmap'
-    - 'next.js quiz'
-    - 'next.js interview questions'
-    - 'next.js app router'
-    - 'next.js pages router'
-    - 'next.js 15 roadmap'
-    - 'react framework roadmap'
-    - 'full stack next.js'
-    - 'next.js server components'
-    - 'next.js client components'
-relatedRoadmaps:
-  - 'react'
-  - 'frontend'
-  - 'typescript'
-  - 'javascript'
-  - 'nodejs'
-  - 'full-stack'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["react","typescript","full-stack"]
+faqs:
+  - q:
+      it: "Perché dovrei usare Next.js invece di una semplice app React?"
+      en: "Why should I use Next.js instead of a simple React app?"
+    a:
+      it: "Next.js offre routing nativo, rendering lato server per le performance SEO e ottimizzazioni automatiche di immagini e font."
+      en: "Next.js offers native routing, server-side rendering for SEO performance, and automatic image and font optimizations."
+  - q:
+      it: "Cos'è la differenza principale tra App Router e Pages Router?"
+      en: "What is the main difference between App Router and Pages Router?"
+    a:
+      it: "L'App Router usa React Server Components per ridurre il JavaScript lato client, mentre il Pages Router si basa sul rendering lato server più tradizionale."
+      en: "The App Router uses React Server Components to reduce client-side JavaScript, while the Pages Router is based on more traditional server-side rendering."
 ---

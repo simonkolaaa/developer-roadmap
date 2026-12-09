@@ -1,0 +1,232 @@
+{
+  "file-system-hierarchy": {
+    "it": {
+      "body": "Comprendere lo standard FHS è fondamentale per sapere dove risiedono binari, configurazioni e log. È il primo passo per orientarsi in ogni distribuzione."
+    },
+    "en": {
+      "body": "Understanding the FHS standard is crucial to know where binaries, configurations, and logs reside. It is the first step to navigate any distribution."
+    },
+    "links": [
+      {
+        "title": "Filesystem Hierarchy Standard",
+        "url": "https://refspecs.linuxfoundation.org/fhs.shtml",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Filesystem Hierarchy Standard",
+        "url": "https://it.wikipedia.org/wiki/Filesystem_Hierarchy_Standard",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [linux]",
+        "url": "https://stackoverflow.com/questions/tagged/linux",
+        "kind": "forum"
+      },
+      {
+        "title": "Find all files containing a specific text (string) on Linux",
+        "url": "https://stackoverflow.com/questions/16956810/find-all-files-containing-a-specific-text-string-on-linux",
+        "kind": "forum"
+      }
+    ]
+  },
+  "shell-basics": {
+    "it": {
+      "body": "La shell è lo strumento principale del sysadmin. Imparare a gestire file, permessi e flussi di output è essenziale per l'automazione."
+    },
+    "en": {
+      "body": "The shell is the primary tool for the sysadmin. Learning how to manage files, permissions, and output streams is essential for automation."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Bash (Unix shell)",
+        "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "package-management": {
+    "it": {
+      "body": "Installare, aggiornare e rimuovere software in sicurezza. Le differenze tra APT, YUM e DNF determinano la gestione del ciclo di vita del software."
+    },
+    "en": {
+      "body": "Installing, updating, and removing software safely. The differences between APT, YUM, and DNF dictate how you manage software lifecycles."
+    },
+    "links": [
+      {
+        "title": "Debian Reference - Package Management",
+        "url": "https://www.debian.org/doc/manuals/debian-reference/ch02.en.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Package manager",
+        "url": "https://en.wikipedia.org/wiki/Package_manager",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "user-permissions": {
+    "it": {
+      "body": "La gestione corretta di utenti, gruppi e permessi (rwx) è la prima linea di difesa. Il concetto di 'least privilege' è la regola d'oro."
+    },
+    "en": {
+      "body": "Proper management of users, groups, and permissions (rwx) is the first line of defense. The 'least privilege' concept is the golden rule."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): File-system permissions",
+        "url": "https://en.wikipedia.org/wiki/File-system_permissions",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "sudo-configuration": {
+    "it": {
+      "body": "Imparare a configurare /etc/sudoers permette di delegare compiti amministrativi in modo controllato. È più sicuro che usare l'utente root."
+    },
+    "en": {
+      "body": "Learning to configure /etc/sudoers allows for delegating administrative tasks in a controlled manner. It is safer than using the root user."
+    },
+    "links": [
+      {
+        "title": "Sudoers Manual",
+        "url": "https://www.sudo.ws/docs/man/sudoers.man/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Sudo",
+        "url": "https://it.wikipedia.org/wiki/Sudo",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "systemd": {
+    "it": {
+      "body": "Systemd gestisce l'avvio del sistema e i servizi. Saper scrivere e debuggare file .service è vitale per mantenere applicazioni attive."
+    },
+    "en": {
+      "body": "Systemd handles system boot and services. Knowing how to write and debug .service files is vital for keeping applications running."
+    },
+    "links": [
+      {
+        "title": "Systemd Service Man Page",
+        "url": "https://www.freedesktop.org/software/systemd/man/systemd.service.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Systemd",
+        "url": "https://it.wikipedia.org/wiki/Systemd",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cron-jobs": {
+    "it": {
+      "body": "Pianificare task ricorrenti è necessario per manutenzione e backup. Cron rimane lo standard di fatto per l'automazione locale."
+    },
+    "en": {
+      "body": "Scheduling recurring tasks is necessary for maintenance and backups. Cron remains the de-facto standard for local automation."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Crontab",
+        "url": "https://it.wikipedia.org/wiki/Crontab",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "shell-scripting-adv": {
+    "it": {
+      "body": "Utilizzare variabili, cicli e condizioni permette di creare script complessi. Utile per automatizzare task ripetitivi di amministrazione."
+    },
+    "en": {
+      "body": "Using variables, loops, and conditions allows for creating complex scripts. Useful for automating repetitive administrative tasks."
+    },
+    "links": [
+      {
+        "title": "Advanced Bash-Scripting Guide",
+        "url": "https://tldp.org/LDP/abs/html/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Shell (informatica)",
+        "url": "https://it.wikipedia.org/wiki/Shell_(informatica)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "network-troubleshooting": {
+    "it": {
+      "body": "Comprendere IP, DNS e porte di rete. Utilizzare strumenti come ip, ss e netcat per diagnosticare problemi di connettività."
+    },
+    "en": {
+      "body": "Understanding IP, DNS, and network ports. Using tools like ip, ss, and netcat to diagnose connectivity issues."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Computer network",
+        "url": "https://en.wikipedia.org/wiki/Computer_network",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "log-analysis": {
+    "it": {
+      "body": "I log situati in /var/log sono la fonte principale di verità. Saper usare journalctl è fondamentale per il debugging sistemistico."
+    },
+    "en": {
+      "body": "Logs located in /var/log are the source of truth. Knowing how to use journalctl is essential for system-level debugging."
+    },
+    "links": [
+      {
+        "title": "Journalctl Manual",
+        "url": "https://www.freedesktop.org/software/systemd/man/journalctl.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Logging (computing)",
+        "url": "https://en.wikipedia.org/wiki/Logging_(computing)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "storage-management": {
+    "it": {
+      "body": "Gestire partizioni, LVM e file system (EXT4, XFS). Essenziale per garantire la persistenza dei dati e la scalabilità del disco."
+    },
+    "en": {
+      "body": "Managing partitions, LVM, and file systems (EXT4, XFS). Essential for ensuring data persistence and disk scalability."
+    },
+    "links": [
+      {
+        "title": "LVM Administration Guide",
+        "url": "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Logical Volume Manager (Linux)",
+        "url": "https://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "kernel-tuning": {
+    "it": {
+      "body": "Modificare i parametri del kernel via sysctl per ottimizzare le performance di rete e memoria. Solo per scenari di carico elevato."
+    },
+    "en": {
+      "body": "Modifying kernel parameters via sysctl to optimize network and memory performance. Only for high-load scenarios."
+    },
+    "links": [
+      {
+        "title": "Kernel Sysctl Documentation",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/index.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Sysctl",
+        "url": "https://en.wikipedia.org/wiki/Sysctl",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

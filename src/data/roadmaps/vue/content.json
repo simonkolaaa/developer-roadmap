@@ -1,0 +1,271 @@
+{
+  "html-css-js": {
+    "it": {
+      "body": "La conoscenza profonda di ES6+, inclusi moduli, arrow functions, destructuring e le Promise, è essenziale per dominare Vue. Senza queste basi, la reattività risulta difficile da comprendere."
+    },
+    "en": {
+      "body": "Deep knowledge of ES6+, including modules, arrow functions, destructuring, and Promises, is essential for mastering Vue. Without these, reactivity remains difficult to grasp."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): ECMAScript",
+        "url": "https://it.wikipedia.org/wiki/ECMAScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [javascript]",
+        "url": "https://stackoverflow.com/questions/tagged/javascript",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I remove a specific item from an array in JavaScript?",
+        "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dom-manipulation": {
+    "it": {
+      "body": "Capire come il browser renderizza le pagine e come il DOM interagisce con JavaScript è fondamentale. Vue astrae queste operazioni, ma conoscerle aiuta nel debug."
+    },
+    "en": {
+      "body": "Understanding how browsers render pages and how the DOM interacts with JavaScript is crucial. Vue abstracts these operations, but knowing them helps with debugging."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Document Object Model",
+        "url": "https://it.wikipedia.org/wiki/Document_Object_Model",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [dom]",
+        "url": "https://stackoverflow.com/questions/tagged/dom",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I check if an element is hidden in jQuery?",
+        "url": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+        "kind": "forum"
+      }
+    ]
+  },
+  "reactivity-essentials": {
+    "it": {
+      "body": "Impara come Vue traccia i cambiamenti dei dati e li riflette nel DOM. Comprendere le direttive come v-if e v-for è il primo passo operativo."
+    },
+    "en": {
+      "body": "Learn how Vue tracks data changes and reflects them in the DOM. Understanding directives like v-if and v-for is the first operational step."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Reactive programming",
+        "url": "https://en.wikipedia.org/wiki/Reactive_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [vue.js]",
+        "url": "https://stackoverflow.com/questions/tagged/vue.js",
+        "kind": "forum"
+      },
+      {
+        "title": "Vue.js - How to properly watch for nested data",
+        "url": "https://stackoverflow.com/questions/42133894/vue-js-how-to-properly-watch-for-nested-data",
+        "kind": "forum"
+      }
+    ]
+  },
+  "composition-api": {
+    "it": {
+      "body": "L'approccio moderno per organizzare la logica dei componenti. È più flessibile della Options API e ideale per progetti di grandi dimensioni."
+    },
+    "en": {
+      "body": "The modern approach to organizing component logic. It is more flexible than the Options API and ideal for large-scale projects."
+    },
+    "links": [
+      {
+        "title": "Vue.js Composition API FAQ",
+        "url": "https://vuejs.org/guide/extras/composition-api-faq.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Modular programming",
+        "url": "https://en.wikipedia.org/wiki/Modular_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [vuejs3]",
+        "url": "https://stackoverflow.com/questions/tagged/vuejs3",
+        "kind": "forum"
+      },
+      {
+        "title": "`ref()` vs `reactive()` in Vue 3?",
+        "url": "https://stackoverflow.com/questions/61452458/ref-vs-reactive-in-vue-3",
+        "kind": "forum"
+      }
+    ]
+  },
+  "vue-router": {
+    "it": {
+      "body": "Gestione del routing client-side per Single Page Applications (SPA). Fondamentale per la navigazione tra viste diverse senza ricaricare la pagina."
+    },
+    "en": {
+      "body": "Client-side routing management for Single Page Applications (SPA). Essential for navigating between different views without full page reloads."
+    },
+    "links": [
+      {
+        "title": "Vue Router Documentation",
+        "url": "https://router.vuejs.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Instradamento",
+        "url": "https://it.wikipedia.org/wiki/Instradamento",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [vue-router]",
+        "url": "https://stackoverflow.com/questions/tagged/vue-router",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I get query parameters from a URL in Vue.js?",
+        "url": "https://stackoverflow.com/questions/35914069/how-can-i-get-query-parameters-from-a-url-in-vue-js",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-management": {
+    "it": {
+      "body": "Pinia è lo standard per gestire lo stato globale nell'ecosistema Vue. Semplifica la condivisione dei dati tra componenti distanti."
+    },
+    "en": {
+      "body": "Pinia is the standard for managing global state in the Vue ecosystem. It simplifies sharing data between distant components."
+    },
+    "links": [
+      {
+        "title": "Pinia Official Docs",
+        "url": "https://pinia.vuejs.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [pinia]",
+        "url": "https://stackoverflow.com/questions/tagged/pinia",
+        "kind": "forum"
+      },
+      {
+        "title": "vue component doesn't update after state changes in pinia store",
+        "url": "https://stackoverflow.com/questions/71676111/vue-component-doesnt-update-after-state-changes-in-pinia-store",
+        "kind": "forum"
+      }
+    ]
+  },
+  "vite": {
+    "it": {
+      "body": "Lo strumento di build di nuova generazione. Velocizza drasticamente lo sviluppo locale grazie all'uso dei moduli ES nativi."
+    },
+    "en": {
+      "body": "The next-generation build tool. It drastically speeds up local development by using native ES modules."
+    },
+    "links": [
+      {
+        "title": "Vite Getting Started",
+        "url": "https://vitejs.dev/guide/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Automazione dello sviluppo",
+        "url": "https://it.wikipedia.org/wiki/Automazione_dello_sviluppo",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [vite]",
+        "url": "https://stackoverflow.com/questions/tagged/vite",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between \"vite\" and \"vite preview\"?",
+        "url": "https://stackoverflow.com/questions/71703933/what-is-the-difference-between-vite-and-vite-preview",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing-tools": {
+    "it": {
+      "body": "Assicura la qualità del codice con Vitest per i unit test e Playwright per gli end-to-end test. Essenziale per mantenere sistemi stabili."
+    },
+    "en": {
+      "body": "Ensure code quality with Vitest for unit tests and Playwright for end-to-end tests. Essential for maintaining stable systems."
+    },
+    "links": []
+  },
+  "ssr-ssg": {
+    "it": {
+      "body": "Per SEO e performance, imparare il rendering lato server è cruciale. Nuxt.js offre il framework completo per queste esigenze."
+    },
+    "en": {
+      "body": "For SEO and performance, learning server-side rendering is crucial. Nuxt.js offers the complete framework for these requirements."
+    },
+    "links": [
+      {
+        "title": "Nuxt Documentation",
+        "url": "https://nuxt.com/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Server-side scripting",
+        "url": "https://en.wikipedia.org/wiki/Server-side_scripting",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [nuxt.js]",
+        "url": "https://stackoverflow.com/questions/tagged/nuxt.js",
+        "kind": "forum"
+      },
+      {
+        "title": "Why does Prettier not format code in VS Code?",
+        "url": "https://stackoverflow.com/questions/52586965/why-does-prettier-not-format-code-in-vs-code",
+        "kind": "forum"
+      }
+    ]
+  },
+  "typescript": {
+    "it": {
+      "body": "Aumenta la manutenibilità del codice con la tipizzazione statica. È ormai una best practice nello sviluppo Vue professionale."
+    },
+    "en": {
+      "body": "Increase code maintainability with static typing. It is now a best practice in professional Vue development."
+    },
+    "links": [
+      {
+        "title": "Vue TypeScript Guide",
+        "url": "https://vuejs.org/guide/typescript/overview.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): TypeScript",
+        "url": "https://it.wikipedia.org/wiki/TypeScript",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [typescript]",
+        "url": "https://stackoverflow.com/questions/tagged/typescript",
+        "kind": "forum"
+      },
+      {
+        "title": "Interfaces vs Types in TypeScript",
+        "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
+        "kind": "forum"
+      }
+    ]
+  }
+}

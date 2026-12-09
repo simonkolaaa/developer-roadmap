@@ -1,10 +1,12 @@
 ---
 import type { VideoFileType } from '../lib/video';
+import { localizePath } from '../i18n/ui';
 
 export interface Props {
   video: VideoFileType;
 }
 
+const lang = Astro.locals.lang ?? 'it';
 const { video } = Astro.props;
 const { frontmatter } = video;
 ---
@@ -15,15 +17,15 @@ const { frontmatter } = video;
   <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
     <div class="mb-4 flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
       <a
-        href="/videos"
+        href={localizePath('/videos', lang)}
         class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-bold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
       >
-        ← TUTTI I VIDEO
+        {lang === 'en' ? '← ALL VIDEOS' : '← TUTTI I VIDEO'}
       </a>
       {
         frontmatter.duration && (
           <span class="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-purple-300">
-            DURATA: {frontmatter.duration}
+            {lang === 'en' ? 'DURATION' : 'DURATA'}: {frontmatter.duration}
           </span>
         )
       }

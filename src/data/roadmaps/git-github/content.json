@@ -1,0 +1,407 @@
+{
+  "git-init-config": {
+    "it": {
+      "body": "Impara a configurare l'identità dell'utente e a inizializzare un repository locale. È il primo passo per tracciare correttamente ogni modifica."
+    },
+    "en": {
+      "body": "Learn how to configure your user identity and initialize a local repository. It is the first step to properly track every change."
+    },
+    "links": [
+      {
+        "title": "Git First Time Setup",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git]",
+        "url": "https://stackoverflow.com/questions/tagged/git",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "staging-area": {
+    "it": {
+      "body": "Comprendi la differenza tra working directory, staging area e repository. Il commit deve rappresentare un'unità logica di lavoro completa."
+    },
+    "en": {
+      "body": "Understand the difference between working directory, staging area, and repository. A commit must represent a complete logical unit of work."
+    },
+    "links": [
+      {
+        "title": "Git Add Documentation",
+        "url": "https://git-scm.com/docs/git-add",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-commit]",
+        "url": "https://stackoverflow.com/questions/tagged/git-commit",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I undo the most recent local commits in Git?",
+        "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git-ignore": {
+    "it": {
+      "body": "Impara a usare il file .gitignore per escludere file temporanei, librerie pesanti o dati sensibili dal controllo di versione."
+    },
+    "en": {
+      "body": "Learn to use the .gitignore file to exclude temporary files, heavy libraries, or sensitive data from version control."
+    },
+    "links": [
+      {
+        "title": "Git Ignore Manual",
+        "url": "https://git-scm.com/docs/gitignore",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [gitignore]",
+        "url": "https://stackoverflow.com/questions/tagged/gitignore",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I make Git forget about a file that was tracked, but is now in .gitignore?",
+        "url": "https://stackoverflow.com/questions/1274057/how-do-i-make-git-forget-about-a-file-that-was-tracked-but-is-now-in-gitignore",
+        "kind": "forum"
+      }
+    ]
+  },
+  "branching-models": {
+    "it": {
+      "body": "Esplora i workflow più comuni come Git Flow o GitHub Flow. Organizzare le feature branch è fondamentale per lavorare in team senza conflitti."
+    },
+    "en": {
+      "body": "Explore common workflows like Git Flow or GitHub Flow. Organizing feature branches is essential for working in teams without conflicts."
+    },
+    "links": [
+      {
+        "title": "Git Branching",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [git-branch]",
+        "url": "https://stackoverflow.com/questions/tagged/git-branch",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I delete a Git branch locally and remotely?",
+        "url": "https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-locally-and-remotely",
+        "kind": "forum"
+      }
+    ]
+  },
+  "merging-conflict": {
+    "it": {
+      "body": "Saper risolvere un conflitto di merge è una competenza critica. Impara a leggere i marker di Git e a scegliere le modifiche corrette."
+    },
+    "en": {
+      "body": "Knowing how to resolve a merge conflict is a critical skill. Learn to read Git markers and choose the correct changes."
+    },
+    "links": [
+      {
+        "title": "Basic Merge Conflicts",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Merge (version control)",
+        "url": "https://en.wikipedia.org/wiki/Merge_(version_control)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-merge]",
+        "url": "https://stackoverflow.com/questions/tagged/git-merge",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I resolve merge conflicts in a Git repository?",
+        "url": "https://stackoverflow.com/questions/161813/how-do-i-resolve-merge-conflicts-in-a-git-repository",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rebasing": {
+    "it": {
+      "body": "Il rebase riscrive la storia del repository per mantenere i log lineari. Usalo con cautela su rami condivisi."
+    },
+    "en": {
+      "body": "Rebasing rewrites the repository history to keep logs linear. Use it with caution on shared branches."
+    },
+    "links": [
+      {
+        "title": "Git Rebase Manual",
+        "url": "https://git-scm.com/docs/git-rebase",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-rebase]",
+        "url": "https://stackoverflow.com/questions/tagged/git-rebase",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I delete a commit from a branch?",
+        "url": "https://stackoverflow.com/questions/1338728/how-do-i-delete-a-commit-from-a-branch",
+        "kind": "forum"
+      }
+    ]
+  },
+  "pull-requests": {
+    "it": {
+      "body": "Il cuore della collaborazione su GitHub. Impara a proporre modifiche e a partecipare alle revisioni del codice per mantenere alta la qualità."
+    },
+    "en": {
+      "body": "The core of collaboration on GitHub. Learn to propose changes and participate in code reviews to maintain high quality."
+    },
+    "links": [
+      {
+        "title": "About Pull Requests",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GitHub",
+        "url": "https://it.wikipedia.org/wiki/GitHub",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "remote-repositories": {
+    "it": {
+      "body": "Connetti il tuo repository locale a GitHub. Gestisci i remoti, il fetch dei dati e il push delle tue modifiche in sicurezza."
+    },
+    "en": {
+      "body": "Connect your local repository to GitHub. Manage remotes, fetch data, and push your changes securely."
+    },
+    "links": [
+      {
+        "title": "Git Remote Manual",
+        "url": "https://git-scm.com/docs/git-remote",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GitHub",
+        "url": "https://it.wikipedia.org/wiki/GitHub",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-remote]",
+        "url": "https://stackoverflow.com/questions/tagged/git-remote",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I delete a Git branch locally and remotely?",
+        "url": "https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-locally-and-remotely",
+        "kind": "forum"
+      }
+    ]
+  },
+  "issues-projects": {
+    "it": {
+      "body": "Utilizza le Issue e i Project di GitHub per pianificare il lavoro, tracciare i bug e documentare le attività del team."
+    },
+    "en": {
+      "body": "Use GitHub Issues and Projects to plan work, track bugs, and document team activities."
+    },
+    "links": [
+      {
+        "title": "About Issues",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Support ticket",
+        "url": "https://en.wikipedia.org/wiki/Support_ticket",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [github-issues]",
+        "url": "https://stackoverflow.com/questions/tagged/github-issues",
+        "kind": "forum"
+      },
+      {
+        "title": "How to attach file to a GitHub issue?",
+        "url": "https://stackoverflow.com/questions/10963205/how-to-attach-file-to-a-github-issue",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git-log-reflog": {
+    "it": {
+      "body": "Padroneggia i comandi log e reflog per investigare nel passato del progetto. Utile per identificare quando è stato introdotto un bug."
+    },
+    "en": {
+      "body": "Master the log and reflog commands to investigate the project's past. Useful for identifying when a bug was introduced."
+    },
+    "links": [
+      {
+        "title": "Git Log Manual",
+        "url": "https://git-scm.com/docs/git-log",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-log]",
+        "url": "https://stackoverflow.com/questions/tagged/git-log",
+        "kind": "forum"
+      },
+      {
+        "title": "View the change history of a file using Git versioning",
+        "url": "https://stackoverflow.com/questions/278192/view-the-change-history-of-a-file-using-git-versioning",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git-stash": {
+    "it": {
+      "body": "Salva temporaneamente le modifiche non completate senza creare un commit. Ottimo per cambiare task rapidamente."
+    },
+    "en": {
+      "body": "Temporarily save unfinished changes without committing them. Great for switching tasks quickly."
+    },
+    "links": [
+      {
+        "title": "Git Stash Manual",
+        "url": "https://git-scm.com/docs/git-stash",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-stash]",
+        "url": "https://stackoverflow.com/questions/tagged/git-stash",
+        "kind": "forum"
+      },
+      {
+        "title": "Move existing, uncommitted work to a new branch in Git",
+        "url": "https://stackoverflow.com/questions/1394797/move-existing-uncommitted-work-to-a-new-branch-in-git",
+        "kind": "forum"
+      }
+    ]
+  },
+  "cherry-pick": {
+    "it": {
+      "body": "Applica un commit specifico da un ramo all'altro senza unire l'intero ramo. Utile per backporting o correzioni veloci."
+    },
+    "en": {
+      "body": "Apply a specific commit from one branch to another without merging the whole branch. Useful for backporting or quick fixes."
+    },
+    "links": [
+      {
+        "title": "Git Cherry-pick Manual",
+        "url": "https://git-scm.com/docs/git-cherry-pick",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [git-cherry-pick]",
+        "url": "https://stackoverflow.com/questions/tagged/git-cherry-pick",
+        "kind": "forum"
+      },
+      {
+        "title": "What does cherry-picking a commit with Git mean?",
+        "url": "https://stackoverflow.com/questions/9339429/what-does-cherry-picking-a-commit-with-git-mean",
+        "kind": "forum"
+      }
+    ]
+  },
+  "github-actions": {
+    "it": {
+      "body": "Automatizza il testing e il deploy dei tuoi progetti direttamente su GitHub. È lo standard moderno per le pipeline CI/CD."
+    },
+    "en": {
+      "body": "Automate testing and deployment of your projects directly on GitHub. It is the modern standard for CI/CD pipelines."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Docs",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Continuous integration",
+        "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [github-actions]",
+        "url": "https://stackoverflow.com/questions/tagged/github-actions",
+        "kind": "forum"
+      },
+      {
+        "title": "How to get the current branch within GitHub Actions?",
+        "url": "https://stackoverflow.com/questions/58033366/how-to-get-the-current-branch-within-github-actions",
+        "kind": "forum"
+      }
+    ]
+  },
+  "git-hooks": {
+    "it": {
+      "body": "Personalizza il comportamento di Git in determinati eventi, come pre-commit, per eseguire linting o test prima che il commit venga salvato."
+    },
+    "en": {
+      "body": "Customize Git's behavior during specific events, such as pre-commit, to run linting or tests before the commit is saved."
+    },
+    "links": [
+      {
+        "title": "Git Hooks",
+        "url": "https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Git (software)",
+        "url": "https://it.wikipedia.org/wiki/Git_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [githooks]",
+        "url": "https://stackoverflow.com/questions/tagged/githooks",
+        "kind": "forum"
+      },
+      {
+        "title": "Skip Git commit hooks",
+        "url": "https://stackoverflow.com/questions/7230820/skip-git-commit-hooks",
+        "kind": "forum"
+      }
+    ]
+  }
+}

@@ -2,7 +2,6 @@ export function urlToId(url: string) {
   return (
     url
       .replace(/^https?:\/\//, '')
-      .replace('roadmap.sh', '')
       .replace(/localhost:[\d]*?/, '')
       .replace(/\?.*$/, '')
       .replace(/\/$/, '')

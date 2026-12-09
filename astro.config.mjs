@@ -127,16 +127,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-    resolve: {
-      alias: {
-        '@roadmapsh/editor': path.resolve(
-          __dirname,
-          './src/lib/editor-stub.ts',
-        ),
-      },
-    },
     ssr: {
-      noExternal: [/^@roadmapsh\/editor.*$/, 'lucide-react'],
+      noExternal: ['lucide-react'],
     },
   },
 });

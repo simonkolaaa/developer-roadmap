@@ -1,28 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SimplePageHeader from '../components/SimplePageHeader.astro';
-import { listChangelog } from '../queries/changelog';
+import { CHANGELOG_ITEMS } from '../data/changelog';
+import { t } from '../i18n/ui';
 
-const allChangelogs = await listChangelog();
+export const prerender = false;
+
+const lang = Astro.locals.lang ?? 'it';
 ---
 
 <BaseLayout
-  title="Changelog // Simon Kola NEXUS"
-  description="Registro degli aggiornamenti architetturali, nuove roadmap e miglioramenti alla piattaforma."
+  title={`${t(lang, 'nav.changelog')} // Simon Kola NEXUS`}
+  description={
+    lang === 'en'
+      ? 'Architectural updates, new interactive roadmaps, and generator releases.'
+      : 'Registro degli aggiornamenti architetturali, nuove roadmap e miglioramenti alla piattaforma.'
+  }
   permalink="/changelog"
   noIndex={true}
 >
   <SimplePageHeader
     badge="SYSTEM LOGS // RELEASE HISTORY"
-    title="Platform Changelog"
-    description="Evoluzione tecnica, nuovi percorsi interattivi e aggiornamenti del motore grafico e generativo."
+    title={lang === 'en' ? 'Platform Changelog' : 'Changelog Piattaforma'}
+    description={
+      lang === 'en'
+        ? 'Technical evolution, independent blueprints, and WebGL + AI generator updates.'
+        : 'Evoluzione tecnica, nuovi percorsi interattivi e aggiornamenti del motore grafico e generativo.'
+    }
   />
 
   <main class="min-h-[70vh] bg-[#030307] py-14 pb-28 text-zinc-200">
     <div class="mx-auto max-w-4xl px-4 sm:px-8">
       <div class="relative space-y-6 border-l border-white/15 pl-6 sm:pl-8">
         {
-          allChangelogs.map((item, idx) => (
+          CHANGELOG_ITEMS.map((item, idx) => (
             <article class="relative rounded-3xl border border-white/10 bg-[#080812]/90 p-6 transition-colors hover:border-cyan-400/40 sm:p-8">
               <span
                 class:list={[
@@ -30,20 +41,34 @@ const allChangelogs = await listChangelog();
                   idx === 0 ? 'bg-lime-400 shadow-[0_0_12px_#a3e635]' : 'bg-purple-400',
                 ]}
               />
-              <div class="mb-2 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">
-                RELEASE // {new Date(item.createdAt).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
+              <div class="mb-2 flex items-center gap-3 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">
+                <span>{item.version}</span>
+                <span>//</span>
+                <span>
+                  {new Date(item.createdAt).toLocaleDateString(
+                    lang === 'en' ? 'en-US' : 'it-IT',
+                    { year: 'numeric', month: 'long', day: 'numeric' },
+                  )}
+                </span>
               </div>
               <h2 class="font-display mb-2.5 text-xl font-black tracking-tight text-white sm:text-2xl">
-                {item.title}
+                {item.title[lang]}
               </h2>
               <p class="text-sm leading-relaxed font-light text-zinc-400 sm:text-base">
-                {item.description}
+                {item.description[lang]}
               </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-zinc-300 sm:text-sm">
+                {item.highlights[lang].map((h) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1 text-lime-400">▸</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))
         }
       </div>
     </div>
   </main>
-  <div slot="changelog-banner"></div>
 </BaseLayout>

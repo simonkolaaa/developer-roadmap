@@ -1,0 +1,211 @@
+{
+  "iac-concept": {
+    "it": {
+      "body": "Comprendere il paradigma IaC per gestire l'infrastruttura tramite file di configurazione dichiarativi anziché processi manuali. Elimina la configurazione manuale e garantisce consistenza."
+    },
+    "en": {
+      "body": "Understand the IaC paradigm to manage infrastructure through declarative configuration files instead of manual processes. It eliminates manual setup and ensures consistency."
+    },
+    "links": [
+      {
+        "title": "Terraform Introduction",
+        "url": "https://developer.hashicorp.com/terraform/intro",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Infrastructure as code",
+        "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "hcl-basics": {
+    "it": {
+      "body": "Imparare il linguaggio HashiCorp Configuration Language (HCL). È un linguaggio orientato alla configurazione, progettato per essere leggibile sia dagli umani che dalle macchine."
+    },
+    "en": {
+      "body": "Learn the HashiCorp Configuration Language (HCL). It is a configuration-oriented language, designed to be human-readable and machine-friendly."
+    },
+    "links": [
+      {
+        "title": "HCL Language Documentation",
+        "url": "https://developer.hashicorp.com/terraform/language",
+        "kind": "doc"
+      }
+    ]
+  },
+  "state-file": {
+    "it": {
+      "body": "Studiare il file 'terraform.tfstate', il cuore di Terraform che mappa le risorse reali alle configurazioni. Comprendere come Terraform tiene traccia dello stato attuale dell'infrastruttura."
+    },
+    "en": {
+      "body": "Study the 'terraform.tfstate' file, the heart of Terraform that maps real resources to configurations. Understand how Terraform tracks the current state of the infrastructure."
+    },
+    "links": [
+      {
+        "title": "State Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/state",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State (computer science)",
+        "url": "https://en.wikipedia.org/wiki/State_(computer_science)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "resource-provisioning": {
+    "it": {
+      "body": "Utilizzare le risorse per definire componenti come macchine virtuali, database o network. Comprendere i comandi terraform plan e terraform apply."
+    },
+    "en": {
+      "body": "Use resources to define components like virtual machines, databases, or networks. Understand the commands terraform plan and terraform apply."
+    },
+    "links": [
+      {
+        "title": "Resource Syntax",
+        "url": "https://developer.hashicorp.com/terraform/language/resources",
+        "kind": "doc"
+      }
+    ]
+  },
+  "providers": {
+    "it": {
+      "body": "Gestire i provider necessari per interagire con le API dei cloud provider. Imparare a configurare e versionare i plugin per AWS, Azure o Google Cloud."
+    },
+    "en": {
+      "body": "Manage providers required to interact with cloud provider APIs. Learn how to configure and version plugins for AWS, Azure, or Google Cloud."
+    },
+    "links": [
+      {
+        "title": "Provider Configuration",
+        "url": "https://developer.hashicorp.com/terraform/language/providers",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Application programming interface",
+        "url": "https://it.wikipedia.org/wiki/Application_programming_interface",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "variables-outputs": {
+    "it": {
+      "body": "Parametrizzare il codice usando variabili di input e output. Permette la riutilizzabilità del codice tra ambienti diversi come sviluppo e produzione."
+    },
+    "en": {
+      "body": "Parameterize code using input and output variables. This enables code reusability across different environments such as development and production."
+    },
+    "links": []
+  },
+  "modules": {
+    "it": {
+      "body": "Organizzare il codice in moduli per migliorare manutenibilità e scalabilità. È la best practice fondamentale per evitare duplicazioni nel progetto."
+    },
+    "en": {
+      "body": "Organize code into modules to improve maintainability and scalability. This is the fundamental best practice to avoid duplication in the project."
+    },
+    "links": [
+      {
+        "title": "Modules Overview",
+        "url": "https://developer.hashicorp.com/terraform/language/modules",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Modular programming",
+        "url": "https://en.wikipedia.org/wiki/Modular_programming",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "functions": {
+    "it": {
+      "body": "Utilizzare funzioni integrate per manipolare stringhe, liste e mappe. Fondamentale per logiche condizionali avanzate all'interno del codice."
+    },
+    "en": {
+      "body": "Use built-in functions to manipulate strings, lists, and maps. Fundamental for advanced conditional logic within the code."
+    },
+    "links": [
+      {
+        "title": "Functions Reference",
+        "url": "https://developer.hashicorp.com/terraform/language/functions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Function (computer programming)",
+        "url": "https://en.wikipedia.org/wiki/Function_(computer_programming)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-sources": {
+    "it": {
+      "body": "Utilizzare i data sources per leggere informazioni esterne non gestite da Terraform. Utile per referenziare risorse pre-esistenti o configurazioni cloud dinamiche."
+    },
+    "en": {
+      "body": "Use data sources to read external information not managed by Terraform. Useful for referencing pre-existing resources or dynamic cloud configurations."
+    },
+    "links": [
+      {
+        "title": "Data Sources",
+        "url": "https://developer.hashicorp.com/terraform/language/data-sources",
+        "kind": "doc"
+      }
+    ]
+  },
+  "remote-state": {
+    "it": {
+      "body": "Configurare uno stato remoto (es. S3 con DynamoDB) per collaborare in team. Previene conflitti e garantisce la sicurezza del file di stato."
+    },
+    "en": {
+      "body": "Configure remote state (e.g., S3 with DynamoDB) for team collaboration. It prevents conflicts and ensures state file security."
+    },
+    "links": [
+      {
+        "title": "Backends",
+        "url": "https://developer.hashicorp.com/terraform/language/settings/backends",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud storage",
+        "url": "https://it.wikipedia.org/wiki/Cloud_storage",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "workspaces": {
+    "it": {
+      "body": "Utilizzare i workspace per gestire ambienti multipli con lo stesso codice. Utile per isolare dev, staging e produzione."
+    },
+    "en": {
+      "body": "Use workspaces to manage multiple environments with the same code. Useful for isolating dev, staging, and production."
+    },
+    "links": [
+      {
+        "title": "Workspaces",
+        "url": "https://developer.hashicorp.com/terraform/language/state/workspaces",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Workspace",
+        "url": "https://en.wikipedia.org/wiki/Workspace",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "security": {
+    "it": {
+      "body": "Gestire i segreti in modo sicuro tramite variabili di ambiente o vault esterni. Evitare di committare chiavi API nei repository Git."
+    },
+    "en": {
+      "body": "Manage secrets securely using environment variables or external vaults. Avoid committing API keys to Git repositories."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): Sicurezza informatica",
+        "url": "https://it.wikipedia.org/wiki/Sicurezza_informatica",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "design-principles": {
+    "it": {
+      "body": "I principi fondamentali per scrivere codice manutenibile e modulare. Comprendere SOLID aiuta a ridurre il debito tecnico e facilita l'estensibilità."
+    },
+    "en": {
+      "body": "The fundamental principles for writing maintainable and modular code. Understanding SOLID helps reduce technical debt and facilitates extensibility."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (IT): SOLID",
+        "url": "https://it.wikipedia.org/wiki/SOLID",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "data-structures": {
+    "it": {
+      "body": "La base per prendere decisioni consapevoli sulle performance. Saper scegliere la struttura dati corretta ottimizza l'uso della memoria e la velocità di esecuzione."
+    },
+    "en": {
+      "body": "The foundation for making informed performance decisions. Knowing how to choose the right data structure optimizes memory usage and execution speed."
+    },
+    "links": [
+      {
+        "title": "C++ Containers Library",
+        "url": "https://en.cppreference.com/w/cpp/container",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data structure",
+        "url": "https://en.wikipedia.org/wiki/Data_structure",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [algorithms]",
+        "url": "https://stackoverflow.com/questions/tagged/algorithms",
+        "kind": "forum"
+      },
+      {
+        "title": "What is a plain English explanation of \"Big O\" notation?",
+        "url": "https://stackoverflow.com/questions/487258/what-is-a-plain-english-explanation-of-big-o-notation",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing": {
+    "it": {
+      "body": "Oltre agli unit test, un architetto deve definire strategie di integrazione e end-to-end. La qualità del software dipende dalla copertura e dall'automazione dei test."
+    },
+    "en": {
+      "body": "Beyond unit tests, an architect must define integration and end-to-end strategies. Software quality depends on coverage and test automation."
+    },
+    "links": [
+      {
+        "title": "Jest Documentation",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cap-theorem": {
+    "it": {
+      "body": "Capire il compromesso tra consistenza, disponibilità e tolleranza alle partizioni. Fondamentale per progettare sistemi che operano su più nodi."
+    },
+    "en": {
+      "body": "Understanding the trade-off between consistency, availability, and partition tolerance. Essential for designing systems that operate across multiple nodes."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): CAP theorem",
+        "url": "https://en.wikipedia.org/wiki/CAP_theorem",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "communication": {
+    "it": {
+      "body": "Analisi delle differenze tra REST, gRPC e GraphQL. La scelta del protocollo influenza profondamente la latenza e la semplicità di integrazione."
+    },
+    "en": {
+      "body": "Analysis of the differences between REST, gRPC, and GraphQL. The protocol choice deeply influences latency and integration simplicity."
+    },
+    "links": [
+      {
+        "title": "gRPC Introduction",
+        "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "microservices": {
+    "it": {
+      "body": "Non sempre i microservizi sono la scelta migliore. Bisogna valutare quando la separazione porta valore rispetto alla complessità operativa."
+    },
+    "en": {
+      "body": "Microservices are not always the best choice. One must evaluate when separation adds value versus operational complexity."
+    },
+    "links": [
+      {
+        "title": "Microservices Patterns",
+        "url": "https://microservices.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Microservices",
+        "url": "https://en.wikipedia.org/wiki/Microservices",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [microservices]",
+        "url": "https://stackoverflow.com/questions/tagged/microservices",
+        "kind": "forum"
+      },
+      {
+        "title": "Difference between Microservices Architecture and SOA",
+        "url": "https://stackoverflow.com/questions/25501098/difference-between-microservices-architecture-and-soa",
+        "kind": "forum"
+      }
+    ]
+  },
+  "event-driven": {
+    "it": {
+      "body": "Il disaccoppiamento tramite messaggistica asincrona. Gestire eventi è cruciale per scalare sistemi complessi in modo reattivo."
+    },
+    "en": {
+      "body": "Decoupling through asynchronous messaging. Handling events is crucial for scaling complex systems in a reactive way."
+    },
+    "links": [
+      {
+        "title": "Apache Kafka Documentation",
+        "url": "https://kafka.apache.org/documentation/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Event-driven architecture",
+        "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "containerization": {
+    "it": {
+      "body": "Docker e Kubernetes sono standard di industria per il deployment. L'architetto deve padroneggiare il ciclo di vita dei container."
+    },
+    "en": {
+      "body": "Docker and Kubernetes are industry standards for deployment. The architect must master the container lifecycle."
+    },
+    "links": [
+      {
+        "title": "Kubernetes Documentation",
+        "url": "https://kubernetes.io/docs/home/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "infrastructure-as-code": {
+    "it": {
+      "body": "Gestire l'infrastruttura tramite codice permette versionamento e riproducibilità. Terraform è lo strumento principale per ambienti cloud ibridi."
+    },
+    "en": {
+      "body": "Managing infrastructure via code enables versioning and reproducibility. Terraform is the main tool for hybrid cloud environments."
+    },
+    "links": [
+      {
+        "title": "Terraform Documentation",
+        "url": "https://www.terraform.io/docs",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Infrastructure as code",
+        "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "technical-leadership": {
+    "it": {
+      "body": "L'architetto deve saper comunicare con gli stakeholder non tecnici. Convincere il business tramite compromessi tecnologici è una competenza chiave."
+    },
+    "en": {
+      "body": "The architect must know how to communicate with non-technical stakeholders. Convincing the business through trade-offs is a key skill."
+    },
+    "links": [
+      {
+        "title": "Software Engineering Institute",
+        "url": "https://www.sei.cmu.edu/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Soft skills",
+        "url": "https://en.wikipedia.org/wiki/Soft_skills",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "documentation": {
+    "it": {
+      "body": "Saper redigere ADR (Architecture Decision Records) è fondamentale per mantenere la storia delle scelte tecniche nel tempo."
+    },
+    "en": {
+      "body": "Knowing how to write ADRs (Architecture Decision Records) is essential for maintaining the history of technical choices over time."
+    },
+    "links": [
+      {
+        "title": "ADR Repository",
+        "url": "https://adr.github.io/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Documentation",
+        "url": "https://en.wikipedia.org/wiki/Documentation",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

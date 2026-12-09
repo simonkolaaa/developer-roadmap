@@ -39,11 +39,14 @@
 }
 
 @theme {
+  --font-display:       'Syne', 'Space Grotesk', sans-serif;
+  --font-serif-editorial: 'Instrument Serif', serif;
   --font-space-grotesk: 'Space Grotesk', sans-serif;
-  --font-dm-sans:       'DM Sans', sans-serif;
+  --font-dm-sans:       'Inter', 'DM Sans', sans-serif;
+  --font-mono:          'JetBrains Mono', monospace;
   /* Keep for backward compat with any remaining usages */
-  --font-orbitron: 'Space Grotesk', sans-serif;
-  --font-rajdhani: 'DM Sans', sans-serif;
+  --font-orbitron: 'Orbitron', 'Syne', sans-serif;
+  --font-rajdhani: 'Inter', sans-serif;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -51,14 +54,13 @@
    ═══════════════════════════════════════════════════════════════════════ */
 @layer base {
   html {
-    scroll-behavior: smooth;
     color-scheme: dark;
   }
 
   body {
     @apply text-slate-100;
     background-color: var(--color-bg);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', 'DM Sans', sans-serif;
     position: relative;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -93,11 +95,15 @@
     90%        { transform: translate(-2%, 1.5%) }
   }
 
-  /* Headings — Space Grotesk */
+  /* Headings — Syne / Space Grotesk */
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Syne', 'Space Grotesk', sans-serif;
     @apply font-bold tracking-tight text-slate-50;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 4.75rem);
   }
 
   /* Reset borders */

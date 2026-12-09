@@ -1,35 +1,21 @@
 import type { APIRoute } from 'astro';
+import { getBestPractice } from '../../lib/roadmaps';
 
-export const prerender = true;
+export const prerender = false;
 
-export async function getStaticPaths() {
-  const bestPracticeJsons = await import.meta.glob(
-    '/src/data/best-practices/**/*.json',
-    {
-      eager: true,
-    },
-  );
+export const GET: APIRoute = async function ({ params }) {
+  const { bestPracticeId } = params;
+  if (!bestPracticeId) {
+    return new Response('Best practice ID is required', { status: 400 });
+  }
 
-  return Object.keys(bestPracticeJsons).map((filePath) => {
-    const bestPracticeId = filePath.split('/').pop()?.replace('.json', '');
-    const bestPracticeJson = bestPracticeJsons[filePath] as Record<string, any>;
+  const bp = await getBestPractice(bestPracticeId);
+  if (!bp) {
+    return new Response('Best practice not found', { status: 404 });
+  }
 
-    return {
-      params: {
-        bestPracticeId,
-      },
-      props: {
-        bestPracticeJson: bestPracticeJson?.default,
-      },
-    };
-  });
-}
-
-export const GET: APIRoute = async function ({ params, request, props }) {
-  return new Response(JSON.stringify(props.bestPracticeJson), {
+  return new Response(JSON.stringify(bp), {
     status: 200,
-    headers: {
-      'content-type': 'application/json',
-    },
+    headers: { 'content-type': 'application/json' },
   });
 };

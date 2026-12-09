@@ -1,0 +1,347 @@
+{
+  "http-protocol": {
+    "it": {
+      "body": "Fondamentale per comprendere come i client comunicano con il server. È necessario studiare i verbi, gli status code e gli header."
+    },
+    "en": {
+      "body": "Essential to understand how clients communicate with the server. You must study verbs, status codes, and headers."
+    },
+    "links": [
+      {
+        "title": "MDN Web Docs - HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Hypertext Transfer Protocol",
+        "url": "https://it.wikipedia.org/wiki/Hypertext_Transfer_Protocol",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [http]",
+        "url": "https://stackoverflow.com/questions/tagged/http",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "os-basics": {
+    "it": {
+      "body": "Conoscere la gestione dei processi, i permessi dei file e il terminale è cruciale per deployare applicazioni."
+    },
+    "en": {
+      "body": "Knowing process management, file permissions, and the terminal is crucial for deploying applications."
+    },
+    "links": [
+      {
+        "title": "Wikipedia (EN): Operating system",
+        "url": "https://en.wikipedia.org/wiki/Operating_system",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [linux]",
+        "url": "https://stackoverflow.com/questions/tagged/linux",
+        "kind": "forum"
+      },
+      {
+        "title": "Find all files containing a specific text (string) on Linux",
+        "url": "https://stackoverflow.com/questions/16956810/find-all-files-containing-a-specific-text-string-on-linux",
+        "kind": "forum"
+      }
+    ]
+  },
+  "data-structures": {
+    "it": {
+      "body": "La base per scrivere codice efficiente e scalabile. Fondamentale per affrontare colloqui tecnici di alto livello."
+    },
+    "en": {
+      "body": "The foundation for writing efficient and scalable code. Critical for high-level technical interviews."
+    },
+    "links": [
+      {
+        "title": "GeeksforGeeks DSA",
+        "url": "https://www.geeksforgeeks.org/data-structures/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Data structure",
+        "url": "https://en.wikipedia.org/wiki/Data_structure",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [algorithms]",
+        "url": "https://stackoverflow.com/questions/tagged/algorithms",
+        "kind": "forum"
+      },
+      {
+        "title": "What is a plain English explanation of \"Big O\" notation?",
+        "url": "https://stackoverflow.com/questions/487258/what-is-a-plain-english-explanation-of-big-o-notation",
+        "kind": "forum"
+      }
+    ]
+  },
+  "relational-db": {
+    "it": {
+      "body": "Imparare a progettare schemi SQL normalizzati e gestire transazioni ACID. PostgreSQL è lo standard di settore."
+    },
+    "en": {
+      "body": "Learn to design normalized SQL schemas and handle ACID transactions. PostgreSQL is the industry standard."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Relational database",
+        "url": "https://en.wikipedia.org/wiki/Relational_database",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [postgresql]",
+        "url": "https://stackoverflow.com/questions/tagged/postgresql",
+        "kind": "forum"
+      },
+      {
+        "title": "How to show tables in PostgreSQL?",
+        "url": "https://stackoverflow.com/questions/769683/how-to-show-tables-in-postgresql",
+        "kind": "forum"
+      }
+    ]
+  },
+  "nosql-db": {
+    "it": {
+      "body": "Utili per gestire dati non strutturati o carichi di lettura/scrittura massivi dove SQL potrebbe essere un collo di bottiglia."
+    },
+    "en": {
+      "body": "Useful for handling unstructured data or massive read/write loads where SQL might be a bottleneck."
+    },
+    "links": [
+      {
+        "title": "MongoDB Documentation",
+        "url": "https://www.mongodb.com/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): NoSQL",
+        "url": "https://it.wikipedia.org/wiki/NoSQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [mongodb]",
+        "url": "https://stackoverflow.com/questions/tagged/mongodb",
+        "kind": "forum"
+      },
+      {
+        "title": "How to query MongoDB with \"like\"",
+        "url": "https://stackoverflow.com/questions/3305561/how-to-query-mongodb-with-like",
+        "kind": "forum"
+      }
+    ]
+  },
+  "caching": {
+    "it": {
+      "body": "Utilizzare strumenti come Redis per ridurre la latenza e il carico sul database principale."
+    },
+    "en": {
+      "body": "Use tools like Redis to reduce latency and load on the primary database."
+    },
+    "links": [
+      {
+        "title": "Redis Documentation",
+        "url": "https://redis.io/docs/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Cache (computing)",
+        "url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [redis]",
+        "url": "https://stackoverflow.com/questions/tagged/redis",
+        "kind": "forum"
+      },
+      {
+        "title": "Memcached vs. Redis?",
+        "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
+        "kind": "forum"
+      }
+    ]
+  },
+  "rest-api": {
+    "it": {
+      "body": "L'architettura standard per comunicazioni client-server basata su risorse e metodi standard HTTP."
+    },
+    "en": {
+      "body": "The standard architecture for client-server communication based on resources and standard HTTP methods."
+    },
+    "links": [
+      {
+        "title": "REST API Tutorial",
+        "url": "https://restfulapi.net/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [rest]",
+        "url": "https://stackoverflow.com/questions/tagged/rest",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the difference between POST and PUT in HTTP?",
+        "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
+        "kind": "forum"
+      }
+    ]
+  },
+  "graphql": {
+    "it": {
+      "body": "Un approccio moderno che permette al client di richiedere esattamente i dati necessari in una singola richiesta."
+    },
+    "en": {
+      "body": "A modern approach that allows the client to request exactly the data needed in a single request."
+    },
+    "links": [
+      {
+        "title": "GraphQL Official Guide",
+        "url": "https://graphql.org/learn/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): GraphQL",
+        "url": "https://it.wikipedia.org/wiki/GraphQL",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [graphql]",
+        "url": "https://stackoverflow.com/questions/tagged/graphql",
+        "kind": "forum"
+      },
+      {
+        "title": "How can I query all the GraphQL type fields without writing a long query?",
+        "url": "https://stackoverflow.com/questions/34199982/how-can-i-query-all-the-graphql-type-fields-without-writing-a-long-query",
+        "kind": "forum"
+      }
+    ]
+  },
+  "testing-types": {
+    "it": {
+      "body": "Implementare unit test, integration test e end-to-end test per garantire la qualità del software nel tempo."
+    },
+    "en": {
+      "body": "Implement unit tests, integration tests, and end-to-end tests to ensure software quality over time."
+    },
+    "links": [
+      {
+        "title": "Jest Documentation",
+        "url": "https://jestjs.io/docs/getting-started",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [unit-testing]",
+        "url": "https://stackoverflow.com/questions/tagged/unit-testing",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I test a class that has private methods, fields or inner classes?",
+        "url": "https://stackoverflow.com/questions/34571/how-do-i-test-a-class-that-has-private-methods-fields-or-inner-classes",
+        "kind": "forum"
+      }
+    ]
+  },
+  "web-security": {
+    "it": {
+      "body": "Comprendere i rischi comuni come SQL Injection, XSS e CSRF. Proteggere sempre i dati sensibili degli utenti."
+    },
+    "en": {
+      "body": "Understand common risks like SQL Injection, XSS, and CSRF. Always protect sensitive user data."
+    },
+    "links": [
+      {
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Application security",
+        "url": "https://en.wikipedia.org/wiki/Application_security",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [security]",
+        "url": "https://stackoverflow.com/questions/tagged/security",
+        "kind": "forum"
+      },
+      {
+        "title": "The definitive guide to form-based website authentication",
+        "url": "https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication",
+        "kind": "forum"
+      }
+    ]
+  },
+  "dockerization": {
+    "it": {
+      "body": "Fondamentale per creare ambienti di sviluppo isolati e garantire che l'app giri ovunque allo stesso modo."
+    },
+    "en": {
+      "body": "Essential for creating isolated development environments and ensuring the app runs consistently everywhere."
+    },
+    "links": [
+      {
+        "title": "Docker Documentation",
+        "url": "https://docs.docker.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Docker (software)",
+        "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [docker]",
+        "url": "https://stackoverflow.com/questions/tagged/docker",
+        "kind": "forum"
+      },
+      {
+        "title": "How is Docker different from a virtual machine?",
+        "url": "https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine",
+        "kind": "forum"
+      }
+    ]
+  },
+  "ci-cd": {
+    "it": {
+      "body": "Automazione del processo di build, test e deploy per aumentare la velocità di rilascio del software."
+    },
+    "en": {
+      "body": "Automation of the build, test, and deploy process to increase software release speed."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): CI/CD",
+        "url": "https://en.wikipedia.org/wiki/CI%2FCD",
+        "kind": "wiki"
+      }
+    ]
+  }
+}

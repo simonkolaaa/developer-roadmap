@@ -1,0 +1,332 @@
+{
+  "routing": {
+    "it": {
+      "body": "Il routing definisce i percorsi delle richieste HTTP mentre i controller gestiscono la logica di business. È la porta d'ingresso per ogni applicazione Laravel."
+    },
+    "en": {
+      "body": "Routing defines HTTP request paths while controllers handle business logic. It is the entry point for every Laravel application."
+    },
+    "links": [
+      {
+        "title": "Laravel Routing Documentation",
+        "url": "https://laravel.com/docs/routing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Instradamento",
+        "url": "https://it.wikipedia.org/wiki/Instradamento",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-routing]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-routing",
+        "kind": "forum"
+      },
+      {
+        "title": "Error “Target class controller does not exist” when using Laravel 8",
+        "url": "https://stackoverflow.com/questions/63807930/error-target-class-controller-does-not-exist-when-using-laravel-8",
+        "kind": "forum"
+      }
+    ]
+  },
+  "blade": {
+    "it": {
+      "body": "Blade è il motore di template potente e semplice che permette di scrivere codice PHP in modo pulito nei file HTML. Supporta ereditarietà e componenti riutilizzabili."
+    },
+    "en": {
+      "body": "Blade is a powerful and simple templating engine that allows clean PHP code injection into HTML files. It supports template inheritance and reusable components."
+    },
+    "links": [
+      {
+        "title": "Laravel Blade Documentation",
+        "url": "https://laravel.com/docs/blade",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Template processor",
+        "url": "https://en.wikipedia.org/wiki/Template_processor",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [blade]",
+        "url": "https://stackoverflow.com/questions/tagged/blade",
+        "kind": "forum"
+      },
+      {
+        "title": "How to create custom helper functions in Laravel",
+        "url": "https://stackoverflow.com/questions/28290332/how-to-create-custom-helper-functions-in-laravel",
+        "kind": "forum"
+      }
+    ]
+  },
+  "artisan": {
+    "it": {
+      "body": "Artisan è l'interfaccia a riga di comando inclusa in Laravel. Automatizza compiti ripetitivi come la creazione di classi, migrazioni e il testing."
+    },
+    "en": {
+      "body": "Artisan is the command-line interface included with Laravel. It automates repetitive tasks such as creating classes, migrations, and testing."
+    },
+    "links": [
+      {
+        "title": "Laravel Artisan Documentation",
+        "url": "https://laravel.com/docs/artisan",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Command-line interface",
+        "url": "https://en.wikipedia.org/wiki/Command-line_interface",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-artisan]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-artisan",
+        "kind": "forum"
+      },
+      {
+        "title": "No Application Encryption Key Has Been Specified",
+        "url": "https://stackoverflow.com/questions/44839648/no-application-encryption-key-has-been-specified",
+        "kind": "forum"
+      }
+    ]
+  },
+  "migrations": {
+    "it": {
+      "body": "Le migrazioni fungono da controllo versione per il tuo database. Permettono di definire lo schema in codice PHP, rendendo il deploy coerente tra vari ambienti."
+    },
+    "en": {
+      "body": "Migrations act as version control for your database. They allow defining the schema in PHP code, making deployments consistent across environments."
+    },
+    "links": [
+      {
+        "title": "Laravel Migrations Documentation",
+        "url": "https://laravel.com/docs/migrations",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Schema migration",
+        "url": "https://en.wikipedia.org/wiki/Schema_migration",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-migrations]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-migrations",
+        "kind": "forum"
+      },
+      {
+        "title": "Laravel Add a new column to existing table in a migration",
+        "url": "https://stackoverflow.com/questions/16791613/laravel-add-a-new-column-to-existing-table-in-a-migration",
+        "kind": "forum"
+      }
+    ]
+  },
+  "eloquent": {
+    "it": {
+      "body": "Eloquent è l'implementazione del pattern Active Record in Laravel. Trasforma le tabelle del database in oggetti Eloquent semplici da interrogare."
+    },
+    "en": {
+      "body": "Eloquent is Laravel's implementation of the Active Record pattern. It turns database tables into simple Eloquent objects that are easy to query."
+    },
+    "links": [
+      {
+        "title": "Laravel Eloquent Documentation",
+        "url": "https://laravel.com/docs/eloquent",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Object-relational mapping",
+        "url": "https://it.wikipedia.org/wiki/Object-relational_mapping",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [eloquent]",
+        "url": "https://stackoverflow.com/questions/tagged/eloquent",
+        "kind": "forum"
+      },
+      {
+        "title": "How do I get the query builder to output its raw SQL query as a string?",
+        "url": "https://stackoverflow.com/questions/18236294/how-do-i-get-the-query-builder-to-output-its-raw-sql-query-as-a-string",
+        "kind": "forum"
+      }
+    ]
+  },
+  "breeze": {
+    "it": {
+      "body": "Kit di avvio che implementano autenticazione, registrazione e verifica email. Breeze è minimale, Jetstream è completo di funzionalità avanzate come 2FA."
+    },
+    "en": {
+      "body": "Starter kits that implement authentication, registration, and email verification. Breeze is minimal, while Jetstream is feature-rich with advanced options like 2FA."
+    },
+    "links": [
+      {
+        "title": "Laravel Authentication Documentation",
+        "url": "https://laravel.com/docs/authentication",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Authentication",
+        "url": "https://en.wikipedia.org/wiki/Authentication",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-authentication]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-authentication",
+        "kind": "forum"
+      },
+      {
+        "title": "Checking which `guard` is loggedin",
+        "url": "https://stackoverflow.com/questions/38999725/checking-which-guard-is-loggedin",
+        "kind": "forum"
+      }
+    ]
+  },
+  "middleware": {
+    "it": {
+      "body": "Il middleware fornisce un meccanismo per filtrare le richieste HTTP in entrata. È perfetto per gestire l'autenticazione o il logging."
+    },
+    "en": {
+      "body": "Middleware provides a convenient mechanism for filtering HTTP requests entering your application. It is perfect for handling authentication or logging."
+    },
+    "links": [
+      {
+        "title": "Laravel Middleware Documentation",
+        "url": "https://laravel.com/docs/middleware",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Middleware",
+        "url": "https://it.wikipedia.org/wiki/Middleware",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-middleware]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-middleware",
+        "kind": "forum"
+      },
+      {
+        "title": "Laravel Middleware return variable to controller",
+        "url": "https://stackoverflow.com/questions/30212390/laravel-middleware-return-variable-to-controller",
+        "kind": "forum"
+      }
+    ]
+  },
+  "service-container": {
+    "it": {
+      "body": "Il cuore del framework per gestire la dipendenza tra classi. Gestisce l'iniezione delle dipendenze in modo automatico e potente."
+    },
+    "en": {
+      "body": "The core of the framework for managing class dependencies. It handles dependency injection in an automatic and powerful way."
+    },
+    "links": [
+      {
+        "title": "Laravel Service Container Documentation",
+        "url": "https://laravel.com/docs/container",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Dependency injection",
+        "url": "https://it.wikipedia.org/wiki/Dependency_injection",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-service-container]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-service-container",
+        "kind": "forum"
+      },
+      {
+        "title": "Laravel Service Container and Service Provider",
+        "url": "https://stackoverflow.com/questions/54018582/laravel-service-container-and-service-provider",
+        "kind": "forum"
+      }
+    ]
+  },
+  "events": {
+    "it": {
+      "body": "Permette di disaccoppiare la logica dell'applicazione tramite un sistema di eventi. I job asincroni migliorano la performance spostando compiti pesanti in background."
+    },
+    "en": {
+      "body": "Allows decoupling application logic via an event system. Queued jobs improve performance by offloading heavy tasks to the background."
+    },
+    "links": [
+      {
+        "title": "Laravel Queues Documentation",
+        "url": "https://laravel.com/docs/queues",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Event-driven architecture",
+        "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-queue]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-queue",
+        "kind": "forum"
+      },
+      {
+        "title": "Install and configure supervisord on centos 7 to run Laravel queues permanently",
+        "url": "https://stackoverflow.com/questions/45224707/install-and-configure-supervisord-on-centos-7-to-run-laravel-queues-permanently",
+        "kind": "forum"
+      }
+    ]
+  },
+  "pest": {
+    "it": {
+      "body": "Scrivere test è fondamentale per mantenere il codice solido. Laravel ha un supporto eccellente per PHPUnit e il moderno framework Pest."
+    },
+    "en": {
+      "body": "Writing tests is crucial for keeping code robust. Laravel has excellent support for PHPUnit and the modern testing framework Pest."
+    },
+    "links": [
+      {
+        "title": "Laravel Testing Documentation",
+        "url": "https://laravel.com/docs/testing",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Collaudo del software",
+        "url": "https://it.wikipedia.org/wiki/Collaudo_del_software",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [phpunit]",
+        "url": "https://stackoverflow.com/questions/tagged/phpunit",
+        "kind": "forum"
+      },
+      {
+        "title": "How to run single test method with phpunit?",
+        "url": "https://stackoverflow.com/questions/26095051/how-to-run-single-test-method-with-phpunit",
+        "kind": "forum"
+      }
+    ]
+  },
+  "vapor": {
+    "it": {
+      "body": "Strumenti come Laravel Forge facilitano il provisioning dei server. Vapor offre una soluzione serverless basata su AWS Lambda per una scalabilità estrema."
+    },
+    "en": {
+      "body": "Tools like Laravel Forge facilitate server provisioning. Vapor offers a serverless solution powered by AWS Lambda for extreme scalability."
+    },
+    "links": [
+      {
+        "title": "Laravel Vapor Documentation",
+        "url": "https://vapor.laravel.com/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Cloud computing",
+        "url": "https://it.wikipedia.org/wiki/Cloud_computing",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [laravel-forge]",
+        "url": "https://stackoverflow.com/questions/tagged/laravel-forge",
+        "kind": "forum"
+      },
+      {
+        "title": "Deployment on Laravel Forge throwing faker not found Exception",
+        "url": "https://stackoverflow.com/questions/32801183/deployment-on-laravel-forge-throwing-faker-not-found-exception",
+        "kind": "forum"
+      }
+    ]
+  }
+}

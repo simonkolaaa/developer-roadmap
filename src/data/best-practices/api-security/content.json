@@ -1,0 +1,498 @@
+{
+  "api-gateway": {
+    "it": {
+      "body": "Un API Gateway rende le API più sicure fornendo un punto di controllo centralizzato per la gestione e la protezione del traffico. Gestisce l'autenticazione e l'autorizzazione degli utenti attraverso meccanismi come la verifica JWT e OAuth, riducendo il carico sulle singole API."
+    },
+    "en": {
+      "body": "An API gateway can make your APIs more secure by providing a centralized point of control for managing and securing API traffic. Here are a few ways an API gateway can improve API security:\n\n- Authentication and authorization: API gateways can handle user authentication and authorization, reducing the burden on individual APIs and improving consistency across the organization. This can include techniques such as JWT verification, OAuth, and other authentication mechanisms."
+    },
+    "links": []
+  },
+  "authentication-mechanisms": {
+    "it": {
+      "body": "È consigliabile utilizzare meccanismi di autenticazione consolidati invece di sviluppare soluzioni proprietarie. Ad esempio, OAuth è uno standard aperto ampiamente utilizzato che consente agli utenti di autorizzare applicazioni terze ad accedere alle proprie risorse senza condividere le credenziali."
+    },
+    "en": {
+      "body": "Here are some examples of established authentication mechanisms that you can use instead of reinventing the wheel:\n\n- OAuth: OAuth is a widely used open standard for authorization that enables users to grant third-party applications access to their resources without sharing their credentials. It is commonly used by web services and APIs to enable users to sign in with their social media accounts or other third-party accounts."
+    },
+    "links": []
+  },
+  "authorization-header": {
+    "it": {
+      "body": "L'invio dei token tramite parametri query o nel body della richiesta è sconsigliato poiché questi dati possono essere registrati o salvati in cache da server e proxy. Inoltre, questa pratica espone l'applicazione a vulnerabilità come gli attacchi Cross-Site Request Forgery (CSRF)."
+    },
+    "en": {
+      "body": "Sending tokens in the query or body parameters is generally not recommended because these parameters may be logged or cached by various systems, including web servers, proxies, and gateways. This can potentially lead to the exposure of sensitive data, including authentication tokens.\n\nAdditionally, sending tokens in query or body parameters can make them more vulnerable to cross-site request forgery (CSRF) attacks. In a CSRF attack, an attacker can trick a user into submitting a request that includes their authentication token, which the attacker can..."
+    },
+    "links": []
+  },
+  "avoid-http-blocking": {
+    "it": {
+      "body": "Il blocco HTTP si verifica quando un'applicazione non riesce a gestire l'elevato volume di richieste o di dati in ingresso, causando blocchi o crash del server. È possibile prevenire questo problema delegando le operazioni pesanti a task asincroni o code di messaggi elaborate in background."
+    },
+    "en": {
+      "body": "HTTP blocking is a common issue in web applications. It occurs when the application is unable to process incoming HTTP requests due to a large number of requests or a large amount of data. This can lead to the application becoming unresponsive and the server crashing. This can be prevented by moving HTTP heavy operations to background jobs or asynchronous tasks. You can use a message queue to queue the requests and process them in the background. This will allow the application to continue processing other requests while the heavy operations are being..."
+    },
+    "links": []
+  },
+  "avoid-logging-sensitive-data": {
+    "it": {
+      "body": "Assicurati di non registrare mai dati sensibili come password, numeri di carte di credito o informazioni personali all'interno dei log di sistema. L'esposizione di questi dati nei log aumenta il rischio di accessi non autorizzati e può violare le normative sulla privacy."
+    },
+    "en": {
+      "body": "Make sure that you are not logging any sensitive data such as passwords, credit card numbers, or personal information. This is because logging sensitive data can expose it to attackers, allowing them to gain unauthorized access to your system or data. Additionally, logging sensitive data can violate data privacy laws and regulations, exposing you to legal liability."
+    },
+    "links": []
+  },
+  "avoid-personal-id-urls": {
+    "it": {
+      "body": "Evita di includere l'ID identificativo dell'utente nei percorsi degli URL, preferendo endpoint generici come `/me/orders` rispetto a `/user/654321/orders`. Questa misura riduce il rischio di esporre identificativi personali che potrebbero essere usati per attacchi mirati."
+    },
+    "en": {
+      "body": "User's own resource ID should be avoided. Use `/me/orders` instead of `/user/654321/orders`. This will help avoid the risk of exposing the user’s personal ID that can be used for further attacks."
+    },
+    "links": []
+  },
+  "avoid-sensitive-data": {
+    "it": {
+      "body": "Restituire solo i dati strettamente necessari al funzionamento del client è una norma fondamentale per la sicurezza delle API. Ridurre la quantità di dati inviati previene la fuga accidentale di informazioni riservate e protegge da attacchi basati sulla sovraesposizione dei dati, migliorando anche le prestazioni."
+    },
+    "en": {
+      "body": "Returning only the data that is needed for the client to function is an important best practice for API security. This is because limiting the amount of data that is returned reduces the amount of sensitive information that is exposed. By only returning the necessary data, you can help prevent security vulnerabilities such as data leakage, injection attacks, and other types of attacks that rely on exposing too much information. Additionally, reducing the amount of data returned can improve the performance of your API by reducing the amount of data tha..."
+    },
+    "links": []
+  },
+  "cdn-for-file-uploads": {
+    "it": {
+      "body": "L'utilizzo di una rete per la consegna dei contenuti (CDN) per il caricamento dei file aumenta la sicurezza delle API scaricando il traffico dai server principali. Questo approccio riduce drasticamente il rischio di sovraccarico del server e di attacchi DDoS."
+    },
+    "en": {
+      "body": "Using a Content Delivery Network (CDN) for file uploads can make an API more secure by offloading the file upload traffic from the API server and reducing the risk of DDoS attacks."
+    },
+    "links": []
+  },
+  "centralized-logins": {
+    "it": {
+      "body": "Adottare un sistema di autenticazione centralizzato per tutti i servizi consente di gestire gli accessi da un unico punto di controllo. Questo approccio riduce il rischio di falle di sicurezza e garantisce l'applicazione coerente delle politiche di autorizzazione nell'intera infrastruttura."
+    },
+    "en": {
+      "body": "Using centralized logins for all services and components is important for several reasons:\n\n- Centralized logins enable you to manage authentication and authorization in one place, reducing the risk of security gaps or inconsistencies across different services."
+    },
+    "links": []
+  },
+  "check-dependencies": {
+    "it": {
+      "body": "Le vulnerabilità nelle librerie e nei componenti di terze parti possono essere sfruttate dai malintenzionati per accedere al sistema. È essenziale verificare regolarmente la presenza di vulnerabilità e mantenere aggiornate le dipendenze utilizzando strumenti di scansione automatizzati."
+    },
+    "en": {
+      "body": "Vulnerabilities in third-party libraries and components can be exploited by attackers to gain access to your system or data. These vulnerabilities can be introduced through outdated or insecure dependencies that have not been updated with the latest security patches.\n\nBy regularly checking for vulnerabilities and keeping your dependencies up to date, you can ensure that your API is not susceptible to known security risks. This can be done by using automated tools or services that scan your codebase and provide reports on any vulnerabilities found in y..."
+    },
+    "links": []
+  },
+  "code-review-process": {
+    "it": {
+      "body": "Un processo strutturato di revisione del codice permette ad altri membri del team di individuare potenziali vulnerabilità ed errori prima del rilascio. È importante evitare l'auto-approvazione delle modifiche, garantendo che il codice sia analizzato in modo indipendente per massimizzare la sicurezza."
+    },
+    "en": {
+      "body": "Having a good code review process allows for additional sets of eyes to review the code and identify potential security issues or vulnerabilities. A code review process involves other team members reviewing the code to ensure it follows best practices and is secure. Disregarding self-approval means that the developer who wrote the code should not be the only one responsible for approving it for release. This helps to catch potential mistakes or oversights before the code is deployed, reducing the risk of security breaches or other issues."
+    },
+    "links": []
+  },
+  "csp-header": {
+    "it": {
+      "body": "Configurare l'header `Content-Security-Policy: default-src 'none'` è una pratica essenziale per prevenire attacchi di tipo Cross-Site Scripting (XSS). Questo header impedisce al browser di caricare script o risorse esterne non espressamente autorizzate, bloccando l'esecuzione di codice malevolo."
+    },
+    "en": {
+      "body": "Sending the `Content-Security-Policy: default-src 'none'` header is a security best practice that helps prevent cross-site scripting (XSS) attacks. This header tells the browser to not allow any resources to be loaded from external sources, such as scripts, stylesheets, or images. It only allows resources that are explicitly whitelisted in the CSP header, such as scripts or stylesheets hosted on your own domain. This can help prevent malicious actors from injecting code into your web pages via XSS attacks, as the browser will not execute any scripts o..."
+    },
+    "links": []
+  },
+  "debug-mode-off": {
+    "it": {
+      "body": "La modalità debug è uno strumento utile in fase di sviluppo che tuttavia non deve mai essere attivo in ambienti di produzione. Se lasciata abilitata, può esporre dettagli tecnici sensibili sull'applicazione e sulla configurazione del server a potenziali attaccanti."
+    },
+    "en": {
+      "body": "Debug mode is a feature that is used to help developers debug their code. It is not meant to be used in production. It can expose sensitive information about the application and the server it is running on. Make sure to turn debug mode off in production."
+    },
+    "links": []
+  },
+  "directory-listings": {
+    "it": {
+      "body": "L'indicizzazione dei contenuti delle cartelle nei web server consente di visualizzare la struttura e i file presenti sul server. Disattivare questa funzionalità è fondamentale per la sicurezza delle API, evitando che utenti non autorizzati possano esplorare e scaricare file riservati."
+    },
+    "en": {
+      "body": "Directory listings are a feature of web servers that allow users to view the contents of a directory on a server. By default, web servers often have directory listings enabled, which means that anyone who has access to the server can see all the files and directories in a given folder.\n\nTurning off directory listings is important for API security because it prevents attackers from gaining access to sensitive files and directories on the server. If directory listings are enabled and an attacker gains access to the server, they can easily view and downl..."
+    },
+    "links": []
+  },
+  "disable-entity-expansion": {
+    "it": {
+      "body": "Quando si utilizzano formati come XML o YAML, è essenziale disabilitare l'espansione delle entità per prevenire attacchi di tipo XML External Entity (XXE) o injection. Disattivando l'espansione, si impedisce l'iniezione di codice personalizzato nell'input della richiesta, salvaguardando l'applicazione."
+    },
+    "en": {
+      "body": "Disabling entity expansion is important when using XML, YAML, or any other language that allows entities because it helps prevent XXE (XML External Entity) or YAML tag injection attacks. In these attacks, attacker normally injects some sort of custom code in the input to perform attacks against the application.. By disabling entity expansion, the input cannot be manipulated in this way, reducing the risk of such attacks."
+    },
+    "links": []
+  },
+  "disable-entity-parsing-xml": {
+    "it": {
+      "body": "Se il parser XML è vulnerabile ad attacchi XXE, un utente malintenzionato può leggere file sul server o eseguire attacchi SSRF. È fondamentale disabilitare l'analisi delle entità esterne per prevenire la divulgazione di dati sensibili e attacchi di negazione del servizio."
+    },
+    "en": {
+      "body": "If the XML parser is vulnerable to XXE attacks, the attacker can use this vulnerability to read files on the server, perform SSRF attacks, and more. This can lead to the disclosure of sensitive information, denial of service, and other attacks.\n\nXXE (XML External Entity) attack is a type of attack that targets applications that parse XML input from untrusted sources. In this attack, an attacker injects a malicious XML payload. This payload can contain external entities that the attacker can use to retrieve sensitive data, execute remote code, or launc..."
+    },
+    "links": []
+  },
+  "endpoint-authentication": {
+    "it": {
+      "body": "L'implementazione di flussi di autenticazione robusti protegge l'API da attacchi di forza bruta, credential stuffing e furto di sessione. Assicurare correttamente ogni endpoint garantisce la protezione dei dati sensibili e l'integrità del sistema."
+    },
+    "en": {
+      "body": "By identifying and fixing broken authentication workflows, the API can prevent attacks such as brute force attacks, credential stuffing, session hijacking, and other authentication-related attacks. This can help ensure that the system is secure and that sensitive data is protected."
+    },
+    "links": []
+  },
+  "force-content-type": {
+    "it": {
+      "body": "Forzare il tipo di contenuto assicura che client e server comunichino attraverso un formato concordato, prevenendo attacchi di iniezione o spoofing del contenuto. Questa pratica permette al server di convalidare che i dati ricevuti siano legittimi e sicuri da elaborare."
+    },
+    "en": {
+      "body": "Forcing the content-type for API security is important because it ensures that the client and server are communicating in a mutually agreed-upon format for the data being transmitted. This can prevent attacks such as content spoofing or injection, where an attacker tries to trick the server into processing malicious content by pretending that it is of a different content type. By forcing the content-type to a specific format, the server can validate that the data it is receiving is legitimate and safe to process. Additionally, forcing the content-type..."
+    },
+    "links": []
+  },
+  "good-jwt-secret": {
+    "it": {
+      "body": "Una chiave segreta efficace deve essere generata casualmente, lunga e complessa per garantire la sicurezza del token. È necessario archiviarla in modo protetto e procedere a una rotazione periodica della stessa."
+    },
+    "en": {
+      "body": "A strong secret key should be randomly generated, long, and complex, and should be stored securely and rotated periodically."
+    },
+    "links": []
+  },
+  "hsts-header": {
+    "it": {
+      "body": "L'header HSTS previene gli attacchi di SSL strip, impedendo che la connessione venga degradata da HTTPS a un protocollo HTTP non sicuro. Questa misura garantisce che il browser comunichi esclusivamente tramite canali crittografati con il server."
+    },
+    "en": {
+      "body": "SSL strip is a type of attack where an attacker intercepts traffic between a client and a server that is meant to be secured by SSL/TLS encryption, and downgrades the connection to a plain text (non-encrypted) HTTP connection. This type of attack can go unnoticed by the user because the attacker is able to redirect the user to a look-alike website that also uses HTTP instead of HTTPS.\n\nIn an SSL strip attack, the attacker sets up a man-in-the-middle (MITM) position between the client and the server. When the client initiates a connection with the serv..."
+    },
+    "links": []
+  },
+  "index": {
+    "it": {
+      "body": "Linee guida generali riguardanti le migliori pratiche di sicurezza per le API."
+    },
+    "en": {
+      "body": "Best practice guideline: index."
+    },
+    "links": []
+  },
+  "jwt-algorithm": {
+    "it": {
+      "body": "Estrarre l'algoritmo dall'intestazione del JWT è rischioso, poiché un utente malintenzionato potrebbe modificarlo per compromettere la sicurezza. Si raccomanda di verificare l'algoritmo direttamente sul backend per evitare manomissioni del token."
+    },
+    "en": {
+      "body": "Extracting the algorithm from the header of a JWT can pose a security risk, as an attacker could modify the algorithm and potentially gain unauthorized access. It is therefore recommended to verify the algorithm on the backend rather than extracting it from the header. This can help ensure that the algorithm used to sign and verify the token is secure and has not been tampered with."
+    },
+    "links": []
+  },
+  "jwt-payload": {
+    "it": {
+      "body": "Inserire dati sensibili nel payload di un token JWT aumenta il rischio di violazione in caso di intercettazione o manomissione del token stesso. È preferibile minimizzare le informazioni incluse nel payload per proteggere la riservatezza."
+    },
+    "en": {
+      "body": "Storing sensitive data in a JWT payload can increase the risk of data breaches and other security incidents. If an attacker is able to obtain or tamper with the token, they could potentially access the sensitive data stored in the payload."
+    },
+    "links": []
+  },
+  "max-retry-jail": {
+    "it": {
+      "body": "Limitare il numero di tentativi di accesso falliti e implementare blocchi temporanei dell'account o dell'indirizzo IP aiuta a contrastare attacchi di forza bruta. Queste contromisure rallentano l'azione degli attaccanti, proteggendo gli account degli utenti."
+    },
+    "en": {
+      "body": "**Max Retry:** The \"Max Retry\" feature limits the number of login attempts that a user can make within a specified time period. After a certain number of failed login attempts, the user is locked out of their account for a specified period of time, typically several minutes or hours. This helps to prevent brute-force attacks, where an attacker attempts to guess a user's password by making repeated login attempts. By limiting the number of attempts, the system can slow down or prevent such attacks.\n\n**Jail:** The \"jail\" feature involves blocking IP add..."
+    },
+    "links": []
+  },
+  "monitor-everything": {
+    "it": {
+      "body": "Il monitoraggio costante di richieste, risposte ed errori permette di individuare in tempo reale attività anomale o potenziali tentativi di attacco. Analizzare i log e le metriche di utilizzo garantisce visibilità sulle vulnerabilità e sul comportamento dell'API."
+    },
+    "en": {
+      "body": "Using agents to monitor all requests, responses, and errors allows for real-time monitoring and detection of any abnormal activity or potential attacks. These agents can be configured to track metrics such as response times, error rates, and usage patterns, which can help identify any anomalies that could be indicative of an attack. By monitoring all requests and responses, the agents can provide visibility into the behavior of the API, which can help identify any potential security vulnerabilities or weaknesses. Additionally, agents can be used to lo..."
+    },
+    "links": []
+  },
+  "no-sniff-header": {
+    "it": {
+      "body": "L'invio di questo header istruisce il browser a non ignorare il tipo di contenuto dichiarato, prevenendo attacchi di sniffing MIME. Questa misura impedisce l'esecuzione non intenzionale di file caricati che potrebbero contenere codice malevolo."
+    },
+    "en": {
+      "body": "You should send the `X-Content-Type-Options: nosniff` header to prevent MIME type sniffing attacks on your web application. This header tells the browser not to override the response content type even if it's not the expected type. For example, if an attacker manages to upload an HTML file with a disguised extension like .jpg, the server may still send the correct content type header for the HTML file. However, some browsers may ignore this header and try to \"sniff\" the content type based on the actual contents of the file, leading to a potential cros..."
+    },
+    "links": [
+      {
+        "title": "MIME type sniffing attacks",
+        "url": "https://www.keycdn.com/support/what-is-mime-sniffing",
+        "kind": "doc"
+      }
+    ]
+  },
+  "non-executable-stacks": {
+    "it": {
+      "body": "L'uso di stack non eseguibili impedisce che la memoria dello stack venga interpretata come codice, bloccando attacchi basati su buffer overflow. Questa tecnica di sicurezza è fondamentale per proteggere l'integrità dell'esecuzione dei programmi."
+    },
+    "en": {
+      "body": "A stack usually refers to the call stack or execution stack. It is a data structure used by the computer program to manage and keep track of the sequence of function calls, local variables, and other related data during the execution of the program.\n\nA non-executable stack is a security mechanism that prevents malicious code from being executed by preventing the stack memory from being executed as code. This helps to prevent attacks such as buffer overflow attacks, where an attacker tries to overwrite the return address on the stack to redirect the pr..."
+    },
+    "links": []
+  },
+  "oauth-redirect-ui": {
+    "it": {
+      "body": "È essenziale convalidare rigorosamente il parametro redirect_uri lato server per prevenire attacchi di reindirizzamento aperto (open redirect). Una configurazione errata potrebbe consentire a un attaccante di dirottare l'utente verso siti malevoli dopo l'autenticazione."
+    },
+    "en": {
+      "body": "In OAuth, `redirect_uri` is a parameter that specifies the URI (Uniform Resource Identifier) that the authorization server should redirect the user to after authentication is complete. The `redirect_uri` is often used in the OAuth flow to return an authorization code or access token to the client application.\n\nIt is important to validate the `redirect_uri` on the server-side to prevent attacks such as open redirection attacks. In an open redirection attack, an attacker can modify the `redirect_uri` parameter to redirect the user to a malicious website..."
+    },
+    "links": []
+  },
+  "oauth-state": {
+    "it": {
+      "body": "Il parametro state è cruciale per prevenire attacchi CSRF durante il flusso OAuth, assicurando che la richiesta di autorizzazione sia autentica. Utilizzare un valore univoco e verificabile protegge l'utente da azioni eseguite a sua insaputa."
+    },
+    "en": {
+      "body": "In OAuth, the `state` parameter is used as a security measure to prevent CSRF (Cross-Site Request Forgery) attacks. CSRF attacks occur when a malicious website or script sends a request to a legitimate website on behalf of a user who is currently authenticated.\n\nTo prevent CSRF attacks, the `state` parameter is used to store a unique value that is generated by the client application before initiating the authorization request. This value is included in the authorization request and then verified by the authorization server when the user is redirected..."
+    },
+    "links": []
+  },
+  "oauth-validate-scope": {
+    "it": {
+      "body": "La convalida degli scope garantisce che le applicazioni client abbiano accesso esclusivamente alle risorse strettamente necessarie. Adottare questa pratica riduce la superficie di attacco e assicura il principio del minimo privilegio nell'accesso ai dati."
+    },
+    "en": {
+      "body": "In OAuth, scopes are used to specify the permissions and access levels that are granted to client applications when accessing protected resources on behalf of a user.\n\nThe best practice of having a default scope and validating the scope for each application is important because it helps to ensure that client applications only have access to the resources that they require, and that users are only granting the necessary permissions to each application."
+    },
+    "links": []
+  },
+  "only-server-side-encryption": {
+    "it": {
+      "body": "La crittografia lato client è sconsigliata poiché il codice sorgente può essere facilmente analizzato tramite reverse engineering. Ciò rischia di esporre gli algoritmi di cifratura utilizzati."
+    },
+    "en": {
+      "body": "Client-side encryption is not recommended because client side codebase can be easily reverse engineered which can lead to the exposure of encryption algorithms."
+    },
+    "links": []
+  },
+  "payload-size": {
+    "it": {
+      "body": "Un payload contenuto riduce il carico sulla rete e migliora la velocità di elaborazione. Inoltre, limita il rischio di attacchi mirati a sovraccaricare il sistema."
+    },
+    "en": {
+      "body": "A smaller payload can reduce network overhead, improve processing speed, and decrease the risk of attacks aimed at overloading the system."
+    },
+    "links": []
+  },
+  "prefer-uuid": {
+    "it": {
+      "body": "L'uso di UUID impedisce agli aggressori di indovinare o enumerare gli identificativi delle risorse, grazie all'elevata entropia. A differenza degli ID autoincrementali, gli UUID non rivelano l'ordine di creazione e proteggono contro l'accesso non autorizzato ai dati."
+    },
+    "en": {
+      "body": "Use of UUIDs over auto-incrementing IDs prevents attackers from guessing or iterating through resource IDs. UUIDs are randomly generated and contain 128 bits of entropy, making it practically impossible for attackers to guess them. In contrast, autoincrementing IDs can be easily predicted or iterated through, allowing attackers to access or manipulate resources they shouldn't have access to. Additionally, using UUIDs can help prevent information disclosure by hiding the order of resource creation or access."
+    },
+    "links": []
+  },
+  "proper-http-methods": {
+    "it": {
+      "body": "Adotta il metodo HTTP appropriato per ogni operazione: GET per la lettura, POST per la creazione, PUT/PATCH per l'aggiornamento e DELETE per la rimozione. Se il metodo non è supportato, rispondi sempre con il codice 405 Method Not Allowed."
+    },
+    "en": {
+      "body": "Use the proper HTTP method according to the operation: `GET (read)`, `POST (create)`, `PUT/PATCH (replace/update)`, and `DELETE (to delete a record)`, and respond with `405 Method Not Allowed` if the requested method isn't appropriate for the requested resource."
+    },
+    "links": []
+  },
+  "proper-response-code": {
+    "it": {
+      "body": "Restituire il codice di stato HTTP corretto è essenziale affinché il client comprenda l'esito della richiesta e reagisca adeguatamente. Ad esempio, un errore 401 Unauthorized segnala correttamente la necessità di autenticarsi, evitando ambiguità sullo stato dell'operazione."
+    },
+    "en": {
+      "body": "Returning the proper status code according to the operation completed is important for API security because it allows the client to understand the outcome of their request and take appropriate actions. For example, if the server returns a 401 Unauthorized status code, the client knows that their authentication credentials are incorrect and can prompt the user to re-enter their login details. On the other hand, if the server returns a 200 OK status code even though the request failed, the client may not realize there was an issue and could potentially..."
+    },
+    "links": []
+  },
+  "recommended-resources": {
+    "it": {
+      "body": "Consulta le seguenti risorse per approfondire la sicurezza delle API: le guide di riferimento per lo sviluppo sicuro di API, il corso CS253 sulla sicurezza web e il modulo MIT 6.858 sui sistemi di sicurezza."
+    },
+    "en": {
+      "body": "Have a look at the following resources for more information on API security:\n\n- Collection of Resources for Building APIs - CS253: Web Security - Securing Web Applications - MIT 6.858: Computer Systems Security"
+    },
+    "links": [
+      {
+        "title": "Collection of Resources for Building APIs",
+        "url": "https://github.com/yosriady/awesome-api-devtools",
+        "kind": "doc"
+      },
+      {
+        "title": "CS253: Web Security",
+        "url": "https://www.youtube.com/watch?v=5JJrJGZ_LjM&list=PL1y1iaEtjSYiiSGVlL1cHsXN_kvJOOhu-",
+        "kind": "doc"
+      },
+      {
+        "title": "Securing Web Applications",
+        "url": "https://www.youtube.com/watch?v=WlmKwIe9z1Q",
+        "kind": "doc"
+      }
+    ]
+  },
+  "remove-fingerprint-header": {
+    "it": {
+      "body": "Gli header che espongono il tipo di server web e la relativa versione facilitano il lavoro degli aggressori. Rimuovendo queste informazioni, riduci la possibilità che vengano identificate e sfruttate vulnerabilità specifiche del software."
+    },
+    "en": {
+      "body": "Fingerprinting headers can be used to identify the web server and its version. This information can be used by attackers to identify vulnerabilities in the web server and exploit them."
+    },
+    "links": []
+  },
+  "response-type-token": {
+    "it": {
+      "body": "In OAuth, l'uso di response_type=token è considerato meno sicuro rispetto all'authorization code flow. È preferibile utilizzare il flusso basato sul codice di autorizzazione per garantire uno scambio di token più protetto."
+    },
+    "en": {
+      "body": "In OAuth, `response_type=token` is a method for obtaining an access token directly from the authorization endpoint, without using an authorization code. This method is known as the implicit grant flow.\n\nHowever, it is recommended to avoid using `response_type=token` and instead use the authorization code grant flow, where the client exchanges an authorization code for an access token. This is because the implicit grant flow can be less secure than the authorization code grant flow."
+    },
+    "links": []
+  },
+  "restrict-private-apis": {
+    "it": {
+      "body": "Le API private dovrebbero essere accessibili solo da indirizzi IP verificati per garantire che solo i sistemi autorizzati possano accedervi. Questa restrizione previene attacchi esterni, tentativi di forza bruta e protegge i dati sensibili da accessi non autorizzati."
+    },
+    "en": {
+      "body": "Private APIs should only be accessible from safe-listed IPs to ensure that only authorized users or systems can access the API. By restricting access to specific IP addresses, you can prevent unauthorized access from external networks or malicious actors. This can help to protect sensitive data and prevent attacks such as DDoS or brute-force attacks. Additionally, restricting access to safe-listed IPs can help to ensure the reliability and performance of the API by preventing excessive traffic from unauthorized sources."
+    },
+    "links": []
+  },
+  "rollback-deployments": {
+    "it": {
+      "body": "Un'implementazione efficace del rollback permette di ripristinare rapidamente una versione stabile in caso di bug imprevisti post-rilascio. Questo approccio riduce drasticamente il tempo di inattività del servizio e minimizza l'impatto sugli utenti."
+    },
+    "en": {
+      "body": "Sometimes deploying a new version of the API can introduce unexpected bugs or issues that were not caught during testing. In such cases, rolling back to the previous version of the API can help to mitigate the impact of the issue and restore the service to a functional state. A well-designed rollback solution can help reduce downtime and minimize the impact on users."
+    },
+    "links": []
+  },
+  "run-security-analysis": {
+    "it": {
+      "body": "L'analisi continua del codice tramite strumenti automatizzati permette di identificare falle, errori di configurazione e dipendenze obsolete. Intervenire tempestivamente nel ciclo di sviluppo riduce significativamente la superficie di attacco del sistema."
+    },
+    "en": {
+      "body": "Continuous security analysis helps identify and address security vulnerabilities in the codebase before they can be exploited by attackers. It involves using automated tools and manual techniques to scan code for potential weaknesses, such as insecure coding practices, configuration errors, and outdated dependencies. By identifying and fixing vulnerabilities early in the development cycle, the risk of a security breach or data loss can be significantly reduced, improving the overall security posture of the system."
+    },
+    "links": []
+  },
+  "sensitive-data-encryption": {
+    "it": {
+      "body": "La cifratura trasforma dati leggibili in formato illeggibile, proteggendoli anche in caso di intercettazione. È fondamentale utilizzare algoritmi robusti come AES o RSA, supportati da un sistema di gestione delle chiavi sicuro e rigoroso."
+    },
+    "en": {
+      "body": "Encryption is a process of converting plain text data into a cipher text that can only be deciphered by someone who has the decryption key. This makes it difficult for attackers to access sensitive data, even if they are able to intercept it or gain unauthorized access to it.\n\nTo encrypt sensitive data, you can use encryption algorithms such as `AES` or `RSA`, along with a strong key management system to ensure that keys are securely stored and managed. Additionally, you can implement other security measures such as access controls, firewalls, and int..."
+    },
+    "links": []
+  },
+  "set-alerts": {
+    "it": {
+      "body": "L'impostazione di notifiche in tempo reale su vari canali consente di rispondere prontamente ad anomalie o tentativi di intrusione. Gli alert offrono visibilità immediata sulle prestazioni del sistema e aiutano a prevenire perdite di dati o interruzioni del servizio."
+    },
+    "en": {
+      "body": "Using alerts for various communication channels such as SMS, Slack, Email, Kibana, Cloudwatch, etc. can help you quickly respond to any issues or anomalies in your system. These alerts can be set up to notify you in real-time if a particular event or condition occurs, allowing you to take proactive measures to prevent downtime, data loss, or security breaches. Additionally, alerts can provide valuable insights into system performance and user behavior, allowing you to make informed decisions about your API's design and implementation."
+    },
+    "links": []
+  },
+  "throttle-requests": {
+    "it": {
+      "body": "Il throttling limita il numero di chiamate verso l'API in un dato intervallo di tempo, proteggendo il sistema da attacchi DDoS e di forza bruta. Questa misura previene il sovraccarico del server e mitiga i tentativi di accesso non autorizzato."
+    },
+    "en": {
+      "body": "Limiting requests through throttling is important to prevent DDoS attacks and brute force attacks. DDoS attacks overwhelm the server with too many requests, while brute force attacks try to guess user credentials through multiple login attempts.\n\nThrottling limits the number of requests that can be sent within a certain time period, making it harder for attackers to carry out these types of attacks. This can protect the system from being overwhelmed and can prevent attackers from gaining unauthorized access."
+    },
+    "links": []
+  },
+  "token-expiry": {
+    "it": {
+      "body": "Impostare una breve durata per i token (TTL) è una pratica di sicurezza fondamentale per limitare la finestra di vulnerabilità in caso di furto. È necessario trovare il giusto equilibrio tra questa protezione e la comodità d'uso per l'utente finale."
+    },
+    "en": {
+      "body": "Setting a short token expiration time (TTL, RTTL) is important for security purposes, as it reduces the window of vulnerability, limits the impact of token theft, and improves overall security. However, the expiration time should be balanced with usability, as setting it too short may inconvenience users and reduce productivity."
+    },
+    "links": []
+  },
+  "unit-integration-tests": {
+    "it": {
+      "body": "I test unitari e di integrazione consentono di individuare vulnerabilità nel codice e nella struttura delle API, come errori di validazione dell'input o difetti di autenticazione e autorizzazione. Eseguire test completi assicura che l'API funzioni come previsto e sia protetta da attacchi comuni come injection e cross-site scripting. Inoltre, i test aiutano a individuare i colli di bottiglia delle prestazioni e a garantire la qualità complessiva del servizio."
+    },
+    "en": {
+      "body": "Unit and integration testing can help identify vulnerabilities in the API code and design, such as input validation errors, authentication and authorization flaws, and other security-related issues. By performing comprehensive testing, developers can ensure that the API works as intended and that it is secure against common attacks such as injection attacks, cross-site scripting, and other exploits. Adequate testing can also help identify and resolve performance bottlenecks, improve scalability and reliability, and ensure the overall quality of the API."
+    },
+    "links": []
+  },
+  "use-https": {
+    "it": {
+      "body": "Assicurati che il server API utilizzi il protocollo HTTPS invece di HTTP per cifrare i dati in transito e proteggere le informazioni sensibili da intercettazioni. Per implementare HTTPS è necessario ottenere un certificato SSL/TLS e configurare il server con cifrari sicuri come AES o ECDHE. È inoltre fondamentale disabilitare i cifrari deboli o obsoleti per garantire lo standard di sicurezza più elevato."
+    },
+    "en": {
+      "body": "Ensure that your API server uses HTTPS instead of HTTP. HTTPS is a secure protocol that encrypts data in transit, making it difficult for attackers to intercept and read sensitive information. To implement HTTPS, you need to obtain an SSL/TLS certificate and configure your server to use HTTPS.\n\nHTTPS uses ciphers to encrypt data in transit. It is important to choose secure ciphers that are resistant to attacks and offer strong encryption. Some common secure ciphers include AES, ChaCha20, and ECDHE for key exchange. Make sure to disable weak and outdat..."
+    },
+    "links": []
+  },
+  "use-ids-ips-system": {
+    "it": {
+      "body": "I sistemi di rilevamento (IDS) e prevenzione delle intrusioni (IPS) consentono di monitorare il traffico di rete in ingresso e in uscita per identificare tempestivamente attività sospette. Quando viene rilevata un'anomalia, questi sistemi possono bloccare il traffico impedendo che l'attacco vada a buon fine. L'implementazione può avvenire tramite soluzioni basate sulla rete (NIDS/NIPS) oppure sul singolo host (HIDS)."
+    },
+    "en": {
+      "body": "Intrusion detection systems (IDS) and intrusion prevention systems (IPS) can be used to detect and block attacks. These systems can be configured to monitor all incoming and outgoing traffic, and detect any suspicious activity. If any suspicious activity is detected, the systems can be configured to block the traffic, preventing the attack from succeeding. IDS and IPS systems can be implemented using various tools and technologies such as network intrusion detection systems (NIDS), host-based intrusion detection systems (HIDS), and network intrusion p..."
+    },
+    "links": []
+  },
+  "use-standard-authentication": {
+    "it": {
+      "body": "L'autenticazione Basic è un metodo semplice che trasmette le credenziali dell'utente in testo chiaro lungo la rete, risultando intrinsecamente non sicuro. Questo approccio deve essere evitato e sostituito con tecniche di autenticazione moderne e più sicure come OAuth2 o JWT. Proteggere l'identità degli utenti è un requisito fondamentale per prevenire accessi non autorizzati."
+    },
+    "en": {
+      "body": "Basic authentication is a simple method for authenticating a user by transmitting the user's credentials in plain text over the network. This method is inherently insecure and should be avoided whenever possible.\n\nThere are several reasons why basic authentication should be avoided and replaced with more secure authentication techniques:"
+    },
+    "links": []
+  },
+  "validate-content-type": {
+    "it": {
+      "body": "La validazione dell'intestazione `Content-Type` nelle richieste contribuisce a rendere le API più sicure garantendo che i dati inviati siano nel formato previsto. Questo controllo riduce il rischio di attacchi di tipo injection e di cross-site scripting (XSS). Verificare preventivamente il tipo di contenuto impedisce all'applicazione di elaborare payload dannosi o inattesi."
+    },
+    "en": {
+      "body": "Validating the `Content-Type` header on the request can help to make APIs more secure by ensuring that the request data is in the expected format and reducing the risk of attacks such as injection attacks or cross-site scripting (XSS)."
+    },
+    "links": []
+  },
+  "validate-user-input": {
+    "it": {
+      "body": "L'input fornito dall'utente è una fonte comune di vulnerabilità se non viene opportunamente validato, sanificato ed eseguito il corretto escape. La mancanza di controlli permette a un malintenzionato di manipolare i dati per eseguire codice malevolo o alterare il comportamento dell'applicazione. Una rigida validazione lato server garantisce che vengano elaborati solo dati sicuri e conformi."
+    },
+    "en": {
+      "body": "User input is a common source of vulnerabilities in web applications. This is because user input is often not properly validated, sanitized, or escaped before being used in a web application. This can allow an attacker to manipulate the input and execute malicious code or cause the application to behave unexpectedly."
+    },
+    "links": []
+  },
+  "x-frame-options-deny": {
+    "it": {
+      "body": "L'intestazione `X-Frame-Options` impedisce la visualizzazione della pagina all'interno di un iframe, proteggendo l'applicazione dagli attacchi di tipo clickjacking. Impostando il valore di questo header su `deny`, si istruisce il browser a non caricare la pagina in alcun frame. Questo controllo impedisce che l'interfaccia venga incorporata all'interno di siti malevoli."
+    },
+    "en": {
+      "body": "The `X-Frame-Options` header prevents the page from being displayed in an iframe, which is commonly used in clickjacking attacks. By setting the value of this header to `deny`, you are telling the browser not to display the page in any iframe. This helps prevent the page from being embedded within an attacker's website and reduces the risk of clickjacking attacks.\n\n- @video@Tutorial - X-Frame-Options HTTP Header and Click-Jacking"
+    },
+    "links": [
+      {
+        "title": "@video@Tutorial - X-Frame-Options HTTP Header and Click-Jacking",
+        "url": "https://www.youtube.com/watch?v=Els0GRj0CQM",
+        "kind": "doc"
+      }
+    ]
+  }
+}

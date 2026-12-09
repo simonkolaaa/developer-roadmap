@@ -1,0 +1,422 @@
+{
+  "variables-types": {
+    "it": {
+      "body": "Apprendi la differenza tra costanti e variabili e la forte tipizzazione statica di Swift. Comprendi come gestire le opzionali per scrivere codice sicuro."
+    },
+    "en": {
+      "body": "Learn the difference between constants and variables and Swift's strong static typing. Understand how to handle optionals to write safe code."
+    },
+    "links": [
+      {
+        "title": "The Basics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Swift (programming language)",
+        "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "control-flow": {
+    "it": {
+      "body": "Padroneggia cicli, istruzioni condizionali e il potente costrutto 'switch'. Queste basi governano la logica applicativa del tuo software."
+    },
+    "en": {
+      "body": "Master loops, conditional statements, and the powerful 'switch' construct. These foundations govern your application's logic."
+    },
+    "links": [
+      {
+        "title": "Control Flow",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Struttura di controllo",
+        "url": "https://it.wikipedia.org/wiki/Struttura_di_controllo",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "collections": {
+    "it": {
+      "body": "Utilizza array, set e dizionari in modo efficiente. Introduci i Generics per creare componenti flessibili e riutilizzabili."
+    },
+    "en": {
+      "body": "Use arrays, sets, and dictionaries efficiently. Introduce Generics to build flexible and reusable components."
+    },
+    "links": [
+      {
+        "title": "Generics",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Generic programming",
+        "url": "https://en.wikipedia.org/wiki/Generic_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "structs-classes": {
+    "it": {
+      "body": "Comprendi la differenza tra tipi valore e tipi riferimento. In Swift, la preferenza è data alle strutture per garantire la sicurezza del thread."
+    },
+    "en": {
+      "body": "Understand the difference between value types and reference types. In Swift, structs are preferred to ensure thread safety."
+    },
+    "links": [
+      {
+        "title": "Classes and Structures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Object-oriented programming",
+        "url": "https://en.wikipedia.org/wiki/Object-oriented_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "protocols-extensions": {
+    "it": {
+      "body": "Sfrutta la programmazione orientata ai protocolli per definire comportamenti comuni. Estendi le funzionalità di tipi esistenti senza ereditarietà."
+    },
+    "en": {
+      "body": "Leverage protocol-oriented programming to define common behaviors. Extend existing types' functionalities without inheritance."
+    },
+    "links": [
+      {
+        "title": "Protocols",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "closures": {
+    "it": {
+      "body": "Impara a usare le closure per blocchi di codice auto-contenuti. Sfrutta map, filter e reduce per manipolare le collezioni in stile funzionale."
+    },
+    "en": {
+      "body": "Learn to use closures for self-contained blocks of code. Leverage map, filter, and reduce to manipulate collections in a functional style."
+    },
+    "links": [
+      {
+        "title": "Closures",
+        "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Closure (computer programming)",
+        "url": "https://en.wikipedia.org/wiki/Closure_(computer_programming)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "views-layout": {
+    "it": {
+      "body": "Costruisci interfacce dichiarative assemblando view base. Usa stack (HStack, VStack, ZStack) per definire la disposizione degli elementi."
+    },
+    "en": {
+      "body": "Build declarative interfaces by assembling base views. Use stacks (HStack, VStack, ZStack) to define element layout."
+    },
+    "links": [
+      {
+        "title": "Views and Controls",
+        "url": "https://developer.apple.com/documentation/swiftui/views-and-controls",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Declarative programming",
+        "url": "https://en.wikipedia.org/wiki/Declarative_programming",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swiftui]",
+        "url": "https://stackoverflow.com/questions/tagged/swiftui",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the \"some\" keyword in Swift(UI)?",
+        "url": "https://stackoverflow.com/questions/56433665/what-is-the-some-keyword-in-swiftui",
+        "kind": "forum"
+      }
+    ]
+  },
+  "state-management": {
+    "it": {
+      "body": "Comprendi come SwiftUI reagisce ai cambiamenti tramite @State, @Binding e @ObservedObject per aggiornare l'interfaccia in tempo reale."
+    },
+    "en": {
+      "body": "Understand how SwiftUI reacts to changes using @State, @Binding, and @ObservedObject to update the interface in real-time."
+    },
+    "links": [
+      {
+        "title": "Managing Model Data",
+        "url": "https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): State (computer science)",
+        "url": "https://en.wikipedia.org/wiki/State_(computer_science)",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swiftui]",
+        "url": "https://stackoverflow.com/questions/tagged/swiftui",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the \"some\" keyword in Swift(UI)?",
+        "url": "https://stackoverflow.com/questions/56433665/what-is-the-some-keyword-in-swiftui",
+        "kind": "forum"
+      }
+    ]
+  },
+  "lists-navigation": {
+    "it": {
+      "body": "Implementa interfacce dinamiche con List e gestisci il flusso dell'utente tramite NavigationStack e NavigationLink."
+    },
+    "en": {
+      "body": "Implement dynamic interfaces with List and manage user flow via NavigationStack and NavigationLink."
+    },
+    "links": [
+      {
+        "title": "NavigationStack",
+        "url": "https://developer.apple.com/documentation/swiftui/navigationstack",
+        "kind": "doc"
+      },
+      {
+        "title": "Stack Overflow [swiftui]",
+        "url": "https://stackoverflow.com/questions/tagged/swiftui",
+        "kind": "forum"
+      },
+      {
+        "title": "What is the \"some\" keyword in Swift(UI)?",
+        "url": "https://stackoverflow.com/questions/56433665/what-is-the-some-keyword-in-swiftui",
+        "kind": "forum"
+      }
+    ]
+  },
+  "json-decoding": {
+    "it": {
+      "body": "Usa il protocollo Codable per mappare dati JSON esterni in modelli Swift in modo semplice e sicuro."
+    },
+    "en": {
+      "body": "Use the Codable protocol to map external JSON data into Swift models easily and safely."
+    },
+    "links": [
+      {
+        "title": "Encoding and Decoding",
+        "url": "https://developer.apple.com/documentation/foundation/archives_and_serialization",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): JavaScript Object Notation",
+        "url": "https://it.wikipedia.org/wiki/JavaScript_Object_Notation",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "urlsession": {
+    "it": {
+      "body": "Esegui chiamate API asincrone utilizzando async/await. Gestisci il networking in modo efficiente per mantenere l'app responsiva."
+    },
+    "en": {
+      "body": "Perform asynchronous API calls using async/await. Manage networking efficiently to keep the app responsive."
+    },
+    "links": [
+      {
+        "title": "URLSession",
+        "url": "https://developer.apple.com/documentation/foundation/urlsession",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Representational state transfer",
+        "url": "https://it.wikipedia.org/wiki/Representational_state_transfer",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swift]",
+        "url": "https://stackoverflow.com/questions/tagged/swift",
+        "kind": "forum"
+      },
+      {
+        "title": "Passing data between view controllers",
+        "url": "https://stackoverflow.com/questions/5210535/passing-data-between-view-controllers",
+        "kind": "forum"
+      }
+    ]
+  },
+  "swift-data": {
+    "it": {
+      "body": "Salva i dati localmente utilizzando il framework SwiftData per gestire il modello dati dell'applicazione con facilità."
+    },
+    "en": {
+      "body": "Save data locally using the SwiftData framework to manage your application's data model with ease."
+    },
+    "links": [
+      {
+        "title": "SwiftData",
+        "url": "https://developer.apple.com/documentation/swiftdata",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (EN): Persistent data structure",
+        "url": "https://en.wikipedia.org/wiki/Persistent_data_structure",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [swiftdata]",
+        "url": "https://stackoverflow.com/questions/tagged/swiftdata",
+        "kind": "forum"
+      },
+      {
+        "title": "How to merge contents of SQLite 3.7 WAL file into main database file",
+        "url": "https://stackoverflow.com/questions/19574286/how-to-merge-contents-of-sqlite-3-7-wal-file-into-main-database-file",
+        "kind": "forum"
+      }
+    ]
+  },
+  "mvvm": {
+    "it": {
+      "body": "Adotta il pattern Model-View-ViewModel per separare la logica di business dall'interfaccia utente in SwiftUI."
+    },
+    "en": {
+      "body": "Adopt the Model-View-ViewModel pattern to separate business logic from the user interface in SwiftUI."
+    },
+    "links": [
+      {
+        "title": "App Architecture",
+        "url": "https://developer.apple.com/tutorials/swiftui/composing-complex-interfaces",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Model-view-viewmodel",
+        "url": "https://it.wikipedia.org/wiki/Model-view-viewmodel",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "unit-testing": {
+    "it": {
+      "body": "Scrivi test automatici per la tua logica di business usando XCTest per garantire la qualità e prevenire regressioni."
+    },
+    "en": {
+      "body": "Write automated tests for your business logic using XCTest to ensure quality and prevent regressions."
+    },
+    "links": [
+      {
+        "title": "XCTest",
+        "url": "https://developer.apple.com/documentation/xctest",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Unit testing",
+        "url": "https://it.wikipedia.org/wiki/Unit_testing",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "dependency-injection": {
+    "it": {
+      "body": "Rendi il codice testabile e modulare iniettando le dipendenze invece di crearle internamente."
+    },
+    "en": {
+      "body": "Make code testable and modular by injecting dependencies instead of creating them internally."
+    },
+    "links": [
+      {
+        "title": "Swift Documentation",
+        "url": "https://developer.apple.com/documentation/swift",
+        "kind": "doc"
+      },
+      {
+        "title": "Wikipedia (IT): Dependency injection",
+        "url": "https://it.wikipedia.org/wiki/Dependency_injection",
+        "kind": "wiki"
+      },
+      {
+        "title": "Stack Overflow [dependency-injection]",
+        "url": "https://stackoverflow.com/questions/tagged/dependency-injection",
+        "kind": "forum"
+      },
+      {
+        "title": "What is dependency injection?",
+        "url": "https://stackoverflow.com/questions/130794/what-is-dependency-injection",
+        "kind": "forum"
+      }
+    ]
+  }
+}

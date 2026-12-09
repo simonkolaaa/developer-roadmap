@@ -22,9 +22,12 @@ import {
   type ArtDirectionConfig,
   getActiveArtDirection,
 } from '../../config/art-direction';
+import { localizePath, type Lang } from '../../i18n/ui';
 
 interface HeroSectionProps {
   favoriteRoadmaps?: string[];
+  lang?: Lang;
+  totalBlueprints?: number;
 }
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789//<>[]{}*#';
@@ -118,7 +121,8 @@ const LIVE_BLUEPRINT_NODES = [
   },
 ];
 
-export function HeroSection(_props: HeroSectionProps) {
+export function HeroSection(props: HeroSectionProps) {
+  const { lang = 'it', totalBlueprints = 80 } = props;
   const containerRef = useRef<HTMLElement | null>(null);
   const [artConfig, setArtConfig] = useState<ArtDirectionConfig>(
     ART_PRESETS.CYBER_NEXUS
@@ -282,7 +286,9 @@ export function HeroSection(_props: HeroSectionProps) {
               className="relative mb-6"
             >
               <div className="font-mono text-[11px] tracking-[0.3em] text-zinc-400 uppercase mb-1">
-                [001] ARCHITETTURA DELLA CONOSCENZA & AI
+                {lang === 'en'
+                  ? '[001] KNOWLEDGE ARCHITECTURE & AI'
+                  : '[001] ARCHITETTURA DELLA CONOSCENZA & AI'}
               </div>
 
               <h1 className="font-display text-[clamp(3.1rem,8.4vw,7.4rem)] leading-[0.88] font-black tracking-[-0.045em] text-white uppercase">
@@ -307,18 +313,34 @@ export function HeroSection(_props: HeroSectionProps) {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="mb-8 max-w-2xl text-base leading-relaxed font-light text-zinc-300 sm:text-lg"
             >
-              Non una semplice lista di link, ma un{' '}
-              <span className="font-medium text-white">
-                ecosistema ingegneristico interattivo
-              </span>
-              : <strong className="text-cyan-300">12 percorsi d&apos;autore in italiano</strong>{' '}
-              con mappe logiche nodali,{' '}
-              <strong className="text-purple-300">84+ blueprint ufficiali</strong>{' '}
-              esplorabili nodo per nodo e un{' '}
-              <strong style={{ color: artConfig.colors.accent }}>
-                motore generativo AI
-              </strong>{' '}
-              in tempo reale.
+              {lang === 'en' ? (
+                <>
+                  An independent{' '}
+                  <span className="font-medium text-white">
+                    interactive engineering atlas
+                  </span>
+                  : <strong className="text-cyan-300">12 personal paths from IT_notes</strong>,{' '}
+                  <strong className="text-purple-300">{totalBlueprints} interactive blueprints</strong>{' '}
+                  with concise explanations and a{' '}
+                  <strong style={{ color: artConfig.colors.accent }}>
+                    Manual, Gemini &amp; Ollama builder
+                  </strong>.
+                </>
+              ) : (
+                <>
+                  Non una semplice lista di link, ma un{' '}
+                  <span className="font-medium text-white">
+                    ecosistema ingegneristico interattivo
+                  </span>
+                  : <strong className="text-cyan-300">12 percorsi personali da IT_notes</strong>,{' '}
+                  <strong className="text-purple-300">{totalBlueprints} blueprint interattivi</strong>{' '}
+                  esplorabili nodo per nodo e uno studio{' '}
+                  <strong style={{ color: artConfig.colors.accent }}>
+                    Manuale, Gemini &amp; Ollama
+                  </strong>{' '}
+                  in tempo reale.
+                </>
+              )}
             </motion.p>
 
             {/* Magnetic Action Bar */}
@@ -334,12 +356,12 @@ export function HeroSection(_props: HeroSectionProps) {
                 className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-4 text-xs font-bold tracking-[0.2em] text-black uppercase transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(139,92,246,0.55)]"
               >
                 <Compass className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
-                <span>ESPLORA LE MAPPE</span>
+                <span>{lang === 'en' ? 'EXPLORE MAPS' : 'ESPLORA LE MAPPE'}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <a
-                href="/ai"
+                href={localizePath('/ai', lang)}
                 data-cursor="view"
                 className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-purple-400/40 bg-purple-500/15 px-6 py-4 text-xs font-bold tracking-[0.18em] text-white uppercase backdrop-blur-xl transition-all duration-300 hover:border-purple-400 hover:bg-purple-500/25 hover:shadow-[0_0_30px_rgba(139,92,246,0.35)]"
               >
@@ -347,25 +369,29 @@ export function HeroSection(_props: HeroSectionProps) {
                   className="h-4 w-4"
                   style={{ color: artConfig.colors.accent }}
                 />
-                <span>GENERATORE AI</span>
+                <span>{lang === 'en' ? 'ROADMAP STUDIO' : 'CREA ROADMAP'}</span>
               </a>
 
               <a
-                href="/roadmaps"
+                href={localizePath('/roadmaps', lang)}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-4 text-xs font-semibold tracking-[0.16em] text-zinc-200 uppercase backdrop-blur-xl transition-all hover:border-white/35 hover:bg-white/10 hover:text-white"
               >
                 <Layers className="h-4 w-4 text-cyan-400" />
-                <span>CATALOGO COMPLETO (96)</span>
+                <span>
+                  {lang === 'en'
+                    ? `FULL ARCHIVE (${totalBlueprints})`
+                    : `CATALOGO COMPLETO (${totalBlueprints})`}
+                </span>
               </a>
 
               <button
                 type="button"
                 onClick={openCommandPalette}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-black/50 px-4 py-4 font-mono text-[11px] text-zinc-400 backdrop-blur-xl transition-colors hover:border-cyan-400/50 hover:text-white"
-                title="Apri ricerca rapida (Ctrl+K / Cmd+K)"
+                title="Ctrl+K / Cmd+K"
               >
                 <Command className="h-3.5 w-3.5 text-cyan-400" />
-                <span>CERCA</span>
+                <span>{lang === 'en' ? 'SEARCH' : 'CERCA'}</span>
                 <kbd className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[9px] text-zinc-200">
                   ⌘K
                 </kbd>
@@ -478,7 +504,7 @@ export function HeroSection(_props: HeroSectionProps) {
                   return (
                     <a
                       key={node.id}
-                      href={node.slug}
+                      href={localizePath(node.slug, lang)}
                       onMouseEnter={() =>
                         setTelemetry((prev) => ({ ...prev, activeNode: idx }))
                       }
@@ -502,7 +528,11 @@ export function HeroSection(_props: HeroSectionProps) {
 
                 {/* Bottom Status Overlay */}
                 <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between font-mono text-[9px] text-zinc-400">
-                  <span>CLICCA UN NODO PER APRIRE IL BLUEPRINT</span>
+                  <span>
+                    {lang === 'en'
+                      ? 'CLICK A NODE TO OPEN THE BLUEPRINT'
+                      : 'CLICCA UN NODO PER APRIRE IL BLUEPRINT'}
+                  </span>
                   <span className="text-emerald-400">● 60 FPS WEBGL</span>
                 </div>
               </div>
@@ -512,7 +542,7 @@ export function HeroSection(_props: HeroSectionProps) {
                 {LIVE_BLUEPRINT_NODES.map((node, idx) => (
                   <a
                     key={node.id}
-                    href={node.slug}
+                    href={localizePath(node.slug, lang)}
                     onMouseEnter={() =>
                       setTelemetry((prev) => ({ ...prev, activeNode: idx }))
                     }
@@ -538,7 +568,7 @@ export function HeroSection(_props: HeroSectionProps) {
                   <span>PROGRESS TRACKING: LOCALSTORAGE ATTIVO</span>
                 </span>
                 <a
-                  href="/best-practices"
+                  href={localizePath('/best-practices', lang)}
                   className="cursor-pointer font-bold text-cyan-300 hover:underline"
                 >
                   BEST PRACTICES →

@@ -1,65 +1,31 @@
 ---
-jsonUrl: '/jsons/roadmaps/aws.json'
-pdfUrl: '/pdfs/roadmaps/aws.pdf'
-order: 14
-briefTitle: 'AWS'
-briefDescription: 'Step by step guide to learning AWS in 2025'
-title: 'AWS Roadmap'
-description: 'Step by step guide to learning AWS in 2025'
-renderer: 'editor'
+title:
+  it: "AWS Cloud"
+  en: "AWS"
+brief:
+  it: "IAM, VPC, EC2, S3, Lambda, RDS e architettura cloud su Amazon Web Services."
+  en: "IAM, VPC, EC2, S3, Lambda, RDS, and cloud architecture on AWS."
+description:
+  it: "Una guida completa per padroneggiare AWS, progettata per chi desidera intraprendere una carriera nel cloud engineering e nel DevOps."
+  en: "A comprehensive roadmap to master AWS, designed for those aiming to pursue a career in cloud engineering and DevOps."
+group: "DevOps"
+otherGroups: []
+type: "skill"
+order: 53
+source: "community"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2850
-schema:
-  headline: 'AWS Roadmap'
-  description: 'Learn how to use AWS with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/aws.png'
-  datePublished: '2023-11-29'
-  dateModified: '2023-11-29'
-seo:
-  title: 'AWS Roadmap'
-  description: 'Step by step guide to learn AWS in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  keywords:
-    - 'step by step guide for aws'
-    - 'how to learn aws'
-    - 'use aws in production'
-    - 'guide to learning aws'
-    - 'aws for beginners'
-    - 'aws tutorial'
-    - 'aws roadmap 2025'
-    - 'aws roadmap'
-    - 'aws learning path'
-    - 'aws learning roadmap'
-    - 'aws learning roadmap 2025'
-    - 'aws'
-    - 'aws learning guide'
-    - 'aws skills'
-    - 'aws for development'
-    - 'aws for development skills'
-    - 'aws for development skills test'
-    - 'aws learning guide'
-    - 'become a aws expert'
-    - 'aws career path'
-    - 'learn aws for development'
-    - 'what is aws'
-    - 'amazon web services roadmap'
-    - 'amazon web services tools'
-    - 'learn amazon web services'
-    - 'aws quiz'
-    - 'aws interview questions'
-relatedRoadmaps:
-  - 'devops'
-  - 'computer-science'
-  - 'cloudflare'
-  - 'linux'
-  - 'backend'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["terraform","devops","cloudflare"]
+faqs:
+  - q:
+      it: "Da dove devo iniziare per imparare AWS?"
+      en: "Where should I start learning AWS?"
+    a:
+      it: "Consiglio di iniziare con IAM, S3 e EC2, poiché rappresentano i mattoni fondamentali di quasi ogni architettura AWS."
+      en: "I recommend starting with IAM, S3, and EC2, as they are the foundational building blocks of almost every AWS architecture."
+  - q:
+      it: "È necessario saper programmare per usare AWS?"
+      en: "Do I need to know how to code to use AWS?"
+    a:
+      it: "Non è strettamente necessario all'inizio, ma le competenze di scripting o programmazione sono essenziali per l'automazione."
+      en: "It is not strictly necessary at the start, but scripting or programming skills are essential for automation."
 ---

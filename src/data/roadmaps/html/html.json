@@ -1,0 +1,154 @@
+{
+  "sections": [
+    {
+      "id": "fundamentals",
+      "title": {
+        "it": "Fondamenta e Struttura",
+        "en": "Fundamentals and Structure"
+      },
+      "topics": [
+        {
+          "id": "html-syntax",
+          "title": {
+            "it": "Sintassi Base",
+            "en": "Basic Syntax"
+          },
+          "children": []
+        },
+        {
+          "id": "document-types",
+          "title": {
+            "it": "Tipi di documento e meta-dati",
+            "en": "Doctypes and metadata"
+          },
+          "children": []
+        },
+        {
+          "id": "text-formatting",
+          "title": {
+            "it": "Formattazione del testo",
+            "en": "Text formatting"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "semantics",
+      "title": {
+        "it": "Semantica e Accessibilità",
+        "en": "Semantics and Accessibility"
+      },
+      "topics": [
+        {
+          "id": "semantic-html",
+          "title": {
+            "it": "Elementi Semantici",
+            "en": "Semantic Elements"
+          },
+          "children": []
+        },
+        {
+          "id": "accessibility-aria",
+          "title": {
+            "it": "Accessibilità e ARIA",
+            "en": "Accessibility and ARIA"
+          },
+          "children": []
+        },
+        {
+          "id": "forms-validation",
+          "title": {
+            "it": "Moduli e Validazione",
+            "en": "Forms and Validation"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": {
+        "it": "Multimedia e Contenuti",
+        "en": "Multimedia and Content"
+      },
+      "topics": [
+        {
+          "id": "images-and-alt",
+          "title": {
+            "it": "Immagini e Testo Alternativo",
+            "en": "Images and Alt Text"
+          },
+          "children": []
+        },
+        {
+          "id": "video-audio",
+          "title": {
+            "it": "Video e Audio",
+            "en": "Video and Audio"
+          },
+          "children": []
+        },
+        {
+          "id": "svg-integration",
+          "title": {
+            "it": "Integrazione SVG",
+            "en": "SVG Integration"
+          },
+          "optional": true,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "seo-optimization",
+      "title": {
+        "it": "SEO e Prestazioni",
+        "en": "SEO and Performance"
+      },
+      "topics": [
+        {
+          "id": "meta-tags-seo",
+          "title": {
+            "it": "Meta Tag per SEO",
+            "en": "Meta Tags for SEO"
+          },
+          "children": []
+        },
+        {
+          "id": "resource-hints",
+          "title": {
+            "it": "Resource Hints",
+            "en": "Resource Hints"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "advanced-topics",
+      "title": {
+        "it": "Temi Avanzati",
+        "en": "Advanced Topics"
+      },
+      "topics": [
+        {
+          "id": "web-apis",
+          "title": {
+            "it": "API HTML5",
+            "en": "HTML5 APIs"
+          },
+          "children": []
+        },
+        {
+          "id": "security-headers",
+          "title": {
+            "it": "Sicurezza e Document Policy",
+            "en": "Security and Document Policy"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

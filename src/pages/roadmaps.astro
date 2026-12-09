@@ -2,15 +2,27 @@
 import { RoadmapsPage } from '../components/Roadmaps/RoadmapsPage';
 import { RoadmapsPageHeader } from '../components/Roadmaps/RoadmapsPageHeader';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ChangelogBanner from '../components/ChangelogBanner.astro';
+import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
+import { t } from '../i18n/ui';
+
+export const prerender = false;
+
+const lang = Astro.locals.lang ?? 'it';
+const roadmaps = listRoadmaps();
+const bestPractices = listBestPractices();
+const totalCount = roadmaps.length + bestPractices.length;
 ---
 
 <BaseLayout
-  title='Developer Roadmaps'
-  description={'Step by step guides and paths to learn different tools or technologies'}
-  permalink={'/roadmaps'}
+  title={`${t(lang, 'roadmaps.title')} — SIMON KOLA // NEXUS`}
+  description={t(lang, 'roadmaps.subtitle')}
+  permalink="/roadmaps"
 >
-  <RoadmapsPageHeader client:load />
-  <RoadmapsPage client:load />
-  <ChangelogBanner slot='changelog-banner' />
+  <RoadmapsPageHeader totalCount={totalCount} lang={lang} client:load />
+  <RoadmapsPage
+    roadmaps={roadmaps}
+    bestPractices={bestPractices}
+    lang={lang}
+    client:load
+  />
 </BaseLayout>
