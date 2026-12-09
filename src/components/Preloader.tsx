@@ -228,7 +228,7 @@ export const Preloader = () => {
       ) : (
         <motion.div
           key="preloader-exit"
-          className="fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617]"
+          className="pointer-events-none fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617]"
           initial={{ opacity: 1 }}
           animate={{ opacity: 0, scale: 1.08, filter: 'blur(10px)' }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}

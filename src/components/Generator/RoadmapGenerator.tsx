@@ -88,7 +88,7 @@ export function RoadmapGenerator({
 }: RoadmapGeneratorProps) {
   const [activeTab, setActiveTab] = useState<ProviderTab>('manual');
   const [draft, setDraft] = useState<CustomRoadmapPayload>(() =>
-    createBlankCustomRoadmap(),
+    createBlankCustomRoadmap(undefined, undefined, 'draft-roadmap'),
   );
 
   // AI prompt state
@@ -439,7 +439,9 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
   };
 
   const handleSave = () => {
-    const saved = saveCustomRoadmap(draft);
+    const toSave =
+      draft.id === 'draft-roadmap' ? { ...draft, id: makeCustomId() } : draft;
+    const saved = saveCustomRoadmap(toSave);
     setDraft(saved);
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2200);

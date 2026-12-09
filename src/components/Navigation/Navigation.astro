@@ -268,17 +268,17 @@ const enHref = switchLangPath(currentPath, 'en');
 
     if (!nav) return;
 
-    let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY > lastScrollY && scrollY > 240) {
-        nav.style.transform = 'translateX(-50%) translateY(-90px)';
+      if (window.scrollY > 40) {
+        nav.style.background = 'rgba(8, 8, 22, 0.94)';
+        nav.style.borderColor = 'rgba(139, 92, 246, 0.32)';
       } else {
-        nav.style.transform = 'translateX(-50%) translateY(0)';
+        nav.style.background = 'rgba(13, 13, 31, 0.82)';
+        nav.style.borderColor = 'rgba(139, 92, 246, 0.2)';
       }
-      lastScrollY = scrollY;
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     cleanupNavScroll = () => window.removeEventListener('scroll', handleScroll);
   }

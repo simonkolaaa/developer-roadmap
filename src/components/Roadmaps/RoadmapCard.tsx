@@ -23,8 +23,7 @@ export function RoadmapCard({ roadmap, lang }: RoadmapCardProps) {
   return (
     <a
       href={href}
-      style={{ viewTransitionName: `roadmap-card-${roadmap.slug}` }}
-      className="awwwards-list-item group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-xl border border-white/8 bg-[#0A0A18] p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-500/50 hover:bg-[#101028] hover:shadow-[0_0_25px_rgba(139,92,246,0.18)]"
+      className="group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-xl border border-violet-500/15 bg-[#12122A] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-500/50 hover:bg-[#171735] hover:shadow-[0_0_25px_rgba(139,92,246,0.18)]"
     >
       <div className="absolute inset-y-0 left-0 w-0.5 bg-gradient-to-b from-violet-500 to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 

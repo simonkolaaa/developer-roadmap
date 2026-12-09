@@ -87,8 +87,9 @@ export function deleteCustomRoadmap(id: string): void {
 export function createBlankCustomRoadmap(
   titleIt = 'Nuova Roadmap Personalizzata',
   titleEn = 'New Custom Roadmap',
+  fixedId?: string,
 ): CustomRoadmapPayload {
-  const id = makeCustomId();
+  const id = fixedId || makeCustomId();
   const firstSecId = 'fondamenta';
   const firstTopicId = 'introduzione';
 
