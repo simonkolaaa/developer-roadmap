@@ -80,6 +80,14 @@ export default defineConfig({
       status: 301,
       destination: '/maturita',
     },
+    '/golang': {
+      status: 301,
+      destination: '/go',
+    },
+    '/cyber-security': {
+      status: 301,
+      destination: '/cybersecurity',
+    },
   },
   markdown: {
     shikiConfig: {
