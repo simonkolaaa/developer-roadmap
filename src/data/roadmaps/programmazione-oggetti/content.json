@@ -1,0 +1,576 @@
+{
+  "01-modellazione-e-oggetti-00-piano-di-lavoro-modulo-01": {
+    "it": {
+      "body": "Richiede una piena padronanza dei concetti di programmazione imperativa come variabili, funzioni, cicli e condizionali, oltre alla familiarità con l'ambiente di sviluppo. Al termine di questo modulo, lo studente sarà in grado di progettare e implementare strutture a oggetti di base."
+    },
+    "en": {
+      "body": "Requires full mastery of imperative programming concepts such as variables, functions, loops, and conditionals, along with development environment familiarity. Upon completing this module, students will be able to design and implement basic object-oriented structures."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/00_Piano_di_Lavoro_Modulo_01.md"
+  },
+  "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01": {
+    "it": {
+      "body": "Questa mappa riassume il flusso logico del modulo: dall'idea astratta di oggetto fino alla sua concreta implementazione. Utilizza UML come ponte fondamentale tra la fase di design e il codice sorgente."
+    },
+    "en": {
+      "body": "This map summarizes the logical flow of the module, moving from the abstract idea of an object to its concrete implementation. It uses UML as an essential bridge between the design phase and the source code."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Paradigma a Oggetti] --> B{Concetti Chiave};\n    A --> C{Strumenti di Rappresentazione};\n\n    subgraph Concetti\n        B --> B1[Classe: Il Progetto];\n        B --> B2[Oggetto: L'Istanza Concreta];\n        B1 --> B3[Attributi: I Dati];\n        B1 --> B4[Metodi: I Comportamenti];\n    end\n\n    subgraph Strumenti\n        C --> C1[Testo: I Requisiti];\n        C --> C2[Diagramma UML: Il Disegno Tecnico];\n        C --> C3[Codice Python: L'Implementazione];\n    end\n\n    C1 -- Traduzione --> C2;\n    C2 -- Traduzione --> C3;\n\n    B3 -- Rappresentati in --> C2;\n    B4 -- Rappresentati in --> C2;\n\n    style A fill:#345,stroke:#fff,stroke-width:2px,color:#fff",
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
+  },
+  "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml": {
+    "it": {
+      "body": "La Programmazione Orientata agli Oggetti non si concentra sul come risolvere un problema passo dopo passo, ma sul chi è responsabile di fare cosa. Iniziamo a pensare in termini di oggetti, entità autonome dotate di caratteristiche e azioni proprie."
+    },
+    "en": {
+      "body": "Object-Oriented Programming does not focus on how to solve a problem step by step, but rather on who is responsible for doing what. We start thinking in terms of objects, which are autonomous entities with their own characteristics and actions."
+    },
+    "links": [],
+    "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/02_Dall_Idea_al_Progetto_UML.md"
+  },
+  "01-modellazione-e-oggetti-03-dal-progetto-al-codice-python": {
+    "it": {
+      "body": "Partendo dal nostro progetto UML per la classe Personaggio, vediamo come costruirla usando il codice Python. La traduzione da un diagramma UML di base a una classe Python risulta quasi diretta."
+    },
+    "en": {
+      "body": "Starting from our UML design for the Character class, we examine how to build it using Python code. Translating a basic UML diagram into a Python class is a nearly direct process."
+    },
+    "links": [],
+    "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/03_Dal_Progetto_al_Codice_Python.md"
+  },
+  "02-costruzione-delle-classi-00-piano-di-lavoro-modulo-02": {
+    "it": {
+      "body": "Richiede la comprensione dei concetti di classe, oggetto, attributo e metodo, insieme alla capacità di creare diagrammi UML e classi Python semplici. Al termine del modulo, lo studente saprà gestire lo stato interno degli oggetti."
+    },
+    "en": {
+      "body": "Requires an understanding of classes, objects, attributes, and methods, along with the ability to create UML diagrams and simple Python classes. Upon completion, students will know how to manage internal object state."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/00_Piano_di_Lavoro_Modulo_02.md"
+  },
+  "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02": {
+    "it": {
+      "body": "Questa mappa illustra come trasformare una classe semplice in un componente software robusto. Vengono analizzati il controllo della creazione, la protezione dei dati e l'interazione con il mondo esterno."
+    },
+    "en": {
+      "body": "This map illustrates how to transform a simple class into a robust software component. It covers creation control, data protection, and interaction with the outside world."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Classe Semplice] --> B(Costruzione e Inizializzazione);\n    B --> C(Protezione dei Dati);\n    C --> D(Espressività dell'Oggetto);\n\n    subgraph Costruzione\n        B --> B1[\"Costruttore <code>__init__</code>\"];\n        B1 --> B2[\"Garantisce uno stato iniziale valido\"];\n    end\n\n    subgraph Protezione\n        C --> C1[Incapsulamento];\n        C1 --> C2[\"Attributi Privati <code>__nome</code>\"];\n        C2 --> C3[\"Accesso Controllato con <code>@property</code>\"];\n        C3 --> C4[\"Logica di Validazione nel Setter\"];\n    end\n\n    subgraph Espressività\n        D --> D1[Metodi Speciali];\n        D1 --> D2[\"<code>__str__</code>: Rappresentazione per l'utente\"];\n        D1 --> D3[\"<code>__repr__</code>: Rappresentazione per lo sviluppatore\"];\n    end",
+    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/01_Mappa_Concettuale_Modulo_02.md"
+  },
+  "02-costruzione-delle-classi-02-costruttori-e-incapsulamento": {
+    "it": {
+      "body": "Per evitare approcci fragili e la dimenticanza di attributi fondamentali, utilizziamo il costruttore. Questo metodo speciale chiamato init viene eseguito automaticamente per inizializzare lo stato dell'oggetto."
+    },
+    "en": {
+      "body": "To avoid fragile approaches and forgotten fundamental attributes, we use the constructor. This special init method executes automatically to initialize the state of the object."
+    },
+    "links": [],
+    "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        -punti_vita: int\n        -livello: int\n        +__init__(nome, livello)\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
+    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/02_Costruttori_e_Incapsulamento.md"
+  },
+  "02-costruzione-delle-classi-03-accesso-controllato-properties": {
+    "it": {
+      "body": "Abbiamo incapsulato i nostri dati, ma ora sorge la necessità di leggerli o modificarli in modo sicuro. In Python, questo viene risolto in modo elegante e potente attraverso l'uso delle properties."
+    },
+    "en": {
+      "body": "We have encapsulated our data, but now the need arises to read or modify it securely. In Python, this is solved elegantly and powerfully through the use of properties."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/03_Accesso_Controllato_Properties.md"
+  },
+  "02-costruzione-delle-classi-04-metodi-speciali": {
+    "it": {
+      "body": "Un oggetto in Python può essere stampato, confrontato e persino sommato implementando i metodi speciali. Questi metodi, delimitati da doppi underscore, permettono di definire comportamenti nativi per le nostre classi."
+    },
+    "en": {
+      "body": "An object in Python can be printed, compared, and even added by implementing special methods. These methods, bounded by double underscores, allow us to define native behaviors for our classes."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/04_Metodi_Speciali.md"
+  },
+  "03-relazioni-tra-classi-00-piano-di-lavoro-modulo-03": {
+    "it": {
+      "body": "Richiede la piena padronanza dei costruttori, dell'incapsulamento e delle properties del Modulo 02. Al termine del modulo, lo studente sarà in grado di modellare gerarchie e associazioni complesse."
+    },
+    "en": {
+      "body": "Requires full mastery of constructors, encapsulation, and properties from Module 02. Upon completion, students will be able to model complex hierarchies and associations."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/00_Piano_di_Lavoro_Modulo_03.md"
+  },
+  "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03": {
+    "it": {
+      "body": "Questa mappa evidenzia i due modi principali con cui le classi possono interagire tra loro. Tali interazioni formano la struttura portante di qualsiasi applicazione orientata agli oggetti."
+    },
+    "en": {
+      "body": "This map highlights the two primary ways classes can interact with each other. These interactions form the backbone of any object-oriented application."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A</b><br/>(ha un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[Oggetti contenuti in altri oggetti];\n        C1 --> C1b[Collaborazione tra Classi];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione];",
+    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/01_Mappa_Concettuale_Modulo_03.md"
+  },
+  "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo": {
+    "it": {
+      "body": "L'ereditarietà permette a una sottoclasse di ereditare attributi e metodi da una superclasse. Questa relazione di tipo è un si utilizza quando una classe rappresenta una versione specializzata di un'altra."
+    },
+    "en": {
+      "body": "Inheritance allows a subclass to inherit attributes and methods from a superclass. This is-a relationship is used when a class represents a specialized version of another."
+    },
+    "links": [],
+    "diagram": "classDiagram\n    class Personaggio {\n        -nome: str\n        -punti_vita: int\n        +attacca(bersaglio) void\n    }\n    class Guerriero {\n        +forza: int\n        +attacco_potenziato(bersaglio) void\n    }\n    class Mago {\n        +mana: int\n        +lancia_incantesimo(bersaglio) void\n    }\n\n    Personaggio <|-- Guerriero\n    Personaggio <|-- Mago",
+    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/02_Ereditarieta_e_Polimorfismo.md"
+  },
+  "03-relazioni-tra-classi-03-associazioni-e-collaborazione": {
+    "it": {
+      "body": "La relazione ha un modella come oggetti indipendenti collaborano tra loro attraverso le associazioni. Comprendere questi legami è cruciale per tradurre correttamente i diagrammi UML in codice funzionante."
+    },
+    "en": {
+      "body": "The has-a relationship models how independent objects collaborate through associations. Understanding these links is crucial for correctly translating UML diagrams into working code."
+    },
+    "links": [],
+    "diagram": "classDiagram\n    Personaggio \"1\" -- \"1\" Inventario : possiede",
+    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/03_Associazioni_e_Collaborazione.md"
+  },
+  "03-relazioni-tra-classi-03-l-eroe-e-il-mondo": {
+    "it": {
+      "body": "Questo esercizio mette in pratica ereditarietà, polimorfismo e composizione per espandere il progetto RPG. L'obiettivo consiste nel specializzare i personaggi definendo guerrieri e maghi con attributi dedicati."
+    },
+    "en": {
+      "body": "This exercise puts inheritance, polymorphism, and composition into practice to expand the RPG project. The objective is to specialize characters by defining warriors and mages with dedicated attributes."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/03_L_Eroe_e_il_Mondo.md"
+  },
+  "04-progettazione-sistemi-complessi-uml-00-piano-di-lavoro-modulo": {
+    "it": {
+      "body": "Richiede una padronanza avanzata di ereditarietà, composizione e modellazione UML di base. Al termine di questo modulo, lo studente saprà progettare architetture software scalabili e strutturate."
+    },
+    "en": {
+      "body": "Requires advanced mastery of inheritance, composition, and basic UML modeling. Upon completing this module, students will know how to design scalable and structured software architectures."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/00_Piano_di_Lavoro_Modulo_04.md"
+  },
+  "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu": {
+    "it": {
+      "body": "Questa mappa mostra i due modi principali con cui le classi possono interagire, formando la struttura portante di un'applicazione a oggetti."
+    },
+    "en": {
+      "body": "This map illustrates the two main ways classes can interact, forming the backbone of an object-oriented application."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A / USES-A</b><br/>(ha un / usa un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[\"Implementata come <b>Attributo</b><br/>(Legame Forte)\"];\n        C1 --> C1b[\"Implementata come <b>Parametro di Metodo</b><br/>(Legame Debole)\"];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione con Cardinalità];",
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/01_Mappa_Concettuale_Modulo_04.md"
+  },
+  "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-": {
+    "it": {
+      "body": "Finora abbiamo modellato e implementato sistemi relativamente semplici, con poche classi. Ma come si affronta un problema complesso, descritto da un lungo testo di requisiti? L'obiettivo di questo modulo è imparare a trasformare quella descrizione in un progetto UML robusto."
+    },
+    "en": {
+      "body": "So far we have modeled and implemented relatively simple systems with few classes. However, how do you approach a complex problem described by a lengthy requirements text? The goal of this module is to learn how to transform that description into a robust UML design."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/02_Analisi_dei_Requisiti_e_Design.md"
+  },
+  "04-progettazione-sistemi-complessi-uml-03-processo-di-modellazio": {
+    "it": {
+      "body": "Abbiamo analizzato diversi scenari e creato diagrammi UML. Ora, formalizziamo il processo con due diagrammi di flusso che possono servirvi come una checklist o una guida passo-passo quando affrontate un nuovo problema di design."
+    },
+    "en": {
+      "body": "We have analyzed various scenarios and created UML diagrams. Now, we formalize the process with two flowcharts that can serve as a checklist or a step-by-step guide when tackling a new design problem."
+    },
+    "links": [],
+    "diagram": "flowchart TD\n    A[Parti da un'informazione del requisito] --> B{{\"È un dato semplice e primitivo?<br/>(es. nome, età, prezzo, un numero, una stringa...)\"}};\n    B -->|Sì| C[È un <b>Attributo</b> di una classe];\n\n    B -->|No| D{{\"Ha dati propri e comportamenti?<br/>(È un 'sostantivo' importante con delle sue caratteristiche?)\"}};\n    D -->|Sì| E{{\"È un tipo specializzato di un'altra classe?<br/>(Relazione 'IS-A')\"}};\n    E -->|Sì| F[È una <b>Classe Derivata</b><br/>Usa l'Ereditarietà];\n    E -->|No| G[È una <b>Classe Base</b>];\n\n    D -->|No| H[Probabilmente è una <b>Relazione</b> tra classi<br/>un verbo che le collega];",
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/03_Processo_di_Modellazione_Guidato.md"
+  },
+  "05-contesto-e-qualita-del-codice-00-piano-di-lavoro-modulo-05": {
+    "it": {
+      "body": "Capacità di progettare e implementare un sistema di classi interconnesse. Conoscenza di base di pytest dal corso del terzo anno, per assicurare la massima qualità del software."
+    },
+    "en": {
+      "body": "Ability to design and implement an interconnected class system. Basic knowledge of pytest from the third-year course to ensure maximum software quality."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/00_Piano_di_Lavoro_Modulo_05.md"
+  },
+  "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05": {
+    "it": {
+      "body": "Questa mappa mostra come, una volta costruito un sistema a oggetti, ci si assicura che funzioni correttamente (Qualità) e si definisce come può essere usato da altri (Contesto)."
+    },
+    "en": {
+      "body": "This map demonstrates how, once an object system is built, we ensure it works correctly (Quality) and define how it can be used by others (Context)."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Software a Oggetti] --> B[Qualità del Codice];\n    A --> C[Contesto Legale e Collaborativo];\n\n    subgraph Qualità\n        B --> B1[Testing Automatico];\n        B1 --> B2[\"Testing degli Oggetti con <code>pytest</code>\"];\n        B2 --> B3[\"Test del Costruttore (Stato Iniziale)\"];\n        B2 --> B4[\"Test dei Metodi (Modifiche di Stato)\"];\n        B2 --> B5[\"Test delle Properties (Validazione)\"];\n    end\n\n    subgraph Contesto\n        C --> C1[Proprietà Intellettuale];\n        C1 --> C2[Licenze Software];\n        C2 --> C3[\"Open Source vs. Proprietario\"];\n        C3 --> C4[\"Permissive (MIT) vs. Copyleft (GPL)\"];\n    end",
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/01_Mappa_Concettuale_Modulo_05.md"
+  },
+  "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti": {
+    "it": {
+      "body": "Abbiamo già visto nel corso precedente come testare le funzioni pure, quelle che dato un input restituiscono semplicemente un output. Ma come si testa una classe, un'entità che ha uno stato interno che cambia nel tempo?"
+    },
+    "en": {
+      "body": "We have already seen in the previous course how to test pure functions, which simply return an output given an input. But how do you test a class, an entity with internal state that changes over time?"
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/02_Testare_gli_Oggetti.md"
+  },
+  "05-contesto-e-qualita-del-codice-03-le-licenze-software": {
+    "it": {
+      "body": "Quando creiamo un'opera dell'ingegno, questa è automaticamente protetta dal diritto d'autore. Nessuno può copiarla, modificarla o distribuirla senza il nostro permesso formale."
+    },
+    "en": {
+      "body": "When we create an intellectual work, it is automatically protected by copyright. No one can copy, modify, or distribute it without our formal permission."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/03_Le_Licenze_Software.md"
+  },
+  "06-progetto-finale-00-piano-di-lavoro-modulo-06": {
+    "it": {
+      "body": "Piena padronanza di tutti i concetti e le competenze sviluppate nei moduli precedenti. Al termine di questo modulo, lo studente sarà in grado di gestire un progetto software di piccola scala dall'inizio alla fine."
+    },
+    "en": {
+      "body": "Full mastery of all concepts and skills developed in previous modules. At the end of this module, the student will be able to manage a small-scale software project from start to finish."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/06_Progetto_Finale/00_Piano_di_Lavoro_Modulo_06.md"
+  },
+  "06-progetto-finale-01-mappa-concettuale-modulo-06": {
+    "it": {
+      "body": "Questa mappa illustra le fasi che trasformeranno i requisiti del progetto in un'applicazione software completa e funzionante, enfatizzando l'approccio Design-First."
+    },
+    "en": {
+      "body": "This map illustrates the phases that will transform project requirements into a complete and functional software application, emphasizing the Design-First approach."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Requisiti del Progetto RPG] --> B[Fase 1: Progettazione];\n    B --> C[Fase 2: Implementazione];\n    C --> D[Fase 3: Qualità e Verifica];\n    D --> E[Prodotto Finale];\n\n    subgraph Progettazione\n        B --> B1[Analisi dei Requisiti];\n        B1 --> B2[Creazione del Diagramma Classi UML];\n        B2 --> B3(<strong>Consegna 1: Il Progetto</strong>);\n    end\n\n    subgraph Implementazione\n        C --> C1[Scrittura delle Classi Python];\n        C1 --> C2[Implementazione delle Relazioni];\n        C2 --> C3[Sviluppo della Logica del Gioco];\n    end\n\n    subgraph Qualità\n        D --> D1[Testing del Codice];\n        D1 --> D2[Debug e Correzione Bug];\n    end\n\n    E --> F{Presentazione e Valutazione};",
+    "notePath": "02_Programmazione_a_Oggetti/06_Progetto_Finale/01_Mappa_Concettuale_Modulo_06.md"
+  },
+  "classi-oggetti-costruttori-e-stato-c": {
+    "it": {
+      "body": "Approfondimento su Classi e Oggetti nel modulo dedicato ai costruttori e allo stato."
+    },
+    "en": {
+      "body": "In-depth study of Classes and Objects in the module dedicated to constructors and state."
+    },
+    "links": [],
+    "diagram": "graph TD\n    C[Classi & Oggetti] --> P[Progetto: Classe]\n    C --> I[Istanza: Oggetto]\n    P --> A[Attributi]\n    P --> M[Metodi]\n    I --> S[Stato]\n    I --> B[Comportamento]"
+  },
+  "classi-oggetti-costruttori-e-stato-p": {
+    "it": {
+      "body": "Un modello o blueprint che definisce la struttura comune degli oggetti che verranno creati."
+    },
+    "en": {
+      "body": "A model or blueprint that defines the common structure of the objects that will be created."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
+  },
+  "classi-oggetti-costruttori-e-stato-i": {
+    "it": {
+      "body": "Un'entità concreta creata a partire da una classe, dotata di dati specifici e propri."
+    },
+    "en": {
+      "body": "A concrete entity created from a class, equipped with its own specific data."
+    },
+    "links": [],
+    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
+  },
+  "classi-oggetti-costruttori-e-stato-a": {
+    "it": {
+      "body": "Approfondimento sugli attributi nel modulo Classi, Oggetti, Costruttori e Stato."
+    },
+    "en": {
+      "body": "In-depth look at attributes within the Classes, Objects, Constructors, and State module."
+    },
+    "links": []
+  },
+  "classi-oggetti-costruttori-e-stato-m": {
+    "it": {
+      "body": "Funzioni definite all'interno di una classe che rappresentano ciò che l'oggetto può fare."
+    },
+    "en": {
+      "body": "Functions defined inside a class that represent what the object can do."
+    },
+    "links": []
+  },
+  "classi-oggetti-costruttori-e-stato-s": {
+    "it": {
+      "body": "Approfondimento sullo stato nel modulo Classi, Oggetti, Costruttori e Stato."
+    },
+    "en": {
+      "body": "In-depth study of state in the Classes, Objects, Constructors, and State module."
+    },
+    "links": []
+  },
+  "classi-oggetti-costruttori-e-stato-b": {
+    "it": {
+      "body": "Questo argomento analizza il comportamento degli oggetti all'interno del modulo Classi, Oggetti, Costruttori e Stato. Permette di definire le azioni che un'entità può compiere durante la sua esecuzione."
+    },
+    "en": {
+      "body": "This topic analyzes the behavior of objects within the Classes, Objects, Constructors, and State module. It allows defining the actions that an entity can perform during its execution."
+    },
+    "links": []
+  },
+  "incapsulamento-information-hiding-e-visibilita-i": {
+    "it": {
+      "body": "Questo argomento approfondisce l'incapsulamento nel modulo omonimo, focalizzandosi sull'occultamento delle informazioni e sulla visibilità. È un principio fondamentale per proteggere lo stato interno degli oggetti."
+    },
+    "en": {
+      "body": "This topic explores encapsulation within the homonymous module, focusing on information hiding and visibility. It is a fundamental principle for protecting the internal state of objects."
+    },
+    "links": [],
+    "diagram": "graph LR\n    I[Incapsulamento] --> M[Modificatori Accesso]\n    M --> P[Public]\n    M --> PR[Protected _]\n    M --> PV[Private __]\n    I --> GS[Getter & Setter]"
+  },
+  "incapsulamento-information-hiding-e-visibilita-m": {
+    "it": {
+      "body": "Questo argomento esamina i modificatori di accesso nel modulo di incapsulamento e information hiding. Permettono di stabilire quali parti del codice possono interagire con attributi e metodi."
+    },
+    "en": {
+      "body": "This topic examines access modifiers within the encapsulation and information hiding module. They allow establishing which parts of the code can interact with attributes and methods."
+    },
+    "links": []
+  },
+  "incapsulamento-information-hiding-e-visibilita-p": {
+    "it": {
+      "body": "Questo argomento descrive il livello di visibilità pubblico, accessibile da qualsiasi altra classe senza restrizioni. È utile per esporre le interfacce principali di un oggetto."
+    },
+    "en": {
+      "body": "This topic describes the public visibility level, accessible from any other class without restrictions. It is useful for exposing the main interfaces of an object."
+    },
+    "links": []
+  },
+  "incapsulamento-information-hiding-e-visibilita-pr": {
+    "it": {
+      "body": "Questo argomento tratta il livello protetto, che consente l'accesso alle classi derivate e allo stesso package. Garantisce una visibilità controllata nell'ambito della gerarchia di ereditarietà."
+    },
+    "en": {
+      "body": "This topic covers the protected level, which allows access to derived classes and within the same package. It ensures controlled visibility within the inheritance hierarchy."
+    },
+    "links": []
+  },
+  "incapsulamento-information-hiding-e-visibilita-pv": {
+    "it": {
+      "body": "Membro accessibile solo all'interno della classe stessa; garantisce che i dati interni non siano corrotti dall'esterno. È il pilastro principale dell'information hiding."
+    },
+    "en": {
+      "body": "Member accessible only within the class itself; it ensures that internal data is not corrupted from the outside. It is the main pillar of information hiding."
+    },
+    "links": []
+  },
+  "incapsulamento-information-hiding-e-visibilita-gs": {
+    "it": {
+      "body": "Metodi usati per leggere o modificare in modo controllato gli attributi privati di un oggetto. Permettono di applicare logiche di validazione prima di assegnare o restituire un valore."
+    },
+    "en": {
+      "body": "Methods used to read or modify the private attributes of an object in a controlled manner. They allow applying validation logic before assigning or returning a value."
+    },
+    "links": []
+  },
+  "ereditarieta-classi-astratte-e-interfacce-e": {
+    "it": {
+      "body": "Meccanismo che permette a una classe di derivare caratteristiche da un'altra (Relazione IS-A). Favorisce il riuso del codice e la strutturazione gerarchica dei componenti software."
+    },
+    "en": {
+      "body": "Mechanism that allows a class to derive features from another (IS-A relationship). It promotes code reuse and the hierarchical structuring of software components."
+    },
+    "links": [],
+    "diagram": "graph TD\n    E[Ereditarietà] --> S[Superclasse]\n    E --> SU[Sottoclasse]\n    S --> D[Metodi Comuni]\n    SU --> O[Override]\n    SU --> SP[Specializzazione]"
+  },
+  "ereditarieta-classi-astratte-e-interfacce-s": {
+    "it": {
+      "body": "Questo argomento approfondisce la superclasse nel modulo Ereditarietà, Classi Astratte e Interfacce. Rappresenta la classe genitore da cui vengono ereditati campi e metodi."
+    },
+    "en": {
+      "body": "This topic explores the superclass in the Inheritance, Abstract Classes, and Interfaces module. It represents the parent class from which fields and methods are inherited."
+    },
+    "links": []
+  },
+  "ereditarieta-classi-astratte-e-interfacce-su": {
+    "it": {
+      "body": "Questo argomento approfondisce la sottoclasse nel modulo Ereditarietà, Classi Astratte e Interfacce. Estende la superclasse aggiungendo o specializzando il comportamento ereditato."
+    },
+    "en": {
+      "body": "This topic explores the subclass in the Inheritance, Abstract Classes, and Interfaces module. It extends the superclass by adding or specializing the inherited behavior."
+    },
+    "links": []
+  },
+  "ereditarieta-classi-astratte-e-interfacce-d": {
+    "it": {
+      "body": "Questo argomento esamina i metodi comuni condivisi tra le classi nel modulo di ereditarietà. Permette di definire logiche standardizzate riutilizzabili nell'intera gerarchia."
+    },
+    "en": {
+      "body": "This topic examines common methods shared among classes in the inheritance module. It allows defining standardized reusable logic across the entire hierarchy."
+    },
+    "links": []
+  },
+  "ereditarieta-classi-astratte-e-interfacce-o": {
+    "it": {
+      "body": "Ridefinizione di un metodo della superclasse all'interno della sottoclasse per cambiarne la logica. Consente di personalizzare il comportamento polimorfo dell'oggetto derivato."
+    },
+    "en": {
+      "body": "Redefinition of a superclass method within the subclass to change its logic. It allows customizing the polymorphic behavior of the derived object."
+    },
+    "links": []
+  },
+  "ereditarieta-classi-astratte-e-interfacce-sp": {
+    "it": {
+      "body": "Aggiunta di nuovi attributi o metodi specifici alla sottoclasse che non esistono nella superclasse. Rappresenta il processo di adattamento della classe figlia a contesti particolari."
+    },
+    "en": {
+      "body": "Addition of new attributes or specific methods to the subclass that do not exist in the superclass. It represents the process of adapting the child class to specific contexts."
+    },
+    "links": []
+  },
+  "polimorfismo-overloading-overriding-e-dynamic-binding-p": {
+    "it": {
+      "body": "La capacità di oggetti di classi diverse di rispondere allo stesso messaggio (metodo) in modi differenti. Aumenta la flessibilità e l'estendibilità del sistema software."
+    },
+    "en": {
+      "body": "The ability of objects of different classes to respond to the same message (method) in different ways. It increases the flexibility and extensibility of the software system."
+    },
+    "links": [],
+    "diagram": "graph TD\n    P[Polimorfismo] --> O[Overriding]\n    P --> DT[Duck Typing]\n    P --> DB[Dynamic Binding]\n    O --> S[Stesso Nome, Comportamento Diverso]"
+  },
+  "polimorfismo-overloading-overriding-e-dynamic-binding-o": {
+    "it": {
+      "body": "Questo argomento approfondisce l'overriding nel modulo di polimorfismo, overloading e dynamic binding. Si concentra sulla sostituzione del comportamento ereditato a runtime."
+    },
+    "en": {
+      "body": "This topic explores overriding within the polymorphism, overloading, and dynamic binding module. It focuses on replacing inherited behavior at runtime."
+    },
+    "links": []
+  },
+  "polimorfismo-overloading-overriding-e-dynamic-binding-dt": {
+    "it": {
+      "body": "Se un oggetto cammina come una papera e gracida come una papera, allora è una papera. Questo approccio è tipico di linguaggi come Python e JavaScript, dove conta il comportamento anziché il tipo esplicito."
+    },
+    "en": {
+      "body": "If an object walks like a duck and quacks like a duck, then it is a duck. This approach is typical of languages like Python and JavaScript, where behavior matters rather than explicit typing."
+    },
+    "links": []
+  },
+  "polimorfismo-overloading-overriding-e-dynamic-binding-db": {
+    "it": {
+      "body": "Il dynamic binding permette di risolvere le chiamate ai metodi a runtime anziché a compile-time. Questo meccanismo garantisce la massima flessibilità ed è alla base del polimorfismo nei linguaggi orientati agli oggetti."
+    },
+    "en": {
+      "body": "Dynamic binding allows method calls to be resolved at runtime rather than compile-time. This mechanism ensures maximum flexibility and forms the foundation of polymorphism in object-oriented languages."
+    },
+    "links": []
+  },
+  "polimorfismo-overloading-overriding-e-dynamic-binding-s": {
+    "it": {
+      "body": "Lo stesso nome di metodo può produrre comportamenti differenti a seconda dell'oggetto che lo invoca. Questo principio semplifica l'interfaccia utente del codice e promuove la riusabilità."
+    },
+    "en": {
+      "body": "The same method name can produce different behaviors depending on the object invoking it. This principle simplifies the code interface and promotes reusability."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-sd": {
+    "it": {
+      "body": "Il design software definisce l'architettura generale di un sistema per renderlo scalabile e manutenibile. Una buona progettazione previene problemi critici durante le fasi di sviluppo e crescita."
+    },
+    "en": {
+      "body": "Software design defines the overall architecture of a system to make it scalable and maintainable. Good design prevents critical problems during the development and growth phases."
+    },
+    "links": [],
+    "diagram": "graph TD\n    SD[Software Design] --> DP[Design Patterns]\n    SD --> UML[UML Diagrams]\n    DP --> CR[Creational]\n    DP --> ST[Structural]\n    DP --> BE[Behavioral]\n    CR --> SI[Singleton / Factory]\n    ST --> AD[Adapter / Decorator]\n    BE --> OB[Observer / Strategy]\n    UML --> CL[Class Diagram]\n    UML --> SQ[Sequence / Use Case]"
+  },
+  "principi-solid-uml-e-design-patterns-gof-dp": {
+    "it": {
+      "body": "I design patterns offrono soluzioni riutilizzabili a problemi comuni di progettazione software. Non sono codice pronto all'uso, ma modelli logici da adattare al proprio contesto."
+    },
+    "en": {
+      "body": "Design patterns provide reusable solutions to common software design problems. They are not ready-to-use code, but logical templates to be adapted to your context."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-uml": {
+    "it": {
+      "body": "I diagrammi UML permettono di visualizzare, specificare e documentare i componenti di un sistema software. Sono strumenti fondamentali per comunicare l'architettura tecnica tra i membri del team."
+    },
+    "en": {
+      "body": "UML diagrams allow you to visualize, specify, and document the components of a software system. They are essential tools for communicating technical architecture among team members."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-cr": {
+    "it": {
+      "body": "I pattern creazionali si occupano dei meccanismi di creazione degli oggetti. Aiutano a rendere un sistema indipendente da come i suoi oggetti vengono creati, composti e rappresentati."
+    },
+    "en": {
+      "body": "Creational patterns deal with object creation mechanisms. They help make a system independent of how its objects are created, composed, and represented."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-st": {
+    "it": {
+      "body": "I pattern strutturali spiegano come assemblare classi e oggetti in strutture più grandi. Semplificano la progettazione identificando un modo semplice per realizzare relazioni tra le entità."
+    },
+    "en": {
+      "body": "Structural patterns explain how to assemble classes and objects into larger structures. They simplify design by identifying a simple way to realize relationships between entities."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-be": {
+    "it": {
+      "body": "I pattern comportamentali si occupano della comunicazione efficace e dell'assegnazione di responsabilità tra gli oggetti. Riducono le dipendenze complesse tra algoritmi e classi."
+    },
+    "en": {
+      "body": "Behavioral patterns are concerned with effective communication and assignment of responsibilities between objects. They reduce complex dependencies between algorithms and classes."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-si": {
+    "it": {
+      "body": "Il pattern Singleton garantisce un'unica istanza di una classe, mentre la Factory crea oggetti senza specificare direttamente la classe esatta da istanziare. Entrambi migliorano il controllo sulle risorse."
+    },
+    "en": {
+      "body": "The Singleton pattern ensures a single instance of a class, while the Factory creates objects without directly specifying the exact class to instantiate. Both improve resource control."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-ad": {
+    "it": {
+      "body": "L'Adapter permette a interfacce incompatibili di collaborare senza modifiche al codice esistente. Il Decorator aggiunge funzionalità a un oggetto dinamicamente senza alterare la sua struttura di base."
+    },
+    "en": {
+      "body": "The Adapter allows incompatible interfaces to work together without modifying existing code. The Decorator adds functionality to an object dynamically without altering its core structure."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-ob": {
+    "it": {
+      "body": "L'Observer gestisce in modo efficiente le notifiche tra oggetti dipendenti. La Strategy consente di incapsulare una famiglia di algoritmi intercambiabili all'interno di classi dedicate."
+    },
+    "en": {
+      "body": "The Observer efficiently manages notifications between dependent objects. The Strategy allows you to encapsulate a family of interchangeable algorithms within dedicated classes."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-cl": {
+    "it": {
+      "body": "Il diagramma delle classi è un diagramma strutturale statico che descrive il sistema mostrando classi, attributi, operazioni e le relazioni reciproche. È il pilastro principale della modellazione object-oriented."
+    },
+    "en": {
+      "body": "The class diagram is a static structural diagram that describes the system by showing classes, attributes, operations, and their mutual relationships. It is the primary pillar of object-oriented modeling."
+    },
+    "links": []
+  },
+  "principi-solid-uml-e-design-patterns-gof-sq": {
+    "it": {
+      "body": "Il diagramma di sequenza mostra come i vari componenti interagiscono tra loro nel tempo. Evidenzia l'ordine cronologico dei messaggi scambiati durante l'esecuzione di uno scenario."
+    },
+    "en": {
+      "body": "The sequence diagram shows how various components interact with each other over time. It highlights the chronological order of messages exchanged during the execution of a scenario."
+    },
+    "links": []
+  }
+}

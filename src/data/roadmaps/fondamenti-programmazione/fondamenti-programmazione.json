@@ -1,0 +1,824 @@
+{
+  "sections": [
+    {
+      "id": "00-introduzione-al-corso",
+      "title": {
+        "it": "Introduzione al Corso",
+        "en": "Course Introduction"
+      },
+      "topics": [
+        {
+          "id": "00-introduzione-al-corso-00-piano-di-lavoro-modulo-00",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 00 - Benvenuti nel Mondo dello Sviluppo",
+            "en": "Work Plan: Module 00 - Welcome to the Development World"
+          },
+          "children": []
+        },
+        {
+          "id": "00-introduzione-al-corso-01-scaletta-primo-giorno",
+          "title": {
+            "it": "📚 Scaletta primo giorno di scuola – Informatica",
+            "en": "First Day Schedule - Computer Science"
+          },
+          "children": []
+        },
+        {
+          "id": "00-introduzione-al-corso-02-storia-dei-linguaggi",
+          "title": {
+            "it": "La Storia dei Linguaggi di Programmazione",
+            "en": "History of Programming Languages"
+          },
+          "children": []
+        },
+        {
+          "id": "00-introduzione-al-corso-03-confronto-tra-linguaggi",
+          "title": {
+            "it": "Confronto tra Linguaggi",
+            "en": "Language Comparison"
+          },
+          "children": []
+        },
+        {
+          "id": "00-introduzione-al-corso-04-metafora-dei-linguaggi",
+          "title": {
+            "it": "Metafora dei linguaggi",
+            "en": "Metaphor of Languages"
+          },
+          "children": []
+        },
+        {
+          "id": "00-introduzione-al-corso-05-glossario-informatico",
+          "title": {
+            "it": "Glossario di termini informatici",
+            "en": "Computer Science Glossary"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "01-introduzione",
+      "title": {
+        "it": "Introduzione",
+        "en": "Introduction"
+      },
+      "topics": [
+        {
+          "id": "01-introduzione-00-piano-di-lavoro-modulo-01",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 01 - Introduzione alla Programmazione",
+            "en": "Work Plan: Module 01 - Introduction to Programming"
+          },
+          "children": []
+        },
+        {
+          "id": "01-introduzione-01-mappa-concettuale-introduzione",
+          "title": {
+            "it": "Mappa Concettuale: Introduzione alla Programmazione",
+            "en": "Conceptual Map: Introduction to Programming"
+          },
+          "children": []
+        },
+        {
+          "id": "01-introduzione-02-introduzione-alla-programmazione",
+          "title": {
+            "it": "Introduzione alla Programmazione",
+            "en": "Introduction to Programming"
+          },
+          "children": []
+        },
+        {
+          "id": "01-introduzione-03-mappa-generale-del-corso",
+          "title": {
+            "it": "Argomenti",
+            "en": "Course Topics"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "02-strumenti-dello-sviluppatore",
+      "title": {
+        "it": "Strumenti dello Sviluppatore",
+        "en": "Developer Tools"
+      },
+      "topics": [
+        {
+          "id": "02-strumenti-dello-sviluppatore-00-piano-di-lavoro-modulo-02",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 02 - Strumenti dello Sviluppatore",
+            "en": "Work Plan: Module 02 - Developer Tools"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti",
+          "title": {
+            "it": "Mappa Concettuale: Strumenti dello Sviluppatore",
+            "en": "Conceptual Map: Developer Tools"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-02-la-shell-e-i-comandi-bash",
+          "title": {
+            "it": "La Shell e i Comandi Bash",
+            "en": "The Shell and Bash Commands"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-03-controllo-di-versione-con-git",
+          "title": {
+            "it": "Controllo di Versione con Git e GitHub",
+            "en": "Version Control with Git and GitHub"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-04-ambiente-di-sviluppo-con-vsco",
+          "title": {
+            "it": "Ambiente di Sviluppo con VSCode",
+            "en": "Development Environment with VS Code"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-05-ambienti-virtuali-in-python",
+          "title": {
+            "it": "Ambienti Virtuali: Introduzione",
+            "en": "Virtual Environments in Python"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-06-qualita-del-codice-linter-e-f",
+          "title": {
+            "it": "Qualità del Codice: Linter e Formatter",
+            "en": "Code Quality: Linters and Formatters"
+          },
+          "children": []
+        },
+        {
+          "id": "02-strumenti-dello-sviluppatore-07-uso-responsabile-dell-ia-gith",
+          "title": {
+            "it": "Uso Responsabile dell'IA: GitHub Copilot",
+            "en": "Responsible AI Usage: GitHub Copilot"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "03-basi-della-programmazione-python",
+      "title": {
+        "it": "Basi della Programmazione Python",
+        "en": "Python Programming Basics"
+      },
+      "topics": [
+        {
+          "id": "03-basi-della-programmazione-python-00-piano-di-lavoro-modulo-03",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 03 - Basi della Programmazione Python",
+            "en": "Work Plan: Module 03 - Python Programming Basics"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py",
+          "title": {
+            "it": "Mappa Concettuale: Basi della Programmazione Python",
+            "en": "Conceptual Map: Python Basics"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-02-variabili-tipi-e-struttur",
+          "title": {
+            "it": "Variabili, Tipi e Strutture Dati",
+            "en": "Variables, Types, and Data Structures"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-03-funzioni-e-progettazione-",
+          "title": {
+            "it": "Funzioni e Progettazione Modulare",
+            "en": "Functions and Modular Design"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-04-gestione-dei-file",
+          "title": {
+            "it": "Gestione dei File",
+            "en": "File Management"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-05-gestione-delle-eccezioni",
+          "title": {
+            "it": "Gestione delle Eccezioni",
+            "en": "Exception Handling"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-06-organizzazione-del-codice",
+          "title": {
+            "it": "Organizzazione del Codice: Moduli e Package",
+            "en": "Code Organization: Modules and Packages"
+          },
+          "children": []
+        },
+        {
+          "id": "03-basi-della-programmazione-python-07-riepilogo-basi-di-python-",
+          "title": {
+            "it": "Python Mindmap",
+            "en": "Python Mindmap"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "04-testing-e-qualita-del-codice",
+      "title": {
+        "it": "Testing e Qualita del Codice",
+        "en": "Testing and Code Quality"
+      },
+      "topics": [
+        {
+          "id": "04-testing-e-qualita-del-codice-00-piano-di-lavoro-modulo-04",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 04 - Testing e Qualità del Codice",
+            "en": "Work Plan: Module 04 - Testing and Code Quality"
+          },
+          "children": []
+        },
+        {
+          "id": "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing",
+          "title": {
+            "it": "Mappa Concettuale: Testing e Qualità del Codice",
+            "en": "Conceptual Map: Testing"
+          },
+          "children": []
+        },
+        {
+          "id": "04-testing-e-qualita-del-codice-02-perche-scrivere-test",
+          "title": {
+            "it": "Perché Scrivere Test?",
+            "en": "Why Write Tests?"
+          },
+          "children": []
+        },
+        {
+          "id": "04-testing-e-qualita-del-codice-03-il-tuo-primo-unit-test-con-py",
+          "title": {
+            "it": "Il Tuo Primo Unit Test con Pytest",
+            "en": "Your First Unit Test with Pytest"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "05-logica-e-manipolazione-dati",
+      "title": {
+        "it": "Logica e Manipolazione Dati",
+        "en": "Logic and Data Manipulation"
+      },
+      "topics": [
+        {
+          "id": "05-logica-e-manipolazione-dati-00-piano-di-lavoro-modulo-05",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 05 - Logica di Programmazione e Manipolazione Dati",
+            "en": "Work Plan: Module 05 - Programming Logic and Data Manipulation"
+          },
+          "children": []
+        },
+        {
+          "id": "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica",
+          "title": {
+            "it": "Mappa Concettuale: Logica di Programmazione e Manipolazione Dati",
+            "en": "Conceptual Map: Programming Logic and Data Manipulation"
+          },
+          "children": []
+        },
+        {
+          "id": "05-logica-e-manipolazione-dati-02-dall-idea-al-codice-problem-so",
+          "title": {
+            "it": "Dall'Idea al Codice: Un Approccio al Problem Solving",
+            "en": "From Idea to Code: A Problem-Solving Approach"
+          },
+          "children": []
+        },
+        {
+          "id": "05-logica-e-manipolazione-dati-03-pattern-comuni-su-liste",
+          "title": {
+            "it": "Pattern Comuni di Manipolazione delle Liste",
+            "en": "Common List Manipulation Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "05-logica-e-manipolazione-dati-04-pattern-comuni-su-dizionari",
+          "title": {
+            "it": "Pattern Comuni di Manipolazione con i Dizionari",
+            "en": "Common Dictionary Manipulation Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "05-logica-e-manipolazione-dati-05-lavorare-con-dati-strutturati",
+          "title": {
+            "it": "Mettere Tutto Insieme: Lavorare con Dati Strutturati",
+            "en": "Putting It All Together: Working with Structured Data"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-architettura-fondamenti-della-programmazione",
+      "title": {
+        "it": "Architettura & Fondamenti della Programmazione",
+        "en": "Architecture & Programming Fundamentals"
+      },
+      "topics": [
+        {
+          "id": "architettura-fondamenti-della-programmazione-fa",
+          "title": {
+            "it": "Fondamenti di Informatica",
+            "en": "Fundamentals of Computer Science"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-lo",
+          "title": {
+            "it": "Logica & Algoritmi",
+            "en": "Logic and Algorithms"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-da",
+          "title": {
+            "it": "Sistemi di Dati",
+            "en": "Data Systems"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-hw",
+          "title": {
+            "it": "Architettura & Memory",
+            "en": "Architecture and Memory"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-al",
+          "title": {
+            "it": "Algoritmi & Big O",
+            "en": "Algorithms and Big O Notation"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-re",
+          "title": {
+            "it": "Ricorsione",
+            "en": "Recursion"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-va",
+          "title": {
+            "it": "Variabili & Scope",
+            "en": "Variables and Scope"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-ti",
+          "title": {
+            "it": "Tipi di Dato",
+            "en": "Data Types"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-en",
+          "title": {
+            "it": "Character Encodings",
+            "en": "Character Encodings"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-me",
+          "title": {
+            "it": "Memory Management",
+            "en": "Memory Management"
+          },
+          "children": []
+        },
+        {
+          "id": "architettura-fondamenti-della-programmazione-cp",
+          "title": {
+            "it": "CPU Basics",
+            "en": "CPU Basics"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-variabili-tipi-di-dato-e-memoria",
+      "title": {
+        "it": "Variabili, Tipi di Dato e Memoria",
+        "en": "Variables, Data Types, and Memory"
+      },
+      "topics": [
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-v",
+          "title": {
+            "it": "Variabili",
+            "en": "Variables"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-t",
+          "title": {
+            "it": "Tipizzazione",
+            "en": "Typing"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-s",
+          "title": {
+            "it": "Scope",
+            "en": "Variable Scope"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-td",
+          "title": {
+            "it": "Tipizzazione Dinamica",
+            "en": "Dynamic Typing"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-ts",
+          "title": {
+            "it": "Tipizzazione Statica",
+            "en": "Static Typing"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-sl",
+          "title": {
+            "it": "Locale",
+            "en": "Local Scope"
+          },
+          "children": []
+        },
+        {
+          "id": "variabili-tipi-di-dato-e-memoria-sg",
+          "title": {
+            "it": "Scope Globale",
+            "en": "Global Scope"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-strutture-di-controllo-cicli-if-switch-for-while",
+      "title": {
+        "it": "Strutture di Controllo & Cicli (If, Switch, For, While)",
+        "en": "Control Structures & Loops (If, Switch, For, While)"
+      },
+      "topics": [
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-c",
+          "title": {
+            "it": "Controllo Flusso",
+            "en": "Flow Control"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-s",
+          "title": {
+            "it": "Selezione",
+            "en": "Selection"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-i",
+          "title": {
+            "it": "Iterazione",
+            "en": "Iteration"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-if",
+          "title": {
+            "it": "If / Else",
+            "en": "If / Else Statements"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-sw",
+          "title": {
+            "it": "Switch / Match",
+            "en": "Switch / Match Statements"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-wl",
+          "title": {
+            "it": "While",
+            "en": "While Loop"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-di-controllo-cicli-if-switch-for-while-fl",
+          "title": {
+            "it": "For Loop",
+            "en": "For Loop"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-funzioni-scope-call-stack-e-ricorsione",
+      "title": {
+        "it": "Funzioni, Scope, Call Stack e Ricorsione",
+        "en": "Functions, Scope, Call Stack, and Recursion"
+      },
+      "topics": [
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-f",
+          "title": {
+            "it": "Funzioni",
+            "en": "Functions"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-d",
+          "title": {
+            "it": "Dichiarazione",
+            "en": "Declaration"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-s",
+          "title": {
+            "it": "Scope",
+            "en": "Scope"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-r",
+          "title": {
+            "it": "Ritorno",
+            "en": "Return"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-re",
+          "title": {
+            "it": "Ricorsione",
+            "en": "Recursion"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-ba",
+          "title": {
+            "it": "Caso Base",
+            "en": "Base Case"
+          },
+          "children": []
+        },
+        {
+          "id": "funzioni-scope-call-stack-e-ricorsione-ri",
+          "title": {
+            "it": "Passo Ricorsivo",
+            "en": "Recursive Step"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-strutture-dati-lineari-e-non-lineari",
+      "title": {
+        "it": "Strutture Dati Lineari e Non-Lineari",
+        "en": "Linear and Non-Linear Data Structures"
+      },
+      "topics": [
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-ds",
+          "title": {
+            "it": "Strutture Dati",
+            "en": "Data Structures"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-ar",
+          "title": {
+            "it": "Array",
+            "en": "Array"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-ll",
+          "title": {
+            "it": "Linked List",
+            "en": "Linked List"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-st",
+          "title": {
+            "it": "Stack (LIFO)",
+            "en": "Stack (LIFO)"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-qu",
+          "title": {
+            "it": "Queue (FIFO)",
+            "en": "Queue (FIFO)"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-ht",
+          "title": {
+            "it": "Hash Table",
+            "en": "Hash Table"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-gr",
+          "title": {
+            "it": "Graph",
+            "en": "Graph"
+          },
+          "children": []
+        },
+        {
+          "id": "strutture-dati-lineari-e-non-lineari-tr",
+          "title": {
+            "it": "Tree",
+            "en": "Trees"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-algoritmi-di-ricerca-ordinamento-e-complessita-big-o",
+      "title": {
+        "it": "Algoritmi di Ricerca, Ordinamento e Complessità (Big-O)",
+        "en": "Search, Sorting, and Big-O Complexity Algorithms"
+      },
+      "topics": [
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-al",
+          "title": {
+            "it": "Algoritmi",
+            "en": "Algorithms"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-an",
+          "title": {
+            "it": "Asymptotic Notation",
+            "en": "Asymptotic Notation"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-so",
+          "title": {
+            "it": "Sorting",
+            "en": "Sorting"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-se",
+          "title": {
+            "it": "Searching",
+            "en": "Searching"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-re",
+          "title": {
+            "it": "Ricorsione",
+            "en": "Recursion"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bo",
+          "title": {
+            "it": "Big O Notation",
+            "en": "Big O Notation"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bu",
+          "title": {
+            "it": "Bubble / Insertion / Selection",
+            "en": "Bubble, Insertion, and Selection Sort"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ad",
+          "title": {
+            "it": "Ordinamento Avanzato",
+            "en": "Advanced Sorting"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ls",
+          "title": {
+            "it": "Linear Search",
+            "en": "Linear Search"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bs",
+          "title": {
+            "it": "Binary Search",
+            "en": "Binary Search"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-gr",
+          "title": {
+            "it": "Graph Algorithms",
+            "en": "Graph Algorithms"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bfs",
+          "title": {
+            "it": "BFS / DFS",
+            "en": "BFS / DFS"
+          },
+          "children": []
+        },
+        {
+          "id": "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-di",
+          "title": {
+            "it": "Dijkstra / A*",
+            "en": "Dijkstra / A*"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

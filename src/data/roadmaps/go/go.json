@@ -1,0 +1,343 @@
+{
+  "sections": [
+    {
+      "id": "sec-go-runtime-goroutines-channels-scheduler",
+      "title": {
+        "it": "Go Runtime, Goroutines, Channels & Scheduler",
+        "en": "Go Runtime, Goroutines, Channels & Scheduler"
+      },
+      "topics": [
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-go",
+          "title": {
+            "it": "Go Ecosystem",
+            "en": "Go Ecosystem"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-bt",
+          "title": {
+            "it": "Basic Types",
+            "en": "Basic Types"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-cp",
+          "title": {
+            "it": "Concurrency Patterns",
+            "en": "Concurrency Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-ad",
+          "title": {
+            "it": "Advanced Go",
+            "en": "Advanced Go"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-tool",
+          "title": {
+            "it": "Standard Tooling",
+            "en": "Standard Tooling"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-bt1",
+          "title": {
+            "it": "Interfaces",
+            "en": "Interfaces"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-bt2",
+          "title": {
+            "it": "Composite Types - Maps/Slices",
+            "en": "Composite Types - Maps/Slices"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-cp1",
+          "title": {
+            "it": "Goroutines",
+            "en": "Goroutines"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-cp2",
+          "title": {
+            "it": "Channels & Select",
+            "en": "Channels & Select"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-cp3",
+          "title": {
+            "it": "Context API",
+            "en": "Context API"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-ad1",
+          "title": {
+            "it": "Pointers & Memory",
+            "en": "Pointers & Memory"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-ad2",
+          "title": {
+            "it": "Error Handling",
+            "en": "Error Handling"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-ad3",
+          "title": {
+            "it": "Init & Closures",
+            "en": "Init & Closures"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-t1",
+          "title": {
+            "it": "Testing",
+            "en": "Testing"
+          },
+          "children": []
+        },
+        {
+          "id": "go-runtime-goroutines-channels-scheduler-t2",
+          "title": {
+            "it": "Go Modules",
+            "en": "Go Modules"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-cloud-native-go-docker-kubernetes-operators",
+      "title": {
+        "it": "Cloud-Native Go, Docker & Kubernetes Operators",
+        "en": "Cloud-Native Go, Docker & Kubernetes Operators"
+      },
+      "topics": [
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-k8s",
+          "title": {
+            "it": "Kubernetes",
+            "en": "Kubernetes"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-arch",
+          "title": {
+            "it": "Architettura Cluster",
+            "en": "Cluster Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-obj",
+          "title": {
+            "it": "Oggetti Principali",
+            "en": "Main Objects"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-cp",
+          "title": {
+            "it": "Control Plane",
+            "en": "Control Plane"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-wk",
+          "title": {
+            "it": "Worker Nodes",
+            "en": "Worker Nodes"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-pd",
+          "title": {
+            "it": "Pod",
+            "en": "Pod"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-sv",
+          "title": {
+            "it": "Service",
+            "en": "Service"
+          },
+          "children": []
+        },
+        {
+          "id": "cloud-native-go-docker-kubernetes-operators-dp",
+          "title": {
+            "it": "Deployment",
+            "en": "Deployment"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-microservices-high-performance-http-apis",
+      "title": {
+        "it": "Microservices & High-Performance HTTP APIs",
+        "en": "Microservices & High-Performance HTTP APIs"
+      },
+      "topics": [
+        {
+          "id": "microservices-high-performance-http-apis-api",
+          "title": {
+            "it": "Advanced Architecture",
+            "en": "Advanced Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-comm",
+          "title": {
+            "it": "Communication Protocols",
+            "en": "Communication Protocols"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-ev",
+          "title": {
+            "it": "Event-Driven",
+            "en": "Event-Driven"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-scale",
+          "title": {
+            "it": "Scalability & Performance",
+            "en": "Scalability & Performance"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-search",
+          "title": {
+            "it": "Specialized Search",
+            "en": "Specialized Search"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-c1",
+          "title": {
+            "it": "REST - Stateless",
+            "en": "REST - Stateless"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-c2",
+          "title": {
+            "it": "GraphQL",
+            "en": "GraphQL"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-c3",
+          "title": {
+            "it": "gRPC - High Binary Perf",
+            "en": "gRPC - High Binary Perf"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-c4",
+          "title": {
+            "it": "Real-time Communication",
+            "en": "Real-time Communication"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-ev1",
+          "title": {
+            "it": "Message Brokers",
+            "en": "Message Brokers"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-ev2",
+          "title": {
+            "it": "Pub/Sub Patterns",
+            "en": "Pub/Sub Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-s1",
+          "title": {
+            "it": "Caching",
+            "en": "Caching"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-s2",
+          "title": {
+            "it": "Load Balancing",
+            "en": "Load Balancing"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-s3",
+          "title": {
+            "it": "N+1 Problem",
+            "en": "N+1 Problem"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-se1",
+          "title": {
+            "it": "Search Engines",
+            "en": "Search Engines"
+          },
+          "children": []
+        },
+        {
+          "id": "microservices-high-performance-http-apis-se2",
+          "title": {
+            "it": "Meilisearch",
+            "en": "Meilisearch"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

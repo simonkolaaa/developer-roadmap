@@ -1,0 +1,356 @@
+{
+  "go-runtime-goroutines-channels-scheduler-go": {
+    "it": {
+      "body": "Analisi approfondita dell'ecosistema Go, dei suoi strumenti di sviluppo e delle librerie standard più utilizzate per la creazione di applicazioni robuste."
+    },
+    "en": {
+      "body": "Deep dive into the Go ecosystem, its development tools, and the most widely used standard libraries for building robust applications."
+    },
+    "links": [],
+    "diagram": "graph TD\n    GO[Go Ecosystem] --> BT[Basic Types]\n    GO --> CP[Concurrency Patterns]\n    GO --> AD[Advanced Go]\n    GO --> TOOL[Standard Tooling]\n    \n    BT --> BT1[Structs & Interfaces]\n    BT --> BT2[Composite Types - Maps/Slices]\n    \n    CP --> CP1[Goroutines]\n    CP --> CP2[Channels & Select]\n    CP --> CP3[Context API]\n    \n    AD --> AD1[Pointers & Memory]\n    AD --> AD2[Error Handling - Errors as values]\n    AD --> AD3[Init Functions & Closures]\n    \n    TOOL --> T1[Go Test & Bench]\n    TOOL --> T2[Go Modules]"
+  },
+  "go-runtime-goroutines-channels-scheduler-bt": {
+    "it": {
+      "body": "Studio dei tipi di dati fondamentali in Go, inclusi interi, virgola mobile, booleani e stringhe, comprendendone la rappresentazione in memoria."
+    },
+    "en": {
+      "body": "Study of fundamental data types in Go, including integers, floating-point numbers, booleans, and strings, understanding their memory representation."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-cp": {
+    "it": {
+      "body": "Esplorazione dei pattern di concorrenza più comuni ed efficaci in Go per coordinare attività parallele in modo sicuro ed efficiente."
+    },
+    "en": {
+      "body": "Exploration of the most common and effective concurrency patterns in Go to coordinate parallel activities safely and efficiently."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-ad": {
+    "it": {
+      "body": "Concetti avanzati del linguaggio Go, tra cui riflessione, unsafe pointers e ottimizzazioni delle performance a basso livello."
+    },
+    "en": {
+      "body": "Advanced Go language concepts, including reflection, unsafe pointers, and low-level performance optimizations."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-tool": {
+    "it": {
+      "body": "Utilizzo degli strumenti nativi della toolchain di Go per la formattazione, il testing, il profiling e la gestione delle dipendenze con i moduli."
+    },
+    "en": {
+      "body": "Usage of Go's native toolchain utilities for formatting, testing, profiling, and dependency management with modules."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-bt1": {
+    "it": {
+      "body": "In Go le interfacce sono soddisfatte implicitamente ('duck typing'), permettendo un disaccoppiamento estremo tra i componenti."
+    },
+    "en": {
+      "body": "In Go, interfaces are satisfied implicitly ('duck typing'), allowing extreme decoupling between components."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-bt2": {
+    "it": {
+      "body": "Analisi dettagliata delle slice e delle map, strutture dati fondamentali per la gestione di collezioni dinamiche e performanti."
+    },
+    "en": {
+      "body": "Detailed analysis of slices and maps, fundamental data structures for managing dynamic and high-performance collections."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-cp1": {
+    "it": {
+      "body": "Thread leggeri gestiti dal runtime di Go, permettono di eseguire migliaia di compiti con un overhead minimo."
+    },
+    "en": {
+      "body": "Lightweight threads managed by the Go runtime, allowing thousands of tasks to run with minimal overhead."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-cp2": {
+    "it": {
+      "body": "Studio dei canali per la comunicazione sicura tra goroutine e dell'istruzione select per la gestione di eventi concorrenti multipli."
+    },
+    "en": {
+      "body": "Study of channels for safe communication between goroutines and the select statement for handling multiple concurrent events."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-cp3": {
+    "it": {
+      "body": "Essenziale per gestire cancellazioni, scadenze e propagazione di valori tra goroutine in sistemi distribuiti."
+    },
+    "en": {
+      "body": "Essential for managing cancellations, deadlines, and value propagation across goroutines in distributed systems."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-ad1": {
+    "it": {
+      "body": "I puntatori in Go permettono di fare riferimento direttamente alle aree di memoria, ottimizzando il passaggio di grandi strutture dati. Comprendere l'allocazione su stack e heap è fondamentale per scrivere codice efficiente."
+    },
+    "en": {
+      "body": "Pointers in Go allow direct reference to memory areas, optimizing the passing of large data structures. Understanding stack and heap allocation is essential for writing efficient code."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-ad2": {
+    "it": {
+      "body": "Go non usa eccezioni; gli errori sono valori espliciti che devono essere gestiti, rendendo il flusso di controllo molto prevedibile. Questa filosofia incoraggia gli sviluppatori ad affrontare i casi limite direttamente nel codice."
+    },
+    "en": {
+      "body": "Go does not use exceptions; errors are explicit values that must be handled, making the control flow very predictable. This philosophy encourages developers to address edge cases directly in the code."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-ad3": {
+    "it": {
+      "body": "La funzione init permette di configurare lo stato iniziale di un pacchetto prima dell'esecuzione del programma principale. Le closures consentono di creare funzioni anonime che mantengono l'accesso alle variabili dell'ambito circostante."
+    },
+    "en": {
+      "body": "The init function allows configuring the initial state of a package before the main program executes. Closures enable the creation of anonymous functions that maintain access to variables in the surrounding scope."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-t1": {
+    "it": {
+      "body": "Go possiede un tool integrato potentissimo per unit test, benchmark e profiling del codice senza librerie esterne. È possibile verificare facilmente la copertura del codice e ottimizzare le prestazioni con pochi comandi."
+    },
+    "en": {
+      "body": "Go features a powerful built-in tool for unit testing, benchmarking, and code profiling without external libraries. You can easily verify code coverage and optimize performance with a few commands."
+    },
+    "links": []
+  },
+  "go-runtime-goroutines-channels-scheduler-t2": {
+    "it": {
+      "body": "I Go Modules gestiscono le dipendenze del progetto in modo deterministico tramite il file go.mod. Questo sistema garantisce la riproducibilità delle build e semplifica il versionamento del codice."
+    },
+    "en": {
+      "body": "Go Modules manage project dependencies deterministically through the go.mod file. This system ensures build reproducibility and simplifies code versioning."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-k8s": {
+    "it": {
+      "body": "Kubernetes è lo standard industriale per l'orchestrazione di container su larga scala. Permette di automatizzare il deployment, lo scaling e la gestione di applicazioni cloud-native scritte in Go."
+    },
+    "en": {
+      "body": "Kubernetes is the industry standard for large-scale container orchestration. It allows automating the deployment, scaling, and management of cloud-native applications written in Go."
+    },
+    "links": [],
+    "diagram": "graph TD\n    K8S[Kubernetes] --> ARCH[Architettura Cluster]\n    K8S --> OBJ[Oggetti Principali]\n    ARCH --> CP[Control Plane]\n    ARCH --> WK[Worker Nodes]\n    OBJ --> PD[Pods]\n    OBJ --> SV[Services]\n    OBJ --> DP[Deployments]"
+  },
+  "cloud-native-go-docker-kubernetes-operators-arch": {
+    "it": {
+      "body": "L'architettura di un cluster Kubernetes è composta da nodi di controllo e nodi di lavoro che comunicano tra loro. Questa struttura garantisce alta disponibilità e tolleranza agli errori per i carichi di lavoro."
+    },
+    "en": {
+      "body": "The architecture of a Kubernetes cluster consists of control nodes and worker nodes communicating with each other. This structure ensures high availability and fault tolerance for workloads."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-obj": {
+    "it": {
+      "body": "Gli oggetti principali come Pod, Service e Deployment definiscono lo stato desiderato delle applicazioni nel cluster. Kubernetes riconcilia continuamente lo stato attuale con quello desiderato in modo automatico."
+    },
+    "en": {
+      "body": "Main objects such as Pods, Services, and Deployments define the desired state of applications in the cluster. Kubernetes continuously and automatically reconciles the current state with the desired one."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-cp": {
+    "it": {
+      "body": "Il control plane gestisce le decisioni globali del cluster, come la schedulazione dei pod e il rilevamento degli eventi. Include componenti chiave come l'API server, etcd e il controller manager."
+    },
+    "en": {
+      "body": "The control plane manages global cluster decisions, such as pod scheduling and event detection. It includes key components like the API server, etcd, and the controller manager."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-wk": {
+    "it": {
+      "body": "I worker nodes eseguono i container applicativi all'interno dei pod sotto la supervisione del control plane. Ognuno di essi ospita il kubelet, il kube-proxy e il runtime dei container."
+    },
+    "en": {
+      "body": "Worker nodes run application containers inside pods under the supervision of the control plane. Each of them hosts the kubelet, kube-proxy, and the container runtime."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-pd": {
+    "it": {
+      "body": "La più piccola unità di esecuzione in Kubernetes, contiene uno o più container."
+    },
+    "en": {
+      "body": "The smallest execution unit in Kubernetes, containing one or more containers."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-sv": {
+    "it": {
+      "body": "Un'astrazione che definisce un set logico di Pod e una politica per accedervi via rete."
+    },
+    "en": {
+      "body": "An abstraction that defines a logical set of Pods and a policy to access them over the network."
+    },
+    "links": []
+  },
+  "cloud-native-go-docker-kubernetes-operators-dp": {
+    "it": {
+      "body": "Gestisce il rollout e le repliche dei Pod, garantendo che lo stato desiderato sia mantenuto."
+    },
+    "en": {
+      "body": "Manages the rollout and replicas of Pods, ensuring that the desired state is maintained."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-api": {
+    "it": {
+      "body": "Approfondimento su Advanced Architecture nel modulo Microservices & High-Performance HTTP APIs, focalizzato su pattern resilienti."
+    },
+    "en": {
+      "body": "In-depth analysis of Advanced Architecture in the Microservices & High-Performance HTTP APIs module, focusing on resilient patterns."
+    },
+    "links": [],
+    "diagram": "graph TD\n    API[Advanced Architecture] --> COMM[Communication Protocols]\n    API --> EV[Event-Driven]\n    API --> SCALE[Scalability & Performance]\n    API --> SEARCH[Specialized Search]\n    \n    COMM --> C1[REST - Stateless]\n    COMM --> C2[GraphQL - Selective Fetching]\n    COMM --> C3[gRPC - High Binary Perf]\n    COMM --> C4[WebSockets / SSE - Real-time]\n    \n    EV --> EV1[Message Brokers - RabbitMQ/Kafka]\n    EV --> EV2[Pub/Sub Patterns]\n    \n    SCALE --> S1[Caching - Redis/Memcached]\n    SCALE --> S2[Load Balancing]\n    SCALE --> S3[N+1 Problem Handling]\n    \n    SEARCH --> SE1[Elasticsearch]\n    SEARCH --> SE2[Meilisearch]"
+  },
+  "microservices-high-performance-http-apis-comm": {
+    "it": {
+      "body": "Studio approfondito dei protocolli di comunicazione per garantire alte prestazioni e bassa latenza nei servizi distribuiti."
+    },
+    "en": {
+      "body": "Detailed study of communication protocols to ensure high performance and low latency in distributed services."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-ev": {
+    "it": {
+      "body": "Implementazione di architetture guidate dagli eventi per disaccoppiare i servizi e migliorare la scalabilità asincrona."
+    },
+    "en": {
+      "body": "Implementation of event-driven architectures to decouple services and improve asynchronous scalability."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-scale": {
+    "it": {
+      "body": "Tecniche avanzate di ottimizzazione delle prestazioni e scalabilità orizzontale per applicazioni Go ad alto traffico."
+    },
+    "en": {
+      "body": "Advanced performance optimization techniques and horizontal scalability for high-traffic Go applications."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-search": {
+    "it": {
+      "body": "Integrazione di motori di ricerca specializzati per gestire query complesse e indicizzazione rapida dei dati."
+    },
+    "en": {
+      "body": "Integration of specialized search engines to handle complex queries and rapid data indexing."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-c1": {
+    "it": {
+      "body": "Progettazione di API RESTful stateless per garantire affidabilità, scalabilità e semplicità di caching."
+    },
+    "en": {
+      "body": "Design of stateless RESTful APIs to ensure reliability, scalability, and caching simplicity."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-c2": {
+    "it": {
+      "body": "Permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching tipici di REST."
+    },
+    "en": {
+      "body": "Allows the client to request exactly the necessary fields, eliminating the over-fetching issues typical of REST."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-c3": {
+    "it": {
+      "body": "Approfondimento su gRPC e le sue prestazioni binarie elevate all'interno del modulo di microservizi ad alte prestazioni."
+    },
+    "en": {
+      "body": "Deep dive into gRPC and its high binary performance within the high-performance microservices module."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-c4": {
+    "it": {
+      "body": "Uso di WebSockets o Server-Sent Events (SSE) per permettere al server di inviare dati al client istantaneamente (es. chat, quotazioni)."
+    },
+    "en": {
+      "body": "Use of WebSockets or Server-Sent Events (SSE) to allow the server to push data to the client instantly (e.g., chats, live quotes)."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-ev1": {
+    "it": {
+      "body": "Sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare in modo asincrono tramite messaggi, aumentando la resilienza."
+    },
+    "en": {
+      "body": "Systems like RabbitMQ or Kafka that allow services to communicate asynchronously via messages, increasing overall system resilience."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-ev2": {
+    "it": {
+      "body": "Approfondimento sui pattern Publish-Subscribe per la gestione di eventi distribuiti e la disaccoppiamento dei servizi."
+    },
+    "en": {
+      "body": "In-depth study of Publish-Subscribe patterns for managing distributed events and achieving service decoupling."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-s1": {
+    "it": {
+      "body": "Memorizzazione temporanea di dati calcolati o query frequenti in RAM (Redis) per ridurre drasticamente i tempi di risposta."
+    },
+    "en": {
+      "body": "Temporary storage of computed data or frequent queries in RAM (Redis) to dramatically reduce response times."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-s2": {
+    "it": {
+      "body": "Studio delle tecniche di bilanciamento del carico per distribuire il traffico di rete tra più istanze di un servizio Go."
+    },
+    "en": {
+      "body": "Study of load balancing techniques to distribute network traffic across multiple instances of a Go service."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-s3": {
+    "it": {
+      "body": "Uno dei problemi di performance più comuni dove un'applicazione esegue troppe query al database per recuperare dati correlati. Si risolve con Eager Loading."
+    },
+    "en": {
+      "body": "One of the most common performance issues where an application executes too many database queries to retrieve related data, solved via Eager Loading."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-se1": {
+    "it": {
+      "body": "Motori di ricerca Full-Text come Elasticsearch che permettono ricerche veloci e complesse su grandi volumi di dati non strutturati."
+    },
+    "en": {
+      "body": "Full-Text search engines like Elasticsearch that enable fast and complex searches on large volumes of unstructured data."
+    },
+    "links": []
+  },
+  "microservices-high-performance-http-apis-se2": {
+    "it": {
+      "body": "Approfondimento sull'utilizzo di Meilisearch per implementare una ricerca istantanea e moderna nelle API ad alte prestazioni."
+    },
+    "en": {
+      "body": "Deep dive into using Meilisearch to implement instant and modern search capabilities within high-performance APIs."
+    },
+    "links": []
+  }
+}

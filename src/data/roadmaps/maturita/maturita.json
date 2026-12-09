@@ -1,0 +1,543 @@
+{
+  "sections": [
+    {
+      "id": "sec-1-ecosistema-python",
+      "title": {
+        "it": "1. Ecosistema Python",
+        "en": "1. Python Ecosystem"
+      },
+      "topics": [
+        {
+          "id": "1-ecosistema-python-py1",
+          "title": {
+            "it": "Python & Type Hinting",
+            "en": "Python & Type Hinting"
+          },
+          "children": []
+        },
+        {
+          "id": "1-ecosistema-python-py2",
+          "title": {
+            "it": "Ambiente Virtuale (venv)",
+            "en": "Virtual Environment (venv)"
+          },
+          "children": []
+        },
+        {
+          "id": "1-ecosistema-python-py3",
+          "title": {
+            "it": ".gitignore & requirements",
+            "en": ".gitignore & requirements.txt"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-2-progettazione-dati",
+      "title": {
+        "it": "2. Progettazione Dati",
+        "en": "2. Data Design"
+      },
+      "topics": [
+        {
+          "id": "2-progettazione-dati-db1",
+          "title": {
+            "it": "DB, DBMS & Relazionale vs NoSQL",
+            "en": "DB, DBMS & Relational vs NoSQL"
+          },
+          "children": []
+        },
+        {
+          "id": "2-progettazione-dati-ac",
+          "title": {
+            "it": "Transazioni ACID",
+            "en": "ACID Transactions"
+          },
+          "children": []
+        },
+        {
+          "id": "2-progettazione-dati-ar",
+          "title": {
+            "it": "Analisi dei Requisiti",
+            "en": "Requirements Analysis"
+          },
+          "children": []
+        },
+        {
+          "id": "2-progettazione-dati-er",
+          "title": {
+            "it": "Modello ER e Cardinalità",
+            "en": "ER Model and Cardinality"
+          },
+          "children": []
+        },
+        {
+          "id": "2-progettazione-dati-n",
+          "title": {
+            "it": "Normalizzazione & Vincoli",
+            "en": "Normalization & Constraints"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-3-interazione-dati",
+      "title": {
+        "it": "3. Interazione Dati",
+        "en": "3. Data Interaction"
+      },
+      "topics": [
+        {
+          "id": "3-interazione-dati-sd",
+          "title": {
+            "it": "SQL: DML, DDL, JOIN, GROUP BY",
+            "en": "SQL: DML, DDL, JOIN, GROUP BY"
+          },
+          "children": []
+        },
+        {
+          "id": "3-interazione-dati-si",
+          "title": {
+            "it": "SQL Injection",
+            "en": "SQL Injection"
+          },
+          "children": []
+        },
+        {
+          "id": "3-interazione-dati-rp",
+          "title": {
+            "it": "Repository Pattern e SQLite",
+            "en": "Repository Pattern and SQLite"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-4-teoria-web",
+      "title": {
+        "it": "4. Teoria Web",
+        "en": "4. Web Theory"
+      },
+      "topics": [
+        {
+          "id": "4-teoria-web-ht",
+          "title": {
+            "it": "HTTP: GET/POST e Status Code",
+            "en": "HTTP: GET/POST and Status Codes"
+          },
+          "children": []
+        },
+        {
+          "id": "4-teoria-web-api",
+          "title": {
+            "it": "API REST ed Endpoint",
+            "en": "REST APIs and Endpoints"
+          },
+          "children": []
+        },
+        {
+          "id": "4-teoria-web-st",
+          "title": {
+            "it": "Natura Stateless e Sessioni",
+            "en": "Stateless Architecture and Sessions"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-5-sviluppo-flask",
+      "title": {
+        "it": "5. Sviluppo Flask",
+        "en": "5. Flask Development"
+      },
+      "topics": [
+        {
+          "id": "5-sviluppo-flask-aa",
+          "title": {
+            "it": "Autenticazione, Autorizzazione e Hash",
+            "en": "Authentication, Authorization, and Hashing"
+          },
+          "children": []
+        },
+        {
+          "id": "5-sviluppo-flask-fb",
+          "title": {
+            "it": "Flask: __init__.py e Blueprints",
+            "en": "Flask: __init__.py and Blueprints"
+          },
+          "children": []
+        },
+        {
+          "id": "5-sviluppo-flask-j2",
+          "title": {
+            "it": "Template Jinja2 e extends",
+            "en": "Jinja2 Templates and extends"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-6-deployment-sicurezza",
+      "title": {
+        "it": "6. Deployment & Sicurezza",
+        "en": "6. Deployment & Security"
+      },
+      "topics": [
+        {
+          "id": "6-deployment-sicurezza-ev",
+          "title": {
+            "it": "Variabili Ambiente .env e .gitignore",
+            "en": "Environment Variables (.env) and .gitignore"
+          },
+          "children": []
+        },
+        {
+          "id": "6-deployment-sicurezza-ws",
+          "title": {
+            "it": "WSGI e Gunicorn",
+            "en": "WSGI and Gunicorn"
+          },
+          "children": []
+        },
+        {
+          "id": "6-deployment-sicurezza-dp",
+          "title": {
+            "it": "Sviluppo vs Produzione",
+            "en": "Development vs Production"
+          },
+          "children": []
+        },
+        {
+          "id": "6-deployment-sicurezza-de",
+          "title": {
+            "it": "Deploy Cloud e Dati Effimeri",
+            "en": "Cloud Deployment and Ephemeral Storage"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-7-sistemi-e-reti",
+      "title": {
+        "it": "7. Sistemi e Reti",
+        "en": "7. Systems and Networking"
+      },
+      "topics": [
+        {
+          "id": "7-sistemi-e-reti-osi",
+          "title": {
+            "it": "Modello OSI e TCP/IP",
+            "en": "OSI and TCP/IP Models"
+          },
+          "children": []
+        },
+        {
+          "id": "7-sistemi-e-reti-ip",
+          "title": {
+            "it": "Livello Rete: IPv4/IPv6 e Routing",
+            "en": "Network Layer: IPv4/IPv6 and Routing"
+          },
+          "children": []
+        },
+        {
+          "id": "7-sistemi-e-reti-tcp",
+          "title": {
+            "it": "Livello Trasporto: TCP e UDP",
+            "en": "Transport Layer: TCP and UDP"
+          },
+          "children": []
+        },
+        {
+          "id": "7-sistemi-e-reti-crypto",
+          "title": {
+            "it": "Crittografia, SSL/TLS e HTTPS",
+            "en": "Cryptography, SSL/TLS, and HTTPS"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-progettazione-database-e-r-logica-sql",
+      "title": {
+        "it": "Progettazione Database (E/R, Logica, SQL)",
+        "en": "Database Design (ER, Logical, SQL)"
+      },
+      "topics": [
+        {
+          "id": "progettazione-database-e-r-logica-sql-db",
+          "title": {
+            "it": "Databases & Storage",
+            "en": "Databases & Storage"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-rel",
+          "title": {
+            "it": "Relational SQL",
+            "en": "Relational SQL"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-nosql",
+          "title": {
+            "it": "NoSQL Ecosystem",
+            "en": "NoSQL Ecosystem"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-perf",
+          "title": {
+            "it": "Performance & Scalability",
+            "en": "Performance & Scalability"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-r1",
+          "title": {
+            "it": "Normalization & Schema Design",
+            "en": "Normalization & Schema Design"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-r2",
+          "title": {
+            "it": "ACID Properties",
+            "en": "ACID Properties"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-r3",
+          "title": {
+            "it": "PostgreSQL / MySQL / SQLite",
+            "en": "PostgreSQL / MySQL / SQLite"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-n1",
+          "title": {
+            "it": "Document - MongoDB",
+            "en": "Document Stores - MongoDB"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-n2",
+          "title": {
+            "it": "KV Store - Redis / Memcached",
+            "en": "Key-Value Stores - Redis / Memcached"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-n3",
+          "title": {
+            "it": "Graph Databases",
+            "en": "Graph Databases"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-p1",
+          "title": {
+            "it": "Database Indexing",
+            "en": "Database Indexing"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-p2",
+          "title": {
+            "it": "Sharding",
+            "en": "Sharding"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-p3",
+          "title": {
+            "it": "Replication",
+            "en": "Replication"
+          },
+          "children": []
+        },
+        {
+          "id": "progettazione-database-e-r-logica-sql-p4",
+          "title": {
+            "it": "CAP Theorem",
+            "en": "CAP Theorem"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-backend-web-con-flask-jinja2",
+      "title": {
+        "it": "Backend Web con Flask & Jinja2",
+        "en": "Web Backend with Flask & Jinja2"
+      },
+      "topics": [
+        {
+          "id": "backend-web-con-flask-jinja2-web",
+          "title": {
+            "it": "Flask",
+            "en": "Flask Overview"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-arch",
+          "title": {
+            "it": "Architettura App",
+            "en": "Application Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-route",
+          "title": {
+            "it": "Routing & Request",
+            "en": "Routing & Request Handling"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-temp",
+          "title": {
+            "it": "Jinja2",
+            "en": "Jinja2 Engine"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-t1",
+          "title": {
+            "it": "Template Inheritance",
+            "en": "Template Inheritance"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-t2",
+          "title": {
+            "it": "Variables & Filters",
+            "en": "Variables & Filters"
+          },
+          "children": []
+        },
+        {
+          "id": "backend-web-con-flask-jinja2-t3",
+          "title": {
+            "it": "Control Structures",
+            "en": "Control Structures"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-sicurezza-web-autenticazione",
+      "title": {
+        "it": "Sicurezza Web & Autenticazione",
+        "en": "Web Security & Authentication"
+      },
+      "topics": [
+        {
+          "id": "sicurezza-web-autenticazione-au",
+          "title": {
+            "it": "Authentication",
+            "en": "Authentication Principles"
+          },
+          "children": []
+        },
+        {
+          "id": "sicurezza-web-autenticazione-jw",
+          "title": {
+            "it": "JWT (JSON Web Token)",
+            "en": "JWT (JSON Web Token)"
+          },
+          "children": []
+        },
+        {
+          "id": "sicurezza-web-autenticazione-se",
+          "title": {
+            "it": "Sessions",
+            "en": "Server-side Sessions"
+          },
+          "children": []
+        },
+        {
+          "id": "sicurezza-web-autenticazione-oa",
+          "title": {
+            "it": "OAuth2",
+            "en": "OAuth 2.0"
+          },
+          "children": []
+        },
+        {
+          "id": "sicurezza-web-autenticazione-st",
+          "title": {
+            "it": "Stateless",
+            "en": "Stateless Architectures"
+          },
+          "children": []
+        },
+        {
+          "id": "sicurezza-web-autenticazione-ht",
+          "title": {
+            "it": "HTTP Only Cookies",
+            "en": "HTTP-Only Cookies"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "progetti",
+      "title": {
+        "it": "Progetti e Requisiti",
+        "en": "Projects and Requirements"
+      },
+      "topics": [
+        {
+          "id": "progetti-3m",
+          "title": {
+            "it": "🐍 Progetto di Natale: Python Creative Challenge (Classe 3^)",
+            "en": "Python Creative Challenge (Grade 11 / Year 3)"
+          },
+          "children": []
+        },
+        {
+          "id": "progetti-5m-esempio-documento-requisiti",
+          "title": {
+            "it": "Esempio di Documento dei Requisiti",
+            "en": "Software Requirements Specification Example"
+          },
+          "children": []
+        },
+        {
+          "id": "progetti-5m",
+          "title": {
+            "it": "🎄 Progetto di Natale: Sviluppo Web con Flask",
+            "en": "Web Development with Flask Project"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

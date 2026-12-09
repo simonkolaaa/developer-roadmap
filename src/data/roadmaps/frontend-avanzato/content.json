@@ -1,0 +1,375 @@
+{
+  "microfrontends-core-web-vitals-ssr-webgl-fa": {
+    "it": {
+      "body": "Analisi delle strategie per progettare sistemi frontend scalabili e manutenibili. Si esplorano i pattern architetturali per gestire la complessità in progetti enterprise."
+    },
+    "en": {
+      "body": "Analysis of strategies to design scalable and maintainable frontend systems. We explore architectural patterns to manage complexity in enterprise projects."
+    },
+    "links": [],
+    "diagram": "flowchart TD\n    FA[Frontend Architecture] --> MF[Microfrontends & Module Federation]\n    FA --> PERF[Core Web Vitals & Performance]\n    FA --> RENDER[SSR / ISR / Streaming Islands]\n    FA --> STATE[State Machines & Reactive Stores]\n    FA --> GFX[WebGL / Shaders / Creative Coding]\n    MF --> MF1[Webpack / Vite Federation]\n    MF --> MF2[Single-SPA & Astro Islands]\n    PERF --> P1[LCP / INP / CLS Optimization]\n    PERF --> P2[Bundle Splitting & Tree Shaking]\n    RENDER --> R1[React Server Components]\n    RENDER --> R2[Edge Middleware & Caching]\n    GFX --> G1[Three.js / Custom GLSL Shaders]\n    GFX --> G2[Framer Motion & Physics Springs]"
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-mf": {
+    "it": {
+      "body": "Architettura che scompone un frontend monolitico in applicazioni indipendenti gestite da team autonomi, orchestrate a runtime o build-time."
+    },
+    "en": {
+      "body": "An architecture that breaks down a monolithic frontend into independent applications managed by autonomous teams, orchestrated at runtime or build-time."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-perf": {
+    "it": {
+      "body": "Metriche fondamentali per misurare la velocità di caricamento percepita (Largest Contentful Paint), la reattività agli input (Interaction to Next Paint) e la stabilità visiva."
+    },
+    "en": {
+      "body": "Fundamental metrics for measuring perceived loading speed (Largest Contentful Paint), responsiveness to input (Interaction to Next Paint), and visual stability."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-render": {
+    "it": {
+      "body": "Combinazione di Server-Side Rendering (SSR), Incremental Static Regeneration (ISR) e idratazione selettiva (Astro Islands) per ridurre a zero il JS non necessario."
+    },
+    "en": {
+      "body": "Combination of Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), and selective hydration (Astro Islands) to reduce unnecessary JS to zero."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-state": {
+    "it": {
+      "body": "Gestione deterministica dello stato con XState, Zustand o Nanostores per prevenire stati impossibili e race condition nelle UI complesse."
+    },
+    "en": {
+      "body": "Deterministic state management using XState, Zustand, or Nanostores to prevent impossible states and race conditions in complex UIs."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-gfx": {
+    "it": {
+      "body": "Programmazione GPU tramite Vertex e Fragment Shader GLSL per distorsioni ottiche, fluid dynamics e tipografia cinetica a 60fps."
+    },
+    "en": {
+      "body": "GPU programming via GLSL Vertex and Fragment Shaders for optical distortions, fluid dynamics, and kinetic typography at 60fps."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-mf1": {
+    "it": {
+      "body": "Configurazione avanzata di Module Federation utilizzando Webpack o Vite. Permette la condivisione dinamica di dipendenze tra build indipendenti."
+    },
+    "en": {
+      "body": "Advanced Module Federation configuration using Webpack or Vite. It allows for dynamic sharing of dependencies between independent builds."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-mf2": {
+    "it": {
+      "body": "Implementazione di framework agnostici per il micro-frontend e architetture a isole per il rendering ibrido. Ottimizza il caricamento delle risorse in base al contesto."
+    },
+    "en": {
+      "body": "Implementation of framework-agnostic micro-frontend solutions and island architectures for hybrid rendering. It optimizes resource loading based on context."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-p1": {
+    "it": {
+      "body": "Tecniche pratiche per migliorare il punteggio dei Core Web Vitals. Analizziamo come ottimizzare il rendering critico e ridurre il blocco del main thread."
+    },
+    "en": {
+      "body": "Practical techniques to improve Core Web Vitals scores. We analyze how to optimize critical rendering and reduce main thread blocking."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-p2": {
+    "it": {
+      "body": "Strategie avanzate per ridurre la dimensione del bundle JS. Analisi del dead code e ottimizzazione della consegna degli asset per una performance ottimale."
+    },
+    "en": {
+      "body": "Advanced strategies to reduce JS bundle size. Dead code analysis and asset delivery optimization for maximum performance."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-r1": {
+    "it": {
+      "body": "Esplorazione del modello React Server Components per ridurre il footprint di JavaScript sul client. Integrazione tra codice server e client per prestazioni superiori."
+    },
+    "en": {
+      "body": "Exploration of the React Server Components model to reduce the client-side JavaScript footprint. Integration between server and client code for superior performance."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-r2": {
+    "it": {
+      "body": "Utilizzo delle funzioni Edge e strategie di caching distribuito per accelerare il tempo di risposta. Fondamentale per la scalabilità globale delle applicazioni."
+    },
+    "en": {
+      "body": "Use of Edge functions and distributed caching strategies to accelerate response time. Essential for global application scalability."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-g1": {
+    "it": {
+      "body": "Creazione di esperienze 3D immersive tramite Three.js e scrittura di shader custom in GLSL. Manipolazione avanzata della geometria e degli effetti visivi."
+    },
+    "en": {
+      "body": "Creation of immersive 3D experiences using Three.js and writing custom GLSL shaders. Advanced manipulation of geometry and visual effects."
+    },
+    "links": []
+  },
+  "microfrontends-core-web-vitals-ssr-webgl-g2": {
+    "it": {
+      "body": "Animazioni basate sulla fisica per interfacce utente fluide. Gestione delle transizioni utilizzando molle e dinamiche di movimento naturali."
+    },
+    "en": {
+      "body": "Physics-based animations for fluid user interfaces. Handling transitions using springs and natural motion dynamics."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-re": {
+    "it": {
+      "body": "Analisi profonda dell'architettura di React, del motore Fiber e del concurrent rendering. Comprendere come React gestisce il rendering e gli aggiornamenti dello stato."
+    },
+    "en": {
+      "body": "Deep dive into React's architecture, the Fiber engine, and concurrent rendering. Understanding how React manages rendering and state updates."
+    },
+    "links": [],
+    "diagram": "graph TD\n    RE[React.js] --> HOK[Hooks]\n    RE --> VDOM[Virtual DOM]\n    RE --> REND[Rendering]\n    \n    HOK --> H1[useState]\n    HOK --> H2[useEffect]\n    HOK --> H3[useContext]"
+  },
+  "react-internals-fiber-concurrent-rendering-hok": {
+    "it": {
+      "body": "Analisi approfondita del funzionamento interno degli Hooks all'interno del motore di React Fiber. Esploriamo come il Concurrent Rendering gestisce lo stato e il ciclo di vita dei componenti in modo asincrono."
+    },
+    "en": {
+      "body": "Deep dive into the internal mechanics of Hooks within the React Fiber engine. We explore how Concurrent Rendering manages component state and lifecycles asynchronously."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-vdom": {
+    "it": {
+      "body": "Una copia leggera del DOM reale utilizzata da React per calcolare le modifiche minime necessarie, ottimizzando significativamente le prestazioni di rendering attraverso l'algoritmo di differenziazione."
+    },
+    "en": {
+      "body": "A lightweight representation of the real DOM that React uses to compute the minimal changes needed, significantly optimizing rendering performance through the reconciliation algorithm."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-rend": {
+    "it": {
+      "body": "Esplorazione del meccanismo di Fiber che permette di interrompere e riprendere il processo di rendering. Questa tecnica migliora drasticamente l'esperienza utente in applicazioni complesse."
+    },
+    "en": {
+      "body": "Exploration of the Fiber mechanism that allows the rendering process to be interrupted and resumed. This technique drastically improves user experience in complex applications."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-h1": {
+    "it": {
+      "body": "Analisi di basso livello su come React memorizza e aggiorna lo stato tramite le liste collegate all'interno di un componente Fiber. Vediamo come la reattività viene orchestrata durante i cicli di aggiornamento."
+    },
+    "en": {
+      "body": "Low-level analysis of how React stores and updates state using linked lists within a Fiber component. We examine how reactivity is orchestrated during update cycles."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-h2": {
+    "it": {
+      "body": "Studio approfondito del ciclo di vita degli effetti e di come React ne programma l'esecuzione in modo differito per non bloccare il thread principale. Gestione corretta delle sottoscrizioni e delle chiamate API."
+    },
+    "en": {
+      "body": "In-depth study of the effect lifecycle and how React schedules their execution deferredly to avoid blocking the main thread. Proper handling of subscriptions and API calls."
+    },
+    "links": []
+  },
+  "react-internals-fiber-concurrent-rendering-h3": {
+    "it": {
+      "body": "Comprensione delle prestazioni legate al sistema di Context, analizzando come le propagazioni degli aggiornamenti influenzano il rendering dei componenti figli all'interno del modello Fiber."
+    },
+    "en": {
+      "body": "Understanding performance implications of the Context system, analyzing how update propagations influence the rendering of child components within the Fiber model."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-s": {
+    "it": {
+      "body": "Architettura dello stato in applicazioni enterprise, con enfasi sulle macchine a stati per gestire logiche di business complesse. Riduzione degli errori di sincronizzazione tra client e server."
+    },
+    "en": {
+      "body": "State architecture for enterprise applications, with an emphasis on state machines for handling complex business logic. Reducing synchronization errors between client and server."
+    },
+    "links": [],
+    "diagram": "graph TD\n    S[State Management] --> L[Local State]\n    S --> G[Global State]\n    L --> US[useState]\n    G --> RD[Redux / Toolkit]\n    G --> ZU[Zustand]\n    G --> CT[Context API]"
+  },
+  "state-machines-distributed-client-state-l": {
+    "it": {
+      "body": "Strategie ottimali per la gestione dello stato locale per prevenire render superflui e migliorare la manutenibilità del codice nei componenti più complessi."
+    },
+    "en": {
+      "body": "Optimal strategies for managing local state to prevent unnecessary renders and improve code maintainability in complex components."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-g": {
+    "it": {
+      "body": "Approcci moderni alla gestione dello stato globale per garantire coerenza e scalabilità. Confronto tra approcci centralizzati e distribuiti in applicazioni di larga scala."
+    },
+    "en": {
+      "body": "Modern approaches to global state management to ensure consistency and scalability. Comparing centralized and distributed patterns in large-scale applications."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-us": {
+    "it": {
+      "body": "Principi avanzati di incapsulamento dello stato per facilitare il testing e il riutilizzo dei componenti. Gestione dello stato derivato per mantenere la sincronizzazione dei dati."
+    },
+    "en": {
+      "body": "Advanced principles of state encapsulation to facilitate testing and component reuse. Handling derived state to maintain data synchronization."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-rd": {
+    "it": {
+      "body": "L'insieme di strumenti ufficiale per lo sviluppo Redux, progettato per semplificare radicalmente il boilerplate e configurare un'architettura robusta basata su slice."
+    },
+    "en": {
+      "body": "The official toolset for Redux development, designed to radically simplify boilerplate and set up a robust slice-based architecture."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-zu": {
+    "it": {
+      "body": "Esplorazione di Zustand come alternativa performante per la gestione dello stato. Libreria ultra-leggera che semplifica radicalmente l'accesso allo stato globale senza complicati provider."
+    },
+    "en": {
+      "body": "Exploring Zustand as a high-performance alternative for state management. An ultra-lightweight library that simplifies global state access without complicated providers."
+    },
+    "links": []
+  },
+  "state-machines-distributed-client-state-ct": {
+    "it": {
+      "body": "Sistema nativo di React per il passaggio di dati attraverso l'albero dei componenti, evitando il prop-drilling. Analisi dei casi d'uso ottimali per evitare problemi di prestazioni."
+    },
+    "en": {
+      "body": "React's native system for passing data through the component tree, avoiding prop-drilling. Analyzing optimal use cases to prevent performance bottlenecks."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-fe": {
+    "it": {
+      "body": "Approfondimento sulle tecniche di programmazione di alto livello in TypeScript per garantire l'integrità dei dati nel frontend. Utilizzo di tipi avanzati per componenti complessi."
+    },
+    "en": {
+      "body": "Deep dive into advanced TypeScript programming techniques to ensure data integrity in the frontend. Leveraging advanced types for complex components."
+    },
+    "links": [],
+    "diagram": "graph TD\n    FE[Frontend Mastery] --> JS[JS & TS Core]\n    FE --> HTML_CSS[Modern HTML & CSS]\n    FE --> OPT[A11y & Performance]\n    \n    JS --> JS1[ES6+ Syntax]\n    JS --> JS2[Type Systems - Generics/Utility]\n    JS --> JS3[Asynchronous - Event Loop]\n    \n    HTML_CSS --> HC1[Semantic HTML & ARIA]\n    HTML_CSS --> HC2[Cascade Layers - @layer]\n    HTML_CSS --> HC3[Container Queries]\n    \n    OPT --> O1[Core Web Vitals - LCP/FID/CLS]\n    OPT --> O2[SEO Fundamentals]\n    OPT --> O3[Accessibility - WCAG/ARIA]"
+  },
+  "typescript-type-level-programming-js": {
+    "it": {
+      "body": "Analisi dei pilastri di JavaScript e TypeScript per scrivere codice più sicuro e performante. Integrazione dei concetti di type-safety nelle moderne pipeline di sviluppo frontend."
+    },
+    "en": {
+      "body": "Analysis of the core foundations of JavaScript and TypeScript for writing safer and more performant code. Integrating type-safety concepts into modern frontend development pipelines."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-html-css": {
+    "it": {
+      "body": "Approfondimento approfondito sulle pratiche di Modern HTML & CSS per la creazione di interfacce web moderne e scalabili. Vengono analizzate le specifiche più recenti per garantire una struttura solida."
+    },
+    "en": {
+      "body": "In-depth study of Modern HTML & CSS practices for creating modern and scalable web interfaces. The latest specifications are analyzed to ensure a solid structure."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-opt": {
+    "it": {
+      "body": "Analisi combinata di accessibilità e performance per garantire che le applicazioni web siano veloci e utilizzabili da qualsiasi utente. Un approccio olistico per migliorare l'esperienza utente complessiva."
+    },
+    "en": {
+      "body": "Combined analysis of accessibility and performance to ensure web applications are fast and usable by any user. A holistic approach to improving the overall user experience."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-js1": {
+    "it": {
+      "body": "Studio delle funzionalità moderne di ECMAScript per scrivere codice JavaScript più pulito, modulare ed efficiente. Utilizzo di arrow functions, destrutturazione e moduli nativi."
+    },
+    "en": {
+      "body": "Study of modern ECMAScript features to write cleaner, more modular, and efficient JavaScript code. Use of arrow functions, destructuring, and native modules."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-js2": {
+    "it": {
+      "body": "Uso di Generics e Utility Types (Record, Pick, Omit) per creare interfacce flessibili e tipizzazione sicura. Permette di catturare errori direttamente in fase di compilazione."
+    },
+    "en": {
+      "body": "Usage of Generics and Utility Types (Record, Pick, Omit) to create flexible interfaces and type safety. It allows capturing errors directly during the compilation phase."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-js3": {
+    "it": {
+      "body": "Il cuore di JavaScript che gestisce l'esecuzione asincrona, permettendo di non bloccare il browser durante operazioni lunghe. Gestione ottimale della coda dei microtask e macrotask."
+    },
+    "en": {
+      "body": "The heart of JavaScript that manages asynchronous execution, preventing the browser from blocking during long operations. Optimal management of the microtask and macrotask queues."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-hc1": {
+    "it": {
+      "body": "Insieme di pratiche (ARIA roles, contrasto, testi alternativi) per rendere il web inclusivo anche per chi usa screen reader. Garantisce la conformità agli standard internazionali."
+    },
+    "en": {
+      "body": "Set of practices (ARIA roles, contrast, alternative texts) to make the web inclusive even for screen reader users. Ensures compliance with international standards."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-hc2": {
+    "it": {
+      "body": "Studio approfondito della regola @layer in CSS per gestire la specificità dei selettori in modo controllato. Evita conflitti di stile indesiderati nei progetti di grandi dimensioni."
+    },
+    "en": {
+      "body": "In-depth study of the @layer rule in CSS to manage selector specificity in a controlled manner. Prevents unwanted style conflicts in large-scale projects."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-hc3": {
+    "it": {
+      "body": "La nuova frontiera del design reattivo: permette agli elementi di cambiare stile in base alla dimensione del proprio contenitore invece dell'intera viewport. Offre una modularità senza precedenti."
+    },
+    "en": {
+      "body": "The new frontier of responsive design: it allows elements to change style based on the size of their container instead of the entire viewport. It offers unprecedented modularity."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-o1": {
+    "it": {
+      "body": "Metriche di Google (LCP, FID, CLS) che misurano velocità di caricamento, interattività e stabilità visiva delle pagine. Fondamentali per ottimizzare l'esperienza utente e il posizionamento sui motori di ricerca."
+    },
+    "en": {
+      "body": "Google metrics (LCP, FID, CLS) that measure loading speed, interactivity, and visual stability of pages. Essential for optimizing user experience and search engine ranking."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-o2": {
+    "it": {
+      "body": "Ottimizzazione per i motori di ricerca tramite meta tag, semantica HTML5 e performance per migliorare il ranking del sito. Aiuta i contenuti a raggiungere il pubblico di riferimento in modo efficace."
+    },
+    "en": {
+      "body": "Search engine optimization using meta tags, HTML5 semantics, and performance to improve site ranking. It helps content reach the target audience effectively."
+    },
+    "links": []
+  },
+  "typescript-type-level-programming-o3": {
+    "it": {
+      "body": "Approfondimento sulle direttive WCAG e sui ruoli ARIA per la conformità legale e tecnica dell'accessibilità web. Garantisce che le applicazioni siano utilizzabili da persone con disabilità visive o motorie."
+    },
+    "en": {
+      "body": "Deep dive into WCAG guidelines and ARIA roles for legal and technical compliance in web accessibility. Ensures applications are usable by people with visual or motor disabilities."
+    },
+    "links": []
+  }
+}

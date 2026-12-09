@@ -1,0 +1,440 @@
+{
+  "sections": [
+    {
+      "id": "sec-node-js-event-loop-nestjs-prisma-bullmq",
+      "title": {
+        "it": "Node.js Event Loop, NestJS, Prisma & BullMQ",
+        "en": "Node.js Event Loop, NestJS, Prisma & BullMQ"
+      },
+      "topics": [
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-node",
+          "title": {
+            "it": "Node.js Runtime & V8",
+            "en": "Node.js Runtime & V8"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-loop",
+          "title": {
+            "it": "Event Loop, Libuv & Streams",
+            "en": "Event Loop, Libuv & Streams"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-fw",
+          "title": {
+            "it": "NestJS & Architetture Modulari",
+            "en": "NestJS & Modular Architectures"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-db",
+          "title": {
+            "it": "Data Layer, ORM & Connection Pooling",
+            "en": "Data Layer, ORM & Connection Pooling"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-async",
+          "title": {
+            "it": "Message Queues & Worker Pipelines",
+            "en": "Message Queues & Worker Pipelines"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-sec",
+          "title": {
+            "it": "API Security & OpenTelemetry",
+            "en": "API Security & OpenTelemetry"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-l1",
+          "title": {
+            "it": "Non-Blocking I/O & Streams",
+            "en": "Non-Blocking I/O & Streams"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-l2",
+          "title": {
+            "it": "Worker Threads & Clustering",
+            "en": "Worker Threads & Clustering"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-f1",
+          "title": {
+            "it": "NestJS & Dependency Injection",
+            "en": "NestJS & Dependency Injection"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-f2",
+          "title": {
+            "it": "Fastify / Express Middleware",
+            "en": "Fastify / Express Middleware"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-d1",
+          "title": {
+            "it": "Prisma / Drizzle ORM",
+            "en": "Prisma / Drizzle ORM"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-d2",
+          "title": {
+            "it": "Redis Caching & Pub/Sub",
+            "en": "Redis Caching & Pub/Sub"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-a1",
+          "title": {
+            "it": "BullMQ / RabbitMQ / Kafka",
+            "en": "BullMQ / RabbitMQ / Kafka"
+          },
+          "children": []
+        },
+        {
+          "id": "node-js-event-loop-nestjs-prisma-bullmq-s1",
+          "title": {
+            "it": "OpenTelemetry & Rate Limiting",
+            "en": "OpenTelemetry & Rate Limiting"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-rest-graphql-api-design-rate-limiting",
+      "title": {
+        "it": "REST / GraphQL API Design & Rate Limiting",
+        "en": "REST & GraphQL API Design & Rate Limiting"
+      },
+      "topics": [
+        {
+          "id": "rest-graphql-api-design-rate-limiting-api",
+          "title": {
+            "it": "Advanced Architecture",
+            "en": "Advanced Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-comm",
+          "title": {
+            "it": "Communication Protocols",
+            "en": "Communication Protocols"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-ev",
+          "title": {
+            "it": "Event-Driven",
+            "en": "Event-Driven Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-scale",
+          "title": {
+            "it": "Scalability & Performance",
+            "en": "Scalability & Performance"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-search",
+          "title": {
+            "it": "Specialized Search",
+            "en": "Specialized Search"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-c1",
+          "title": {
+            "it": "REST - Stateless",
+            "en": "REST - Statelessness"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-c2",
+          "title": {
+            "it": "GraphQL",
+            "en": "GraphQL"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-c3",
+          "title": {
+            "it": "gRPC - High Binary Perf",
+            "en": "gRPC & High Binary Performance"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-c4",
+          "title": {
+            "it": "Real-time Communication",
+            "en": "Real-Time Communication"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-ev1",
+          "title": {
+            "it": "Message Brokers",
+            "en": "Message Brokers"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-ev2",
+          "title": {
+            "it": "Pub/Sub Patterns",
+            "en": "Pub/Sub Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-s1",
+          "title": {
+            "it": "Caching",
+            "en": "Caching Strategies"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-s2",
+          "title": {
+            "it": "Load Balancing",
+            "en": "Load Balancing"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-s3",
+          "title": {
+            "it": "N+1 Problem",
+            "en": "N+1 Query Problem"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-se1",
+          "title": {
+            "it": "Search Engines",
+            "en": "Full-Text Search Engines"
+          },
+          "children": []
+        },
+        {
+          "id": "rest-graphql-api-design-rate-limiting-se2",
+          "title": {
+            "it": "Meilisearch",
+            "en": "Meilisearch"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-database-engineering-indexing-redis-caching",
+      "title": {
+        "it": "Database Engineering, Indexing & Redis Caching",
+        "en": "Database Engineering, Indexing & Redis Caching"
+      },
+      "topics": [
+        {
+          "id": "database-engineering-indexing-redis-caching-db",
+          "title": {
+            "it": "Databases & Storage",
+            "en": "Databases & Storage Foundations"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-rel",
+          "title": {
+            "it": "Relational SQL",
+            "en": "Relational SQL Systems"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-nosql",
+          "title": {
+            "it": "NoSQL Ecosystem",
+            "en": "NoSQL Ecosystem"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-perf",
+          "title": {
+            "it": "Performance & Scalability",
+            "en": "Performance & Scalability"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-r1",
+          "title": {
+            "it": "Normalization & Schema Design",
+            "en": "Normalization & Schema Design"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-r2",
+          "title": {
+            "it": "ACID Properties",
+            "en": "ACID Properties"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-r3",
+          "title": {
+            "it": "PostgreSQL / MySQL / SQLite",
+            "en": "PostgreSQL / MySQL / SQLite"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-n1",
+          "title": {
+            "it": "Document - MongoDB",
+            "en": "Document Store - MongoDB"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-n2",
+          "title": {
+            "it": "KV Store - Redis / Memcached",
+            "en": "KV Store - Redis / Memcached"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-n3",
+          "title": {
+            "it": "Graph Databases",
+            "en": "Graph Databases"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-p1",
+          "title": {
+            "it": "Database Indexing",
+            "en": "Database Indexing"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-p2",
+          "title": {
+            "it": "Sharding",
+            "en": "Sharding"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-p3",
+          "title": {
+            "it": "Replication",
+            "en": "Replication"
+          },
+          "children": []
+        },
+        {
+          "id": "database-engineering-indexing-redis-caching-p4",
+          "title": {
+            "it": "CAP Theorem",
+            "en": "CAP Theorem"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-jwt-oauth2-rbac-session-hardening",
+      "title": {
+        "it": "JWT, OAuth2, RBAC & Session Hardening",
+        "en": "JWT, OAuth2, RBAC & Session Hardening"
+      },
+      "topics": [
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-au",
+          "title": {
+            "it": "Authentication",
+            "en": "Authentication Systems"
+          },
+          "children": []
+        },
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-jw",
+          "title": {
+            "it": "JWT (JSON Web Token)",
+            "en": "JWT (JSON Web Token)"
+          },
+          "children": []
+        },
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-se",
+          "title": {
+            "it": "Sessions",
+            "en": "Sessions"
+          },
+          "children": []
+        },
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-oa",
+          "title": {
+            "it": "OAuth2",
+            "en": "OAuth2"
+          },
+          "children": []
+        },
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-st",
+          "title": {
+            "it": "Stateless",
+            "en": "Stateless Authentication"
+          },
+          "children": []
+        },
+        {
+          "id": "jwt-oauth2-rbac-session-hardening-ht",
+          "title": {
+            "it": "HTTP Only Cookies",
+            "en": "HTTP-Only Cookies"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

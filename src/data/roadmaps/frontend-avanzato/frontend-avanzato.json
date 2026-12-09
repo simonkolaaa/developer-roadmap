@@ -1,0 +1,368 @@
+{
+  "sections": [
+    {
+      "id": "sec-microfrontends-core-web-vitals-ssr-webgl",
+      "title": {
+        "it": "Microfrontends, Core Web Vitals, SSR & WebGL",
+        "en": "Microfrontends, Core Web Vitals, SSR & WebGL"
+      },
+      "topics": [
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-fa",
+          "title": {
+            "it": "Frontend Architecture",
+            "en": "Frontend Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-mf",
+          "title": {
+            "it": "Microfrontends & Module Federation",
+            "en": "Microfrontends & Module Federation"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-perf",
+          "title": {
+            "it": "Core Web Vitals (LCP, INP, CLS)",
+            "en": "Core Web Vitals (LCP, INP, CLS)"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-render",
+          "title": {
+            "it": "Hybrid Rendering & Islands Architecture",
+            "en": "Hybrid Rendering & Islands Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-state",
+          "title": {
+            "it": "State Machines & Atomic State",
+            "en": "State Machines & Atomic State"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-gfx",
+          "title": {
+            "it": "WebGL, GLSL Shaders & Motion Physics",
+            "en": "WebGL, GLSL Shaders & Motion Physics"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-mf1",
+          "title": {
+            "it": "Webpack / Vite Federation",
+            "en": "Webpack / Vite Federation"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-mf2",
+          "title": {
+            "it": "Single-SPA & Astro Islands",
+            "en": "Single-SPA & Astro Islands"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-p1",
+          "title": {
+            "it": "LCP / INP / CLS Optimization",
+            "en": "LCP / INP / CLS Optimization"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-p2",
+          "title": {
+            "it": "Bundle Splitting & Tree Shaking",
+            "en": "Bundle Splitting & Tree Shaking"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-r1",
+          "title": {
+            "it": "React Server Components",
+            "en": "React Server Components"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-r2",
+          "title": {
+            "it": "Edge Middleware & Caching",
+            "en": "Edge Middleware & Caching"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-g1",
+          "title": {
+            "it": "Three.js / Custom GLSL Shaders",
+            "en": "Three.js / Custom GLSL Shaders"
+          },
+          "children": []
+        },
+        {
+          "id": "microfrontends-core-web-vitals-ssr-webgl-g2",
+          "title": {
+            "it": "Framer Motion & Physics Springs",
+            "en": "Framer Motion & Physics Springs"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-react-internals-fiber-concurrent-rendering",
+      "title": {
+        "it": "React Internals, Fiber & Concurrent Rendering",
+        "en": "React Internals, Fiber & Concurrent Rendering"
+      },
+      "topics": [
+        {
+          "id": "react-internals-fiber-concurrent-rendering-re",
+          "title": {
+            "it": "React.js",
+            "en": "React.js Internals"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-hok",
+          "title": {
+            "it": "Hooks",
+            "en": "Advanced React Hooks Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-vdom",
+          "title": {
+            "it": "Virtual DOM",
+            "en": "Virtual DOM and Reconciliation"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-rend",
+          "title": {
+            "it": "Rendering",
+            "en": "Concurrent Rendering Strategies"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-h1",
+          "title": {
+            "it": "useState",
+            "en": "Advanced useState Internals"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-h2",
+          "title": {
+            "it": "useEffect",
+            "en": "useEffect and Effect Scheduling"
+          },
+          "children": []
+        },
+        {
+          "id": "react-internals-fiber-concurrent-rendering-h3",
+          "title": {
+            "it": "useContext",
+            "en": "Deep Dive into useContext"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-state-machines-distributed-client-state",
+      "title": {
+        "it": "State Machines & Distributed Client State",
+        "en": "State Machines & Distributed Client State"
+      },
+      "topics": [
+        {
+          "id": "state-machines-distributed-client-state-s",
+          "title": {
+            "it": "State Management",
+            "en": "State Management Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-l",
+          "title": {
+            "it": "Local State",
+            "en": "Managing Local Component State"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-g",
+          "title": {
+            "it": "Global State",
+            "en": "Global State Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-us",
+          "title": {
+            "it": "useState",
+            "en": "State Encapsulation Principles"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-rd",
+          "title": {
+            "it": "Redux Toolkit",
+            "en": "Redux Toolkit for Scalable State"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-zu",
+          "title": {
+            "it": "Zustand",
+            "en": "Zustand Performance Optimization"
+          },
+          "children": []
+        },
+        {
+          "id": "state-machines-distributed-client-state-ct",
+          "title": {
+            "it": "Context API",
+            "en": "Context API Best Practices"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-typescript-type-level-programming",
+      "title": {
+        "it": "TypeScript Type-Level Programming",
+        "en": "TypeScript Type-Level Programming"
+      },
+      "topics": [
+        {
+          "id": "typescript-type-level-programming-fe",
+          "title": {
+            "it": "Frontend Mastery",
+            "en": "Frontend Mastery with TypeScript"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-js",
+          "title": {
+            "it": "JS & TS Core",
+            "en": "JS and TS Core Fundamentals"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-html-css",
+          "title": {
+            "it": "Modern HTML & CSS",
+            "en": "Modern HTML & CSS"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-opt",
+          "title": {
+            "it": "A11y & Performance",
+            "en": "A11y & Performance"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-js1",
+          "title": {
+            "it": "ES6+ Syntax",
+            "en": "ES6+ Syntax"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-js2",
+          "title": {
+            "it": "TypeScript Advanced",
+            "en": "Advanced TypeScript"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-js3",
+          "title": {
+            "it": "Event Loop",
+            "en": "Event Loop"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-hc1",
+          "title": {
+            "it": "Web Accessibility (A11y)",
+            "en": "Web Accessibility (A11y)"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-hc2",
+          "title": {
+            "it": "Cascade Layers - @layer",
+            "en": "Cascade Layers - @layer"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-hc3",
+          "title": {
+            "it": "Container Queries",
+            "en": "Container Queries"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-o1",
+          "title": {
+            "it": "Core Web Vitals",
+            "en": "Core Web Vitals"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-o2",
+          "title": {
+            "it": "SEO Fundamentals",
+            "en": "SEO Fundamentals"
+          },
+          "children": []
+        },
+        {
+          "id": "typescript-type-level-programming-o3",
+          "title": {
+            "it": "Accessibility - WCAG/ARIA",
+            "en": "Accessibility - WCAG/ARIA"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

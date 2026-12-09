@@ -1,0 +1,375 @@
+{
+  "modern-esnext-event-loop-typescript-fe": {
+    "it": {
+      "body": "Padroneggiare lo sviluppo frontend moderno richiede una solida comprensione dell'ecosistema web, dell'architettura client e delle migliori pratiche di progettazione."
+    },
+    "en": {
+      "body": "Mastering modern frontend development requires a solid understanding of the web ecosystem, client architecture, and design best practices."
+    },
+    "links": [],
+    "diagram": "graph TD\n    FE[Frontend Mastery] --> JS[JS & TS Core]\n    FE --> HTML_CSS[Modern HTML & CSS]\n    FE --> OPT[A11y & Performance]\n    \n    JS --> JS1[ES6+ Syntax]\n    JS --> JS2[Type Systems - Generics/Utility]\n    JS --> JS3[Asynchronous - Event Loop]\n    \n    HTML_CSS --> HC1[Semantic HTML & ARIA]\n    HTML_CSS --> HC2[Cascade Layers - @layer]\n    HTML_CSS --> HC3[Container Queries]\n    \n    OPT --> O1[Core Web Vitals - LCP/FID/CLS]\n    OPT --> O2[SEO Fundamentals]\n    OPT --> O3[Accessibility - WCAG/ARIA]"
+  },
+  "modern-esnext-event-loop-typescript-js": {
+    "it": {
+      "body": "Comprendere i concetti fondamentali di JavaScript e TypeScript è essenziale per scrivere codice robusto, scalabile e privo di errori. Questa sezione copre le basi del linguaggio, la gestione della memoria e il sistema di tipi."
+    },
+    "en": {
+      "body": "Understanding core JavaScript and TypeScript concepts is essential for writing robust, scalable, and error-free code. This section covers language fundamentals, memory management, and the type system."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-html-css": {
+    "it": {
+      "body": "L'HTML semantico e il CSS moderno costituiscono la struttura e lo stile delle applicazioni web contemporanee. Impara a sfruttare le ultime funzionalità del linguaggio per costruire layout reattivi ed efficienti."
+    },
+    "en": {
+      "body": "Semantic HTML and modern CSS form the structure and style of contemporary web applications. Learn to leverage the latest language features to build responsive and efficient layouts."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-opt": {
+    "it": {
+      "body": "L'accessibilità e le prestazioni sono pilastri fondamentali per garantire un'esperienza utente inclusiva e veloce. Ottimizzare il rendering e rimuovere le barriere d'accesso migliora la qualità complessiva dell'applicazione."
+    },
+    "en": {
+      "body": "Accessibility and performance are key pillars for ensuring an inclusive and fast user experience. Optimizing rendering and removing access barriers enhances the overall application quality."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-js1": {
+    "it": {
+      "body": "Le funzionalità introdotte da ES6 in poi, come la destrutturazione, le arrow function e i moduli ECMAScript, hanno rivoluzionato lo sviluppo in JavaScript. Queste sintassi rendono il codice più sintetico, leggibile e manutenibile."
+    },
+    "en": {
+      "body": "Features introduced from ES6 onwards, such as destructuring, arrow functions, and ECMAScript modules, revolutionized JavaScript development. These syntaxes make code more concise, readable, and maintainable."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-js2": {
+    "it": {
+      "body": "Uso di Generics e Utility Types (Record, Pick, Omit) per creare interfacce flessibili e tipizzazione sicura."
+    },
+    "en": {
+      "body": "Use of Generics and Utility Types (Record, Pick, Omit) to create flexible interfaces and type-safe code."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-js3": {
+    "it": {
+      "body": "Il cuore di JavaScript che gestisce l'esecuzione asincrona, permettendo di non bloccare il browser durante operazioni lunghe."
+    },
+    "en": {
+      "body": "The core of JavaScript that manages asynchronous execution, preventing the browser from blocking during long operations."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-hc1": {
+    "it": {
+      "body": "Insieme di pratiche (ARIA roles, contrasto, testi alternativi) per rendere il web inclusivo anche per chi usa screen reader."
+    },
+    "en": {
+      "body": "A set of practices (ARIA roles, contrast, alternative texts) to make the web inclusive for screen reader users as well."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-hc2": {
+    "it": {
+      "body": "I Cascade Layers permettono di gestire l'ordine di priorità degli stili CSS in modo esplicito, evitando conflitti di specificità. Questa funzionalità semplifica l'organizzazione di fogli di stile complessi ed estensibili."
+    },
+    "en": {
+      "body": "Cascade Layers allow explicitly managing CSS style priority order, avoiding specificity conflicts. This feature simplifies the organization of complex and scalable stylesheets."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-hc3": {
+    "it": {
+      "body": "La nuova frontiera del design reattivo: permette agli elementi di cambiare stile in base alla dimensione del proprio contenitore invece dell'intera viewport."
+    },
+    "en": {
+      "body": "The new frontier of responsive design: it allows elements to change style based on their container size instead of the entire viewport."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-o1": {
+    "it": {
+      "body": "Metriche di Google (LCP, FID, CLS) che misurano velocità di caricamento, interattività e stabilità visiva delle pagine."
+    },
+    "en": {
+      "body": "Google metrics (LCP, FID, CLS) that measure loading speed, interactivity, and visual stability of pages."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-o2": {
+    "it": {
+      "body": "Ottimizzazione per i motori di ricerca tramite meta tag, semantica HTML5 e performance per migliorare il ranking del sito."
+    },
+    "en": {
+      "body": "Search engine optimization through meta tags, HTML5 semantics, and performance to improve site ranking."
+    },
+    "links": []
+  },
+  "modern-esnext-event-loop-typescript-o3": {
+    "it": {
+      "body": "Linee guida WCAG e specifica ARIA per definire ruoli, stati e proprietà accessibili negli elementi dell'interfaccia. Garantiscono la piena fruibilità dei contenuti da parte di tutti gli utenti e tecnologie assistive."
+    },
+    "en": {
+      "body": "WCAG guidelines and ARIA specification for defining accessible roles, states, and properties in UI elements. They ensure full usability of content across all users and assistive technologies."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-re": {
+    "it": {
+      "body": "React fonda la sua architettura sul Virtual DOM e su una struttura a componenti dichiarativi e riutilizzabili. Comprendere come React riconcilia l'albero dei componenti è fondamentale per ottimizzare il rendering."
+    },
+    "en": {
+      "body": "React bases its architecture on the Virtual DOM and a structure of declarative, reusable components. Understanding how React reconciles the component tree is fundamental for optimizing rendering."
+    },
+    "links": [],
+    "diagram": "graph TD\n    RE[React.js] --> HOK[Hooks]\n    RE --> VDOM[Virtual DOM]\n    RE --> REND[Rendering]\n    \n    HOK --> H1[useState]\n    HOK --> H2[useEffect]\n    HOK --> H3[useContext]"
+  },
+  "react-architecture-hooks-rendering-lifecycle-hok": {
+    "it": {
+      "body": "I React Hooks permettono di gestire lo stato locale e i cicli di vita nei componenti funzionali. Hooks come useState e useEffect semplificano la logica dei componenti eliminando la necessità delle classi."
+    },
+    "en": {
+      "body": "React Hooks allow managing local state and lifecycles within functional components. Hooks like useState and useEffect simplify component logic by eliminating the need for class components."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-vdom": {
+    "it": {
+      "body": "Copia leggera del DOM reale che React usa per calcolare i cambiamenti minimi da applicare, ottimizzando la velocità."
+    },
+    "en": {
+      "body": "A lightweight copy of the real DOM that React uses to compute minimal changes to apply, optimizing overall performance."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-rend": {
+    "it": {
+      "body": "Approfondimento sul processo di rendering all'interno del modulo React Architecture, Hooks & Rendering Lifecycle."
+    },
+    "en": {
+      "body": "Deep dive into the rendering process within the React Architecture, Hooks & Rendering Lifecycle module."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-h1": {
+    "it": {
+      "body": "Approfondimento sull'utilizzo di useState all'interno del modulo React Architecture, Hooks & Rendering Lifecycle."
+    },
+    "en": {
+      "body": "Detailed exploration of useState within the React Architecture, Hooks & Rendering Lifecycle module."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-h2": {
+    "it": {
+      "body": "Hook che permette di eseguire 'side effects' (chiamate API, sottoscrizioni) nel componente."
+    },
+    "en": {
+      "body": "A hook that allows performing side effects such as API calls and subscriptions within the component."
+    },
+    "links": []
+  },
+  "react-architecture-hooks-rendering-lifecycle-h3": {
+    "it": {
+      "body": "Approfondimento sull'uso di useContext all'interno del modulo React Architecture, Hooks & Rendering Lifecycle."
+    },
+    "en": {
+      "body": "Deep dive into the useContext hook within the React Architecture, Hooks & Rendering Lifecycle module."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-s": {
+    "it": {
+      "body": "Approfondimento sulla gestione dello stato nel modulo State Management (Zustand, Redux, TanStack Query)."
+    },
+    "en": {
+      "body": "Comprehensive overview of state management within the Zustand, Redux, and TanStack Query module."
+    },
+    "links": [],
+    "diagram": "graph TD\n    S[State Management] --> L[Local State]\n    S --> G[Global State]\n    L --> US[useState]\n    G --> RD[Redux / Toolkit]\n    G --> ZU[Zustand]\n    G --> CT[Context API]"
+  },
+  "state-management-zustand-redux-tanstack-query-l": {
+    "it": {
+      "body": "Approfondimento sulla gestione dello stato locale all'interno del modulo State Management."
+    },
+    "en": {
+      "body": "Detailed analysis of local state handling within the State Management module."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-g": {
+    "it": {
+      "body": "Approfondimento sulla gestione dello stato globale all'interno del modulo State Management."
+    },
+    "en": {
+      "body": "Comprehensive exploration of global state strategies within the State Management module."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-us": {
+    "it": {
+      "body": "Approfondimento sul hook useState applicato alla gestione dello stato nel modulo dedicato."
+    },
+    "en": {
+      "body": "In-depth look at the useState hook applied to state management within the dedicated module."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-rd": {
+    "it": {
+      "body": "Set di strumenti ufficiale per lo sviluppo Redux, semplifica boilerplate e configurazione."
+    },
+    "en": {
+      "body": "The official set of tools for Redux development, designed to simplify boilerplate and configuration."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-zu": {
+    "it": {
+      "body": "Libreria ultra-leggera e semplice per la gestione dello stato globale basata sugli Hook."
+    },
+    "en": {
+      "body": "An ultra-lightweight and simple hook-based library for global state management."
+    },
+    "links": []
+  },
+  "state-management-zustand-redux-tanstack-query-ct": {
+    "it": {
+      "body": "Sistema nativo di React per passare dati attraverso l'albero dei componenti senza prop-drilling."
+    },
+    "en": {
+      "body": "React's native system for passing data through the component tree without prop drilling."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-fa": {
+    "it": {
+      "body": "Approfondimento sull'architettura frontend nel modulo Frontend Avanzato, SSR & Performance."
+    },
+    "en": {
+      "body": "Deep dive into frontend architecture within the Advanced Frontend, SSR & Performance module."
+    },
+    "links": [],
+    "diagram": "flowchart TD\n    FA[Frontend Architecture] --> MF[Microfrontends & Module Federation]\n    FA --> PERF[Core Web Vitals & Performance]\n    FA --> RENDER[SSR / ISR / Streaming Islands]\n    FA --> STATE[State Machines & Reactive Stores]\n    FA --> GFX[WebGL / Shaders / Creative Coding]\n    MF --> MF1[Webpack / Vite Federation]\n    MF --> MF2[Single-SPA & Astro Islands]\n    PERF --> P1[LCP / INP / CLS Optimization]\n    PERF --> P2[Bundle Splitting & Tree Shaking]\n    RENDER --> R1[React Server Components]\n    RENDER --> R2[Edge Middleware & Caching]\n    GFX --> G1[Three.js / Custom GLSL Shaders]\n    GFX --> G2[Framer Motion & Physics Springs]"
+  },
+  "frontend-avanzato-ssr-performance-mf": {
+    "it": {
+      "body": "Architettura che scompone un frontend monolitico in applicazioni indipendenti gestite da team autonomi, orchestrate a runtime o build-time."
+    },
+    "en": {
+      "body": "Architecture that breaks down a monolithic frontend into independent applications managed by autonomous teams, orchestrated at runtime or build-time."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-perf": {
+    "it": {
+      "body": "Metriche fondamentali per misurare la velocità di caricamento percepita (Largest Contentful Paint), la reattività agli input (Interaction to Next Paint) e la stabilità visiva."
+    },
+    "en": {
+      "body": "Fundamental metrics for measuring perceived loading speed (Largest Contentful Paint), input responsiveness (Interaction to Next Paint), and visual stability."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-render": {
+    "it": {
+      "body": "La combinazione di Server-Side Rendering (SSR), Incremental Static Regeneration (ISR) e idratazione selettiva permette di ridurre a zero il JavaScript non necessario nel client. Con l'architettura a isole di Astro, solo i componenti interattivi vengono idratati su richiesta. Questo approccio migliora drasticamente le prestazioni di caricamento iniziale e l'esperienza utente."
+    },
+    "en": {
+      "body": "Combining Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), and selective hydration minimizes unnecessary client-side JavaScript. Astro's Islands Architecture ensures that only interactive components are hydrated on demand. This approach dramatically improves initial load performance and user experience."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-state": {
+    "it": {
+      "body": "La gestione deterministica dello stato tramite XState, Zustand o Nanostores aiuta a prevenire stati impossibili e race condition nelle interfacce utenti complesse. L'adozione di uno stato atomico permette di isolare i re-render soltanto dove strettamente necessario. Ciò garantisce un'applicazione scalabile, manutenibile e performante."
+    },
+    "en": {
+      "body": "Deterministic state management using XState, Zustand, or Nanostores prevents impossible states and race conditions in complex user interfaces. Adopting atomic state patterns allows applications to isolate re-renders only where strictly necessary. This ensures a scalable, maintainable, and high-performance frontend architecture."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-gfx": {
+    "it": {
+      "body": "La programmazione diretta della GPU tramite Vertex e Fragment Shader GLSL consente di realizzare distorsioni ottiche, fluidodinamica e tipografia cinetica a 60 fps. Sfruttando la fisica del movimento, è possibile creare interazioni fluide e altamente coinvolgenti. Questo livello di rendering grafico trasforma l'interfaccia utente in un'esperienza visiva avanzata."
+    },
+    "en": {
+      "body": "Direct GPU programming using GLSL Vertex and Fragment Shaders enables optical distortions, fluid dynamics, and kinetic typography running at 60 fps. Leveraging motion physics allows developers to craft smooth, highly immersive user interactions. This level of graphic rendering transforms web interfaces into advanced visual experiences."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-mf1": {
+    "it": {
+      "body": "Module Federation consente di condividere moduli di codice e dipendenze in tempo reale tra diverse applicazioni indipendenti. Con strumenti come Webpack e Vite, è possibile architettare micro-frontend efficienti senza duplicare il codice. Questo approccio semplifica lo sviluppo su larga scala e l'integrazione di team distribuiti."
+    },
+    "en": {
+      "body": "Module Federation allows sharing code modules and dependencies in real-time across independent applications. Using tools like Webpack and Vite, developers can architect efficient micro-frontends without duplicate code. This approach simplifies large-scale development and team integration."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-mf2": {
+    "it": {
+      "body": "Single-SPA e Astro Islands sono due approcci fondamentali per l'integrazione di micro-frontend e la riduzione del bundle client. Single-SPA orchestra la coesistenza di framework differenti all'interno della stessa pagina web. Astro Islands isola l'interattività, idratando solo i componenti specifici necessari."
+    },
+    "en": {
+      "body": "Single-SPA and Astro Islands provide essential paradigms for integrating micro-frontends and reducing client bundle sizes. Single-SPA orchestrates the coexistence of multiple frameworks on a single page. Astro Islands isolates interactivity, hydrating only the specific components that require JavaScript."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-p1": {
+    "it": {
+      "body": "L'ottimizzazione delle Core Web Vitals come LCP, INP e CLS è essenziale per garantire prestazioni elevate ed eccellente UX. Tecniche come il pre-rendering delle risorse critiche e la riduzione dei task lunghi sul thread principale migliorano la reattività. Un punteggio elevato garantisce inoltre un migliore posizionamento sui motori di ricerca."
+    },
+    "en": {
+      "body": "Optimizing Core Web Vitals such as LCP, INP, and CLS is essential for delivering high performance and great UX. Techniques like pre-rendering critical assets and minimizing main-thread blocking tasks directly improve responsiveness. High scores also contribute to better search engine visibility and user retention."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-p2": {
+    "it": {
+      "body": "Il Bundle Splitting e il Tree Shaking eliminano il codice inutilizzato e suddividono il JavaScript in chunk più piccoli. Questo riduce il tempo di analisi ed esecuzione del codice al caricamento iniziale della pagina. L'uso corretto di moduli ES e l'analisi dei pacchetti garantiscono build ottimizzate."
+    },
+    "en": {
+      "body": "Bundle splitting and tree shaking eliminate dead code and break JavaScript down into smaller executable chunks. This reduces code parsing and execution time during the initial page load. Proper use of ES modules and bundle analysis ensures lean, highly optimized production builds."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-r1": {
+    "it": {
+      "body": "I React Server Components consentono di eseguire il rendering dei componenti esclusivamente sul server, senza inviare il codice JS al client. Questo approccio riduce drasticamente la dimensione dei bundle e velocizza l'accesso ai dati. Combinati con i Client Components, offrono la massima flessibilità nell'architettura delle interfacce."
+    },
+    "en": {
+      "body": "React Server Components allow components to render exclusively on the server without shipping JavaScript code to the client. This approach drastically reduces bundle size and accelerates data fetching. Combined with Client Components, they offer maximum flexibility when building modern web user interfaces."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-r2": {
+    "it": {
+      "body": "L'esecuzione di middleware all'Edge consente di gestire l'autenticazione, il routing e la personalizzazione prima di raggiungere la rete principale. Integrando strategie di caching avanzate vicino all'utente, la latenza viene ridotta al minimo. Questo schema garantisce risposte quasi istantanee su scala globale."
+    },
+    "en": {
+      "body": "Executing middleware at the Edge enables authentication, routing, and personalization before requests hit the main server. Integrating advanced caching strategies close to the end user reduces latency to a minimum. This architecture ensures near-instant response times globally."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-g1": {
+    "it": {
+      "body": "Three.js semplifica la creazione di scene 3D complesse nel browser mediante l'astrazione di WebGL. L'integrazione di shader GLSL personalizzati consente di estendere i materiali standard con effetti visivi unici. Ciò permette di realizzare animazioni e texture avanzate ad altissime prestazioni."
+    },
+    "en": {
+      "body": "Three.js simplifies the creation of complex 3D web scenes by abstracting raw WebGL APIs. Integrating custom GLSL shaders allows developers to extend standard materials with unique visual effects. This enables advanced animations and procedural textures running at peak performance."
+    },
+    "links": []
+  },
+  "frontend-avanzato-ssr-performance-g2": {
+    "it": {
+      "body": "Framer Motion permette di creare animazioni fluide e reattive in React basate sulla fisica delle molle. A differenza delle transizioni tradizionali a durata fissa, le animazioni fisiche si adattano all'interazione dell'utente in tempo reale. Il risultato è una sensazione di naturalezza e continuità in ogni gesto dell'interfaccia."
+    },
+    "en": {
+      "body": "Framer Motion empowers React developers to create fluid, reactive animations driven by spring physics. Unlike traditional fixed-duration transitions, physics-based animations adjust naturally to real-time user interactions. This yields a tactile and responsive feel across all UI gestures."
+    },
+    "links": []
+  }
+}

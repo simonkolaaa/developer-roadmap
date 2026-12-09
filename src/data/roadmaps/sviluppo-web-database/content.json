@@ -1,0 +1,902 @@
+{
+  "01-database-00-piano-di-lavoro-modulo-01": {
+    "it": {
+      "body": "Piena padronanza dei concetti di Programmazione Orientata agli Oggetti, come classi, oggetti e relazioni, appresi durante il quarto anno. Capacità di analizzare un problema reale per scomporlo efficacemente in entità logiche."
+    },
+    "en": {
+      "body": "Full mastery of Object-Oriented Programming concepts, such as classes, objects, and relationships, acquired during the fourth year. Ability to analyze real-world problems to decompose them effectively into logical entities."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/00_Piano_di_Lavoro_Modulo_01.md"
+  },
+  "01-database-01-mappa-concettuale-modulo-01": {
+    "it": {
+      "body": "Questa mappa illustra il percorso logico del modulo, partendo dai concetti teorici fondamentali fino alla progettazione avanzata e all'interazione pratica con un sistema di database."
+    },
+    "en": {
+      "body": "This map illustrates the module's logical path, starting from fundamental theoretical concepts through to advanced design and practical interaction with a database system."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Database Relazionali] --> B[Perché e Come?];\n    A --> C[Progettazione];\n    A --> D[Interazione e Sicurezza];\n\n    subgraph \"Teoria di Base\"\n        B --> B1[Concetti Fondamentali<br>DB, DBMS];\n        B --> B2[Modello Relazionale<br>Tabelle, Chiavi, Vincoli];\n    end\n\n    subgraph \"Dal Requisito allo Schema\"\n        C --> C1[Analisi dei Requisiti];\n        C1 --> C2[Diagramma Entità-Relazione];\n        C2 --> C3[Normalizzazione<br>1NF, 2NF, 3NF];\n        C3 --> C4[Schema Logico];\n    end\n\n    subgraph \"Dal Progetto al Codice\"\n        D --> D1[SQL DDL<br>CREATE TABLE];\n        D1 --> D2[SQL DML<br>CRUD & SELECT];\n        D2 --> D3[JOIN<br>Combinare Dati];\n        D3 --> D4[Principi di Sicurezza<br>Utenti, Permessi, SQL Injection];\n    end\n\n    C4 -.-> D1;",
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/01_Mappa_Concettuale_Modulo_01.md"
+  },
+  "01-database-02-fondamenti-di-database": {
+    "it": {
+      "body": "I database sono essenziali nell'informatica moderna, poiché permettono la raccolta e il recupero efficiente di grandi quantità di dati. Questa lezione introduce le basi dei sistemi di gestione, garantendo integrità, consistenza e sicurezza."
+    },
+    "en": {
+      "body": "Databases are essential in modern computing as they allow for the efficient collection and retrieval of large amounts of data. This lesson introduces the basics of management systems, ensuring integrity, consistency, and security."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/02_Fondamenti_di_Database.md"
+  },
+  "01-database-03-dbms": {
+    "it": {
+      "body": "Un DBMS è un software complesso progettato per gestire database in modo sicuro e affidabile. Esso organizza i dati in tabelle composte da righe e colonne, ottimizzando le operazioni di archiviazione fisica."
+    },
+    "en": {
+      "body": "A DBMS is complex software designed to manage databases in a secure and reliable way. It organizes data into tables composed of rows and columns, optimizing physical storage operations."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/03_DBMS.md"
+  },
+  "01-database-04-progettazione-del-database": {
+    "it": {
+      "body": "La progettazione del database definisce la struttura logica e fisica per garantire efficienza e sicurezza. L'approccio design-first permette di ottimizzare le prestazioni riducendo al minimo la ridondanza degli errori."
+    },
+    "en": {
+      "body": "Database design defines the logical and physical structure to ensure efficiency and security. The design-first approach optimizes performance while minimizing the risk of errors and redundancy."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/04_Progettazione_del_Database.md"
+  },
+  "01-database-05-analisi-dei-requisiti": {
+    "it": {
+      "body": "L'analisi dei requisiti è la fase iniziale in cui si comprendono le necessità del committente per tradurle in specifiche tecniche. È fondamentale identificare correttamente le entità chiave per modellare il sistema."
+    },
+    "en": {
+      "body": "Requirements analysis is the initial phase where client needs are understood and translated into technical specifications. It is crucial to correctly identify key entities to model the system."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/05_Analisi_dei_Requisiti.md"
+  },
+  "01-database-06-diagrammi-er": {
+    "it": {
+      "body": "I diagrammi ER sono strumenti visuali usati per la modellazione concettuale, rappresentando entità, attributi e relazioni. Costituiscono il ponte essenziale tra i requisiti testuali e la struttura logica finale."
+    },
+    "en": {
+      "body": "ER diagrams are visual tools used for conceptual modeling, representing entities, attributes, and relationships. They form the essential bridge between textual requirements and the final logical structure."
+    },
+    "links": [],
+    "diagram": "erDiagram\n    STUDENTE\n    CORSO",
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/06_Diagrammi_ER.md"
+  },
+  "01-database-06a-da-er-a-sql-la-guida-pratica": {
+    "it": {
+      "body": "Questa guida spiega come tradurre un modello visuale in codice SQL seguendo regole precise. Ogni entità del diagramma ER viene trasformata in una tabella specifica tramite comandi CREATE TABLE."
+    },
+    "en": {
+      "body": "This guide explains how to translate a visual model into SQL code by following precise rules. Every entity in the ER diagram is transformed into a specific table using CREATE TABLE commands."
+    },
+    "links": [],
+    "diagram": "erDiagram\n    STUDENTE",
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/06a_Da_ER_a_SQL_La_Guida_Pratica.md"
+  },
+  "01-database-07-normalizzazione": {
+    "it": {
+      "body": "La normalizzazione è un processo sistematico per ridurre la ridondanza e migliorare l'integrità dei dati. Suddividendo tabelle complesse, si evitano le anomalie tipiche dei database non strutturati."
+    },
+    "en": {
+      "body": "Normalization is a systematic process to reduce redundancy and improve data integrity. By splitting complex tables, one can avoid the anomalies typical of unstructured databases."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/07_Normalizzazione.md"
+  },
+  "01-database-07a-normalizzazione-in-pratica": {
+    "it": {
+      "body": "Vediamo come trasformare una tabella disordinata in un database relazionale ben strutturato. Attraverso l'applicazione pratica, eliminiamo le anomalie dei dati trasformando un semplice elenco in un sistema coerente."
+    },
+    "en": {
+      "body": "We explore how to transform a messy table into a well-structured relational database. Through practical application, we eliminate data anomalies, turning a simple list into a coherent system."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/07a_Normalizzazione_in_Pratica.md"
+  },
+  "01-database-08-modello-relazionale": {
+    "it": {
+      "body": "Il modello relazionale organizza i dati in tabelle bidimensionali chiamate relazioni. Introdotto da Edgar F. Codd, rappresenta ancora oggi il fondamento teorico per la maggior parte dei sistemi RDBMS moderni."
+    },
+    "en": {
+      "body": "The relational model organizes data into two-dimensional tables called relations. Introduced by Edgar F. Codd, it remains the theoretical foundation for most modern RDBMS systems today."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/08_Modello_Relazionale.md"
+  },
+  "01-database-09-chiavi-primaria-esterna": {
+    "it": {
+      "body": "Le chiavi sono attributi speciali usati per identificare righe univocamente e collegare tabelle tra loro. La chiave primaria garantisce l'unicità del record, mentre quella esterna stabilisce le relazioni."
+    },
+    "en": {
+      "body": "Keys are special attributes used to uniquely identify rows and link tables together. The primary key ensures record uniqueness, while the foreign key establishes relationships."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/09_Chiavi_Primaria_Esterna.md"
+  },
+  "01-database-10-vincoli-di-integrita": {
+    "it": {
+      "body": "I vincoli di integrità sono regole applicate alle colonne per garantire l'accuratezza e la validità dei dati. Sono meccanismi di protezione essenziali affinché il DBMS mantenga la consistenza del database."
+    },
+    "en": {
+      "body": "Integrity constraints are rules applied to columns to ensure data accuracy and validity. These are essential protection mechanisms for the DBMS to maintain database consistency."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/10_Vincoli_di_Integrita.md"
+  },
+  "01-database-11-sql": {
+    "it": {
+      "body": "SQL è il linguaggio standard dichiarativo per interrogare e manipolare i database relazionali. Attraverso il DDL, è possibile definire facilmente la struttura delle tabelle e gestire i dati."
+    },
+    "en": {
+      "body": "SQL is the standard declarative language for querying and manipulating relational databases. Through DDL, it is possible to easily define table structures and manage data."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/11_SQL.md"
+  },
+  "01-database-11a-sql-avanzato-esempi-pratici": {
+    "it": {
+      "body": "La vera potenza di SQL emerge con l'uso di JOIN e aggregazioni. Questi esempi mostrano come combinare dati da più tabelle per rispondere a domande analitiche complesse."
+    },
+    "en": {
+      "body": "The true power of SQL emerges with the use of JOINs and aggregations. These examples show how to combine data from multiple tables to answer complex analytical questions."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/11a_SQL_Avanzato_Esempi_Pratici.md"
+  },
+  "01-database-12-group-by-esempio": {
+    "it": {
+      "body": "La clausola GROUP BY in SQL raggruppa righe con valori identici in colonne specificate, permettendo di eseguire funzioni aggregate. È fondamentale per calcolare statistiche come conteggi, somme e medie su gruppi di dati."
+    },
+    "en": {
+      "body": "The SQL GROUP BY clause groups rows with identical values in specified columns, enabling the execution of aggregate functions. It is essential for calculating summary statistics such as counts, sums, and averages across data groups."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/12_GROUP_BY_Esempio.md"
+  },
+  "01-database-12-sql-in-python": {
+    "it": {
+      "body": "Per creare applicazioni dinamiche, è necessario eseguire il codice SQL tramite linguaggi come Python. L'interazione tra l'applicazione e il database segue sempre un flusso di lavoro logico e ben definito."
+    },
+    "en": {
+      "body": "To create dynamic applications, it is necessary to execute SQL code through programming languages like Python. The interaction between the application and the database always follows a logical and well-defined workflow."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/12_SQL_in_Python.md"
+  },
+  "01-database-13-mariadb": {
+    "it": {
+      "body": "MariaDB è un RDBMS open source derivato da MySQL, che ne mantiene l'alta compatibilità con strumenti e comandi. La configurazione prevede l'aggiornamento dei pacchetti, l'installazione del server e l'esecuzione dello script di sicurezza per proteggere l'accesso root."
+    },
+    "en": {
+      "body": "MariaDB is an open-source RDBMS derived from MySQL, maintaining high compatibility with existing tools and commands. The setup involves updating packages, installing the server, and running the security script to protect root access."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/13_MariaDB.md"
+  },
+  "01-database-14-nozioni-di-sicurezza": {
+    "it": {
+      "body": "La sicurezza del database mira a proteggere l'integrità, la riservatezza e la disponibilità dei dati (principio CIA). L'autenticazione tramite username, password e sistemi multifattore costituisce la prima linea di difesa contro accessi non autorizzati."
+    },
+    "en": {
+      "body": "Database security aims to protect the integrity, confidentiality, and availability of data (the CIA triad). Authentication via usernames, passwords, and multi-factor systems forms the first line of defense against unauthorized access."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/14_Nozioni_di_Sicurezza.md"
+  },
+  "01-database-15-gestione-utenti-permessi": {
+    "it": {
+      "body": "Una gestione efficace degli accessi è cruciale per la sicurezza del sistema. Si applica il Principio del Minimo Privilegio, garantendo a ogni utente solo le autorizzazioni strettamente necessarie per le proprie mansioni."
+    },
+    "en": {
+      "body": "Effective access management is crucial for system security. The Principle of Least Privilege is applied, granting each user only the permissions strictly necessary for their specific tasks."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/15_Gestione_Utenti_Permessi.md"
+  },
+  "01-database-16-sql-injection": {
+    "it": {
+      "body": "La SQL Injection è una vulnerabilità critica che si verifica quando un attaccante inietta comandi SQL malevoli tramite campi di input non protetti. Questo accade spesso se l'applicazione concatena stringhe di input direttamente nelle query, alterandone la logica."
+    },
+    "en": {
+      "body": "SQL Injection is a critical vulnerability that occurs when an attacker injects malicious SQL commands through unprotected input fields. This often happens if the application concatenates input strings directly into queries, altering their original logic."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/16_SQL_Injection.md"
+  },
+  "02-web-e-api-00-piano-di-lavoro-modulo-02": {
+    "it": {
+      "body": "Questo modulo richiede il completamento del primo modulo sui database e una conoscenza base di JSON. Al termine, lo studente sarà in grado di comprendere e implementare le basi dello sviluppo web e delle API."
+    },
+    "en": {
+      "body": "This module requires completion of the first database module and a basic understanding of JSON. Upon completion, students will be able to understand and implement the fundamentals of web development and APIs."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/00_Piano_di_Lavoro_Modulo_02.md"
+  },
+  "02-web-e-api-01-mappa-concettuale-modulo-02": {
+    "it": {
+      "body": "Questa mappa illustra i pilastri fondamentali del modulo: il protocollo di comunicazione HTTP e lo stile architetturale REST per l'interazione tra applicazioni. Vengono analizzati i concetti chiave necessari per costruire comunicazioni web efficienti."
+    },
+    "en": {
+      "body": "This map illustrates the core pillars of the module: the HTTP communication protocol and the REST architectural style for interaction between applications. It explores key concepts needed to build efficient web communications."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Sviluppo Web & API] --> B[Come Funziona il Web<br>I Protocolli];\n    A --> C[Come Parlano le Applicazioni<br>Le Architetture];\n    A --> D[Come si Implementa<br>Gli Strumenti];\n\n    subgraph \"Le Regole del Gioco\"\n        B --> B1[Modello Client-Server];\n        B --> B2[Protocollo HTTP/HTTPS];\n        B2 --> B3[Ciclo Richiesta-Risposta];\n        B3 --> B4[Metodi GET, POST... e Status Code];\n    end\n\n    subgraph \"Il Linguaggio Comune\"\n        C --> C1[API Application Programming Interface];\n        C1 --> C2[Stile Architetturale REST];\n        C2 --> C3[Risorse ed Endpoint URL];\n        C2 --> C4[Formato Dati: JSON];\n    end\n\n    subgraph \"La Pratica\"\n        D --> D1[Client Python<br>Libreria `requests`];\n        D --> D2[Server Python<br>WSGI / ASGI];\n        D --> D3[Introduzione ai<br>Web Framework];\n    end\n\n    B --- C;\n    C --- D;",
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/01_Mappa_Concettuale_Modulo_02.md"
+  },
+  "02-web-e-api-02-http": {
+    "it": {
+      "body": "Il protocollo HTTP permette ai client di richiedere risorse dai server, agendo come linguaggio fondamentale del web. È un protocollo stateless, il che significa che ogni richiesta viene trattata come un evento indipendente senza memoria di quelle precedenti."
+    },
+    "en": {
+      "body": "The HTTP protocol allows clients to request resources from servers, serving as the fundamental language of the web. It is a stateless protocol, meaning each request is treated as an independent event without memory of previous ones."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/02_HTTP.md"
+  },
+  "02-web-e-api-03-https": {
+    "it": {
+      "body": "HTTP trasmette i dati in testo in chiaro, rendendoli vulnerabili alle intercettazioni. Il protocollo HTTPS protegge le informazioni sensibili come password e carte di credito, garantendo la sicurezza durante la trasmissione sulla rete."
+    },
+    "en": {
+      "body": "HTTP transmits data in cleartext, making it vulnerable to interception. The HTTPS protocol protects sensitive information such as passwords and credit cards, ensuring security during network transmission."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/03_HTTPS.md"
+  },
+  "02-web-e-api-04-api": {
+    "it": {
+      "body": "Un'API è un'interfaccia che definisce le regole con cui due componenti software scambiano informazioni. Funziona come un punto di contatto che permette l'interazione tra sistemi senza necessità di conoscere i dettagli implementativi interni."
+    },
+    "en": {
+      "body": "An API is an interface that defines the rules through which two software components exchange information. It acts as a contact point that enables interaction between systems without needing to know internal implementation details."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/04_API.md"
+  },
+  "02-web-e-api-05-rest": {
+    "it": {
+      "body": "REST è uno stile architetturale che definisce vincoli per la creazione di Web API scalabili e manutenibili. Si basa sullo scambio di rappresentazioni dello stato delle risorse tra client e server."
+    },
+    "en": {
+      "body": "REST is an architectural style that defines constraints for creating scalable and maintainable Web APIs. It is based on the exchange of resource state representations between clients and servers."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/05_REST.md"
+  },
+  "02-web-e-api-06-endpoint": {
+    "it": {
+      "body": "Un endpoint è l'URL specifico utilizzato per interagire con una risorsa tramite un'API. Esso combina l'indirizzo della risorsa con il metodo HTTP desiderato per eseguire l'azione richiesta."
+    },
+    "en": {
+      "body": "An endpoint is the specific URL used to interact with a resource via an API. It combines the resource address with the intended HTTP method to perform the requested action."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/06_Endpoint.md"
+  },
+  "02-web-e-api-07-consumare-api-con-python-requests": {
+    "it": {
+      "body": "La libreria `requests` è lo standard in Python per inviare richieste HTTP e consumare API REST. Attraverso strumenti come JSONPlaceholder, è possibile testare l'invio e la ricezione di dati in modo semplice."
+    },
+    "en": {
+      "body": "The `requests` library is the standard in Python for sending HTTP requests and consuming REST APIs. Through tools like JSONPlaceholder, it is possible to test sending and receiving data easily."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/07_Consumare_API_con_Python_Requests.md"
+  },
+  "02-web-e-api-08-wsgi-asgi": {
+    "it": {
+      "body": "WSGI e ASGI fungono da ponti tra i web server e le applicazioni Python. Poiché i web server gestiscono le connessioni ma non il codice Python, questi standard consentono una comunicazione efficiente tra i due livelli."
+    },
+    "en": {
+      "body": "WSGI and ASGI act as bridges between web servers and Python applications. Since web servers handle network connections but not Python code, these standards allow for efficient communication between the two layers."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/08_WSGI_ASGI.md"
+  },
+  "02-web-e-api-09-il-ciclo-di-vita-di-una-richiesta-web": {
+    "it": {
+      "body": "Abbiamo analizzato i singoli pezzi del puzzle: il protocollo HTTP, l'architettura REST e il ruolo del server WSGI. Ora uniamo tutti gli elementi per seguire il viaggio completo di una richiesta web, dal click dell'utente fino alla risposta dell'applicazione Python. Comprendere questo flusso è fondamentale per avere una visione d'insieme delle moderne applicazioni web."
+    },
+    "en": {
+      "body": "We have analyzed the individual puzzle pieces: the HTTP protocol, REST architecture, and the role of the WSGI server. Now we bring them together to follow the complete journey of a web request from the user's click to the Python application response. Understanding this flow is essential for gaining a comprehensive overview of modern web applications."
+    },
+    "links": [],
+    "diagram": "sequenceDiagram\n    participant Utente\n    participant Browser\n    participant Internet\n    participant Nginx\n    participant Gunicorn\n    participant Flask\n\n    Utente->>Browser: Invia il form di login\n    Browser->>Internet: Richiesta POST /login (crittografata con HTTPS)\n    Internet->>Nginx: Inoltra la richiesta\n    Nginx->>Gunicorn: Decrittografa e passa la richiesta (standard WSGI)\n    Gunicorn->>Flask: Invoca la funzione della route /login\n    Flask->>Flask: Esegue la logica (controlla DB, etc.)\n    Flask-->>Gunicorn: Restituisce una Risposta HTTP 302 Redirect\n    Gunicorn-->>Nginx: Inoltra la risposta\n    Nginx-->>Internet: Crittografa la risposta e la invia\n    Internet-->>Browser: Inoltra la risposta\n    Browser->>Utente: Reindirizza alla dashboard (e inizia una nuova richiesta GET)",
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/09_Il_Ciclo_di_Vita_di_una_Richiesta_Web.md"
+  },
+  "03-architettura-web-con-flask-00-piano-di-lavoro-modulo-03": {
+    "it": {
+      "body": "Questo modulo richiede una conoscenza di base di Python, HTML, CSS e dei concetti teorici del protocollo HTTP. Al termine del percorso, lo studente sarà in grado di progettare e strutturare un'applicazione web Flask modulare e professionale. Verranno acquisite le competenze chiave per organizzare il codice in pacchetti e utilizzare i template in modo efficiente."
+    },
+    "en": {
+      "body": "This module requires basic knowledge of Python, HTML, CSS, and theoretical concepts of the HTTP protocol. By the end of the module, students will be able to design and structure a modular and professional Flask web application. Key skills will be acquired for organizing code into packages and using templates efficiently."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/00_Piano_di_Lavoro_Modulo_03.md"
+  },
+  "03-architettura-web-con-flask-01-mappa-concettuale-modulo-03": {
+    "it": {
+      "body": "Questa mappa illustra la struttura professionale adottata fin dal primo giorno per organizzare un'applicazione Flask. Essa separa chiaramente la configurazione dell'applicazione, la logica delle route e la visualizzazione dei template. Tale approccio garantisce manutenibilità, scalabilità e pulizia del codice sorgente."
+    },
+    "en": {
+      "body": "This map illustrates the professional structure adopted from day one to organize a Flask application. It clearly separates application configuration, routing logic, and template rendering. This approach ensures maintainability, scalability, and clean source code."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Progetto Flask] --> B[Entry Point<br>run.py];\n    A --> C[Package Applicativo<br>app/];\n\n    subgraph \"Configurazione (Lesson 1)\"\n        C --> C1[__init__.py];\n        C1 --> C2[Function create_app<br>Application Factory];\n    end\n\n    subgraph \"Logica di Routing (Lesson 2)\"\n        C --> D[Blueprints];\n        D --> D1[main.py<br>Gestione Pagine Statiche];\n        C2 -.->|Registra| D;\n    end\n\n    subgraph \"Presentazione (Lesson 3)\"\n        C --> E[Templates HTML];\n        E --> E1[base.html<br>Layout Comune];\n        E --> E2[home.html<br>Contenuto Specifico];\n        D1 -.->|Renderizza| E;\n    end",
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/01_Mappa_Concettuale_Modulo_03.md"
+  },
+  "03-architettura-web-con-flask-02-setup-e-factory": {
+    "it": {
+      "body": "In questa lezione viene introdotto il pattern Application Factory per organizzare i progetti Python in modo professionale. Impareremo a usare il file speciale __init__.py per trasformare una cartella in un modulo Python importabile. Questo approccio evita di concentrare tutto il codice in un singolo file, migliorando la struttura complessiva."
+    },
+    "en": {
+      "body": "In this lesson, we introduce the Application Factory pattern to structure Python projects professionally. We will learn how to use the special __init__.py file to turn a directory into an importable Python module. This approach prevents bundling all code into a single file, significantly improving overall structure."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/02_Setup_e_Factory.md"
+  },
+  "03-architettura-web-con-flask-03-blueprints-e-routing": {
+    "it": {
+      "body": "Scrivere tutte le rotte in un unico file rende il codice difficile da gestire. Flask risolve questo problema mediante i Blueprints, che consentono di raggruppare le route correlate in mini-applicazioni modulari. Registrando questi moduli nell'Application Factory, l'architettura del progetto rimane pulita e ben scalabile."
+    },
+    "en": {
+      "body": "Writing all routes in a single file makes the code hard to manage. Flask solves this issue through Blueprints, allowing related routes to be grouped into modular mini-applications. By registering these components in the Application Factory, the project architecture remains clean and highly scalable."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/03_Blueprints_e_Routing.md"
+  },
+  "03-architettura-web-con-flask-04-jinja2-e-templates": {
+    "it": {
+      "body": "Flask integra Jinja2, un potente motore di template che separa la logica applicativa Python dalla presentazione HTML. Grazie all'ereditarietà dei template e all'uso dei blocchi, è possibile definire uno scheletro comune ed evitare duplicazioni di codice. Questo rende l'interfaccia utente facilmente manutenibile ed estensibile."
+    },
+    "en": {
+      "body": "Flask integrates Jinja2, a powerful template engine that separates Python application logic from HTML presentation. Through template inheritance and block definitions, developers can establish a shared layout and eliminate code duplication. This makes the user interface highly maintainable and extensible."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/04_Jinja2_e_Templates.md"
+  },
+  "04-accesso-dati-e-autenticazione-00-piano-di-lavoro-modulo-04": {
+    "it": {
+      "body": "Questo modulo si basa sulla struttura Flask creata in precedenza e sulle fondamenta del linguaggio SQL. Al termine dell'unità, lo studente sarà in grado di integrare un database relazionale e gestire l'autenticazione degli utenti. Si apprenderanno le tecniche per proteggere le credenziali e gestire le sessioni di navigazione."
+    },
+    "en": {
+      "body": "This module builds upon the previously created Flask application structure and core SQL fundamentals. Upon completion, students will be able to integrate a relational database and handle user authentication. Techniques for securing credentials and managing user sessions will be fully covered."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/00_Piano_di_Lavoro_Modulo_04.md"
+  },
+  "04-accesso-dati-e-autenticazione-01-mappa-concettuale-modulo-04": {
+    "it": {
+      "body": "Questa mappa evidenzia l'architettura a tre livelli adottata per il progetto: Presentazione, Logica Applicativa e Accesso ai Dati. Mostra come le informazioni fluiscano in modo sicuro tra la vista web, il server Flask e il database relazionale. Viene inoltre illustrato il ruolo del Repository Pattern nel disaccoppiare la logica di business dai dati."
+    },
+    "en": {
+      "body": "This concept map highlights the three-tier architecture adopted for the project: Presentation, Business Logic, and Data Access. It illustrates how information flows securely between the web view, the Flask server, and the relational database. Additionally, it shows the role of the Repository Pattern in decoupling business logic from storage."
+    },
+    "links": [],
+    "diagram": "graph TD\n    subgraph \"Livello Presentazione (HTML)\"\n        A[Form Registrazione/Login];\n    end\n\n    subgraph \"Livello Logico (Blueprint)\"\n        B[Blueprint auth.py];\n        B1[Gestione Request POST];\n        B2[Hashing Password];\n        B3[Gestione Sessione];\n    end\n\n    subgraph \"Livello Dati (Repository)\"\n        C[Repository user_repository.py];\n        C1[Funzione create_user];\n        C2[Funzione get_by_username];\n    end\n\n    subgraph \"Database\"\n        D[(SQLite DB)];\n    end\n\n    A -->|Invia Dati| B;\n    B -->|Chiama| C;\n    C -->|Esegue SQL| D;\n    D -->|Restituisce Dati| C;\n    C -->|Restituisce Oggetti| B;",
+    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/01_Mappa_Concettuale_Modulo_04.md"
+  },
+  "04-accesso-dati-e-autenticazione-02-db-e-repository": {
+    "it": {
+      "body": "In questa lezione introduciamo SQLite per memorizzare in modo persistente i dati dell'applicazione. Creeremo uno schema SQL, uno script di inizializzazione e la nostra prima classe Repository. Il Repository Pattern permette di astrarre le query SQL dal resto del codice applicativo, rendendo i test e la manutenzione più semplici."
+    },
+    "en": {
+      "body": "In this lesson, we introduce SQLite to persistently store application data. We will create a SQL schema, an initialization script, and our first Repository class. The Repository Pattern allows us to abstract SQL queries from the application code, simplifying testing and maintenance."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/02_DB_e_Repository.md"
+  },
+  "04-accesso-dati-e-autenticazione-03-form-e-auth": {
+    "it": {
+      "body": "Implementeremo le funzionalità di registrazione e login creando un nuovo Blueprint dedicato all'autenticazione. Impareremo a gestire la differenza tra richieste GET per la resa dei form e richieste POST per l'elaborazione dei dati. Verranno inoltre trattati la cifratura delle password e la gestione della sessione utente."
+    },
+    "en": {
+      "body": "We will implement registration and login features by creating a new dedicated authentication Blueprint. We will learn to handle GET requests for rendering forms and POST requests for processing submitted data. Password hashing and user session management will also be covered."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/03_Form_e_Auth.md"
+  },
+  "05-sviluppo-applicativo-crud-00-piano-di-lavoro-modulo-05": {
+    "it": {
+      "body": "Questo modulo richiede un sistema di autenticazione funzionante e una solida comprensione del Repository Pattern. Al termine delle lezioni, lo studente saprà implementare un'applicazione web CRUD completa con gestione delle relazioni tra entità. Saranno inoltre assimilate le migliori pratiche per l'autorizzazione e la protezione delle risorse."
+    },
+    "en": {
+      "body": "This module requires a working authentication system and a solid understanding of the Repository Pattern. By the end of the lessons, students will know how to implement a complete web CRUD application with entity relationships. Best practices for authorization and resource protection will also be mastered."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/00_Piano_di_Lavoro_Modulo_05.md"
+  },
+  "05-sviluppo-applicativo-crud-01-mappa-concettuale-modulo-05": {
+    "it": {
+      "body": "La mappa concettuale illustra il flusso completo per la gestione di un'entità complessa come i post di un blog. Viene mostrata l'interazione tra viste, controllori, repository e database relazionale. Inoltre, evidenzia l'integrazione dei controlli di sicurezza e di autorizzazione per ogni operazione."
+    },
+    "en": {
+      "body": "The concept map illustrates the complete workflow for managing a complex entity such as blog posts. It shows the interaction between views, controllers, repositories, and the relational database. Furthermore, it highlights the integration of security and authorization checks for each operation."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Utente Autenticato] --> B{Azione Richiesta};\n\n    subgraph \"READ\"\n        B -->|Vedi Homepage| C[Route index];\n        C --> D[Repo: get_all_posts];\n    end\n\n    subgraph \"CREATE\"\n        B -->|Crea Post| E[Route create];\n        E -->|Check @login_required| F[Repo: create_post];\n    end\n\n    subgraph \"UPDATE / DELETE\"\n        B -->|Modifica Post| G[Route edit/delete];\n        G -->|Check @login_required| H[Repo: get_post_by_id];\n        G --> I{È l'autore?};\n        I -- NO --> L[Errore 403 Forbidden];\n        I -- SI --> M[Repo: update/delete];\n    end\n\n    D -->|SELECT con JOIN| DB[(Database)];\n    F -->|INSERT con author_id| DB;\n    H -->|SELECT| DB;\n    M -->|UPDATE / DELETE| DB;",
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/01_Mappa_Concettuale_Modulo_05.md"
+  },
+  "05-sviluppo-applicativo-crud-02-repository-dei-post": {
+    "it": {
+      "body": "Esamineremo come modellare la relazione Molti-a-Uno tra utenti e post nel database relazionale. Nel repository scriveremo query SQL avanzate che utilizzano la clausola JOIN per associare gli autori ai rispettivi articoli. Questo approccio garantisce la coerenza dei dati e un recupero efficiente delle informazioni."
+    },
+    "en": {
+      "body": "We will examine how to model the Many-to-One relationship between users and posts in the relational database. In the repository, we will write advanced SQL queries using JOIN clauses to associate authors with their articles. This approach ensures data consistency and efficient information retrieval."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/02_Repository_dei_Post.md"
+  },
+  "05-sviluppo-applicativo-crud-03-blueprint-create-read": {
+    "it": {
+      "body": "Aggiorneremo l'applicazione principale per integrare il repository dei post sia nella vista di elenco che nella creazione. Modificheremo le route per recuperare i dati reali dal database e gestire l'invio di nuovi articoli tramite form. I template HTML verranno adattati per accedere direttamente alle proprietà degli oggetti restituiti."
+    },
+    "en": {
+      "body": "We will update the main application to integrate the post repository in both list display and creation views. We will modify routes to retrieve real data from the database and handle submission of new articles via forms. HTML templates will be updated to directly access properties of returned objects."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/03_Blueprint_Create_Read.md"
+  },
+  "05-sviluppo-applicativo-crud-04-update-delete-auth": {
+    "it": {
+      "body": "Completiamo l'applicazione consentendo agli autori di modificare o eliminare i propri contenuti. Introduciamo il concetto fondamentale di autorizzazione per verificare se l'utente connesso possiede i permessi su una specifica risorsa. Verranno create funzioni helper riutilizzabili per gestire l'accesso e prevenire modifiche non autorizzate."
+    },
+    "en": {
+      "body": "We complete the application by allowing authors to update or delete their own content. We introduce the fundamental concept of authorization to verify whether the logged-in user holds permissions for a specific resource. Reusable helper functions will be created to manage access and prevent unauthorized modifications."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/04_Update_Delete_Auth.md"
+  },
+  "06-deployment-00-piano-di-lavoro-modulo-06": {
+    "it": {
+      "body": "Il modulo prevede l'uso di un'applicazione Flask completa derivante dal Modulo 05 e la gestione del codice tramite un repository GitHub. Al termine del percorso, lo studente sarà in grado di configurare e pubblicare correttamente un'applicazione web nel cloud."
+    },
+    "en": {
+      "body": "The module requires a functional Flask application from Module 05 and managing the codebase via a GitHub repository. Upon completion, the student will be able to correctly configure and publish a web application to the cloud."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/00_Piano_di_Lavoro_Modulo_06.md"
+  },
+  "06-deployment-01-mappa-concettuale-modulo-06": {
+    "it": {
+      "body": "Questa mappa illustra in modo schematico il processo di trasformazione e migrazione dell'ambiente di lavoro, partendo dal computer locale dello studente fino al raggiungimento dell'infrastruttura Cloud."
+    },
+    "en": {
+      "body": "This map illustrates the transformation and migration process of the working environment, starting from the student's local computer through to the Cloud infrastructure."
+    },
+    "links": [],
+    "diagram": "graph TD\n    subgraph \"Ambiente Locale &lpar;Sviluppo&rpar;\"\n        A[Codice Sorgente] --> B[Server Flask Integrato];\n        B --> C[SQLite File];\n        A -->|Push| D[GitHub Repo];\n    end\n\n    subgraph \"Configurazione Produzione\"\n        E[requirements.txt<br>Dipendenze];\n        F[Procfile / Start Command<br>Avvio con Gunicorn];\n        G[Variabili d'Ambiente<br>Secrets & Config];\n    end\n\n    subgraph \"Ambiente Cloud &lpar;Render.com&rpar;\"\n        D -->|Deploy Automatico| H[Build System];\n        H -->|Installa| E;\n        H -->|Avvia| I[Gunicorn Server WSGI];\n        G -.->|Configura| I;\n        I --> L[PostgreSQL DB<br>&lpar;Opzionale/Pro&rpar;];\n        I --> M[Internet Pubblica];\n    end",
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/01_Mappa_Concettuale_Modulo_06.md"
+  },
+  "06-deployment-02-gunicorn-requirements": {
+    "it": {
+      "body": "Il server di sviluppo di Flask non è adatto alla produzione poiché non garantisce le prestazioni e la sicurezza necessarie per il traffico web reale. Per andare online è fondamentale utilizzare Gunicorn, un server WSGI professionale in grado di gestire numerose richieste simultanee in modo stabile."
+    },
+    "en": {
+      "body": "The Flask development server is not suitable for production as it does not provide the performance or security required for real web traffic. To go live, it is essential to use Gunicorn, a professional WSGI server capable of handling numerous simultaneous requests reliably."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/02_Gunicorn_Requirements.md"
+  },
+  "06-deployment-03-variabili-ambiente": {
+    "it": {
+      "body": "Esporre chiavi segrete nel codice sorgente è un grave rischio di sicurezza che permette ad attori malevoli di compromettere il sistema. La best practice consiste nell'utilizzare variabili d'ambiente, leggendole dal sistema operativo tramite os.environ.get(), mantenendo così le credenziali al di fuori del repository pubblico."
+    },
+    "en": {
+      "body": "Exposing secret keys in the source code is a major security risk that allows attackers to compromise the system. The best practice is to use environment variables, reading them from the operating system via os.environ.get(), thereby keeping credentials outside of public repositories."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/03_Variabili_Ambiente.md"
+  },
+  "06-deployment-04-render-deploy": {
+    "it": {
+      "body": "Il deploy su Render.com permette di pubblicare facilmente le applicazioni web utilizzando una piattaforma PaaS. Assicurati di aver configurato correttamente Gunicorn e le variabili d'ambiente prima di effettuare il push su GitHub per finalizzare il collegamento al servizio web."
+    },
+    "en": {
+      "body": "Deploying on Render.com allows for easy publication of web applications using a PaaS platform. Ensure that Gunicorn and environment variables are correctly configured before pushing to GitHub to finalize the connection to the web service."
+    },
+    "links": [],
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/04_Render_Deploy.md"
+  },
+  "database-relazionali-sql-normalizzazione-nosql-db": {
+    "it": {
+      "body": "Analisi delle strategie di archiviazione dati, esplorando le differenze tra approcci relazionali SQL e soluzioni NoSQL. L'obiettivo è comprendere come scegliere il motore di database più idoneo in base alla qualità e alla struttura del dato."
+    },
+    "en": {
+      "body": "Analysis of data storage strategies, exploring the differences between relational SQL approaches and NoSQL solutions. The goal is to understand how to choose the most suitable database engine based on data quality and structure."
+    },
+    "links": [],
+    "diagram": "graph TD\n    DB[Databases & Storage] --> REL[Relational SQL]\n    DB --> NOSQL[NoSQL Ecosystem]\n    DB --> PERF[Performance & Scalability]\n    \n    REL --> R1[Normalization & Schema Design]\n    REL --> R2[ACID Transactions]\n    REL --> R3[PostgreSQL / MySQL / SQLite]\n    \n    NOSQL --> N1[Document - MongoDB]\n    NOSQL --> N2[KV Store - Redis / Memcached]\n    NOSQL --> N3[Graph - Neo4j / EdgeDB]\n    \n    PERF --> P1[Indexes - B-Tree / Hash]\n    PERF --> P2[Partitioning & Sharding]\n    PERF --> P3[Replication - Master/Slave]\n    PERF --> P4[CAP Theorem]"
+  },
+  "database-relazionali-sql-normalizzazione-nosql-rel": {
+    "it": {
+      "body": "Approfondimento sui database relazionali basati su SQL, dove la gestione dell'integrità referenziale è garantita da tabelle rigidamente strutturate. Questa architettura è essenziale per garantire la coerenza nelle operazioni complesse."
+    },
+    "en": {
+      "body": "In-depth study of relational databases based on SQL, where referential integrity is guaranteed by strictly structured tables. This architecture is essential for ensuring consistency in complex operations."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-nosql": {
+    "it": {
+      "body": "Esplorazione dell'ecosistema NoSQL, progettato per gestire dati non strutturati o semi-strutturati su larga scala. Questi sistemi offrono flessibilità e prestazioni elevate dove il modello relazionale tradizionale risulterebbe troppo limitante."
+    },
+    "en": {
+      "body": "Exploration of the NoSQL ecosystem, designed to handle unstructured or semi-structured data at scale. These systems offer flexibility and high performance where the traditional relational model would be too limiting."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-perf": {
+    "it": {
+      "body": "Studio dell'ottimizzazione delle query e delle tecniche di scalabilità orizzontale e verticale per sistemi di database ad alte prestazioni. La gestione efficiente degli indici è cruciale per ridurre la latenza nei sistemi distribuiti."
+    },
+    "en": {
+      "body": "Study of query optimization and horizontal/vertical scaling techniques for high-performance database systems. Efficient index management is crucial to reducing latency in distributed systems."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-r1": {
+    "it": {
+      "body": "La normalizzazione è il processo fondamentale per ridurre la ridondanza dei dati e migliorare l'integrità del database attraverso una corretta progettazione delle entità. Un buon schema relazionale evita anomalie di inserimento, aggiornamento o cancellazione."
+    },
+    "en": {
+      "body": "Normalization is the fundamental process for reducing data redundancy and improving database integrity through proper entity design. A well-designed relational schema avoids insertion, update, or deletion anomalies."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-r2": {
+    "it": {
+      "body": "Le proprietà ACID (Atomicità, Consistenza, Isolamento e Durata) rappresentano gli standard di sicurezza per le transazioni nei database relazionali. Garantiscono che ogni operazione sia eseguita in modo affidabile, anche in caso di guasti di sistema."
+    },
+    "en": {
+      "body": "ACID properties (Atomicity, Consistency, Isolation, and Durability) represent the security standards for transactions in relational databases. They ensure that every operation is executed reliably, even in the event of system failure."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-r3": {
+    "it": {
+      "body": "Analisi comparativa tra i principali motori di database relazionali, valutandone i casi d'uso ottimali e le caratteristiche tecniche distintive. Si approfondiscono le differenze di implementazione tra soluzioni open source popolari."
+    },
+    "en": {
+      "body": "Comparative analysis of the main relational database engines, evaluating their optimal use cases and distinctive technical features. Differences in implementation among popular open-source solutions are explored."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-n1": {
+    "it": {
+      "body": "Approfondimento su MongoDB come leader dei database orientati ai documenti, che utilizza il formato BSON per la memorizzazione. Ideale per applicazioni con modelli di dati evolutivi e alta necessità di flessibilità nello schema."
+    },
+    "en": {
+      "body": "In-depth study of MongoDB as a leader in document-oriented databases, which uses the BSON format for storage. It is ideal for applications with evolving data models and a high need for schema flexibility."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-n2": {
+    "it": {
+      "body": "Esame dei sistemi Key-Value Store come Redis e Memcached, ottimizzati per la memorizzazione in RAM e l'accesso ultra-rapido ai dati. Sono strumenti indispensabili per implementare sistemi di caching efficaci."
+    },
+    "en": {
+      "body": "Examination of Key-Value Store systems such as Redis and Memcached, optimized for in-RAM storage and ultra-fast data access. These are essential tools for implementing effective caching systems."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-n3": {
+    "it": {
+      "body": "I database a grafo sono ottimizzati per rappresentare e interrogare relazioni complesse tra entità interconnesse. Questa architettura è la soluzione ideale per social network, motori di raccomandazione e analisi delle reti."
+    },
+    "en": {
+      "body": "Graph databases are optimized to represent and query complex relationships between interconnected entities. This architecture is the ideal solution for social networks, recommendation engines, and network analysis."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-p1": {
+    "it": {
+      "body": "Strutture dati (come B-Tree) che velocizzano il recupero dei dati a costo di un piccolo overhead in scrittura."
+    },
+    "en": {
+      "body": "Data structures like B-Tree that speed up data retrieval at the cost of a small write overhead."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-p2": {
+    "it": {
+      "body": "Tecnica di scalabilità orizzontale che divide i dati su più server diversi (shard) per gestire carichi enormi."
+    },
+    "en": {
+      "body": "Horizontal scaling technique that distributes data across multiple servers (shards) to handle massive loads."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-p3": {
+    "it": {
+      "body": "Copia dei dati su più nodi per garantire alta disponibilità e bilanciamento del carico di lettura."
+    },
+    "en": {
+      "body": "Copying data across multiple nodes to ensure high availability and read load balancing."
+    },
+    "links": []
+  },
+  "database-relazionali-sql-normalizzazione-nosql-p4": {
+    "it": {
+      "body": "Teorema che afferma che un sistema distribuito non può garantire contemporaneamente Consistenza, Disponibilità e Tolleranza alle Partizioni."
+    },
+    "en": {
+      "body": "Theorem stating that a distributed system cannot simultaneously guarantee Consistency, Availability, and Partition Tolerance."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-api": {
+    "it": {
+      "body": "Analisi approfondita delle architetture avanzate per la progettazione di API scalabili e distribuite."
+    },
+    "en": {
+      "body": "In-depth analysis of advanced architectures for designing scalable and distributed APIs."
+    },
+    "links": [],
+    "diagram": "graph TD\n    API[Advanced Architecture] --> COMM[Communication Protocols]\n    API --> EV[Event-Driven]\n    API --> SCALE[Scalability & Performance]\n    API --> SEARCH[Specialized Search]\n    \n    COMM --> C1[REST - Stateless]\n    COMM --> C2[GraphQL - Selective Fetching]\n    COMM --> C3[gRPC - High Binary Perf]\n    COMM --> C4[WebSockets / SSE - Real-time]\n    \n    EV --> EV1[Message Brokers - RabbitMQ/Kafka]\n    EV --> EV2[Pub/Sub Patterns]\n    \n    SCALE --> S1[Caching - Redis/Memcached]\n    SCALE --> S2[Load Balancing]\n    SCALE --> S3[N+1 Problem Handling]\n    \n    SEARCH --> SE1[Elasticsearch]\n    SEARCH --> SE2[Meilisearch]"
+  },
+  "api-design-rest-graphql-grpc-websockets-comm": {
+    "it": {
+      "body": "Studio dei protocolli di comunicazione fondamentali per ottimizzare lo scambio di dati tra client e server."
+    },
+    "en": {
+      "body": "Study of fundamental communication protocols to optimize data exchange between clients and servers."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-ev": {
+    "it": {
+      "body": "Progettazione di sistemi basati su eventi per garantire flessibilità e disaccoppiamento tra i microservizi."
+    },
+    "en": {
+      "body": "Design of event-driven systems to ensure flexibility and decoupling among microservices."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-scale": {
+    "it": {
+      "body": "Strategie e metriche per migliorare le prestazioni generali e la scalabilità delle interfacce di programmazione."
+    },
+    "en": {
+      "body": "Strategies and metrics to improve overall performance and scalability of programming interfaces."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-search": {
+    "it": {
+      "body": "Implementazione di motori di ricerca specializzati per interrogazioni complesse e ad alte prestazioni."
+    },
+    "en": {
+      "body": "Implementation of specialized search engines for complex and high-performance queries."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-c1": {
+    "it": {
+      "body": "Principi fondamentali dello stile architetturale REST, focalizzati sull'assenza di stato e sulla riusabilità delle risorse."
+    },
+    "en": {
+      "body": "Fundamental principles of the REST architectural style, focusing on statelessness and resource reusability."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-c2": {
+    "it": {
+      "body": "Permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching tipici di REST."
+    },
+    "en": {
+      "body": "Allows the client to request exactly the necessary fields, eliminating the over-fetching issues typical of REST."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-c3": {
+    "it": {
+      "body": "Utilizzo di gRPC e protocol buffers per una comunicazione binaria ad altissime prestazioni tra servizi."
+    },
+    "en": {
+      "body": "Using gRPC and protocol buffers for high-performance binary communication between services."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-c4": {
+    "it": {
+      "body": "Uso di WebSockets o Server-Sent Events (SSE) per permettere al server di inviare dati al client istantaneamente (es. chat, quotazioni)."
+    },
+    "en": {
+      "body": "Use of WebSockets or Server-Sent Events (SSE) to allow the server to push data to the client instantly (e.g., chat, quotes)."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-ev1": {
+    "it": {
+      "body": "Sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare in modo asincrono tramite messaggi, aumentando la resilienza."
+    },
+    "en": {
+      "body": "Systems like RabbitMQ or Kafka that allow services to communicate asynchronously via messages, increasing resilience."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-ev2": {
+    "it": {
+      "body": "Modelli di messaggistica Publish-Subscribe per la distribuzione efficiente di eventi a molteplici sottoscrittori."
+    },
+    "en": {
+      "body": "Publish-Subscribe messaging patterns for efficient event distribution to multiple subscribers."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-s1": {
+    "it": {
+      "body": "Memorizzazione temporanea di dati calcolati o query frequenti in RAM (Redis) per ridurre drasticamente i tempi di risposta. L'implementazione corretta del caching è fondamentale per ottimizzare le prestazioni delle applicazioni web."
+    },
+    "en": {
+      "body": "Temporary storage of calculated data or frequent queries in RAM (Redis) to drastically reduce response times. Proper caching implementation is essential to optimize web application performance."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-s2": {
+    "it": {
+      "body": "Studio delle tecniche di distribuzione del traffico su più server per garantire elevata disponibilità e scalabilità del sistema. Un bilanciatore di carico efficiente previene il sovraccarico di un singolo nodo."
+    },
+    "en": {
+      "body": "Study of techniques for distributing traffic across multiple servers to ensure high system availability and scalability. An efficient load balancer prevents the overloading of a single node."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-s3": {
+    "it": {
+      "body": "Uno dei problemi di performance più comuni dove un'applicazione esegue troppe query al database per recuperare dati correlati. Si risolve efficacemente con tecniche di Eager Loading per accorpare le chiamate."
+    },
+    "en": {
+      "body": "One of the most common performance issues where an application executes too many database queries to retrieve related data. It is effectively resolved using Eager Loading techniques to consolidate calls."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-se1": {
+    "it": {
+      "body": "Motori di ricerca 'Full-Text' come Elasticsearch che permettono ricerche veloci e complesse su grandi volumi di dati non strutturati. Questa tecnologia è indispensabile per gestire indici di ricerca su larga scala."
+    },
+    "en": {
+      "body": "Full-Text search engines like Elasticsearch that enable fast and complex searches over large volumes of unstructured data. This technology is essential for managing search indexes at scale."
+    },
+    "links": []
+  },
+  "api-design-rest-graphql-grpc-websockets-se2": {
+    "it": {
+      "body": "Analisi di Meilisearch come soluzione di ricerca rapida e facile da configurare, ottimizzata per l'esperienza utente finale. Offre una ricerca istantanea e tollerante agli errori di digitazione."
+    },
+    "en": {
+      "body": "Analysis of Meilisearch as a fast and easy-to-configure search solution, optimized for the end-user experience. It offers instant, typo-tolerant search capabilities."
+    },
+    "links": []
+  },
+  "authentication-oauth2-sessioni-jwt-au": {
+    "it": {
+      "body": "Processo di verifica dell'identità di un utente all'interno di un sistema software. È il pilastro fondamentale per la sicurezza di ogni applicazione web moderna."
+    },
+    "en": {
+      "body": "The process of verifying a user's identity within a software system. It is the fundamental pillar for the security of every modern web application."
+    },
+    "links": [],
+    "diagram": "graph LR\n    AU[Authentication] --> JW[JWT]\n    AU --> SE[Sessions]\n    AU --> OA[OAuth2 / OIDC]\n    JW --> ST[Stateless]\n    SE --> HT[HTTP Only Cookies]"
+  },
+  "authentication-oauth2-sessioni-jwt-jw": {
+    "it": {
+      "body": "Standard compatto per scambiare informazioni in modo sicuro tra le parti come oggetto JSON, spesso usato per l'autenticazione stateless. Garantisce l'integrità dei dati tramite firme digitali."
+    },
+    "en": {
+      "body": "A compact standard for securely exchanging information between parties as a JSON object, often used for stateless authentication. It ensures data integrity through digital signatures."
+    },
+    "links": []
+  },
+  "authentication-oauth2-sessioni-jwt-se": {
+    "it": {
+      "body": "Tecnica per mantenere lo stato dell'utente lato server durante la navigazione. Viene utilizzata per gestire sessioni autenticate tramite identificatori salvati nei cookie."
+    },
+    "en": {
+      "body": "Technique for maintaining user state on the server side during navigation. It is used to manage authenticated sessions via identifiers stored in cookies."
+    },
+    "links": []
+  },
+  "authentication-oauth2-sessioni-jwt-oa": {
+    "it": {
+      "body": "Protocollo standard di settore per l'autorizzazione delegata, ampiamente usato per sistemi come 'Accedi con Google' o 'GitHub'. Permette alle applicazioni di accedere ai dati utente senza condividere le credenziali."
+    },
+    "en": {
+      "body": "Industry standard protocol for delegated authorization, widely used for systems like 'Login with Google' or 'GitHub'. It allows applications to access user data without sharing credentials."
+    },
+    "links": []
+  },
+  "authentication-oauth2-sessioni-jwt-st": {
+    "it": {
+      "body": "Architettura in cui il server non memorizza informazioni sullo stato della sessione tra una richiesta e l'altra. Questo approccio è cruciale per la scalabilità orizzontale dei servizi."
+    },
+    "en": {
+      "body": "An architecture where the server does not store session state information between requests. This approach is crucial for the horizontal scalability of services."
+    },
+    "links": []
+  },
+  "authentication-oauth2-sessioni-jwt-ht": {
+    "it": {
+      "body": "Meccanismo di sicurezza che impedisce l'accesso ai cookie tramite script client-side come JavaScript. Riduce significativamente il rischio di attacchi di tipo Cross-Site Scripting (XSS)."
+    },
+    "en": {
+      "body": "Security mechanism that prevents cookies from being accessed via client-side scripts like JavaScript. It significantly reduces the risk of Cross-Site Scripting (XSS) attacks."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-web": {
+    "it": {
+      "body": "Micro-framework per Python leggero e flessibile progettato per costruire web app rapidamente. La sua semplicità permette una grande modularità nello sviluppo."
+    },
+    "en": {
+      "body": "Lightweight and flexible Python micro-framework designed to build web apps quickly. Its simplicity allows for great modularity during development."
+    },
+    "links": [],
+    "diagram": "graph TD\n    WEB[Flask Web Dev] --> ARCH[Architettura App]\n    WEB --> ROUTE[Routing & Request]\n    WEB --> TEMP[Templating: Jinja2]\n    \n    TEMP --> T1[Inheritance base.html]\n    TEMP --> T2[Variables & Filters]\n    TEMP --> T3[Control Structures]"
+  },
+  "web-app-full-stack-con-flask-template-engine-arch": {
+    "it": {
+      "body": "Progettazione della struttura logica di un'applicazione web basata su Flask per garantirne la manutenibilità. Include l'organizzazione dei moduli e la separazione dei layer."
+    },
+    "en": {
+      "body": "Designing the logical structure of a Flask-based web application to ensure maintainability. It includes module organization and layer separation."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-route": {
+    "it": {
+      "body": "Gestione del mapping tra gli URL del browser e le funzioni Python corrispondenti nel backend. Include la gestione dei parametri di richiesta e dei metodi HTTP."
+    },
+    "en": {
+      "body": "Management of mapping between browser URLs and corresponding Python functions in the backend. It includes handling request parameters and HTTP methods."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-temp": {
+    "it": {
+      "body": "Motore di template moderno e veloce che permette di inserire logica Python direttamente all'interno dei file HTML. Facilita la generazione dinamica di contenuti lato server."
+    },
+    "en": {
+      "body": "Modern and fast template engine that allows inserting Python logic directly into HTML files. It facilitates the dynamic generation of server-side content."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-t1": {
+    "it": {
+      "body": "Pratica di definire uno scheletro base (es. header/footer) e override solo i blocchi necessari nelle pagine figlie."
+    },
+    "en": {
+      "body": "The practice of defining a base layout skeleton (e.g., header/footer) and overriding only the necessary blocks in child pages."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-t2": {
+    "it": {
+      "body": "Approfondimento sull'uso di variabili e filtri per manipolare e mostrare i dati dinamici all'interno dei template HTML."
+    },
+    "en": {
+      "body": "An in-depth look at using variables and filters to manipulate and display dynamic data within HTML templates."
+    },
+    "links": []
+  },
+  "web-app-full-stack-con-flask-template-engine-t3": {
+    "it": {
+      "body": "Gestione del flusso di esecuzione nei template attraverso strutture di controllo condizionali e cicli iterativi."
+    },
+    "en": {
+      "body": "Managing execution flow within templates through conditional control structures and iterative loops."
+    },
+    "links": []
+  }
+}

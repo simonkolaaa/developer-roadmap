@@ -1,0 +1,319 @@
+{
+  "sections": [
+    {
+      "id": "sec-network-security-owasp-top-10-crypto-pentesting",
+      "title": {
+        "it": "Network Security, OWASP Top 10, Crypto & Pentesting",
+        "en": "Network Security, OWASP Top 10, Crypto & Pentesting"
+      },
+      "topics": [
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-cs",
+          "title": {
+            "it": "Cybersecurity Core",
+            "en": "Cybersecurity Core"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-net",
+          "title": {
+            "it": "Network Security & TLS 1.3",
+            "en": "Network Security & TLS 1.3"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-web",
+          "title": {
+            "it": "OWASP Top 10 & Application Security",
+            "en": "OWASP Top 10 & Application Security"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-crypto",
+          "title": {
+            "it": "Crittografia Simmetrica, Asimmetrica e Hashing",
+            "en": "Symmetric, Asymmetric Cryptography & Hashing"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-off",
+          "title": {
+            "it": "Penetration Testing & Vulnerability Assessment",
+            "en": "Penetration Testing & Vulnerability Assessment"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-def",
+          "title": {
+            "it": "Zero Trust Architecture & SOC Operations",
+            "en": "Zero Trust Architecture & SOC Operations"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-n1",
+          "title": {
+            "it": "TCP/IP, TLS 1.3, DNSSEC, VPN",
+            "en": "TCP/IP, TLS 1.3, DNSSEC, VPN"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-n2",
+          "title": {
+            "it": "Firewalls, WAF & IDS/IPS",
+            "en": "Firewalls, WAF & IDS/IPS"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-w1",
+          "title": {
+            "it": "SQLi, XSS, CSRF, SSRF",
+            "en": "SQLi, XSS, CSRF, SSRF"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-w2",
+          "title": {
+            "it": "OAuth2 / OIDC & Session Hardening",
+            "en": "OAuth2 / OIDC & Session Hardening"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-c1",
+          "title": {
+            "it": "AES-GCM, ChaCha20 & Hashing",
+            "en": "AES-GCM, ChaCha20 & Hashing"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-c2",
+          "title": {
+            "it": "RSA, ECC, PKI & Digital Signatures",
+            "en": "RSA, ECC, PKI & Digital Signatures"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-o1",
+          "title": {
+            "it": "Reconnaissance, Nmap & Burp Suite",
+            "en": "Reconnaissance, Nmap & Burp Suite"
+          },
+          "children": []
+        },
+        {
+          "id": "network-security-owasp-top-10-crypto-pentesting-d1",
+          "title": {
+            "it": "SIEM, Incident Response & Hardening",
+            "en": "SIEM, Incident Response & Hardening"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-web-authentication-oauth2-jwt-session-security",
+      "title": {
+        "it": "Web Authentication, OAuth2, JWT & Session Security",
+        "en": "Web Authentication, OAuth2, JWT & Session Security"
+      },
+      "topics": [
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-au",
+          "title": {
+            "it": "Authentication",
+            "en": "Authentication"
+          },
+          "children": []
+        },
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-jw",
+          "title": {
+            "it": "JWT (JSON Web Token)",
+            "en": "JWT (JSON Web Token)"
+          },
+          "children": []
+        },
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-se",
+          "title": {
+            "it": "Sessions",
+            "en": "Sessions"
+          },
+          "children": []
+        },
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-oa",
+          "title": {
+            "it": "OAuth2",
+            "en": "OAuth2"
+          },
+          "children": []
+        },
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-st",
+          "title": {
+            "it": "Stateless",
+            "en": "Stateless"
+          },
+          "children": []
+        },
+        {
+          "id": "web-authentication-oauth2-jwt-session-security-ht",
+          "title": {
+            "it": "HTTP Only Cookies",
+            "en": "HTTP Only Cookies"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-api-hardening-cors-csrf-gateway-protection",
+      "title": {
+        "it": "API Hardening, CORS, CSRF & Gateway Protection",
+        "en": "API Hardening, CORS, CSRF & Gateway Protection"
+      },
+      "topics": [
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-api",
+          "title": {
+            "it": "Advanced Architecture",
+            "en": "Advanced Architecture"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-comm",
+          "title": {
+            "it": "Communication Protocols",
+            "en": "Communication Protocols"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-ev",
+          "title": {
+            "it": "Event-Driven",
+            "en": "Event-Driven"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-scale",
+          "title": {
+            "it": "Scalability & Performance",
+            "en": "Scalability & Performance"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-search",
+          "title": {
+            "it": "Specialized Search",
+            "en": "Specialized Search"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-c1",
+          "title": {
+            "it": "REST - Stateless",
+            "en": "REST - Stateless"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-c2",
+          "title": {
+            "it": "GraphQL",
+            "en": "GraphQL"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-c3",
+          "title": {
+            "it": "gRPC - High Binary Perf",
+            "en": "gRPC - High Binary Perf"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-c4",
+          "title": {
+            "it": "Real-time Communication",
+            "en": "Real-time Communication"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-ev1",
+          "title": {
+            "it": "Message Brokers",
+            "en": "Message Brokers"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-ev2",
+          "title": {
+            "it": "Pub/Sub Patterns",
+            "en": "Pub/Sub Security Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-s1",
+          "title": {
+            "it": "Caching",
+            "en": "Caching & Secure Storage"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-s2",
+          "title": {
+            "it": "Load Balancing",
+            "en": "Load Balancing & Defense"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-s3",
+          "title": {
+            "it": "N+1 Problem",
+            "en": "N+1 Query Problem Mitigation"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-se1",
+          "title": {
+            "it": "Search Engines",
+            "en": "Search Engine Security"
+          },
+          "children": []
+        },
+        {
+          "id": "api-hardening-cors-csrf-gateway-protection-se2",
+          "title": {
+            "it": "Meilisearch",
+            "en": "Securing Meilisearch"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

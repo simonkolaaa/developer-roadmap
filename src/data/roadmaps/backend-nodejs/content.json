@@ -1,0 +1,456 @@
+{
+  "node-js-event-loop-nestjs-prisma-bullmq-node": {
+    "it": {
+      "body": "Approfondimento tecnico sul motore V8 e sul runtime di Node.js per ottimizzare l'esecuzione del codice server-side. Vengono analizzate la gestione della memoria, la compilazione Just-In-Time e le performance generali dell'applicazione."
+    },
+    "en": {
+      "body": "Deep dive into the V8 engine and Node.js runtime to optimize server-side code execution. Memory management, Just-In-Time compilation, and overall application performance are analyzed."
+    },
+    "links": [],
+    "diagram": "flowchart TD\n    NODE[Node.js Runtime & V8] --> LOOP[Event Loop & Libuv]\n    NODE --> FW[Enterprise Frameworks]\n    NODE --> DB[ORM & Data Layer]\n    NODE --> ASYNC[Queues & Event-Driven]\n    NODE --> SEC[Security & Observability]\n    LOOP --> L1[Non-Blocking I/O & Streams]\n    LOOP --> L2[Worker Threads & Clustering]\n    FW --> F1[NestJS & Dependency Injection]\n    FW --> F2[Fastify / Express Middleware]\n    DB --> D1[Prisma / Drizzle ORM]\n    DB --> D2[Redis Caching & Pub/Sub]\n    ASYNC --> A1[BullMQ / RabbitMQ / Kafka]\n    SEC --> S1[OpenTelemetry & Rate Limiting]"
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-loop": {
+    "it": {
+      "body": "Il cuore asincrono di Node.js: gestione delle fasi (timers, poll, check), microtask queue (Promise.nextTick) e backpressure negli Stream. Questa architettura consente di gestire migliaia di connessioni concorrenti senza bloccare il thread principale."
+    },
+    "en": {
+      "body": "The asynchronous core of Node.js: management of phases (timers, poll, check), microtask queue (Promise.nextTick), and stream backpressure. This architecture allows handling thousands of concurrent connections without blocking the main thread."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-fw": {
+    "it": {
+      "body": "Framework progressivo basato su TypeScript, Dependency Injection, Decorators, Guards, Interceptors e architettura esagonale/DDD. Permette di costruire applicazioni scalabili, manutenibili e fortemente tipizzate per il backend moderno."
+    },
+    "en": {
+      "body": "Progressive framework built on TypeScript, Dependency Injection, Decorators, Guards, Interceptors, and hexagonal/DDD architecture. It enables building scalable, maintainable, and strongly typed applications for modern backends."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-db": {
+    "it": {
+      "body": "Gestione tipizzata della persistenza con Prisma/Drizzle, migrazioni transazionali, indicizzazione SQL e caching distribuito con Redis. Un approccio strutturato garantisce query efficienti e integrità dei dati."
+    },
+    "en": {
+      "body": "Typed persistence management with Prisma/Drizzle, transactional migrations, SQL indexing, and distributed caching with Redis. A structured approach ensures efficient queries and data integrity."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-async": {
+    "it": {
+      "body": "Disaccoppiamento dei carichi pesanti tramite code persistenti (BullMQ su Redis, RabbitMQ) con retry esponenziali e Dead Letter Queues. Questo garantisce affidabilità e scalabilità nei processi di background."
+    },
+    "en": {
+      "body": "Decoupling heavy workloads through persistent queues (BullMQ on Redis, RabbitMQ) with exponential retries and Dead Letter Queues. This ensures reliability and scalability in background processes."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-sec": {
+    "it": {
+      "body": "Protezione con JWT/OAuth2, Helmet, validazione rigorosa con Zod, rate limiting e distributed tracing in produzione. La sicurezza viene implementata a ogni livello dello stack applicativo."
+    },
+    "en": {
+      "body": "Protection with JWT/OAuth2, Helmet, rigorous validation using Zod, rate limiting, and distributed tracing in production. Security is enforced at every layer of the application stack."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-l1": {
+    "it": {
+      "body": "Studio approfondito del modello di I/O non bloccante e dell'utilizzo avanzato degli Stream per gestire grandi flussi di dati in memoria. Riduce drasticamente l'impatto sul consumo di risorse server."
+    },
+    "en": {
+      "body": "In-depth study of the non-blocking I/O model and advanced stream usage to handle large data flows in memory. It drastically reduces the impact on server resource consumption."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-l2": {
+    "it": {
+      "body": "Utilizzo dei Worker Threads e del modulo Cluster per sfruttare i processori multi-core ed eseguire operazioni CPU-intensive senza bloccare l'Event Loop principale."
+    },
+    "en": {
+      "body": "Usage of Worker Threads and the Cluster module to leverage multi-core processors and execute CPU-intensive operations without blocking the main Event Loop."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-f1": {
+    "it": {
+      "body": "Analisi avanzata del contenitore di Dependency Injection di NestJS, creazione di moduli dinamici e pattern di progettazione modulare riutilizzabili."
+    },
+    "en": {
+      "body": "Advanced analysis of the NestJS Dependency Injection container, creation of dynamic modules, and reusable modular design patterns."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-f2": {
+    "it": {
+      "body": "Confronto prestazionale tra Fastify ed Express, creazione di middleware personalizzati e gestione del ciclo di vita delle richieste HTTP."
+    },
+    "en": {
+      "body": "Performance comparison between Fastify and Express, creation of custom middlewares, and HTTP request lifecycle management."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-d1": {
+    "it": {
+      "body": "Confronto tra Prisma e Drizzle ORM per la scrittura di query ottimizzate, type-safe e la gestione delle relazioni complesse nel database."
+    },
+    "en": {
+      "body": "Comparison between Prisma and Drizzle ORM for writing optimized, type-safe queries and managing complex database relationships."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-d2": {
+    "it": {
+      "body": "Implementazione di strategie di caching avanzate e pattern Pub/Sub utilizzando Redis per migliorare le performance di lettura e la comunicazione in tempo reale."
+    },
+    "en": {
+      "body": "Implementation of advanced caching strategies and Pub/Sub patterns using Redis to improve read performance and real-time communication."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-a1": {
+    "it": {
+      "body": "Scelta e configurazione dei sistemi di messaggistica asincrona più adatti in base ai requisiti di throughput e affidabilità del sistema."
+    },
+    "en": {
+      "body": "Selection and configuration of the most suitable asynchronous messaging systems based on the system's throughput and reliability requirements."
+    },
+    "links": []
+  },
+  "node-js-event-loop-nestjs-prisma-bullmq-s1": {
+    "it": {
+      "body": "Configurazione di metriche, log e trace con OpenTelemetry, uniti a politiche efficaci di rate limiting per prevenire abusi delle API."
+    },
+    "en": {
+      "body": "Configuration of metrics, logs, and traces with OpenTelemetry, combined with effective rate-limiting policies to prevent API abuse."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-api": {
+    "it": {
+      "body": "Progettazione di architetture API avanzate, combinando pattern RESTful e GraphQL con una particolare attenzione al versionamento e alla protezione contro attacchi DoS tramite rate limiting."
+    },
+    "en": {
+      "body": "Design of advanced API architectures, combining RESTful and GraphQL patterns with a specific focus on versioning and protection against DoS attacks via rate limiting."
+    },
+    "links": [],
+    "diagram": "graph TD\n    API[Advanced Architecture] --> COMM[Communication Protocols]\n    API --> EV[Event-Driven]\n    API --> SCALE[Scalability & Performance]\n    API --> SEARCH[Specialized Search]\n    \n    COMM --> C1[REST - Stateless]\n    COMM --> C2[GraphQL - Selective Fetching]\n    COMM --> C3[gRPC - High Binary Perf]\n    COMM --> C4[WebSockets / SSE - Real-time]\n    \n    EV --> EV1[Message Brokers - RabbitMQ/Kafka]\n    EV --> EV2[Pub/Sub Patterns]\n    \n    SCALE --> S1[Caching - Redis/Memcached]\n    SCALE --> S2[Load Balancing]\n    SCALE --> S3[N+1 Problem Handling]\n    \n    SEARCH --> SE1[Elasticsearch]\n    SEARCH --> SE2[Meilisearch]"
+  },
+  "rest-graphql-api-design-rate-limiting-comm": {
+    "it": {
+      "body": "Definizione e implementazione dei principali protocolli di comunicazione tra client e server backend. Garantisce l'interoperabilità, la sicurezza e l'efficienza nel trasferimento dei dati attraverso la rete."
+    },
+    "en": {
+      "body": "Definition and implementation of key communication protocols between client and backend server. It ensures interoperability, security, and efficiency in network data transfer."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-ev": {
+    "it": {
+      "body": "Architettura software basata sulla produzione, rilevamento e consumo di eventi asincroni. Permette di disaccoppiare i componenti di un sistema backend scalabile ed estensibile."
+    },
+    "en": {
+      "body": "Software architecture based on the production, detection, and consumption of asynchronous events. It allows decoupling components within a scalable and extensible backend system."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-scale": {
+    "it": {
+      "body": "Strategie ed euristiche per gestire volumi di traffico crescenti mantenendo tempi di risposta ridotti. Coinvolge l'ottimizzazione delle risorse di sistema, delle query e dell'infrastruttura."
+    },
+    "en": {
+      "body": "Strategies and heuristics to handle increasing traffic volumes while maintaining low response times. It involves optimizing system resources, queries, and infrastructure."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-search": {
+    "it": {
+      "body": "Integrazione di soluzioni dedicate per l'indicizzazione e la ricerca avanzata full-text nei sistemi backend. Migliora drasticamente le prestazioni di ricerca rispetto alle query tradizionali sui database relazionali."
+    },
+    "en": {
+      "body": "Integration of dedicated solutions for advanced full-text indexing and search in backend systems. It dramatically improves search performance compared to traditional relational database queries."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-c1": {
+    "it": {
+      "body": "Stile architetturale in cui ogni richiesta dal client al server deve contenere tutte le informazioni necessarie per essere elaborata. Il server non memorizza alcuna sessione del client tra le varie richieste, garantendo un'elevata scalabilità."
+    },
+    "en": {
+      "body": "Architectural style where each client request to the server must contain all necessary information to be processed. The server stores no client session context between requests, enabling high scalability."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-c2": {
+    "it": {
+      "body": "GraphQL permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching tipici di REST. Attraverso uno schema fortemente tipizzato, ottimizza l'accesso ai dati in una singola richiesta."
+    },
+    "en": {
+      "body": "GraphQL allows the client to request exactly the needed fields, eliminating over-fetching issues typical of REST. Through a strongly typed schema, it optimizes data fetching in a single request."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-c3": {
+    "it": {
+      "body": "Framework RPC ad alte prestazioni basato su Protocol Buffers e HTTP/2 per la comunicazione tra microservizi. Utilizza una serializzazione binaria estremamente rapida ed efficiente che riduce la banda occupata."
+    },
+    "en": {
+      "body": "High-performance RPC framework based on Protocol Buffers and HTTP/2 for microservices communication. It uses extremely fast and efficient binary serialization that minimizes bandwidth usage."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-c4": {
+    "it": {
+      "body": "Uso di WebSockets o Server-Sent Events (SSE) per permettere al server di inviare dati al client istantaneamente (ad esempio in chat o quotazioni). Permette una comunicazione bidirezionale o unidirezionale a bassa latenza."
+    },
+    "en": {
+      "body": "Use of WebSockets or Server-Sent Events (SSE) to allow the server to push data to the client instantly, such as in chats or live quotes. It enables low-latency bidirectional or unidirectional communication."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-ev1": {
+    "it": {
+      "body": "Sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare in modo asincrono tramite messaggi, aumentando la resilienza. Disaccoppiano i produttori dai consumatori per garantire un'elevata tolleranza ai guasti."
+    },
+    "en": {
+      "body": "Systems like RabbitMQ or Kafka that allow services to communicate asynchronously via messages, increasing resilience. They decouple producers from consumers to ensure high fault tolerance."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-ev2": {
+    "it": {
+      "body": "Modello di messaggistica asincrona in cui i mittenti pubblicano messaggi su canali specifici senza conoscere i destinatari. I sottoscrittori ricevono i messaggi di interesse, consentendo un'architettura altamente disaccoppiata."
+    },
+    "en": {
+      "body": "Asynchronous messaging pattern where senders publish messages to specific channels without knowing the recipients. Subscribers receive messages of interest, enabling a highly decoupled architecture."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-s1": {
+    "it": {
+      "body": "Memorizzazione temporanea di dati calcolati o query frequenti in RAM (Redis) per ridurre drasticamente i tempi di risposta. Allevia il carico sul database principale e migliora l'esperienza utente."
+    },
+    "en": {
+      "body": "Temporary storage of calculated data or frequent queries in RAM (e.g., Redis) to dramatically reduce response times. It relieves load on the primary database and improves user experience."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-s2": {
+    "it": {
+      "body": "Distribuzione del traffico di rete o applicativo su più server backend per ottimizzare l'uso delle risorse. Garantisce la massima disponibilità ed evita che singoli nodi diventino colli di bottiglia."
+    },
+    "en": {
+      "body": "Distribution of network or application traffic across multiple backend servers to optimize resource utilization. It ensures maximum availability and prevents individual nodes from becoming bottlenecks."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-s3": {
+    "it": {
+      "body": "Uno dei problemi di performance più comuni dove un'applicazione esegue troppe query al database per recuperare dati correlati. Si risolve con tecniche come l'Eager Loading o soluzioni di batching come DataLoader."
+    },
+    "en": {
+      "body": "One of the most common performance issues where an application executes too many database queries to fetch related data. It is resolved using techniques like Eager Loading or batching tools like DataLoader."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-se1": {
+    "it": {
+      "body": "Motori di ricerca 'Full-Text' come Elasticsearch che permettono ricerche veloci e complesse su grandi volumi di dati non strutturati. Offrono funzionalità avanzate di indicizzazione, aggregazione e rilevanza dei risultati."
+    },
+    "en": {
+      "body": "Full-Text search engines like Elasticsearch that enable fast and complex queries on large volumes of unstructured data. They offer advanced capabilities for indexing, aggregation, and result relevancy."
+    },
+    "links": []
+  },
+  "rest-graphql-api-design-rate-limiting-se2": {
+    "it": {
+      "body": "Motore di ricerca ultra-veloce e open-source progettato per offrire un'esperienza di ricerca istantanea e tollerante agli errori di battitura. È semplice da integrare e ottimizzato per l'uso immediato nelle API moderne."
+    },
+    "en": {
+      "body": "An ultra-fast, open-source search engine designed to provide instant and typo-tolerant search experiences. It is simple to integrate and optimized for out-of-the-box usage in modern APIs."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-db": {
+    "it": {
+      "body": "Analisi approfondita dell'architettura dei database e delle strategie di archiviazione dati. Questo modulo esplora le basi teoriche e pratiche necessarie per gestire volumi crescenti di informazioni con alta affidabilità."
+    },
+    "en": {
+      "body": "In-depth analysis of database architecture and data storage strategies. This module explores the theoretical and practical foundations required to manage increasing data volumes with high reliability."
+    },
+    "links": [],
+    "diagram": "graph TD\n    DB[Databases & Storage] --> REL[Relational SQL]\n    DB --> NOSQL[NoSQL Ecosystem]\n    DB --> PERF[Performance & Scalability]\n    \n    REL --> R1[Normalization & Schema Design]\n    REL --> R2[ACID Transactions]\n    REL --> R3[PostgreSQL / MySQL / SQLite]\n    \n    NOSQL --> N1[Document - MongoDB]\n    NOSQL --> N2[KV Store - Redis / Memcached]\n    NOSQL --> N3[Graph - Neo4j / EdgeDB]\n    \n    PERF --> P1[Indexes - B-Tree / Hash]\n    PERF --> P2[Partitioning & Sharding]\n    PERF --> P3[Replication - Master/Slave]\n    PERF --> P4[CAP Theorem]"
+  },
+  "database-engineering-indexing-redis-caching-rel": {
+    "it": {
+      "body": "Studio approfondito dei database relazionali e del linguaggio SQL. Si analizzano le strutture tabellari e le relazioni tra entità per garantire integrità referenziale e coerenza nei dati."
+    },
+    "en": {
+      "body": "Deep study of relational databases and the SQL language. We analyze tabular structures and relationships between entities to ensure referential integrity and data consistency."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-nosql": {
+    "it": {
+      "body": "Esplorazione del panorama NoSQL, focalizzata sulla scalabilità e sulla flessibilità dei modelli dati. Ideale per gestire dati non strutturati o carichi di lavoro ad alta disponibilità."
+    },
+    "en": {
+      "body": "Exploration of the NoSQL landscape, focusing on scalability and data model flexibility. It is ideal for managing unstructured data or high-availability workloads."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-perf": {
+    "it": {
+      "body": "Tecniche avanzate per ottimizzare le prestazioni dei database e gestire la scalabilità verticale o orizzontale. L'obiettivo è garantire tempi di risposta minimi anche sotto carichi intensi."
+    },
+    "en": {
+      "body": "Advanced techniques to optimize database performance and manage vertical or horizontal scalability. The goal is to ensure minimal response times even under heavy loads."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-r1": {
+    "it": {
+      "body": "Principi di normalizzazione per eliminare la ridondanza dei dati. Un design dello schema efficace è fondamentale per mantenere le performance e prevenire anomalie nel database."
+    },
+    "en": {
+      "body": "Normalization principles to eliminate data redundancy. Effective schema design is essential to maintain performance and prevent anomalies within the database."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-r2": {
+    "it": {
+      "body": "Atomicità, Consistenza, Isolamento e Durata: le garanzie fondamentali per transazioni database affidabili. Assicurano che le operazioni siano eseguite correttamente anche in caso di errori."
+    },
+    "en": {
+      "body": "Atomicity, Consistency, Isolation, and Durability: the fundamental guarantees for reliable database transactions. They ensure that operations are executed correctly even in the event of errors."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-r3": {
+    "it": {
+      "body": "Panoramica dei principali database relazionali moderni utilizzati in ambiente Node.js. Analizzeremo le differenze operative tra PostgreSQL, MySQL e SQLite per scegliere lo strumento più adatto."
+    },
+    "en": {
+      "body": "Overview of the primary modern relational databases used in Node.js environments. We will analyze the operational differences between PostgreSQL, MySQL, and SQLite to choose the most suitable tool."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-n1": {
+    "it": {
+      "body": "Introduzione a MongoDB, il database orientato ai documenti per eccellenza. Analisi del modello BSON e della flessibilità nello schema per applicazioni moderne."
+    },
+    "en": {
+      "body": "Introduction to MongoDB, the premier document-oriented database. Analysis of the BSON model and schema flexibility for modern applications."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-n2": {
+    "it": {
+      "body": "Utilizzo di database chiave-valore per il caching ad alte prestazioni. Redis e Memcached sono essenziali per ridurre la latenza e alleggerire il carico sui database principali."
+    },
+    "en": {
+      "body": "Usage of key-value databases for high-performance caching. Redis and Memcached are essential for reducing latency and offloading the burden from primary databases."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-n3": {
+    "it": {
+      "body": "Database ottimizzati per gestire relazioni complesse tra nodi, ideali per social network o motori di raccomandazione. Permettono di interrogare collegamenti intricati con grande efficienza."
+    },
+    "en": {
+      "body": "Databases optimized for managing complex relationships between nodes, ideal for social networks or recommendation engines. They allow querying intricate connections with great efficiency."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-p1": {
+    "it": {
+      "body": "Strutture dati (come B-Tree) che velocizzano il recupero dei dati a costo di un piccolo overhead in scrittura. Comprendere gli indici è vitale per ottimizzare le query SQL."
+    },
+    "en": {
+      "body": "Data structures (such as B-Trees) that speed up data retrieval at the cost of a small write overhead. Understanding indexes is vital to optimize SQL queries."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-p2": {
+    "it": {
+      "body": "Tecnica di scalabilità orizzontale che divide i dati su più server diversi (shard) per gestire carichi enormi. Permette di distribuire il traffico e superare i limiti di un singolo nodo."
+    },
+    "en": {
+      "body": "Horizontal scaling technique that divides data across multiple different servers (shards) to manage massive loads. It allows for distributing traffic and overcoming the limits of a single node."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-p3": {
+    "it": {
+      "body": "Copia dei dati su più nodi per garantire alta disponibilità e bilanciamento del carico di lettura. La replica protegge i dati contro i guasti hardware e migliora la scalabilità."
+    },
+    "en": {
+      "body": "Copying data across multiple nodes to ensure high availability and read load balancing. Replication protects data against hardware failures and improves scalability."
+    },
+    "links": []
+  },
+  "database-engineering-indexing-redis-caching-p4": {
+    "it": {
+      "body": "Teorema che afferma che un sistema distribuito non può garantire contemporaneamente Consistenza, Disponibilità e Tolleranza alle Partizioni. Guida le decisioni architetturali cruciali."
+    },
+    "en": {
+      "body": "Theorem stating that a distributed system cannot simultaneously guarantee Consistency, Availability, and Partition Tolerance. It guides crucial architectural decisions."
+    },
+    "links": []
+  },
+  "jwt-oauth2-rbac-session-hardening-au": {
+    "it": {
+      "body": "Studio dei meccanismi di autenticazione per proteggere le risorse backend. Analizzeremo protocolli moderni come JWT e OAuth2 per garantire accessi sicuri e controllati."
+    },
+    "en": {
+      "body": "Study of authentication mechanisms to protect backend resources. We will analyze modern protocols like JWT and OAuth2 to ensure secure and controlled access."
+    },
+    "links": [],
+    "diagram": "graph LR\n    AU[Authentication] --> JW[JWT]\n    AU --> SE[Sessions]\n    AU --> OA[OAuth2 / OIDC]\n    JW --> ST[Stateless]\n    SE --> HT[HTTP Only Cookies]"
+  },
+  "jwt-oauth2-rbac-session-hardening-jw": {
+    "it": {
+      "body": "Standard compatto per scambiare informazioni in modo sicuro tra le parti come oggetto JSON, spesso usato per l'autenticazione stateless."
+    },
+    "en": {
+      "body": "A compact standard for securely transmitting information between parties as a JSON object, commonly used for stateless authentication."
+    },
+    "links": []
+  },
+  "jwt-oauth2-rbac-session-hardening-se": {
+    "it": {
+      "body": "Gestione dello stato di autenticazione sul lato server memorizzando i dati di sessione in database o store in-memory come Redis. Un identificatore unico di sessione viene inviato al client tramite cookie per convalidare le richieste successive."
+    },
+    "en": {
+      "body": "Server-side authentication state management by storing session data in databases or in-memory stores like Redis. A unique session identifier is sent to the client via cookies to validate subsequent requests."
+    },
+    "links": []
+  },
+  "jwt-oauth2-rbac-session-hardening-oa": {
+    "it": {
+      "body": "Protocollo standard di settore per l'autorizzazione delegata, usato per consentire a terze parti di accedere alle risorse senza condividere le credenziali."
+    },
+    "en": {
+      "body": "An industry-standard protocol for delegated authorization, used to allow third-party applications access to user resources without sharing credentials."
+    },
+    "links": []
+  },
+  "jwt-oauth2-rbac-session-hardening-st": {
+    "it": {
+      "body": "Architettura di autenticazione in cui il server non memorizza dati di sessione, affidandosi a token firmati inviati dal client ad ogni richiesta. Questo approccio semplifica la scalabilità orizzontale dei microservizi e delle API backend."
+    },
+    "en": {
+      "body": "An authentication architecture where the server stores no session state, relying on signed tokens sent by the client with each request. This approach simplifies horizontal scaling for microservices and backend APIs."
+    },
+    "links": []
+  },
+  "jwt-oauth2-rbac-session-hardening-ht": {
+    "it": {
+      "body": "Flag di sicurezza per cookie che impedisce l'accesso ai dati lato client tramite JavaScript, mitigando il rischio di attacchi XSS. Garantisce che i token di autenticazione sensibili vengano trasmessi esclusivamente attraverso le richieste HTTP."
+    },
+    "en": {
+      "body": "A security flag for cookies that prevents client-side access via JavaScript, mitigating the risk of XSS attacks. It ensures sensitive authentication tokens are transmitted exclusively through HTTP requests."
+    },
+    "links": []
+  }
+}

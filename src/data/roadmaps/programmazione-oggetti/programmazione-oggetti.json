@@ -1,0 +1,575 @@
+{
+  "sections": [
+    {
+      "id": "01-modellazione-e-oggetti",
+      "title": {
+        "it": "Modellazione e Oggetti",
+        "en": "Modeling and Objects"
+      },
+      "topics": [
+        {
+          "id": "01-modellazione-e-oggetti-00-piano-di-lavoro-modulo-01",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 01 - Modellazione e Oggetti",
+            "en": "Work Plan: Module 01 - Modeling and Objects"
+          },
+          "children": []
+        },
+        {
+          "id": "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01",
+          "title": {
+            "it": "Mappa Concettuale: Modellazione e Oggetti",
+            "en": "Concept Map: Modeling and Objects"
+          },
+          "children": []
+        },
+        {
+          "id": "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml",
+          "title": {
+            "it": "Lezione 1: Dall'Idea al Progetto - Modellare con UML",
+            "en": "Lesson 1: From Idea to UML Design"
+          },
+          "children": []
+        },
+        {
+          "id": "01-modellazione-e-oggetti-03-dal-progetto-al-codice-python",
+          "title": {
+            "it": "Lezione 2: Dal Progetto al Codice - La Sintassi `class`",
+            "en": "Lesson 2: From Design to Python Code - The class Syntax"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "02-costruzione-delle-classi",
+      "title": {
+        "it": "Costruzione delle Classi",
+        "en": "Class Construction"
+      },
+      "topics": [
+        {
+          "id": "02-costruzione-delle-classi-00-piano-di-lavoro-modulo-02",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 02 - Costruzione delle Classi",
+            "en": "Work Plan: Module 02 - Class Construction"
+          },
+          "children": []
+        },
+        {
+          "id": "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02",
+          "title": {
+            "it": "Mappa Concettuale: Costruzione delle Classi",
+            "en": "Concept Map: Class Construction"
+          },
+          "children": []
+        },
+        {
+          "id": "02-costruzione-delle-classi-02-costruttori-e-incapsulamento",
+          "title": {
+            "it": "Lezione 1: Costruttori e Incapsulamento",
+            "en": "Lesson 1: Constructors and Encapsulation"
+          },
+          "children": []
+        },
+        {
+          "id": "02-costruzione-delle-classi-03-accesso-controllato-properties",
+          "title": {
+            "it": "Lezione 2: Accesso Controllato con le Properties",
+            "en": "Lesson 2: Controlled Access with Properties"
+          },
+          "children": []
+        },
+        {
+          "id": "02-costruzione-delle-classi-04-metodi-speciali",
+          "title": {
+            "it": "Lezione 3: Rendere le Classi Espressive con i Metodi Speciali",
+            "en": "Lesson 3: Expressive Classes Through Special Methods"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "03-relazioni-tra-classi",
+      "title": {
+        "it": "Relazioni tra Classi",
+        "en": "Class Relationships"
+      },
+      "topics": [
+        {
+          "id": "03-relazioni-tra-classi-00-piano-di-lavoro-modulo-03",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 03 - Relazioni tra Classi",
+            "en": "Work Plan: Module 03 - Class Relationships"
+          },
+          "children": []
+        },
+        {
+          "id": "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03",
+          "title": {
+            "it": "Mappa Concettuale: Relazioni tra Classi",
+            "en": "Concept Map: Class Relationships"
+          },
+          "children": []
+        },
+        {
+          "id": "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo",
+          "title": {
+            "it": "Lezione 1: Ereditarietà e Polimorfismo (Relazione \"IS-A\")",
+            "en": "Lesson 1: Inheritance and Polymorphism (IS-A Relationship)"
+          },
+          "children": []
+        },
+        {
+          "id": "03-relazioni-tra-classi-03-associazioni-e-collaborazione",
+          "title": {
+            "it": "Lezione 2: Associazioni e Collaborazione tra Oggetti (Relazione \"HAS-A\")",
+            "en": "Lesson 2: Associations and Object Collaboration (HAS-A Relationship)"
+          },
+          "children": []
+        },
+        {
+          "id": "03-relazioni-tra-classi-03-l-eroe-e-il-mondo",
+          "title": {
+            "it": "Esercizio 03: L'Eroe e il Mondo - Ereditarietà e Composizione",
+            "en": "Exercise 03: The Hero and the World - Inheritance and Composition"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "04-progettazione-sistemi-complessi-uml",
+      "title": {
+        "it": "Progettazione Sistemi Complessi UML",
+        "en": "Complex Systems Design with UML"
+      },
+      "topics": [
+        {
+          "id": "04-progettazione-sistemi-complessi-uml-00-piano-di-lavoro-modulo",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 04 - Progettazione Sistemi Complessi (UML)",
+            "en": "Work Plan: Module 04 - Complex Systems Design (UML)"
+          },
+          "children": []
+        },
+        {
+          "id": "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu",
+          "title": {
+            "it": "Mappa Concettuale: Relazioni tra Classi",
+            "en": "Concept Map: Class Relationships"
+          },
+          "children": []
+        },
+        {
+          "id": "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-",
+          "title": {
+            "it": "Lezione 1: Analisi dei Requisiti e Strategie di Design",
+            "en": "Lesson 1: Requirements Analysis and Design Strategies"
+          },
+          "children": []
+        },
+        {
+          "id": "04-progettazione-sistemi-complessi-uml-03-processo-di-modellazio",
+          "title": {
+            "it": "Lezione 2: Il Processo di Modellazione - Una Guida Pratica",
+            "en": "Lesson 2: The Modeling Process - A Practical Guide"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "05-contesto-e-qualita-del-codice",
+      "title": {
+        "it": "Contesto e Qualita del Codice",
+        "en": "Context and Code Quality"
+      },
+      "topics": [
+        {
+          "id": "05-contesto-e-qualita-del-codice-00-piano-di-lavoro-modulo-05",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 05 - Contesto e Qualità del Codice",
+            "en": "Work Plan: Module 05 - Context and Code Quality"
+          },
+          "children": []
+        },
+        {
+          "id": "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05",
+          "title": {
+            "it": "Mappa Concettuale: Contesto e Qualità del Codice",
+            "en": "Concept Map: Context and Code Quality"
+          },
+          "children": []
+        },
+        {
+          "id": "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti",
+          "title": {
+            "it": "Lezione 1: Testare gli Oggetti con `pytest`",
+            "en": "Lesson 1: Testing Objects with pytest"
+          },
+          "children": []
+        },
+        {
+          "id": "05-contesto-e-qualita-del-codice-03-le-licenze-software",
+          "title": {
+            "it": "Lezione 2: Le Licenze Software",
+            "en": "Lesson 2: Software Licenses"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "06-progetto-finale",
+      "title": {
+        "it": "Progetto Finale",
+        "en": "Final Project"
+      },
+      "topics": [
+        {
+          "id": "06-progetto-finale-00-piano-di-lavoro-modulo-06",
+          "title": {
+            "it": "Piano di Lavoro: Modulo 06 - Progetto Finale (Design-First)",
+            "en": "Work Plan: Module 06 - Final Project (Design-First)"
+          },
+          "children": []
+        },
+        {
+          "id": "06-progetto-finale-01-mappa-concettuale-modulo-06",
+          "title": {
+            "it": "Mappa Concettuale: Il Ciclo di Vita del Progetto Finale",
+            "en": "Concept Map: The Final Project Lifecycle"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-classi-oggetti-costruttori-e-stato",
+      "title": {
+        "it": "Classi, Oggetti, Costruttori e Stato",
+        "en": "Classes, Objects, Constructors, and State"
+      },
+      "topics": [
+        {
+          "id": "classi-oggetti-costruttori-e-stato-c",
+          "title": {
+            "it": "Classi & Oggetti",
+            "en": "Classes & Objects"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-p",
+          "title": {
+            "it": "Classe",
+            "en": "Class"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-i",
+          "title": {
+            "it": "Oggetto",
+            "en": "Object"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-a",
+          "title": {
+            "it": "Attributi",
+            "en": "Attributes"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-m",
+          "title": {
+            "it": "Metodi",
+            "en": "Methods"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-s",
+          "title": {
+            "it": "Stato",
+            "en": "State"
+          },
+          "children": []
+        },
+        {
+          "id": "classi-oggetti-costruttori-e-stato-b",
+          "title": {
+            "it": "Comportamento",
+            "en": "Behavior"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-incapsulamento-information-hiding-e-visibilita",
+      "title": {
+        "it": "Incapsulamento, Information Hiding e Visibilità",
+        "en": "Encapsulation, Information Hiding, and Visibility"
+      },
+      "topics": [
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-i",
+          "title": {
+            "it": "Incapsulamento",
+            "en": "Encapsulation"
+          },
+          "children": []
+        },
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-m",
+          "title": {
+            "it": "Modificatori Accesso",
+            "en": "Access Modifiers"
+          },
+          "children": []
+        },
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-p",
+          "title": {
+            "it": "Public",
+            "en": "Public"
+          },
+          "children": []
+        },
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-pr",
+          "title": {
+            "it": "Protected _",
+            "en": "Protected"
+          },
+          "children": []
+        },
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-pv",
+          "title": {
+            "it": "Private",
+            "en": "Private"
+          },
+          "children": []
+        },
+        {
+          "id": "incapsulamento-information-hiding-e-visibilita-gs",
+          "title": {
+            "it": "Getter/Setter",
+            "en": "Getters and Setters"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-ereditarieta-classi-astratte-e-interfacce",
+      "title": {
+        "it": "Ereditarietà, Classi Astratte e Interfacce",
+        "en": "Inheritance, Abstract Classes, and Interfaces"
+      },
+      "topics": [
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-e",
+          "title": {
+            "it": "Ereditarietà",
+            "en": "Inheritance"
+          },
+          "children": []
+        },
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-s",
+          "title": {
+            "it": "Superclasse",
+            "en": "Superclass"
+          },
+          "children": []
+        },
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-su",
+          "title": {
+            "it": "Sottoclasse",
+            "en": "Subclass"
+          },
+          "children": []
+        },
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-d",
+          "title": {
+            "it": "Metodi Comuni",
+            "en": "Common Methods"
+          },
+          "children": []
+        },
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-o",
+          "title": {
+            "it": "Method Override",
+            "en": "Method Override"
+          },
+          "children": []
+        },
+        {
+          "id": "ereditarieta-classi-astratte-e-interfacce-sp",
+          "title": {
+            "it": "Specializzazione",
+            "en": "Specialization"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-polimorfismo-overloading-overriding-e-dynamic-binding",
+      "title": {
+        "it": "Polimorfismo, Overloading, Overriding e Dynamic Binding",
+        "en": "Polymorphism, Overloading, Overriding, and Dynamic Binding"
+      },
+      "topics": [
+        {
+          "id": "polimorfismo-overloading-overriding-e-dynamic-binding-p",
+          "title": {
+            "it": "Polimorfismo",
+            "en": "Polymorphism"
+          },
+          "children": []
+        },
+        {
+          "id": "polimorfismo-overloading-overriding-e-dynamic-binding-o",
+          "title": {
+            "it": "Overriding",
+            "en": "Overriding"
+          },
+          "children": []
+        },
+        {
+          "id": "polimorfismo-overloading-overriding-e-dynamic-binding-dt",
+          "title": {
+            "it": "Duck Typing",
+            "en": "Duck Typing"
+          },
+          "children": []
+        },
+        {
+          "id": "polimorfismo-overloading-overriding-e-dynamic-binding-db",
+          "title": {
+            "it": "Dynamic Binding",
+            "en": "Dynamic Binding"
+          },
+          "children": []
+        },
+        {
+          "id": "polimorfismo-overloading-overriding-e-dynamic-binding-s",
+          "title": {
+            "it": "Stesso Nome, Comportamento Diverso",
+            "en": "Same Name, Different Behavior"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sec-principi-solid-uml-e-design-patterns-gof",
+      "title": {
+        "it": "Principi SOLID, UML e Design Patterns (GoF)",
+        "en": "SOLID Principles, UML, and GoF Design Patterns"
+      },
+      "topics": [
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-sd",
+          "title": {
+            "it": "Software Design",
+            "en": "Software Design"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-dp",
+          "title": {
+            "it": "Design Patterns",
+            "en": "Design Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-uml",
+          "title": {
+            "it": "UML Diagrams",
+            "en": "UML Diagrams"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-cr",
+          "title": {
+            "it": "Creational",
+            "en": "Creational Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-st",
+          "title": {
+            "it": "Structural",
+            "en": "Structural Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-be",
+          "title": {
+            "it": "Behavioral",
+            "en": "Behavioral Patterns"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-si",
+          "title": {
+            "it": "Singleton / Factory",
+            "en": "Singleton / Factory"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-ad",
+          "title": {
+            "it": "Adapter / Decorator",
+            "en": "Adapter / Decorator"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-ob",
+          "title": {
+            "it": "Observer / Strategy",
+            "en": "Observer / Strategy"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-cl",
+          "title": {
+            "it": "Class Diagram",
+            "en": "Class Diagram"
+          },
+          "children": []
+        },
+        {
+          "id": "principi-solid-uml-e-design-patterns-gof-sq",
+          "title": {
+            "it": "Sequence Diagram",
+            "en": "Sequence Diagram"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

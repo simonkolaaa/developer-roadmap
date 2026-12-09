@@ -1,0 +1,193 @@
+{
+  "rust-core-cargo-traits-pattern-matching-ru": {
+    "it": {
+      "body": "Approfondimento completo sui fondamenti e sulla sintassi idiomatica di Rust. Questo modulo getta le basi per scrivere codice sicuro, efficiente e moderno."
+    },
+    "en": {
+      "body": "Comprehensive deep dive into Rust fundamentals and idiomatic syntax. This module establishes the foundation for writing safe, efficient, and modern code."
+    },
+    "links": [],
+    "diagram": "graph TD\n    RU[Rust Mastery] --> MS[Memory Mastery]\n    RU --> ADV[Advanced Topics]\n    RU --> AS[Async & Concurrency]\n    RU --> ECO[Ecosystem]\n    \n    MS --> MS1[Ownership & Borrowing]\n    MS --> MS2[Lifetimes - Named & Elided]\n    MS --> MS3[Smart Pointers - Box/Rc/Arc]\n    \n    ADV --> ADV1[Generics & Traits]\n    ADV --> ADV2[Macros - Declarative & Proc]\n    ADV --> ADV3[Unsafe Rust & FFI]\n    \n    AS --> AS1[Tokio / Async-std]\n    AS --> AS2[Shared State - Mutex/RwLock]\n    \n    ECO --> ECO1[Cargo & Crates]\n    ECO --> ECO2[Testing & Benchmarking]"
+  },
+  "rust-core-cargo-traits-pattern-matching-ms": {
+    "it": {
+      "body": "Padronanza della gestione della memoria in Rust, basata sui concetti di proprietà e accesso esclusivo. È il pilastro che garantisce l'assenza di memory leak e segmentation fault."
+    },
+    "en": {
+      "body": "Mastery of memory management in Rust, based on ownership and exclusive access concepts. This is the pillar that ensures the absence of memory leaks and segmentation faults."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-adv": {
+    "it": {
+      "body": "Esplorazione dei concetti avanzati per il controllo totale del sistema. Include la gestione dei tipi complessi e delle astrazioni di alto livello."
+    },
+    "en": {
+      "body": "Exploration of advanced concepts for total system control. It includes the management of complex types and high-level abstractions."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-as": {
+    "it": {
+      "body": "Studio dei modelli di programmazione asincrona e concorrente. Essenziale per costruire sistemi ad alte prestazioni che sfruttano appieno il multi-threading."
+    },
+    "en": {
+      "body": "Study of asynchronous and concurrent programming models. Essential for building high-performance systems that fully utilize multi-threading."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-eco": {
+    "it": {
+      "body": "Panoramica sull'ecosistema Rust, i suoi standard e le migliori librerie disponibili. Analizziamo come integrare tool esterni per ottimizzare lo sviluppo."
+    },
+    "en": {
+      "body": "Overview of the Rust ecosystem, its standards, and the best available libraries. We analyze how to integrate external tools to optimize development."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-ms1": {
+    "it": {
+      "body": "I concetti di proprietà e prestito definiscono come Rust gestisce le risorse senza un garbage collector. Queste regole prevengono errori comuni di memoria a tempo di compilazione."
+    },
+    "en": {
+      "body": "Ownership and borrowing concepts define how Rust handles resources without a garbage collector. These rules prevent common memory errors at compile time."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-ms2": {
+    "it": {
+      "body": "Regole del compilatore per tracciare quanto a lungo un riferimento è valido, prevenendo dangling pointers. Garantiscono che ogni riferimento punti sempre a dati esistenti in memoria."
+    },
+    "en": {
+      "body": "Compiler rules to track how long a reference is valid, preventing dangling pointers. They ensure that every reference always points to existing data in memory."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-ms3": {
+    "it": {
+      "body": "Utilizzo di Box per allocazione heap, Rc e Arc per il conteggio dei riferimenti. Arc permette la condivisione thread-safe di dati tra più thread in modo efficiente."
+    },
+    "en": {
+      "body": "Use of Box for heap allocation, Rc and Arc for reference counting. Arc allows thread-safe sharing of data across multiple threads efficiently."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-adv1": {
+    "it": {
+      "body": "I generics e i trait permettono di scrivere codice astratto e riutilizzabile in modo efficiente. Rappresentano lo strumento principale per il polimorfismo statico in Rust."
+    },
+    "en": {
+      "body": "Generics and traits allow for writing abstract and reusable code efficiently. They are the primary tool for static polymorphism in Rust."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-adv2": {
+    "it": {
+      "body": "Le macro permettono di scrivere codice che genera altro codice a tempo di compilazione, estendendo la sintassi di Rust. È una tecnica potente per ridurre la ripetizione (DRY)."
+    },
+    "en": {
+      "body": "Macros allow you to write code that generates other code at compile time, extending Rust's syntax. It is a powerful technique for reducing code repetition (DRY)."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-adv3": {
+    "it": {
+      "body": "Blocchi di codice speciali dove si possono bypassare i controlli di sicurezza per performance estreme o interfacciamento con C tramite FFI. Da usare solo quando strettamente necessario."
+    },
+    "en": {
+      "body": "Special code blocks where you can bypass safety checks for extreme performance or interfacing with C via FFI. To be used only when strictly necessary."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-as1": {
+    "it": {
+      "body": "Permette di gestire migliaia di task concorrenti con un solo thread OS, tramite i runtime Tokio o Async-std. È la soluzione ideale per applicazioni I/O intensive."
+    },
+    "en": {
+      "body": "Allows managing thousands of concurrent tasks with a single OS thread using the Tokio or Async-std runtimes. It is the ideal solution for I/O intensive applications."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-as2": {
+    "it": {
+      "body": "Gestione della sincronizzazione dei dati condivisi tra thread usando i meccanismi di Mutex e RwLock. Garantisce l'accesso sicuro e previene le data race."
+    },
+    "en": {
+      "body": "Managing synchronization of shared data between threads using Mutex and RwLock mechanisms. It ensures safe access and prevents data races."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-eco1": {
+    "it": {
+      "body": "Cargo è lo strumento fondamentale per la gestione delle dipendenze e la compilazione. Imparare a gestire i crates è essenziale per qualsiasi progetto reale."
+    },
+    "en": {
+      "body": "Cargo is the fundamental tool for dependency management and building. Learning how to manage crates is essential for any real-world project."
+    },
+    "links": []
+  },
+  "rust-core-cargo-traits-pattern-matching-eco2": {
+    "it": {
+      "body": "L'ecosistema Rust include test integrati, documentazione automatica e tool di benchmark come Criterion. Strumenti avanzati aumentano drasticamente la produttività e la qualità del software."
+    },
+    "en": {
+      "body": "The Rust ecosystem includes built-in testing, automatic documentation, and benchmarking tools like Criterion. Advanced tooling drastically increases productivity and software quality."
+    },
+    "links": []
+  },
+  "ownership-borrowing-lifetimes-error-handling-ow": {
+    "it": {
+      "body": "Analisi approfondita del sistema di gestione della memoria in Rust. Il modello di ownership garantisce la sicurezza della memoria senza l'uso di un garbage collector."
+    },
+    "en": {
+      "body": "Deep dive into the memory management system in Rust. The ownership model guarantees memory safety without the need for a garbage collector."
+    },
+    "links": [],
+    "diagram": "graph TD\n    OW[Ownership System] --> R1[Move Semantics]\n    OW --> R2[Borrowing]\n    OW --> R3[Lifetimes]\n    R2 --> R2a[Immutable &]\n    R2 --> R2b[Mutable &mut]"
+  },
+  "ownership-borrowing-lifetimes-error-handling-r1": {
+    "it": {
+      "body": "Il meccanismo che permette il trasferimento della proprietà dei dati tra variabili. Questo processo evita duplicazioni inutili mantenendo l'efficienza delle prestazioni."
+    },
+    "en": {
+      "body": "The mechanism that allows the transfer of data ownership between variables. This process prevents unnecessary duplication while maintaining performance efficiency."
+    },
+    "links": []
+  },
+  "ownership-borrowing-lifetimes-error-handling-r2": {
+    "it": {
+      "body": "Tecnica che consente di accedere ai dati senza assumerne la proprietà. Si utilizzano i riferimenti per interagire con i dati in modo sicuro ed efficiente."
+    },
+    "en": {
+      "body": "A technique that allows accessing data without taking ownership. References are used to interact with data in a safe and efficient manner."
+    },
+    "links": []
+  },
+  "ownership-borrowing-lifetimes-error-handling-r3": {
+    "it": {
+      "body": "Regole fondamentali del compilatore che verificano la validità dei riferimenti. Assicurano che nessun riferimento sopravviva ai dati originali a cui punta, prevenendo i dangling pointers."
+    },
+    "en": {
+      "body": "Fundamental compiler rules that verify the validity of references. They ensure that no reference outlives the original data it points to, preventing dangling pointers."
+    },
+    "links": []
+  },
+  "ownership-borrowing-lifetimes-error-handling-r2a": {
+    "it": {
+      "body": "Approfondimento sull'uso dei riferimenti immutabili in Rust. Permettono la lettura condivisa dei dati garantendo l'assenza di effetti collaterali indesiderati."
+    },
+    "en": {
+      "body": "In-depth look at using immutable references in Rust. They allow shared read-only access to data while ensuring no unwanted side effects occur."
+    },
+    "links": []
+  },
+  "ownership-borrowing-lifetimes-error-handling-r2b": {
+    "it": {
+      "body": "Analisi dei riferimenti mutabili che consentono la modifica sicura dei dati. Il compilatore impone restrizioni rigorose per prevenire data race durante l'accesso in scrittura."
+    },
+    "en": {
+      "body": "Analysis of mutable references that allow safe data modification. The compiler enforces strict restrictions to prevent data races during write access."
+    },
+    "links": []
+  }
+}

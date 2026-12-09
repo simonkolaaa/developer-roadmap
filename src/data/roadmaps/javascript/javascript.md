@@ -1,76 +1,37 @@
 ---
-jsonUrl: '/jsons/roadmaps/javascript.json'
-pdfUrl: '/pdfs/roadmaps/javascript.pdf'
-renderer: 'editor'
-order: 5
-briefTitle: 'JavaScript'
-briefDescription: 'Step by step guide to learn JavaScript in 2025'
-title: 'JavaScript Roadmap'
-description: 'Step by step guide to learn JavaScript in 2025'
+title:
+  it: "JavaScript & React"
+  en: "JavaScript & React Mastery"
+brief:
+  it: "Il linguaggio del web: motore V8, TypeScript, React moderno e gestione dello stato."
+  en: "The language of the web: V8 engine, TypeScript, modern React, and state management."
+description:
+  it: "Il linguaggio del web: motore V8, TypeScript, React moderno e gestione dello stato."
+  en: "The language of the web: V8 engine, TypeScript, modern React, and state management."
+group: "Percorsi Personali"
+otherGroups: ["Languages / Platforms","Web Development","Mobile Development"]
+type: "skill"
+order: 7
+source: "personal"
 isNew: false
-hasTopics: true
-dimensions:
-  width: 968
-  height: 2550
-schema:
-  headline: 'JavaScript Roadmap'
-  description: 'Learn JavaScript with this interactive step by step guide in 2025. We also have resources and short descriptions attached to the roadmap items so you can get everything you want to learn in one place.'
-  imageUrl: 'https://roadmap.sh/roadmaps/javascript.png'
-  datePublished: '2023-01-05'
-  dateModified: '2023-01-20'
-question:
-  title: 'What is JavaScript?'
-  description: |
-    JavaScript is a very flexible and versatile programming language, considered as a core technology for web development. This is because it is the only language natively supported by all browsers, allowing developers to add dynamic behavior and create complex user experiences with this language. 
-
-    Because of its flexibility and portability, JavaScript is also widely used for back-end development (thanks to runtimes such as Node.js, Bun, and Deno) and even server-side scripting (for automation and for creating developer tools).
-
-    ## What does a JavaScript developer do?
-
-    A JavaScript developer writes and maintains code to build interactive web applications, back-end logic (usually RESTful APIs), or some automation work. 
-
-    If they're focused on front-end development, their work usually involves designing dynamic user interfaces and integrating them with REST APIs (usually) to connect with back-end systems.
-
-    If, on the other hand, they're focused on back-end development, then most likely, they're spending most of their time developing APIs using a back-end framework like NextJS.
-seo:
-  title: 'JavaScript Developer Roadmap: Step by step guide to learn JavaScript'
-  description: 'Community driven, articles, resources, guides, interview questions, quizzes for javascript development. Learn to become a modern JavaScript developer by following the steps, skills, resources and guides listed in this roadmap.'
-  keywords:
-    - 'javascript guide 2024'
-    - 'javascript guide 2025'
-    - 'learn javascript'
-    - 'step by step javascript guide'
-    - 'javascript roadmap 2024'
-    - 'javascript roadmap 2025'
-    - 'javascript developer roadmap 2024'
-    - 'javascript developer roadmap 2025'
-    - 'guide to becoming a javascript developer'
-    - 'javascript developer roadmap'
-    - 'javascript roadmap'
-    - 'become javascript developer'
-    - 'javascript developer skills'
-    - 'javascript skills test'
-    - 'skills for javascript development'
-    - 'learn javascript development'
-    - 'what is javascript'
-    - 'javascript quiz'
-    - 'javascript interview questions'
-relatedRoadmaps:
-  - 'nodejs'
-  - 'typescript'
-  - 'frontend'
-  - 'backend'
-  - 'react'
-  - 'angular'
-  - 'vue'
-relatedQuestions:
-  - 'javascript'
-  - 'react'
-sitemap:
-  priority: 1
-  changefreq: 'monthly'
-tags:
-  - 'roadmap'
-  - 'main-sitemap'
-  - 'skill-roadmap'
+related: ["typescript","react","frontend"]
+faqs:
+  - q:
+      it: "Cos'è l'Event Loop in JavaScript?"
+      en: "What is the Event Loop in JavaScript?"
+    a:
+      it: "L'Event Loop è il meccanismo che consente a JavaScript di eseguire operazioni asincrone non bloccanti gestendo il Call Stack, la Microtask Queue e la Task Queue."
+      en: "The Event Loop is the mechanism that allows JavaScript to perform non-blocking asynchronous operations by managing the Call Stack, Microtask Queue, and Task Queue."
+  - q:
+      it: "Perché utilizzare TypeScript insieme a React?"
+      en: "Why use TypeScript with React?"
+    a:
+      it: "TypeScript fornisce un sistema di tipi statici che aiuta a prevenire errori a runtime, migliora l'esperienza di completamento automatico nel codice e semplifica il refactoring nelle applicazioni React."
+      en: "TypeScript provides a static type system that helps prevent runtime errors, improves autocomplete DX, and simplifies refactoring in React applications."
+  - q:
+      it: "Qual è la differenza principale tra state management locale e globale in React?"
+      en: "What is the main difference between local and global state management in React?"
+    a:
+      it: "Lo stato locale (useState) pertiene a un singolo componente o ai suoi figli diretti, mentre lo stato globale (Zustand, Redux) condivide i dati tra più componenti distanti nella gerarchia dell'applicazione."
+      en: "Local state (useState) belongs to a single component or its direct children, while global state (Zustand, Redux) shares data across multiple components distant in the application tree."
 ---

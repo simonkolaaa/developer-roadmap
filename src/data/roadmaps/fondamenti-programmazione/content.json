@@ -1,0 +1,855 @@
+{
+  "00-introduzione-al-corso-00-piano-di-lavoro-modulo-00": {
+    "it": {
+      "body": "Curiosità, pazienza e una mente aperta. Questo è il punto di partenza assoluto. Al termine di questo modulo introduttivo, lo studente sarà in grado di comprendere le basi dello sviluppo."
+    },
+    "en": {
+      "body": "Curiosity, patience, and an open mind are the absolute starting points. Upon completing this introductory module, students will understand the fundamentals of development."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/00_Piano_di_Lavoro_Modulo_00.md"
+  },
+  "00-introduzione-al-corso-01-scaletta-primo-giorno": {
+    "it": {
+      "body": "L'informatica non è solo usare il PC, ma risolvere problemi con metodo e logica. È affascinante ma richiede rigore, pazienza e una forte motivazione. La consegna dei file richiede convenzioni precise e vieta severamente il plagio."
+    },
+    "en": {
+      "body": "Computer science is not just using a PC; it is solving problems with method and logic. It is fascinating yet requires rigor, patience, and strong motivation. File submissions require strict naming conventions and plagiarism is strictly penalized."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/01_Scaletta_Primo_Giorno.md"
+  },
+  "00-introduzione-al-corso-02-storia-dei-linguaggi": {
+    "it": {
+      "body": "Immagina la storia dei linguaggi di programmazione come una serie di inventori geniali che hanno cercato modi migliori per comunicare con le macchine. All'inizio, scrivere codice macchina basato su sequenze di zeri e uni era estremamente complesso."
+    },
+    "en": {
+      "body": "Imagine the history of programming languages as a series of brilliant inventors seeking better ways to communicate with machines. Initially, writing machine code based on sequences of zeros and ones was extremely complex."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/02_Storia_dei_Linguaggi.md"
+  },
+  "00-introduzione-al-corso-03-confronto-tra-linguaggi": {
+    "it": {
+      "body": "Pensa a ogni linguaggio come a un attrezzo specializzato nella cassetta di un programmatore. Ogni strumento ha il suo scopo specifico e va scelto in base alle necessità del progetto."
+    },
+    "en": {
+      "body": "Think of each language as a specialized tool in a programmer's toolbox. Each instrument has a specific purpose and must be chosen based on project requirements."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/03_Confronto_tra_Linguaggi.md"
+  },
+  "00-introduzione-al-corso-04-metafora-dei-linguaggi": {
+    "it": {
+      "body": "Immagina di dover compiere un viaggio e scegliere il veicolo giusto in base al percorso. Lo stesso principio vale per i linguaggi di programmazione nello sviluppo software."
+    },
+    "en": {
+      "body": "Imagine taking a trip and choosing the right vehicle based on the route. The same principle applies to programming languages in software development."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/04_Metafora_dei_Linguaggi.md"
+  },
+  "00-introduzione-al-corso-05-glossario-informatico": {
+    "it": {
+      "body": "Questo glossario è stato riorganizzato per argomenti per semplificare la consultazione. Le voci sono state raggruppate in sezioni tematiche per facilitare lo studio."
+    },
+    "en": {
+      "body": "This glossary has been reorganized by topics to simplify consultation. Entries have been grouped into thematic sections to facilitate studying."
+    },
+    "links": [],
+    "notePath": "00_Introduzione_al_Corso/05_Glossario_Informatico.md"
+  },
+  "01-introduzione-00-piano-di-lavoro-modulo-01": {
+    "it": {
+      "body": "Al termine di questo modulo, lo studente comprenderà i concetti di algoritmo e controllo di flusso. Saprà scrivere script Python di base utilizzando input, print, condizioni e cicli."
+    },
+    "en": {
+      "body": "Upon completing this module, students will understand algorithms and flow control concepts. They will be able to write basic Python scripts using input, print, conditionals, and loops."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/00_Piano_di_Lavoro_Modulo_01.md"
+  },
+  "01-introduzione-01-mappa-concettuale-introduzione": {
+    "it": {
+      "body": "Questa mappa riassume visivamente i concetti chiave che affronteremo in questa lezione introduttiva. Fornisce una panoramica strutturata degli argomenti principali."
+    },
+    "en": {
+      "body": "This map visually summarizes the key concepts we will address in this introductory lesson. It provides a structured overview of the main topics."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Introduzione alla<br>Programmazione] --> B[Cos'è la<br>Programmazione?];\n    A --> C[I Blocchi<br>Fondamentali];\n    A --> D[Il Contesto<br>Generale];\n\n    C --> C1[Variabili];\n    C --> C2[Istruzioni];\n    C --> C3[Controllo del<br>Flusso];\n    C3 --> C3a[Selezione<br>if/else];\n    C3 --> C3b[Iterazione<br>cicli];\n\n    D --> D1[Paradigmi di<br>Programmazione];\n    D1 --> D1a[Imperativo vs<br>Dichiarativo];\n\n    D --> D2[Livelli di<br>Astrazione];\n    D2 --> D2a[Basso Livello vs<br>Alto Livello];",
+    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/01_Mappa_Concettuale_Introduzione.md"
+  },
+  "01-introduzione-02-introduzione-alla-programmazione": {
+    "it": {
+      "body": "La programmazione è l'arte di dare istruzioni a un computer per fargli svolgere un compito tramite un linguaggio comprensibile. Ogni programma si basa su elementi fondamentali che formano il cuore dello sviluppo."
+    },
+    "en": {
+      "body": "Programming is the art of instructing a computer to perform a task using an understandable language. Every program relies on fundamental elements that form the core of development."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/02_Introduzione_alla_Programmazione.md"
+  },
+  "01-introduzione-03-mappa-generale-del-corso": {
+    "it": {
+      "body": "Questa risorsa contiene la versione renderizzata della mappa generale del corso. Consulta il documento per una visione completa del percorso di studio."
+    },
+    "en": {
+      "body": "This resource contains the rendered version of the general course map. Consult the document for a complete view of the study path."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/03_Mappa_Generale_del_Corso.md"
+  },
+  "02-strumenti-dello-sviluppatore-00-piano-di-lavoro-modulo-02": {
+    "it": {
+      "body": "Al termine di questo modulo, lo studente saprà usare la shell, Git e GitHub. Inoltre, imparerà a gestire ambienti virtuali Python e a usare linter per la pulizia del codice."
+    },
+    "en": {
+      "body": "Upon completing this module, students will know how to use the shell, Git, and GitHub. Additionally, they will learn to manage Python virtual environments and use linters for code cleanup."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/00_Piano_di_Lavoro_Modulo_02.md"
+  },
+  "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti": {
+    "it": {
+      "body": "Questa mappa riassume i principali strumenti che ogni sviluppatore deve conoscere. Approfondiremo ciascuno di questi argomenti nelle prossime lezioni."
+    },
+    "en": {
+      "body": "This map summarizes the primary tools every developer must know. We will explore each of these topics in upcoming lessons."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Strumenti dello<br>Sviluppatore] --> B[La Shell<br>e Bash];\n    A --> C[Controllo di Versione<br>con Git];\n    A --> D[Ambiente di<br>Sviluppo IDE];\n    A --> E[Ambienti Virtuali<br>Python];\n\n    B --> B1[Comandi<br>Essenziali];\n    C --> C1[Repository: Clonare,<br>Push, Pull];\n    D --> D1[VSCode];\n    D --> D2[WSL e SSH];",
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/01_Mappa_Concettuale_Strumenti.md"
+  },
+  "02-strumenti-dello-sviluppatore-02-la-shell-e-i-comandi-bash": {
+    "it": {
+      "body": "La shell è un'interfaccia a riga di comando per interagire con il sistema operativo in modo rapido. Bash e PowerShell sono tra le shell più utilizzate per gestire file e processi."
+    },
+    "en": {
+      "body": "The shell is a command-line interface to interact with the operating system rapidly. Bash and PowerShell are among the most used shells for managing files and processes."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/02_La_Shell_e_i_Comandi_Bash.md"
+  },
+  "02-strumenti-dello-sviluppatore-03-controllo-di-versione-con-git": {
+    "it": {
+      "body": "Il controllo di versione tiene traccia delle modifiche ai file nel tempo, permettendo la collaborazione sicura. Git gestisce le modifiche locali mentre GitHub ospita i repository online."
+    },
+    "en": {
+      "body": "Version control tracks file changes over time, enabling secure collaboration. Git manages local modifications while GitHub hosts online repositories."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/03_Controllo_di_Versione_con_Git.md"
+  },
+  "02-strumenti-dello-sviluppatore-04-ambiente-di-sviluppo-con-vsco": {
+    "it": {
+      "body": "Un ambiente di sviluppo integrato (IDE) fornisce editor avanzati, debugger e terminali incorporati. Questi strumenti aiutano i programmatori a scrivere e correggere il codice efficacemente."
+    },
+    "en": {
+      "body": "An integrated development environment (IDE) provides advanced editors, debuggers, and built-in terminals. These tools help programmers write and debug code efficiently."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/04_Ambiente_di_Sviluppo_con_VSCode.md"
+  },
+  "02-strumenti-dello-sviluppatore-05-ambienti-virtuali-in-python": {
+    "it": {
+      "body": "Quando lavori a un progetto software, userai del codice scritto da te e del codice scritto da altri (chiamato **librerie** o **dipendenze**). Con il tempo, ti capiterà di lavorare su più progetti contemporaneamente.\n\nIl problema è che progetti diversi potrebbero aver bisogno di \"attrezzi\" (librerie) diversi o di versioni diverse dello stesso attrezzo. Se installi tutto nello stesso posto (a livello di sistema), i progetti inizieranno a interferire tra loro, creando conflitti e bug difficili da risolvere."
+    },
+    "en": {
+      "body": "When working on a software project, you will use both your own code and code written by others (known as **libraries** or **dependencies**). Over time, you will find yourself working on multiple projects simultaneously.\n\nThe challenge is that different projects may require different tools (libraries) or different versions of the same tool. If you install everything globally in the same place, projects will start interfering with each other, creating conflicts and hard-to-resolve bugs."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/05_Ambienti_Virtuali_in_Python.md"
+  },
+  "02-strumenti-dello-sviluppatore-06-qualita-del-codice-linter-e-f": {
+    "it": {
+      "body": "Scrivere codice che funziona è solo metà del lavoro. Scrivere codice **pulito, leggibile e coerente** è fondamentale per poterci lavorare in futuro e per collaborare con altri. Due strumenti essenziali ci aiutano in questo: i linter e i formatter.\n\nUn **linter** è uno strumento che analizza il codice sorgente per trovare errori di programmazione, bug, errori stilistici e costrutti sospetti.\n\n- **Analogia**: Pensa al linter come al correttore ortografico e grammaticale di un editor di testo. Ti sottolinea in rosso gli errori di battitura o le frasi costruite male.\n\nUn linter può segnalare:"
+    },
+    "en": {
+      "body": "Writing code that works is only half the job. Writing **clean, readable, and consistent** code is essential for future maintenance and collaboration. Two essential tools help us achieve this: linters and formatters.\n\nA **linter** is a tool that analyzes source code to find programming errors, bugs, stylistic issues, and suspicious constructs.\n\n- **Analogy**: Think of a linter as a spell and grammar checker in a text editor. It underlines typos or poorly constructed phrases in red.\n\nA linter can flag:"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/06_Qualita_del_Codice_Linter_e_Formatter.md"
+  },
+  "02-strumenti-dello-sviluppatore-07-uso-responsabile-dell-ia-gith": {
+    "it": {
+      "body": "Immagina di avere al tuo fianco un programmatore esperto che non si stanca mai, conosce quasi tutti i linguaggi di programmazione e può darti suggerimenti in tempo reale mentre scrivi. Questo è, in sintesi, GitHub Copilot.\n\n**Copilot è un assistente di programmazione basato sull'Intelligenza Artificiale.** Non scrive il codice _al posto tuo_, ma ti aiuta a scriverlo meglio e più velocemente, completando righe di codice, suggerendo intere funzioni e persino aiutandoti a capire parti di codice complesse."
+    },
+    "en": {
+      "body": "Imagine having an expert programmer by your side who never gets tired, knows almost every programming language, and can give you real-time suggestions as you type. In short, this is GitHub Copilot.\n\n**Copilot is an AI-powered coding assistant.** It does not write the code _for you_, but it helps you write it better and faster by completing lines of code, suggesting entire functions, and even helping you understand complex code sections."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/07_Uso_Responsabile_dell_IA_GitHub_Copilot.md"
+  },
+  "03-basi-della-programmazione-python-00-piano-di-lavoro-modulo-03": {
+    "it": {
+      "body": "- Completamento con successo dei Moduli 01 e 02. - Familiarità con l'ambiente di sviluppo (VS Code, terminale, Git).\n\nAl termine di questo modulo, lo studente sarà in grado di:\n\n- Utilizzare le principali strutture dati di Python: liste e dizionari. - Scrivere codice modulare progettando e utilizzando funzioni con parametri e valori di ritorno. - Leggere dati da file di testo e scrivere dati su di essi. - Gestire gli errori comuni (es. input non valido) in modo robusto tramite `try...except`. - Comprendere la differenza tra moduli e package per l'organizzazione del codice."
+    },
+    "en": {
+      "body": "- Successful completion of Modules 01 and 02. - Familiarity with the development environment (VS Code, terminal, Git).\n\nBy the end of this module, the student will be able to:\n\n- Use Python's main data structures: lists and dictionaries. - Write modular code by designing and using functions with parameters and return values. - Read data from text files and write data to them. - Handle common errors (e.g., invalid input) robustly using `try...except`. - Understand the difference between modules and packages for code organization."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/00_Piano_di_Lavoro_Modulo_03.md"
+  },
+  "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py": {
+    "it": {
+      "body": "Questa mappa delinea il percorso di apprendimento per i fondamenti della programmazione procedurale in Python."
+    },
+    "en": {
+      "body": "This map outlines the learning path for the fundamentals of procedural programming in Python."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Basi di<br>Python] --> B[Variabili, Tipi e<br>Strutture Dati];\n    B --> C[Funzioni e<br>Progettazione Modulare];\n    C --> D[Gestione dei<br>File];\n    D --> E[Gestione delle<br>Eccezioni];\n    E --> F[Organizzazione<br>del Codice];\n\n    B --> B1[Tipi Primitivi con<br>Type Hinting];\n    B --> B2[Liste, Tuple,<br>Dizionari];\n    B --> B3[JSON];\n\n    C --> C1[Definire<br>Funzioni];\n    C --> C2[Parametri: *args<br>e **kwargs];\n\n    F --> F1[Moduli];\n    F --> F2[Package];",
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/01_Mappa_Concettuale_Basi_Python.md"
+  },
+  "03-basi-della-programmazione-python-02-variabili-tipi-e-struttur": {
+    "it": {
+      "body": "Una **variabile** è un contenitore a cui diamo un nome per memorizzare un dato. È uno dei concetti più fondamentali della programmazione.\n\nPython è un linguaggio a _tipizzazione dinamica_, il che significa che non siamo obbligati a dichiarare il tipo di dato che una variabile conterrà. Tuttavia, è una buona pratica usare il **Type Hinting** (suggerimento di tipo) per rendere il codice più chiaro e meno soggetto a errori.\n\nIl Type Hinting si scrive con i due punti (`:`) dopo il nome della variabile, seguito dal tipo."
+    },
+    "en": {
+      "body": "A **variable** is a named container used to store data. It is one of the most fundamental concepts in programming.\n\nPython is a _dynamically typed_ language, meaning we are not forced to declare the data type a variable will hold. However, it is a best practice to use **Type Hinting** to make the code clearer and less prone to errors.\n\nType hinting is written with a colon (`:`) after the variable name, followed by the type."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/02_Variabili_Tipi_e_Strutture_Dati.md"
+  },
+  "03-basi-della-programmazione-python-03-funzioni-e-progettazione-": {
+    "it": {
+      "body": "Una **funzione** è un blocco di codice riutilizzabile che esegue un'azione specifica. Le funzioni ci aiutano a organizzare il codice, evitare ripetizioni e rendere i nostri programmi più leggibili e facili da manutenere.\n\nUna funzione può ricevere dei dati in input (i **parametri**) e restituire un risultato in output (il **valore di ritorno**)."
+    },
+    "en": {
+      "body": "A **function** is a reusable block of code that performs a specific action. Functions help us organize code, avoid repetition, and make our programs more readable and maintainable.\n\nA function can receive input data (**parameters**) and return an output result (**return value**)."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/03_Funzioni_e_Progettazione_Modulare.md"
+  },
+  "03-basi-della-programmazione-python-04-gestione-dei-file": {
+    "it": {
+      "body": "I programmi spesso hanno bisogno di leggere dati da file o salvare risultati su disco. Python rende queste operazioni molto semplici.\n\nPer trovare un file, il sistema operativo ha bisogno del suo **percorso** (path).\n\n- **Percorso Assoluto**: È l'indirizzo completo del file, partendo dalla radice del file system. Non dipende dalla posizione del nostro script. - _Esempio Windows_: `C:\\Utenti\\Mario\\Documenti\\note.txt` - _Esempio Linux/macOS_: `/home/mario/documenti/note.txt`"
+    },
+    "en": {
+      "body": "Programs often need to read data from files or save results to disk. Python makes these operations very straightforward.\n\nTo locate a file, the operating system needs its **path**.\n\n- **Absolute Path**: It is the complete address of the file, starting from the root of the file system. It does not depend on the location of our script. - _Windows Example_: `C:\\Users\\Mario\\Documents\\notes.txt` - _Linux/macOS Example_: `/home/mario/documents/notes.txt`"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/04_Gestione_dei_File.md"
+  },
+  "03-basi-della-programmazione-python-05-gestione-delle-eccezioni": {
+    "it": {
+      "body": "Un'**eccezione** è un errore che si verifica durante l'esecuzione di un programma e che ne interrompe il normale flusso. Se non viene gestita, l'eccezione causa l'arresto anomalo (crash) del programma con un messaggio di errore.\n\n- **Analogia**: Stai seguendo una ricetta e ti accorgi che manca un ingrediente fondamentale (es. le uova). Non puoi continuare. Questo \"imprevisto\" è un'eccezione. Invece di fermarti, puoi avere un piano B: \"se mancano le uova, usa le banane\". Questo è \"gestire l'eccezione\".\n\nPer gestire le eccezioni, Python usa il blocco `try...except`."
+    },
+    "en": {
+      "body": "An **exception** is an error that occurs during program execution and disrupts its normal flow. If left unhandled, the exception causes the program to crash along with an error message.\n\n- **Analogy**: You are following a recipe and realize you are missing a key ingredient (e.g., eggs). You cannot continue. This \"unexpected event\" is an exception. Instead of stopping, you can have a backup plan: \"if eggs are missing, use bananas.\" This is \"handling the exception.\"\n\nTo handle exceptions, Python uses the `try...except` block."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/05_Gestione_delle_Eccezioni.md"
+  },
+  "03-basi-della-programmazione-python-06-organizzazione-del-codice": {
+    "it": {
+      "body": "Quando un programma cresce, tenere tutto il codice in un unico file diventa confusionario e insostenibile. Per questo motivo, Python ci offre due strumenti per organizzare il codice in modo logico e riutilizzabile: i **moduli** e i **package**.\n\nUn **modulo** non è altro che un singolo file Python (`.py`).\n\n**A cosa serve?**"
+    },
+    "en": {
+      "body": "As a program grows, keeping all the code in a single file becomes confusing and unsustainable. For this reason, Python provides two tools to organize code logically and reusably: **modules** and **packages**.\n\nA **module** is simply a single Python file (`.py`).\n\n**What is its purpose?**"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/06_Organizzazione_del_Codice_Moduli_e_Package.md"
+  },
+  "03-basi-della-programmazione-python-07-riepilogo-basi-di-python-": {
+    "it": {
+      "body": "Render the file using <https://markmap.js.org/repl> Copy and paste the following code"
+    },
+    "en": {
+      "body": "Render the file using <https://markmap.js.org/repl> Copy and paste the following code"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/07_Riepilogo_Basi_di_Python_Mappa_Mentale.md"
+  },
+  "04-testing-e-qualita-del-codice-00-piano-di-lavoro-modulo-04": {
+    "it": {
+      "body": "- Completamento con successo dei Moduli 01, 02 e 03. - Piena padronanza della scrittura di funzioni con parametri e valori di ritorno.\n\nAl termine di questo modulo, lo studente sarà in grado di:"
+    },
+    "en": {
+      "body": "- Successful completion of Modules 01, 02, and 03. - Full proficiency in writing functions with parameters and return values.\n\nBy the end of this module, the student will be able to:"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/00_Piano_di_Lavoro_Modulo_04.md"
+  },
+  "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing": {
+    "it": {
+      "body": "Questa mappa riassume i concetti chiave che affronteremo in questo modulo, introducendo il testing automatico come pratica fondamentale per uno sviluppatore professionista."
+    },
+    "en": {
+      "body": "This map summarizes the key concepts we will cover in this module, introducing automated testing as a fundamental practice for professional developers."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Testing<br>del Codice] --> B[Perché Scrivere<br>Test?];\n    A --> C[Unit Test];\n    A --> D[Pytest];\n\n    B --> B1[Limiti del Testing<br>Manuale con print];\n    B --> B2[Vantaggi del Testing<br>Automatico];\n    B2 --> B2a[Prevenzione delle<br>Regressioni];\n    B2 --> B2b[Documentazione<br>Vivente];\n    B2 --> B2c[Migliore<br>Progettazione];\n\n    C --> C1[Testare Piccole<br>Unità Isolate];\n    C1 --> C1a[Una Funzione è<br>un'Unità Perfetta];\n\n    D --> D1[Installazione e<br>Configurazione];\n    D --> D2[Convenzioni di<br>Pytest];\n    D --> D3[L'istruzione<br>'assert'];\n    D --> D4[Eseguire i<br>Test];",
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/01_Mappa_Concettuale_Testing.md"
+  },
+  "04-testing-e-qualita-del-codice-02-perche-scrivere-test": {
+    "it": {
+      "body": "Fino ad ora, per verificare se il nostro codice funzionava, abbiamo probabilmente usato un metodo molto semplice: aggiungere delle istruzioni `print()` e lanciare lo script per vedere cosa succedeva. Questo si chiama **testing manuale**.\n\nIl testing manuale va bene per script di poche righe, ma ha enormi limiti quando i progetti crescono:"
+    },
+    "en": {
+      "body": "Until now, to check if our code worked, we probably used a very simple method: adding `print()` statements and running the script to see what happened. This is called **manual testing**.\n\nManual testing is fine for scripts of just a few lines, but it has huge limitations as projects grow:"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md"
+  },
+  "04-testing-e-qualita-del-codice-03-il-tuo-primo-unit-test-con-py": {
+    "it": {
+      "body": "Abbiamo visto _perché_ è importante testare. Ora vediamo _come_ farlo. Useremo `pytest`, la libreria di testing più popolare e potente nell'ecosistema Python.\n\n`pytest` è un framework di testing che rende la scrittura di test semplice e leggibile. Richiede pochissima \"cerimonia\" (codice standard ripetitivo) e si basa su convenzioni intelligenti per trovare ed eseguire i test automaticamente.\n\nUn progetto ben organizzato separa il codice dell'applicazione dal codice di test. La struttura standard è la seguente:"
+    },
+    "en": {
+      "body": "We have seen _why_ testing is important. Now let's look at _how_ to do it. We will use `pytest`, the most popular and powerful testing library in the Python ecosystem.\n\n`pytest` is a testing framework that makes writing tests simple and readable. It requires very little \"boilerplate\" code and relies on smart conventions to automatically discover and run tests.\n\nA well-organized project separates application code from test code. The standard structure is as follows:"
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/03_Il_Tuo_Primo_Unit_Test_con_Pytest.md"
+  },
+  "05-logica-e-manipolazione-dati-00-piano-di-lavoro-modulo-05": {
+    "it": {
+      "body": "Completamento con successo dei Moduli 01-04 e conoscenza solida di liste, dizionari, funzioni e testing di base. Al termine di questo modulo, lo studente sarà in grado di padroneggiare la logica avanzata."
+    },
+    "en": {
+      "body": "Successful completion of Modules 01-04 and solid knowledge of lists, dictionaries, functions, and basic testing. By the end of this module, the student will be able to master advanced programming logic."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/00_Piano_di_Lavoro_Modulo_05.md"
+  },
+  "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica": {
+    "it": {
+      "body": "Questa mappa delinea il percorso che seguiremo per imparare a pensare da programmatori, trasformando problemi reali in soluzioni software attraverso la manipolazione efficace dei dati."
+    },
+    "en": {
+      "body": "This map outlines the path we will follow to learn how to think like programmers, turning real-world problems into software solutions through effective data manipulation."
+    },
+    "links": [],
+    "diagram": "graph TD\n    A[Problem<br>Solving] --> B[Scomporre<br>il Problema];\n    A --> C[Scegliere la<br>Struttura Dati];\n    C --> C1[Lista];\n    C --> C2[Dizionario];\n\n    B --> D[Pattern di<br>Manipolazione Dati];\n\n    D --> E[Pattern<br>su Liste];\n    E --> E1[Ricerca];\n    E --> E2[Filtraggio];\n    E --> E3[Trasformazione<br>Mapping];\n    E --> E4[Aggregazione<br>Reducing];\n\n    D --> F[Pattern<br>su Dizionari];\n    F --> F1[Conteggio<br>Frequenze];\n    F --> F2[Raggruppamento<br>Dati];\n    F --> F3[Indicizzazione];\n\n    D --> G[Applicazione su<br>Dati Reali];\n    G --> G1[Lettura da File<br>CSV/JSON];\n    G --> G2[Creazione di<br>Report];",
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/01_Mappa_Concettuale_Logica.md"
+  },
+  "05-logica-e-manipolazione-dati-02-dall-idea-al-codice-problem-so": {
+    "it": {
+      "body": "Sapere come funzionano cicli e strutture dati è come conoscere le regole grammaticali; ora dobbiamo imparare a scrivere storie trasformando un problema in un programma funzionante tramite il problem solving."
+    },
+    "en": {
+      "body": "Knowing how loops and data structures work is like knowing grammar rules; now we must learn to write stories by turning a problem into a working program through problem-solving steps."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/02_Dall_Idea_al_Codice_Problem_Solving.md"
+  },
+  "05-logica-e-manipolazione-dati-03-pattern-comuni-su-liste": {
+    "it": {
+      "body": "Quando lavoriamo con i dati, ci troviamo spesso a ripetere le stesse operazioni logiche. Imparare a riconoscere e implementare questi pattern ci rende programmatori più veloci ed efficaci."
+    },
+    "en": {
+      "body": "When working with data, we often find ourselves repeating the same logical operations. Learning to recognize and implement these patterns makes us faster and more effective programmers."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/03_Pattern_Comuni_su_Liste.md"
+  },
+  "05-logica-e-manipolazione-dati-04-pattern-comuni-su-dizionari": {
+    "it": {
+      "body": "Le liste sono ottime per collezioni di dati, ma i dizionari brillano quando dobbiamo organizzarli, contarli o accedervi in modo più strutturato. Questo è uno dei pattern più potenti."
+    },
+    "en": {
+      "body": "Lists are great for data collections, but dictionaries shine when we need to organize, count, or access them in a more structured way. This is one of the most powerful patterns."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/04_Pattern_Comuni_su_Dizionari.md"
+  },
+  "05-logica-e-manipolazione-dati-05-lavorare-con-dati-strutturati": {
+    "it": {
+      "body": "Abbiamo imparato i pattern di problem-solving e manipolazione dei dati. Ora applichiamoli a uno scenario realistico analizzando dati provenienti da un file esterno come CSV o JSON."
+    },
+    "en": {
+      "body": "We have learned problem-solving and data manipulation patterns. Now let us apply them to a realistic scenario by analyzing data from an external file such as CSV or JSON."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/05_Lavorare_con_Dati_Strutturati.md"
+  },
+  "architettura-fondamenti-della-programmazione-fa": {
+    "it": {
+      "body": "Approfondimento sui fondamenti di informatica nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of computer science fundamentals within the Architecture and Programming Fundamentals module."
+    },
+    "links": [],
+    "diagram": "graph TD\n    FA[Fondamenti di Informatica] --> LO[Logica & Algoritmi] \n    FA --> DA[Sistemi di Dati]\n    FA --> HW[Architettura & Memory]\n    \n    LO --> AL[Complessità - Big O]\n    LO --> RE[Ricorsione]\n    \n    DA --> VA[Variabili & Scope]\n    DA --> TI[Tipi di Dato Primitive]\n    DA --> EN[Encodings - ASCII/UTF-8]\n    \n    HW --> ME[RAM & Stack/Heap]\n    HW --> CP[CPU & Registri]"
+  },
+  "architettura-fondamenti-della-programmazione-lo": {
+    "it": {
+      "body": "Approfondimento su logica e algoritmi nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of logic and algorithms within the Architecture and Programming Fundamentals module."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-da": {
+    "it": {
+      "body": "Approfondimento sui sistemi di dati nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of data systems within the Architecture and Programming Fundamentals module."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-hw": {
+    "it": {
+      "body": "Approfondimento su architettura e memoria nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of architecture and memory within the Architecture and Programming Fundamentals module."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-al": {
+    "it": {
+      "body": "Insieme di passi logici per risolvere un problema, misurati per efficienza tramite la notazione Big O."
+    },
+    "en": {
+      "body": "Set of logical steps to solve a problem, measured for efficiency using Big O notation."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-re": {
+    "it": {
+      "body": "Approfondimento sulla ricorsione nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of recursion within the Architecture and Programming Fundamentals module."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-va": {
+    "it": {
+      "body": "Approfondimento su variabili e visibilità nel modulo Architettura e Fondamenti della Programmazione."
+    },
+    "en": {
+      "body": "In-depth study of variables and scope within the Architecture and Programming Fundamentals module."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-ti": {
+    "it": {
+      "body": "Classificazione dei dati che determina la memoria allocata e le operazioni possibili."
+    },
+    "en": {
+      "body": "Classification of data that determines allocated memory and possible operations."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-en": {
+    "it": {
+      "body": "Standard come UTF-8 che mappano i byte ai caratteri, essenziale per gestire testi internazionali."
+    },
+    "en": {
+      "body": "Standards like UTF-8 that map bytes to characters, essential for managing international texts."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-me": {
+    "it": {
+      "body": "Gestione della RAM tramite Stack (per variabili locali veloci) e Heap (per oggetti dinamici a lungo termine)."
+    },
+    "en": {
+      "body": "RAM management using the Stack for fast local variables and the Heap for long-term dynamic objects."
+    },
+    "links": []
+  },
+  "architettura-fondamenti-della-programmazione-cp": {
+    "it": {
+      "body": "L'unità centrale di elaborazione che esegue le istruzioni caricate in memoria tramite registri e cicli di clock."
+    },
+    "en": {
+      "body": "The central processing unit executes instructions loaded into memory via registers and clock cycles."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-v": {
+    "it": {
+      "body": "Le variabili sono spazi di memoria nominati utilizzati per memorizzare dati che possono essere modificati durante l'esecuzione del programma."
+    },
+    "en": {
+      "body": "Variables are named memory spaces used to store data that can be modified during program execution."
+    },
+    "links": [],
+    "diagram": "graph TD\n    V[Variabili] --> T[Tipizzazione]\n    V --> S[Scope]\n    T --> TD[Dinamica]\n    T --> TS[Statica]\n    S --> SL[Locale]\n    S --> SG[Globale]"
+  },
+  "variabili-tipi-di-dato-e-memoria-t": {
+    "it": {
+      "body": "La tipizzazione definisce la classificazione dei dati, determinando quali operazioni possono essere eseguite su di essi."
+    },
+    "en": {
+      "body": "Typing defines the classification of data, determining which operations can be performed on them."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-s": {
+    "it": {
+      "body": "Lo scope determina la visibilità e la durata di una variabile all'interno dei diversi blocchi di codice."
+    },
+    "en": {
+      "body": "Scope determines the visibility and lifetime of a variable within different blocks of code."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-td": {
+    "it": {
+      "body": "Il tipo della variabile viene determinato a runtime (es. Python, JS)."
+    },
+    "en": {
+      "body": "The variable type is determined at runtime, as seen in languages like Python and JavaScript."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-ts": {
+    "it": {
+      "body": "Il tipo deve essere dichiarato esplicitamente o inferito a compile-time (es. Java, Rust)."
+    },
+    "en": {
+      "body": "The type must be explicitly declared or inferred at compile-time, such as in Java and Rust."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-sl": {
+    "it": {
+      "body": "Le variabili locali sono accessibili esclusivamente all'interno del blocco o della funzione in cui sono state definite."
+    },
+    "en": {
+      "body": "Local variables are accessible exclusively within the block or function where they were defined."
+    },
+    "links": []
+  },
+  "variabili-tipi-di-dato-e-memoria-sg": {
+    "it": {
+      "body": "Variabili accessibili da qualsiasi parte del codice, spesso sconsigliate se usate eccessivamente."
+    },
+    "en": {
+      "body": "Variables accessible from any part of the codebase, often discouraged if used excessively."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-c": {
+    "it": {
+      "body": "Il controllo del flusso gestisce l'ordine di esecuzione delle istruzioni in base a condizioni e cicli."
+    },
+    "en": {
+      "body": "Flow control manages the execution order of instructions based on conditions and loops."
+    },
+    "links": [],
+    "diagram": "graph TD\n    C[Controllo Flusso] --> S[Selezione]\n    C --> I[Iterazione]\n    S --> IF[If / Else]\n    S --> SW[Switch / Match]\n    I --> WL[While]\n    I --> FL[For]"
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-s": {
+    "it": {
+      "body": "La selezione permette al programma di prendere decisioni ed eseguire percorsi di codice differenti."
+    },
+    "en": {
+      "body": "Selection allows the program to make decisions and execute different paths of code."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-i": {
+    "it": {
+      "body": "L'iterazione consente di ripetere un blocco di codice finché una determinata condizione rimane vera."
+    },
+    "en": {
+      "body": "Iteration allows a block of code to be repeated as long as a certain condition remains true."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-if": {
+    "it": {
+      "body": "Permette di eseguire rami di codice diversi in base a una condizione booleana."
+    },
+    "en": {
+      "body": "Allows different branches of code to be executed based on a boolean condition."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-sw": {
+    "it": {
+      "body": "Selezione basata su pattern matching o valori discreti (JS switch / Python 3.10 match)."
+    },
+    "en": {
+      "body": "Selection based on pattern matching or discrete values like JavaScript switch or Python match."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-wl": {
+    "it": {
+      "body": "Il ciclo while ripete un blocco di istruzioni finché la condizione associata risulta vera."
+    },
+    "en": {
+      "body": "The while loop repeats a block of instructions as long as the associated condition is true."
+    },
+    "links": []
+  },
+  "strutture-di-controllo-cicli-if-switch-for-while-fl": {
+    "it": {
+      "body": "Iterazione su una sequenza (range, lista, array) con un numero di passi spesso predefinito."
+    },
+    "en": {
+      "body": "Iteration over a sequence (range, list, array) with a number of steps that is often predefined."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-f": {
+    "it": {
+      "body": "Approfondimento su \"Funzioni\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+    },
+    "en": {
+      "body": "In-depth look at \"Functions\" within the Functions, Scope, Call Stack, and Recursion module."
+    },
+    "links": [],
+    "diagram": "graph LR\n    F[Funzioni] --> D[Dichiarazione]\n    F --> S[Scope]\n    F --> R[Ritorno]\n    F --> RE[Ricorsione]\n    RE --> BA[Caso Base]\n    RE --> RI[Passo Ricorsivo]"
+  },
+  "funzioni-scope-call-stack-e-ricorsione-d": {
+    "it": {
+      "body": "Definizione della logica riutilizzabile con nome e parametri."
+    },
+    "en": {
+      "body": "Definition of reusable logic with a name and parameters."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-s": {
+    "it": {
+      "body": "Regole che determinano dove una variabile è visibile (locale vs globale)."
+    },
+    "en": {
+      "body": "Rules that determine where a variable is visible (local vs global)."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-r": {
+    "it": {
+      "body": "Approfondimento su \"Ritorno\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+    },
+    "en": {
+      "body": "In-depth look at \"Return\" within the Functions, Scope, Call Stack, and Recursion module."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-re": {
+    "it": {
+      "body": "Una funzione che chiama se stessa per risolvere una versione più piccola dello stesso problema."
+    },
+    "en": {
+      "body": "A function that calls itself to solve a smaller version of the same problem."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-ba": {
+    "it": {
+      "body": "La condizione di terminazione in una funzione ricorsiva per evitare loop infiniti."
+    },
+    "en": {
+      "body": "The termination condition in a recursive function to prevent infinite loops."
+    },
+    "links": []
+  },
+  "funzioni-scope-call-stack-e-ricorsione-ri": {
+    "it": {
+      "body": "Approfondimento su \"Passo Ricorsivo\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+    },
+    "en": {
+      "body": "In-depth look at \"Recursive Step\" within the Functions, Scope, Call Stack, and Recursion module."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-ds": {
+    "it": {
+      "body": "Approfondimento su \"Strutture Dati\" nel modulo Strutture Dati Lineari e Non-Lineari."
+    },
+    "en": {
+      "body": "In-depth look at \"Data Structures\" within the Linear and Non-Linear Data Structures module."
+    },
+    "links": [],
+    "diagram": "graph TD\n    DS[Strutture Dati] --> AR[Array]\n    DS --> LL[Linked List]\n    DS --> ST[Stack]\n    DS --> QU[Queue]\n    DS --> HT[Hash Table]\n    DS --> GR[Graph]\n    DS --> TR[Tree]"
+  },
+  "strutture-dati-lineari-e-non-lineari-ar": {
+    "it": {
+      "body": "Memorizzano gli elementi in posizioni di memoria contigue, permettendo un accesso rapido tramite indice (O(1))."
+    },
+    "en": {
+      "body": "They store elements in contiguous memory locations, allowing fast access via index (O(1))."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-ll": {
+    "it": {
+      "body": "Nodi non contigui collegati tramite puntatori. Permette inserimenti e cancellazioni efficienti."
+    },
+    "en": {
+      "body": "Non-contiguous nodes connected via pointers. It allows efficient insertions and deletions."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-st": {
+    "it": {
+      "body": "Struttura 'Last In First Out'. L'ultimo elemento inserito è il primo a essere rimosso. Usato per la gestione delle chiamate a funzione."
+    },
+    "en": {
+      "body": "'Last In First Out' structure. The last element inserted is the first to be removed, used for function call management."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-qu": {
+    "it": {
+      "body": "Struttura 'First In First Out'. Il primo elemento inserito è il primo a uscire. Tipico delle code di stampa o task scheduling."
+    },
+    "en": {
+      "body": "'First In First Out' structure. The first element inserted is the first to exit, typical of print queues or task scheduling."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-ht": {
+    "it": {
+      "body": "Mappa chiavi a valori tramite una funzione di hash, garantendo ricerche estremamente veloci."
+    },
+    "en": {
+      "body": "Maps keys to values using a hash function, ensuring extremely fast lookups."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-gr": {
+    "it": {
+      "body": "Insieme di nodi (vertici) e archi che li collegano. Usato per modellare reti sociali, mappe stradali, ecc."
+    },
+    "en": {
+      "body": "Set of nodes (vertices) and edges connecting them. Used to model social networks, road maps, etc."
+    },
+    "links": []
+  },
+  "strutture-dati-lineari-e-non-lineari-tr": {
+    "it": {
+      "body": "Struttura gerarchica con un nodo radice e nodi figli. I Binary Search Trees (BST) sono fondamentali per ricerche rapide."
+    },
+    "en": {
+      "body": "Hierarchical structure featuring a root node and child nodes. Binary Search Trees (BST) are fundamental for performing rapid searches."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-al": {
+    "it": {
+      "body": "Approfondimento dettagliato sugli algoritmi all'interno del modulo dedicato alla ricerca, all'ordinamento e alla complessità computazionale."
+    },
+    "en": {
+      "body": "Detailed exploration of algorithms within the module dedicated to searching, sorting, and computational complexity."
+    },
+    "links": [],
+    "diagram": "graph TD\n    AL[Algoritmi] --> AN[Asymptotic Notation]\n    AL --> SO[Sorting]\n    AL --> SE[Searching]\n    AL --> RE[Recursion]\n    AN --> BO[Big O / Theta / Omega]\n    SO --> BU[Bubble / Insertion / Selection]\n    SO --> AD[Merge / Quick / Heap Sort]\n    SE --> LS[Linear Search]\n    SE --> BS[Binary Search]\n    AL --> GR[Graph Algorithms]\n    GR --> BFS[BFS / DFS]\n    GR --> DI[Dijkstra / A*]"
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-an": {
+    "it": {
+      "body": "Analisi formale del comportamento degli algoritmi in termini di efficienza asintotica e consumo di risorse."
+    },
+    "en": {
+      "body": "Formal analysis of algorithmic behavior in terms of asymptotic efficiency and resource consumption."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-so": {
+    "it": {
+      "body": "Studio delle tecniche e delle strategie per organizzare gli elementi di una collezione in un ordine specifico."
+    },
+    "en": {
+      "body": "Study of techniques and strategies used to organize elements of a collection into a specific order."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-se": {
+    "it": {
+      "body": "Metodologie fondamentali per individuare la presenza e la posizione di elementi specifici all'interno di strutture dati."
+    },
+    "en": {
+      "body": "Fundamental methodologies for locating the presence and position of specific elements within data structures."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-re": {
+    "it": {
+      "body": "Tecnica in cui una funzione chiama se stessa per risolvere sottoproblemi più piccoli."
+    },
+    "en": {
+      "body": "Technique in which a function calls itself in order to solve smaller subproblems."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_Programmazione/Algoritmi/Ricorsione.md"
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bo": {
+    "it": {
+      "body": "Linguaggio matematico per descrivere l'efficienza nel tempo e nello spazio di un algoritmo all'aumentare dell'input."
+    },
+    "en": {
+      "body": "Mathematical language used to describe the time and space efficiency of an algorithm as the input grows."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_Programmazione/Algoritmi/Big_O_Notation.md"
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bu": {
+    "it": {
+      "body": "Analisi dei metodi di ordinamento elementari basati su confronti iterativi e scambi successivi."
+    },
+    "en": {
+      "body": "Analysis of elementary sorting methods based on iterative comparisons and successive swaps."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ad": {
+    "it": {
+      "body": "Algoritmi tipo Merge Sort o Quick Sort che usano il paradigma 'Divide et Impera' per efficienza O(n log n)."
+    },
+    "en": {
+      "body": "Algorithms such as Merge Sort or Quick Sort that utilize the 'Divide and Conquer' paradigm to achieve O(n log n) efficiency."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_Programmazione/Algoritmi/Ordinamento_Avanzato.md"
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ls": {
+    "it": {
+      "body": "Esame sequenziale di ogni elemento della collezione fino a trovare il valore desiderato o a fine lista."
+    },
+    "en": {
+      "body": "Sequential examination of each element in the collection until the target value is found or the list ends."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bs": {
+    "it": {
+      "body": "Ricerca efficiente in array ordinati dimezzando lo spazio di ricerca ogni volta (O(log n))."
+    },
+    "en": {
+      "body": "Efficient search in sorted arrays by halving the search space at each step (O(log n))."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_Programmazione/Algoritmi/Binary_Search.md"
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-gr": {
+    "it": {
+      "body": "Studio di algoritmi specializzati per la navigazione e l'elaborazione di strutture dati complesse basate su grafi."
+    },
+    "en": {
+      "body": "Study of specialized algorithms for navigating and processing complex graph-based data structures."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bfs": {
+    "it": {
+      "body": "Strategie fondamentali per l'attraversamento sistematico dei nodi in alberi e grafi, rispettivamente in ampiezza e in profondità."
+    },
+    "en": {
+      "body": "Fundamental strategies for the systematic traversal of nodes in trees and graphs, using breadth-first and depth-first approaches respectively."
+    },
+    "links": []
+  },
+  "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-di": {
+    "it": {
+      "body": "Algoritmi per trovare il percorso minimo tra nodi in un grafo pesato."
+    },
+    "en": {
+      "body": "Algorithms designed to find the shortest path between nodes within a weighted graph."
+    },
+    "links": [],
+    "notePath": "01_Fondamenti_Programmazione/Algoritmi/Dijkstra_AStar.md"
+  }
+}
