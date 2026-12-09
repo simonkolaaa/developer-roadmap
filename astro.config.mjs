@@ -14,12 +14,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://simonkolaaa.github.io/',
+  site: 'https://my-dev-roadmap.vercel.app/',
   redirects: {
-    '/devops/devops-engineer': {
-      status: 301,
-      destination: '/devops',
-    },
     '/ai-tutor': {
       status: 301,
       destination: '/ai',
@@ -28,25 +24,61 @@ export default defineConfig({
       status: 301,
       destination: '/ai',
     },
-    '/aws-best-practices': {
+    '/r': {
       status: 301,
-      destination: '/best-practices/aws',
+      destination: '/my-roadmap',
     },
-    '/backend-performance-best-practices': {
+    '/r/[...slug]': {
       status: 301,
-      destination: '/best-practices/backend-performance',
+      destination: '/my-roadmap',
     },
-    '/frontend-performance-best-practices': {
+    '/local/fondamenti-programmazione': {
       status: 301,
-      destination: '/best-practices/frontend-performance',
+      destination: '/fondamenti-programmazione',
     },
-    '/api-security-best-practices': {
+    '/local/programmazione-oggetti': {
       status: 301,
-      destination: '/best-practices/api-security',
+      destination: '/programmazione-oggetti',
     },
-    '/code-review-best-practices': {
+    '/local/java': {
       status: 301,
-      destination: '/best-practices/code-review',
+      destination: '/java',
+    },
+    '/local/python': {
+      status: 301,
+      destination: '/python',
+    },
+    '/local/rust': {
+      status: 301,
+      destination: '/rust',
+    },
+    '/local/go': {
+      status: 301,
+      destination: '/go',
+    },
+    '/local/javascript': {
+      status: 301,
+      destination: '/javascript',
+    },
+    '/local/sviluppo-web-database': {
+      status: 301,
+      destination: '/sviluppo-web-database',
+    },
+    '/local/frontend-avanzato': {
+      status: 301,
+      destination: '/frontend-avanzato',
+    },
+    '/local/backend-nodejs': {
+      status: 301,
+      destination: '/backend-nodejs',
+    },
+    '/local/cybersecurity': {
+      status: 301,
+      destination: '/cybersecurity',
+    },
+    '/local/maturita': {
+      status: 301,
+      destination: '/maturita',
     },
   },
   markdown: {
@@ -64,7 +96,7 @@ export default defineConfig({
               '/',
               '#',
               'mailto:',
-              'https://simonkolaaa.github.io',
+              'https://my-dev-roadmap.vercel.app',
             ];
             if (whiteListedStarts.some((start) => href.startsWith(start))) {
               return [];

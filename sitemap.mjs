@@ -1,6 +1,8 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
 
+const SITE_URL = 'https://my-dev-roadmap.vercel.app';
+
 async function getRoadmapIds() {
   return fs.readdir(path.join(process.cwd(), 'src/data/roadmaps'));
 }
@@ -11,51 +13,37 @@ async function getBestPracticesIds() {
 
 export function shouldIndexPage(pageUrl) {
   return ![
-    'https://roadmap.sh/404',
-    'https://roadmap.sh/terms',
-    'https://roadmap.sh/privacy',
-    'https://roadmap.sh/pdfs',
-    'https://roadmap.sh/g',
+    `${SITE_URL}/404`,
+    `${SITE_URL}/my-roadmap`,
   ].includes(pageUrl);
 }
 
 export async function serializeSitemap(item) {
   const highPriorityPages = [
-    'https://roadmap.sh',
-    'https://roadmap.sh/about',
-    'https://roadmap.sh/roadmaps',
-    'https://roadmap.sh/best-practices',
-    'https://roadmap.sh/guides',
-    'https://roadmap.sh/videos',
-    ...(await getRoadmapIds()).flatMap((id) => [
-      `https://roadmap.sh/${id}`,
-      `https://roadmap.sh/${id}/topics`,
-    ]),
+    SITE_URL,
+    `${SITE_URL}/about`,
+    `${SITE_URL}/roadmaps`,
+    `${SITE_URL}/best-practices`,
+    `${SITE_URL}/videos`,
+    ...(await getRoadmapIds()).map((id) => `${SITE_URL}/${id}`),
     ...(await getBestPracticesIds()).map(
-      (id) => `https://roadmap.sh/best-practices/${id}`,
+      (id) => `${SITE_URL}/best-practices/${id}`,
     ),
   ];
 
-  // Roadmaps and other high priority pages
-  for (let pageUrl of highPriorityPages) {
+  for (const pageUrl of highPriorityPages) {
     if (item.url === pageUrl) {
       return {
         ...item,
-        // @ts-ignore
         changefreq: 'monthly',
         priority: 1,
       };
     }
   }
 
-  // Guide and video pages
-  if (
-    item.url.startsWith('https://roadmap.sh/guides') ||
-    item.url.startsWith('https://roadmap.sh/videos')
-  ) {
+  if (item.url.startsWith(`${SITE_URL}/videos`)) {
     return {
       ...item,
-      // @ts-ignore
       changefreq: 'monthly',
       priority: 0.9,
     };
