@@ -35,10 +35,10 @@ export function CinematicRuntime() {
       gsap.ticker.add(tickCallback);
       gsap.ticker.lagSmoothing(0);
 
-      // Subtle staggered reveal on section containers without blocking visibility
+      // Subtle staggered reveal on section containers owned by Astro (never mutate React islands before hydration)
       const targets = gsap.utils.toArray<HTMLElement>('main section, section.relative');
       targets.forEach((el) => {
-        if (el.dataset.cinematicBound) return;
+        if (el.closest('astro-island') || el.dataset.cinematicBound) return;
         el.dataset.cinematicBound = '1';
         gsap.fromTo(
           el,

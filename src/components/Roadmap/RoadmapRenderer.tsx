@@ -68,6 +68,11 @@ export function RoadmapRenderer({
   const [progress, setProgress] = useState<Record<string, NodeStatus>>({});
   const [selected, setSelected] = useState<SelectedNodeState | null>(null);
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // Pan & Zoom state for the interactive graph canvas
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -294,7 +299,7 @@ export function RoadmapRenderer({
     localizePath(`${basePath}/${slug}/${topicId}`, lang);
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full" data-hydrated={hydrated ? 'true' : 'false'}>
       {/* Progress & Controls HUD */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080814]/90 p-4 backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-4">

@@ -129,8 +129,16 @@ async function loadRoadmapDetail(
   }
 }
 
+let cachedRoadmaps: RoadmapSummary[] | null = null;
+let cachedBestPractices: RoadmapSummary[] | null = null;
+const roadmapDetailCache = new Map<string, RoadmapDetail | null>();
+const bpDetailCache = new Map<string, RoadmapDetail | null>();
+
 export function listRoadmaps(): RoadmapSummary[] {
-  return parseRoadmapSummaries(roadmapMdModules, '/src/data/roadmaps/');
+  return (cachedRoadmaps ??= parseRoadmapSummaries(
+    roadmapMdModules,
+    '/src/data/roadmaps/',
+  ));
 }
 
 export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
@@ -141,12 +149,18 @@ export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
         ? 'cybersecurity'
         : slug;
 
-  return loadRoadmapDetail(
+  if (roadmapDetailCache.has(normalized)) {
+    return roadmapDetailCache.get(normalized) ?? null;
+  }
+
+  const detail = await loadRoadmapDetail(
     normalized,
     roadmapMdModules,
     roadmapTreeModules,
     '/src/data/roadmaps/',
   );
+  roadmapDetailCache.set(normalized, detail);
+  return detail;
 }
 
 export async function getTopic(
@@ -184,18 +198,27 @@ export async function getTopic(
 }
 
 export function listBestPractices(): RoadmapSummary[] {
-  return parseRoadmapSummaries(bpMdModules, '/src/data/best-practices/');
+  return (cachedBestPractices ??= parseRoadmapSummaries(
+    bpMdModules,
+    '/src/data/best-practices/',
+  ));
 }
 
 export async function getBestPractice(
   slug: string,
 ): Promise<RoadmapDetail | null> {
-  return loadRoadmapDetail(
+  if (bpDetailCache.has(slug)) {
+    return bpDetailCache.get(slug) ?? null;
+  }
+
+  const detail = await loadRoadmapDetail(
     slug,
     bpMdModules,
     bpTreeModules,
     '/src/data/best-practices/',
   );
+  bpDetailCache.set(slug, detail);
+  return detail;
 }
 
 export async function getBestPracticeTopic(

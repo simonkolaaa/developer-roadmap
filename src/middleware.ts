@@ -1,6 +1,11 @@
 import { defineMiddleware } from 'astro:middleware';
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  // Preserve locale/originalPathname when Astro re-runs middleware after context.rewrite()
+  if (context.locals.originalPathname) {
+    return next();
+  }
+
   const { pathname, search } = context.url;
 
   // Never rewrite API endpoints or static asset directories

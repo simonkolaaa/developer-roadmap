@@ -11,6 +11,9 @@ export const CustomCursor = () => {
   const springConfig = { damping: 30, stiffness: 400 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
+  const dotSpringConfig = { damping: 40, stiffness: 400 };
+  const dotXSpring = useSpring(cursorX, dotSpringConfig);
+  const dotYSpring = useSpring(cursorY, dotSpringConfig);
 
   useEffect(() => {
     // Disable on touch devices
@@ -89,8 +92,8 @@ export const CustomCursor = () => {
       <motion.div
         className="pointer-events-none fixed top-0 left-0 z-[10000] h-2 w-2 rounded-full bg-blue-400"
         style={{
-          x: useSpring(cursorX, { damping: 40, stiffness: 400 }),
-          y: useSpring(cursorY, { damping: 40, stiffness: 400 }),
+          x: dotXSpring,
+          y: dotYSpring,
           translateX: 12,
           translateY: 12,
         }}

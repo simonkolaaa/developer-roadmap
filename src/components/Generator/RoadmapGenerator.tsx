@@ -119,7 +119,12 @@ export function RoadmapGenerator({
   // Persistence feedback
   const [savedNotice, setSavedNotice] = useState(false);
   const [copiedNotice, setCopiedNotice] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const checkOllama = async () => {
     setOllamaStatus('checking');
@@ -499,6 +504,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           : 'space-y-8'
       }
       data-testid="roadmap-generator"
+      data-hydrated={hydrated ? 'true' : 'false'}
     >
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
