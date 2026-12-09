@@ -16,17 +16,18 @@ const enHref = switchLangPath(currentPath, 'en');
 
 <header
   id="floating-nav"
-  class="fixed top-4 left-1/2 z-[9990] flex w-max max-w-[96vw] -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-[#070712]/85 py-2 pr-2.5 pl-4 shadow-[0_20px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl transition-all duration-300 sm:gap-3"
+  class="fixed top-4 left-1/2 z-[9990] flex w-max max-w-[96vw] -translate-x-1/2 items-center gap-2 rounded-full border py-2 pr-2 pl-4 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 sm:gap-3"
+  style="background: rgba(13,13,31,0.82); border-color: rgba(139,92,246,0.2);"
 >
-  <!-- Brand Logo -->
+  <!-- Logo -->
   <a
-    class="group flex items-center gap-2 text-sm font-bold tracking-tight text-white transition-all"
+    class="group flex items-center gap-1.5 text-sm font-bold tracking-tight text-white transition-all"
     href={localizePath('/', lang)}
-    aria-label="Home — Simon Kola NEXUS"
+    aria-label="Home — Dev.Roadmaps"
   >
     <div
-      class="flex h-6 w-6 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110"
-      style="background: linear-gradient(135deg, #8B5CF6, #06B6D4);"
+      class="flex h-6 w-6 items-center justify-center rounded-md transition-transform duration-300 group-hover:scale-110"
+      style="background: linear-gradient(135deg, #8B5CF6, #22D3EE);"
     >
       <svg
         width="12"
@@ -38,24 +39,34 @@ const enHref = switchLangPath(currentPath, 'en');
         <path
           d="M2 2h3v3H2zM7 2h3v3H7zM2 7h3v3H2zM7 9.5L10 7"
           stroke="white"
-          stroke-width="1.4"
+          stroke-width="1.3"
           stroke-linecap="round"
           stroke-linejoin="round"
         ></path>
       </svg>
     </div>
-    <span class="font-display text-xs font-black tracking-wider uppercase sm:text-sm">
-      <span class="text-white">SIMON</span><span class="text-cyan-400">.NEXUS</span>
+    <span class="font-space-grotesk text-xs font-semibold sm:text-sm">
+      <span class="text-violet-300 transition-colors duration-300 group-hover:text-violet-200">
+        Dev
+      </span><span class="font-light text-slate-300 transition-colors duration-300 group-hover:text-white">
+        .Roadmaps
+      </span>
     </span>
   </a>
 
-  <div class="h-4 w-px bg-white/15"></div>
+  <div class="h-4 w-px bg-violet-500/20"></div>
 
-  <!-- Navigation Links -->
-  <nav class="relative z-10 flex items-center gap-0.5 sm:gap-1" aria-label="Main Navigation">
+  <!-- Navigation Links with sliding pill indicator -->
+  <nav class="relative z-10 flex items-center" aria-label="Main Navigation">
+    <div
+      id="nav-indicator"
+      class="pointer-events-none absolute top-0 left-0 -z-10 h-full rounded-full opacity-0 transition-all duration-300"
+      style="width: 0px;"
+    ></div>
+
     <a
       href={localizePath('/', lang)}
-      class="nav-link rounded-full px-2.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:px-3"
+      class="nav-link rounded-full px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:px-3"
       data-path="/"
       data-active={cleanCurrent === '/' ? 'true' : 'false'}
     >
@@ -63,7 +74,7 @@ const enHref = switchLangPath(currentPath, 'en');
     </a>
     <a
       href={localizePath('/roadmaps', lang)}
-      class="nav-link rounded-full px-2.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:px-3"
+      class="nav-link rounded-full px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:px-3"
       data-path="/roadmaps"
       data-active={cleanCurrent.startsWith('/roadmaps') ? 'true' : 'false'}
     >
@@ -71,7 +82,7 @@ const enHref = switchLangPath(currentPath, 'en');
     </a>
     <a
       href={localizePath('/best-practices', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white md:inline-block"
+      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white md:inline-block"
       data-path="/best-practices"
       data-active={cleanCurrent.startsWith('/best-practices') ? 'true' : 'false'}
     >
@@ -79,7 +90,7 @@ const enHref = switchLangPath(currentPath, 'en');
     </a>
     <a
       href={localizePath('/videos', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:inline-block"
+      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:inline-block"
       data-path="/videos"
       data-active={cleanCurrent.startsWith('/videos') ? 'true' : 'false'}
     >
@@ -87,7 +98,7 @@ const enHref = switchLangPath(currentPath, 'en');
     </a>
     <a
       href={localizePath('/my-roadmap', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white lg:inline-block"
+      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white lg:inline-block"
       data-path="/my-roadmap"
       data-active={cleanCurrent.startsWith('/my-roadmap') ? 'true' : 'false'}
     >
@@ -95,7 +106,7 @@ const enHref = switchLangPath(currentPath, 'en');
     </a>
     <a
       href={localizePath('/about', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white xl:inline-block"
+      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white xl:inline-block"
       data-path="/about"
       data-active={cleanCurrent.startsWith('/about') ? 'true' : 'false'}
     >
@@ -105,7 +116,7 @@ const enHref = switchLangPath(currentPath, 'en');
 
   <!-- IT / EN Language Switcher -->
   <div
-    class="flex items-center rounded-full border border-white/15 bg-black/40 p-0.5 font-mono text-[10px] font-bold"
+    class="flex items-center rounded-full border border-violet-500/20 bg-black/30 p-0.5 font-mono text-[10px] font-bold"
     aria-label="Language switcher"
   >
     <a
@@ -114,8 +125,8 @@ const enHref = switchLangPath(currentPath, 'en');
       class:list={[
         'rounded-full px-2 py-1 transition-colors',
         lang === 'it'
-          ? 'bg-cyan-400 text-black'
-          : 'text-zinc-400 hover:text-white',
+          ? 'bg-violet-500 text-white'
+          : 'text-slate-400 hover:text-white',
       ]}
     >
       IT
@@ -126,8 +137,8 @@ const enHref = switchLangPath(currentPath, 'en');
       class:list={[
         'rounded-full px-2 py-1 transition-colors',
         lang === 'en'
-          ? 'bg-cyan-400 text-black'
-          : 'text-zinc-400 hover:text-white',
+          ? 'bg-violet-500 text-white'
+          : 'text-slate-400 hover:text-white',
       ]}
     >
       EN
@@ -140,7 +151,7 @@ const enHref = switchLangPath(currentPath, 'en');
     id="nav-search-btn"
     aria-label="Search (Cmd+K)"
     title="Ctrl+K / Cmd+K"
-    class="flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-zinc-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
+    class="flex cursor-pointer items-center gap-1.5 rounded-full border border-violet-500/20 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -164,7 +175,8 @@ const enHref = switchLangPath(currentPath, 'en');
   <a
     href={localizePath('/ai', lang)}
     id="nav-ai-btn"
-    class="relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(139,92,246,0.45)] transition-transform duration-300 hover:scale-105"
+    class="relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-wider text-white uppercase transition-transform duration-300 hover:scale-105"
+    style="background: linear-gradient(135deg, #7C3AED, #0891B2);"
     aria-label={t(lang, 'nav.ai')}
   >
     <svg
@@ -196,6 +208,7 @@ const enHref = switchLangPath(currentPath, 'en');
     }
 
     const nav = document.getElementById('floating-nav');
+    const indicator = document.getElementById('nav-indicator');
     const searchBtn = document.getElementById('nav-search-btn');
     const links = document.querySelectorAll('.nav-link');
 
@@ -205,23 +218,60 @@ const enHref = switchLangPath(currentPath, 'en');
       };
     }
 
-    links.forEach((link) => {
-      const isActive = link.getAttribute('data-active') === 'true';
-      if (isActive) {
-        link.classList.add('bg-white/15', 'text-white');
-        link.classList.remove('text-zinc-300');
+    let activeLink: HTMLElement | null = null;
+
+    function resetToActive() {
+      if (!indicator) return;
+      if (activeLink && activeLink.offsetParent !== null) {
+        const rect = activeLink.getBoundingClientRect();
+        const parentRect = activeLink.parentElement!.getBoundingClientRect();
+        indicator.style.width = `${rect.width}px`;
+        indicator.style.left = `${rect.left - parentRect.left}px`;
+        indicator.style.opacity = '1';
+        indicator.style.background =
+          'linear-gradient(135deg, rgba(139,92,246,0.28), rgba(34,211,238,0.16))';
       } else {
-        link.classList.remove('bg-white/15', 'text-white');
-        link.classList.add('text-zinc-300');
+        indicator.style.opacity = '0';
+        indicator.style.width = '0px';
       }
+    }
+
+    links.forEach((link) => {
+      const el = link as HTMLElement;
+      const isActive = el.getAttribute('data-active') === 'true';
+      if (isActive) {
+        activeLink = el;
+        el.classList.add('text-white');
+        el.classList.remove('text-slate-300');
+      } else {
+        el.classList.remove('text-white');
+        el.classList.add('text-slate-300');
+      }
+
+      el.onmouseenter = () => {
+        if (!indicator || !el.parentElement) return;
+        const rect = el.getBoundingClientRect();
+        const parentRect = el.parentElement.getBoundingClientRect();
+        indicator.style.width = `${rect.width}px`;
+        indicator.style.left = `${rect.left - parentRect.left}px`;
+        indicator.style.opacity = '1';
+        indicator.style.background = 'rgba(139, 92, 246, 0.14)';
+      };
     });
+
+    const linksContainer = indicator?.parentElement;
+    if (linksContainer) {
+      linksContainer.onmouseleave = resetToActive;
+    }
+
+    resetToActive();
 
     if (!nav) return;
 
     let lastScrollY = window.scrollY;
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      if (scrollY > lastScrollY && scrollY > 260) {
+      if (scrollY > lastScrollY && scrollY > 240) {
         nav.style.transform = 'translateX(-50%) translateY(-90px)';
       } else {
         nav.style.transform = 'translateX(-50%) translateY(0)';

@@ -17,10 +17,10 @@ export function MyRoadmapsList({ lang = 'it' }: { lang?: Lang }) {
   useEffect(() => {
     reload();
     const handler = () => reload();
-    window.addEventListener('nexus-custom-updated', handler);
+    window.addEventListener('dev-roadmaps-custom-updated', handler);
     window.addEventListener('storage', handler);
     return () => {
-      window.removeEventListener('nexus-custom-updated', handler);
+      window.removeEventListener('dev-roadmaps-custom-updated', handler);
       window.removeEventListener('storage', handler);
     };
   }, []);

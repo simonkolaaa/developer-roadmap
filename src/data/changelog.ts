@@ -11,8 +11,8 @@ export const CHANGELOG_ITEMS: ChangelogItem[] = [
     version: 'v2.0.0',
     createdAt: '2026-12-09',
     title: {
-      it: 'NEXUS v2 — Ecosistema Indipendente, IT/EN & Generatore Dual-AI',
-      en: 'NEXUS v2 — Independent Ecosystem, IT/EN & Dual-AI Generator',
+      it: 'Dev.Roadmaps v2 — Ecosistema Indipendente, IT/EN & Generatore Dual-AI',
+      en: 'Dev.Roadmaps v2 — Independent Ecosystem, IT/EN & Dual-AI Generator',
     },
     description: {
       it: 'Distacco completo dalle API esterne del progetto originale: nuova struttura dati locale a 3 file per roadmap, integrazione diretta con gli appunti personali IT_notes, supporto bilingue Italiano/Inglese e nuovo studio di creazione manuale, Gemini e Ollama.',
@@ -23,13 +23,13 @@ export const CHANGELOG_ITEMS: ChangelogItem[] = [
         'Renderer interattivo proprietario con spina centrale, rami SVG, zoom/pan, drawer Markdown e salvataggio progressi in localStorage.',
         '12 percorsi personali estratti da IT_notes e mappe Mermaid locali + 63 roadmap community arricchite con Wikipedia e Stack Overflow.',
         'Generatore in Home e su /ai con modalità Manuale (no AI), Gemini AI server-side e Ollama locale.',
-        'Motore fluido WebGL + Lenis + GSAP ScrollTrigger con ViewTransitions.',
+        'Design OLED #0D0D1F moderno, leggero e fluido con Astro ViewTransitions e zero dipendenze esterne.',
       ],
       en: [
         'Custom interactive renderer with central spine, SVG branches, pan/zoom, Markdown drawer, and localStorage progress tracking.',
         '12 personal paths built from IT_notes & Mermaid maps + 63 community roadmaps enriched with Wikipedia and Stack Overflow.',
         'Custom roadmap builder on Home and /ai supporting Manual (no AI), server-side Gemini AI, and local Ollama.',
-        'Fluid WebGL + Lenis + GSAP ScrollTrigger layer with Astro ViewTransitions.',
+        'Modern, lightweight #0D0D1F OLED UI with Astro ViewTransitions and zero external runtime coupling.',
       ],
     },
   },

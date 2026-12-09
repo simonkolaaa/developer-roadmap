@@ -10,7 +10,7 @@ const lang = Astro.locals.lang ?? 'it';
 ---
 
 <BaseLayout
-  title={`${t(lang, 'nav.changelog')} // Simon Kola NEXUS`}
+  title={`${t(lang, 'nav.changelog')} — Dev.Roadmaps`}
   description={
     lang === 'en'
       ? 'Architectural updates, new interactive roadmaps, and generator releases.'
@@ -24,12 +24,12 @@ const lang = Astro.locals.lang ?? 'it';
     title={lang === 'en' ? 'Platform Changelog' : 'Changelog Piattaforma'}
     description={
       lang === 'en'
-        ? 'Technical evolution, independent blueprints, and WebGL + AI generator updates.'
-        : 'Evoluzione tecnica, nuovi percorsi interattivi e aggiornamenti del motore grafico e generativo.'
+        ? 'Technical evolution, independent blueprints, and generator updates.'
+        : 'Evoluzione tecnica, nuovi percorsi interattivi e aggiornamenti del generatore.'
     }
   />
 
-  <main class="min-h-[70vh] bg-[#030307] py-14 pb-28 text-zinc-200">
+  <main class="min-h-[70vh] bg-[#0D0D1F] py-14 pb-28 text-zinc-200">
     <div class="mx-auto max-w-4xl px-4 sm:px-8">
       <div class="relative space-y-6 border-l border-white/15 pl-6 sm:pl-8">
         {
@@ -37,7 +37,7 @@ const lang = Astro.locals.lang ?? 'it';
             <article class="relative rounded-3xl border border-white/10 bg-[#080812]/90 p-6 transition-colors hover:border-cyan-400/40 sm:p-8">
               <span
                 class:list={[
-                  'absolute -left-[31px] sm:-left-[39px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[#030307]',
+                  'absolute -left-[31px] sm:-left-[39px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[#0D0D1F]',
                   idx === 0 ? 'bg-lime-400 shadow-[0_0_12px_#a3e635]' : 'bg-purple-400',
                 ]}
               />

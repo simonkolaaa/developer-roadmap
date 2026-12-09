@@ -31,7 +31,7 @@ function buildDefaultPages(lang: Lang): PageType[] {
     {
       id: 'home',
       url: localizePath('/', lang),
-      title: 'Home // NEXUS Console',
+      title: 'Home — Dev.Roadmaps',
       group: lang === 'en' ? 'Navigation' : 'Navigazione',
       icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
     },
@@ -82,7 +82,7 @@ function buildDefaultPages(lang: Lang): PageType[] {
     {
       id: 'about',
       url: localizePath('/about', lang),
-      title: 'About // Simon Kola NEXUS',
+      title: 'About — Dev.Roadmaps',
       group: lang === 'en' ? 'Navigation' : 'Navigazione',
       icon: <HomeIcon className="mr-2.5 h-4 w-4 stroke-2 text-zinc-400" />,
     },

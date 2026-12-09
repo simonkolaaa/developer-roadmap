@@ -9,7 +9,7 @@ export function RoadmapsPageHeader({
   lang: Lang;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-white/10 bg-[#05050B] pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <div className="relative overflow-hidden border-b border-violet-500/15 bg-[#0D0D1F] pt-28 pb-16 sm:pt-36 sm:pb-20">
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/15 blur-[130px]" />
       <div className="pointer-events-none absolute top-0 right-1/4 h-[240px] w-[400px] rounded-full bg-cyan-500/10 blur-[110px]" />
 

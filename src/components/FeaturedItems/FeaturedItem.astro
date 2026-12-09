@@ -26,48 +26,31 @@ const resourceId = url.split('/').filter(Boolean).pop() || text.toLowerCase();
 
 <a
   class:list={[
-    'featured-item group relative flex w-full items-center justify-between rounded-2xl border border-white/10 bg-[#080811]/90 px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-[#0D0D1A] hover:shadow-[0_12px_35px_rgba(6,182,212,0.12)] cursor-pointer',
-    { 'opacity-45 pointer-events-none': isUpcoming },
+    'group relative flex w-full cursor-pointer items-center justify-between rounded-xl border border-violet-500/15 bg-[#12122A]/85 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/45 hover:bg-[#171735]',
+    { 'pointer-events-none opacity-45': isUpcoming },
   ]}
   href={url}
-  data-cursor="view"
 >
-  <!-- Bottom kinetic line -->
-  <div
-    class="pointer-events-none absolute bottom-0 left-4 right-4 h-[1px] origin-left scale-x-0 bg-gradient-to-r from-purple-400 via-cyan-400 to-lime-300 transition-transform duration-500 group-hover:scale-x-100"
-  ></div>
-
-  <!-- Left cluster: index + dot + title + badge -->
-  <div class="relative z-10 flex min-w-0 items-center gap-3">
-    <span class="font-mono text-[10px] font-bold tracking-widest text-zinc-500 transition-colors group-hover:text-cyan-400 tabular-nums">
+  <div class="flex min-w-0 items-center gap-3">
+    <span class="font-mono text-[10px] font-semibold text-slate-500 transition-colors group-hover:text-violet-300 tabular-nums">
       {indexStr}
     </span>
 
-    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-700 transition-all duration-300 group-hover:scale-125 group-hover:bg-cyan-400"></span>
+    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500/40 transition-colors group-hover:bg-cyan-400"></span>
 
-    <span class="font-display truncate text-sm font-semibold tracking-tight text-zinc-200 transition-colors group-hover:text-white sm:text-base">
+    <span class="font-space-grotesk truncate text-sm font-semibold text-slate-200 transition-colors group-hover:text-white">
       {text}
     </span>
 
     {
       isNew && (
-        <span class="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-cyan-300 uppercase">
-          <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+        <span class="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-cyan-300 uppercase">
           NEW
-        </span>
-      )
-    }
-
-    {
-      isUpcoming && (
-        <span class="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[9px] tracking-wider text-zinc-500 uppercase">
-          SOON
         </span>
       )
     }
   </div>
 
-  <!-- Right cluster: bookmark + arrow -->
   <div class="relative z-20 flex shrink-0 items-center gap-2 pl-2">
     {
       allowBookmark && (
@@ -79,23 +62,20 @@ const resourceId = url.split('/').filter(Boolean).pop() || text.toLowerCase();
       )
     }
 
-    <div
-      class="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/15 group-hover:text-white"
-    >
+    <div class="flex h-6 w-6 items-center justify-center rounded-full border border-violet-500/20 bg-white/[0.03] text-slate-400 transition-colors group-hover:border-cyan-400/40 group-hover:text-cyan-300">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="12"
-        height="12"
+        width="11"
+        height="11"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       >
-        <path d="M7 17L17 7"></path>
-        <path d="M7 7h10v10"></path>
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
       </svg>
     </div>
   </div>

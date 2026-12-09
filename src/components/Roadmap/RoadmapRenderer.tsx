@@ -64,7 +64,7 @@ export function RoadmapRenderer({
   lang,
   basePath = '',
 }: RoadmapRendererProps) {
-  const storageKey = `nexus-progress:${slug}`;
+  const storageKey = `dev-roadmaps-progress:${slug}`;
   const [progress, setProgress] = useState<Record<string, NodeStatus>>({});
   const [selected, setSelected] = useState<SelectedNodeState | null>(null);
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');

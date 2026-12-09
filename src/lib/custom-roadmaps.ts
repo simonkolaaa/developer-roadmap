@@ -5,7 +5,7 @@ import {
   type RoadmapTree,
 } from './roadmap-schema';
 
-export const CUSTOM_PREFIX = 'nexus-custom:';
+export const CUSTOM_PREFIX = 'dev-roadmaps-custom:';
 
 export function makeCustomId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -73,7 +73,7 @@ export function saveCustomRoadmap(
       `${CUSTOM_PREFIX}${normalized.id}`,
       JSON.stringify(normalized),
     );
-    window.dispatchEvent(new CustomEvent('nexus-custom-updated'));
+    window.dispatchEvent(new CustomEvent('dev-roadmaps-custom-updated'));
   }
   return normalized;
 }
@@ -81,7 +81,7 @@ export function saveCustomRoadmap(
 export function deleteCustomRoadmap(id: string): void {
   if (typeof window === 'undefined' || !id) return;
   localStorage.removeItem(`${CUSTOM_PREFIX}${id}`);
-  window.dispatchEvent(new CustomEvent('nexus-custom-updated'));
+  window.dispatchEvent(new CustomEvent('dev-roadmaps-custom-updated'));
 }
 
 export function createBlankCustomRoadmap(
@@ -126,8 +126,8 @@ export function createBlankCustomRoadmap(
     frontmatter: {
       title: { it: titleIt, en: titleEn },
       brief: {
-        it: 'Percorso personalizzato creato in NEXUS Studio.',
-        en: 'Custom path crafted in NEXUS Studio.',
+        it: 'Percorso personalizzato creato in Dev.Roadmaps Studio.',
+        en: 'Custom path crafted in Dev.Roadmaps Studio.',
       },
       description: {
         it: 'Mappa di apprendimento personalizzata e modificabile.',

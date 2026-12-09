@@ -179,7 +179,7 @@ export function RoadmapsPage({
   };
 
   return (
-    <div className="min-h-screen border-t border-white/10 bg-[#05050B] py-12">
+    <div className="min-h-screen border-t border-violet-500/15 bg-[#0D0D1F] py-12">
       <div className="relative mx-auto flex max-w-[1400px] flex-col gap-8 px-4 sm:px-8 lg:flex-row">
         <button
           onClick={() => setIsFilterOpen(!isFilterOpen)}

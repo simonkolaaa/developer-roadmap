@@ -30,20 +30,20 @@ const projectsCount = listProjectsForRoadmap(roadmap.slug).length;
 ---
 
 <BaseLayout
-  title={`${displayTitle} — SIMON KOLA // NEXUS`}
+  title={`${displayTitle} — Dev.Roadmaps`}
   description={displayDesc}
   permalink={`/${roadmap.slug}`}
 >
-  <div class="min-h-screen bg-[#05050B] pt-24 pb-20 text-slate-100">
+  <div class="min-h-screen bg-[#0D0D1F] pt-24 pb-20 text-slate-100">
     <!-- Top HUD Breadcrumb Bar -->
-    <div class="border-y border-violet-500/15 bg-[#080814]/90 backdrop-blur-md">
+    <div class="border-y border-violet-500/15 bg-[#12122A]/90 backdrop-blur-md">
       <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
         <div class="flex items-center gap-2.5 font-mono text-xs">
           <a
             href={localizePath('/', lang)}
             class="cursor-pointer text-slate-400 transition-colors hover:text-cyan-400"
           >
-            NEXUS // {t(lang, 'roadmap.home')}
+            DEV.ROADMAPS // {t(lang, 'roadmap.home')}
           </a>
           <span class="text-slate-600">/</span>
           <a
@@ -76,7 +76,7 @@ const projectsCount = listProjectsForRoadmap(roadmap.slug).length;
     </div>
 
     <!-- Editorial Hero Header -->
-    <div class="relative overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#0A0A1A] to-[#05050B] py-12 sm:py-16">
+    <div class="relative overflow-hidden border-b border-violet-500/15 bg-gradient-to-b from-[#12122A] to-[#0D0D1F] py-12 sm:py-16">
       <div
         class="pointer-events-none absolute -top-32 left-1/3 h-80 w-80 rounded-full opacity-25 blur-[90px]"
         style="background: radial-gradient(circle, #8B5CF6, transparent 70%);"
