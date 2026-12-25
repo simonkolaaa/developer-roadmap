@@ -50,10 +50,17 @@ export function MarkFavorite({
     );
 
     window.dispatchEvent(new CustomEvent('refresh-favorites', {}));
+    const isEn =
+      typeof document !== 'undefined' &&
+      document.documentElement.lang.toLowerCase().startsWith('en');
     toast.success(
       nextState
-        ? `Aggiunto ai preferiti: ${resourceId}`
-        : `Rimosso dai preferiti: ${resourceId}`,
+        ? isEn
+          ? `Saved to bookmarks: ${resourceId}`
+          : `Salvato nei segnalibri: ${resourceId}`
+        : isEn
+          ? `Removed from bookmarks: ${resourceId}`
+          : `Rimosso dai segnalibri: ${resourceId}`,
     );
   }
 
@@ -81,12 +88,12 @@ export function MarkFavorite({
   return (
     <button
       type="button"
-      aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+      aria-label={isFavorite ? 'Remove from bookmarks' : 'Add to bookmarks'}
       onClick={toggleFavoriteHandler}
-      tabIndex={-1}
+      tabIndex={0}
       className={cn(
-        'relative z-30 rounded-full p-1 transition-all duration-200 focus:outline-0 cursor-pointer',
-        isFavorite ? 'opacity-100 text-amber-400 scale-110' : 'opacity-45 hover:opacity-100',
+        'relative z-30 inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-cyan-400',
+        isFavorite ? 'scale-105 text-amber-400 opacity-100' : 'text-zinc-400 opacity-60 hover:opacity-100',
         className,
       )}
       data-is-favorite={isFavorite}

@@ -26,11 +26,11 @@ export const GROUP_LABELS: Record<string, { it: string; en: string }> = {
     en: 'Databases',
   },
   'Computer Science': {
-    it: 'Informatica & Architetture',
+    it: 'Informatica e Architetture',
     en: 'Computer Science',
   },
   'Machine Learning': {
-    it: 'AI & Machine Learning',
+    it: 'AI e Machine Learning',
     en: 'AI & Machine Learning',
   },
   Management: {
@@ -42,11 +42,11 @@ export const GROUP_LABELS: Record<string, { it: string; en: string }> = {
     en: 'Game Development',
   },
   Design: {
-    it: 'Design & UX',
+    it: 'Design e UX',
     en: 'Design & UX',
   },
   DevOps: {
-    it: 'DevOps & Cloud',
+    it: 'DevOps e Cloud',
     en: 'DevOps & Cloud',
   },
   Blockchain: {
@@ -58,13 +58,24 @@ export const GROUP_LABELS: Record<string, { it: string; en: string }> = {
     en: 'Cyber Security',
   },
   'Best Practices': {
-    it: 'Best Practice',
+    it: 'Best Practices',
     en: 'Best Practices',
   },
 };
 
 export function translateGroup(group: string, lang: Lang): string {
   return GROUP_LABELS[group]?.[lang] ?? group;
+}
+
+export function formatDuration(raw: string, lang: Lang): string {
+  if (!raw) return '';
+  if (lang === 'en') {
+    return raw.replace(/\bminutes?\b/i, 'min').trim();
+  }
+  return raw
+    .replace(/\bminutes?\b/i, 'min')
+    .replace(/\bhours?\b/i, 'ore')
+    .trim();
 }
 
 export const UI_DICT = {
@@ -74,7 +85,7 @@ export const UI_DICT = {
     'nav.roadmaps': 'Roadmaps',
     'nav.bestPractices': 'Best Practices',
     'nav.videos': 'Video',
-    'nav.ai': 'Crea / AI',
+    'nav.ai': 'Studio AI',
     'nav.myRoadmaps': 'Le Mie Mappe',
     'nav.about': 'Info',
     'nav.getStarted': 'Inizia Ora',
@@ -82,31 +93,33 @@ export const UI_DICT = {
     'nav.search': 'Cerca...',
 
     // Home
-    'home.badge': 'ECOSISTEMA INDIPENDENTE // MAPPE INTERATTIVE',
+    'home.badge': 'Portale di Ingegneria e Apprendimento',
     'home.roleHeading': 'Roadmap per Ruolo',
     'home.skillHeading': 'Roadmap per Competenza',
-    'home.bpHeading': 'Engineering Best Practices',
-    'home.videosHeading': 'Masterclass & Video Tecnici',
+    'home.bpHeading': 'Best Practices di Ingegneria',
+    'home.videosHeading': 'Video Tecnici',
     'home.createCta': 'Crea la tua Roadmap',
+    'home.pathsLabel': 'PERCORSI',
 
     // Roadmaps archive
     'roadmaps.title': 'Archivio Roadmaps',
     'roadmaps.subtitle':
-      'Percorsi di studio strutturati, mappe personali da IT_notes e guide tecniche interattive con spiegazioni essenziali.',
+      'Percorsi di studio strutturati, appunti personali curati e guide tecniche interattive con spiegazioni essenziali.',
     'roadmaps.searchPlaceholder': 'Cerca roadmap...',
     'roadmaps.all': 'Tutte le Roadmaps',
     'roadmaps.filterDomain': '// FILTRA PER DOMINIO',
-    'roadmaps.categoriesFilters': 'Categorie & Filtri',
+    'roadmaps.categoriesFilters': 'Categorie e Filtri',
     'roadmaps.personal': 'Personale',
-    'roadmaps.community': 'Community',
+    'roadmaps.community': 'Percorso',
     'roadmaps.role': 'Ruolo',
     'roadmaps.skill': 'Skill',
     'roadmaps.bestPractice': 'Best Practice',
+    'roadmaps.topics': 'argomenti',
     'roadmaps.empty': 'Nessuna roadmap trovata per questa ricerca.',
 
     // Roadmap detail & renderer
-    'roadmap.home': 'HOME',
-    'roadmap.archive': 'ARCHIVIO',
+    'roadmap.home': 'Home',
+    'roadmap.archive': 'Archivio',
     'roadmap.projects': 'Progetti',
     'roadmap.progress': 'Progresso',
     'roadmap.done': 'Completato',
@@ -115,7 +128,7 @@ export const UI_DICT = {
     'roadmap.resetStatus': 'Resetta',
     'roadmap.optional': 'Opzionale',
     'roadmap.openNote': 'Apri appunto in Obsidian',
-    'roadmap.noteLabel': 'Appunto IT_notes',
+    'roadmap.noteLabel': 'Appunto personale',
     'roadmap.resources': 'Risorse e Approfondimenti',
     'roadmap.kind.doc': 'Documentazione',
     'roadmap.kind.wiki': 'Wikipedia',
@@ -135,10 +148,11 @@ export const UI_DICT = {
     'roadmap.backToRoadmap': 'Torna alla roadmap',
 
     // Generator
-    'gen.badge': 'STUDIO DI CREAZIONE // CON O SENZA AI',
+    'gen.badge': 'Studio di Creazione · Con o senza AI',
     'gen.title': 'Costruisci la tua Roadmap',
     'gen.subtitle':
-      'Progetta un percorso manuale da zero, sintetizzalo online con Gemini AI oppure genera in locale con Ollama.',
+      'Progetta un percorso manuale da zero oppure generalo in pochi secondi con Gemini AI.',
+    'gen.aiNotice': 'AI Assistant · Verifica sempre i contenuti generati',
     'gen.tab.manual': 'Manuale (No AI)',
     'gen.tab.gemini': 'Gemini AI',
     'gen.tab.ollama': 'Ollama (Locale)',
@@ -162,24 +176,31 @@ export const UI_DICT = {
     'gen.blankTemplate': 'Parti da zero',
     'gen.ollamaUrl': 'Endpoint Ollama',
     'gen.ollamaModel': 'Modello Ollama',
-    'gen.ollamaRefresh': 'Aggiorna modelli',
+    'gen.ollamaRefresh': 'Controlla e aggiorna',
     'gen.ollamaHelp':
-      'Assicurati che Ollama sia avviato sul tuo PC con CORS abilitato (OLLAMA_ORIGINS=* ollama serve) e almeno un modello installato (es. ollama pull qwen2.5:7b). Funziona solo in locale sul tuo dispositivo.',
+      'Per usare Ollama in locale avvia il servizio sul tuo PC con CORS abilitato e almeno un modello scaricato.',
     'gen.preview': 'Anteprima Interattiva',
 
     // My Roadmaps
-    'my.title': 'Le Tue Roadmap Personalizzate',
+    'my.title': 'Le Tue Mappe',
     'my.subtitle':
-      'Salvate localmente nel tuo browser, esportabili in JSON o condivisibili tramite URL.',
+      'Dashboard personale: roadmap create, importate e segnalibri salvati direttamente nel browser.',
     'my.empty': 'Non hai ancora salvato roadmap personalizzate.',
     'my.createFirst': 'Crea la prima roadmap',
+    'my.bookmarksTitle': 'Segnalibri Salvati',
+    'my.bookmarksEmpty': 'Salva una roadmap o una Best Practice con il segnalibro per ritrovarla qui.',
     'my.delete': 'Elimina',
     'my.open': 'Apri Mappa',
 
+    // Legal
+    'legal.privacy': 'Privacy Policy',
+    'legal.cookies': 'Cookie Policy',
+    'legal.manageCookies': 'Gestisci preferenze cookie',
+
     // Footer & misc
     'footer.tagline':
-      'Ecosistema indipendente e open-source di percorsi ingegneristici, appunti personali e generatori AI.',
-    'notFound.title': '404 — Pagina non trovata',
+      'Piattaforma indipendente di percorsi ingegneristici, appunti personali curati e generatori di roadmap.',
+    'notFound.title': 'Pagina non trovata',
     'notFound.desc': 'Il nodo o la roadmap richiesta non esiste nell’archivio.',
     'notFound.back': 'Torna alla Home',
   },
@@ -189,7 +210,7 @@ export const UI_DICT = {
     'nav.roadmaps': 'Roadmaps',
     'nav.bestPractices': 'Best Practices',
     'nav.videos': 'Videos',
-    'nav.ai': 'Build / AI',
+    'nav.ai': 'Studio AI',
     'nav.myRoadmaps': 'My Maps',
     'nav.about': 'About',
     'nav.getStarted': 'Get Started',
@@ -197,31 +218,33 @@ export const UI_DICT = {
     'nav.search': 'Search...',
 
     // Home
-    'home.badge': 'INDEPENDENT ECOSYSTEM // INTERACTIVE BLUEPRINTS',
+    'home.badge': 'Engineering & Learning Portal',
     'home.roleHeading': 'Role-based Roadmaps',
     'home.skillHeading': 'Skill-based Roadmaps',
     'home.bpHeading': 'Engineering Best Practices',
-    'home.videosHeading': 'Masterclasses & Technical Videos',
+    'home.videosHeading': 'Technical Videos',
     'home.createCta': 'Build Your Roadmap',
+    'home.pathsLabel': 'PATHS',
 
     // Roadmaps archive
     'roadmaps.title': 'Roadmaps Archive',
     'roadmaps.subtitle':
-      'Structured learning paths, personal IT_notes blueprints, and interactive technical guides with clear explanations.',
+      'Structured learning paths, curated personal notes, and interactive technical guides with clear explanations.',
     'roadmaps.searchPlaceholder': 'Search roadmaps...',
     'roadmaps.all': 'All Roadmaps',
     'roadmaps.filterDomain': '// FILTER BY DOMAIN',
     'roadmaps.categoriesFilters': 'Categories & Filters',
     'roadmaps.personal': 'Personal',
-    'roadmaps.community': 'Community',
+    'roadmaps.community': 'Track',
     'roadmaps.role': 'Role',
     'roadmaps.skill': 'Skill',
     'roadmaps.bestPractice': 'Best Practice',
+    'roadmaps.topics': 'topics',
     'roadmaps.empty': 'No roadmaps match your search.',
 
     // Roadmap detail & renderer
-    'roadmap.home': 'HOME',
-    'roadmap.archive': 'ARCHIVE',
+    'roadmap.home': 'Home',
+    'roadmap.archive': 'Archive',
     'roadmap.projects': 'Projects',
     'roadmap.progress': 'Progress',
     'roadmap.done': 'Done',
@@ -230,7 +253,7 @@ export const UI_DICT = {
     'roadmap.resetStatus': 'Reset',
     'roadmap.optional': 'Optional',
     'roadmap.openNote': 'Open note in Obsidian',
-    'roadmap.noteLabel': 'IT_notes File',
+    'roadmap.noteLabel': 'Personal note',
     'roadmap.resources': 'Resources & Further Reading',
     'roadmap.kind.doc': 'Documentation',
     'roadmap.kind.wiki': 'Wikipedia',
@@ -250,10 +273,11 @@ export const UI_DICT = {
     'roadmap.backToRoadmap': 'Back to roadmap',
 
     // Generator
-    'gen.badge': 'ROADMAP STUDIO // WITH OR WITHOUT AI',
+    'gen.badge': 'Roadmap Studio · With or without AI',
     'gen.title': 'Build Your Custom Roadmap',
     'gen.subtitle':
-      'Craft a manual path from scratch, synthesize online with Gemini AI, or generate locally via Ollama.',
+      'Craft a manual path from scratch or synthesize one in seconds with Gemini AI.',
+    'gen.aiNotice': 'AI Assistant · Always verify generated content',
     'gen.tab.manual': 'Manual (No AI)',
     'gen.tab.gemini': 'Gemini AI',
     'gen.tab.ollama': 'Ollama (Local)',
@@ -277,24 +301,31 @@ export const UI_DICT = {
     'gen.blankTemplate': 'Start blank',
     'gen.ollamaUrl': 'Ollama Endpoint',
     'gen.ollamaModel': 'Ollama Model',
-    'gen.ollamaRefresh': 'Refresh models',
+    'gen.ollamaRefresh': 'Check & refresh',
     'gen.ollamaHelp':
-      'Make sure Ollama is running on your PC with CORS enabled (OLLAMA_ORIGINS=* ollama serve) and at least one model pulled (e.g. ollama pull qwen2.5:7b). Runs strictly locally on your machine.',
+      'To use local Ollama, run the service on your PC with CORS enabled and at least one model pulled.',
     'gen.preview': 'Interactive Preview',
 
     // My Roadmaps
-    'my.title': 'Your Custom Roadmaps',
+    'my.title': 'Your Custom Maps',
     'my.subtitle':
-      'Stored locally in your browser, exportable as JSON or shareable via URL.',
+      'Personal dashboard: created maps, imported JSON, and saved bookmarks stored locally in your browser.',
     'my.empty': 'You have not saved any custom roadmaps yet.',
     'my.createFirst': 'Create your first roadmap',
+    'my.bookmarksTitle': 'Saved Bookmarks',
+    'my.bookmarksEmpty': 'Bookmark any roadmap or Best Practice to quickly find it here.',
     'my.delete': 'Delete',
     'my.open': 'Open Map',
 
+    // Legal
+    'legal.privacy': 'Privacy Policy',
+    'legal.cookies': 'Cookie Policy',
+    'legal.manageCookies': 'Manage cookie preferences',
+
     // Footer & misc
     'footer.tagline':
-      'Independent open-source ecosystem of engineering blueprints, personal notes, and AI roadmap generators.',
-    'notFound.title': '404 — Page Not Found',
+      'Independent platform of engineering roadmaps, curated personal notes, and custom roadmap builders.',
+    'notFound.title': 'Page Not Found',
     'notFound.desc': 'The requested node or roadmap does not exist in the archive.',
     'notFound.back': 'Back to Home',
   },
@@ -313,7 +344,6 @@ export function localizePath(path: string, lang: Lang): string {
   }
 
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  // Strip existing /en prefix first
   const clean =
     normalized === '/en'
       ? '/'

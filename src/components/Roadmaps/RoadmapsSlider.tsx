@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, BookOpen, ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import type { RoadmapSummary } from '../../lib/roadmaps';
 import { localizePath, t, translateGroup, type Lang } from '../../i18n/ui';
 
@@ -8,6 +8,7 @@ export interface SliderRoadmapItem {
   title: string;
   description: string;
   tag: string;
+  topicCount: number;
   moduleTitles: string[];
 }
 
@@ -17,142 +18,148 @@ interface RoadmapsSliderProps {
   lang: Lang;
 }
 
+function readProgressPct(slug: string, total: number): number {
+  if (typeof window === 'undefined' || total <= 0) return 0;
+  try {
+    const raw = localStorage.getItem(`dev-roadmaps-progress:${slug}`);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    const done = Object.values(parsed).filter((v) => v === 'done').length;
+    return Math.min(100, Math.round((done / total) * 100));
+  } catch {
+    return 0;
+  }
+}
+
 export const RoadmapsSlider: React.FC<RoadmapsSliderProps> = ({
   items,
   totalCount,
   lang,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const [progressMap, setProgressMap] = useState<Record<string, number>>({});
   const isEn = lang === 'en';
 
-  const handleScroll = () => {
-    if (!containerRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
-    const total = scrollWidth - clientWidth;
-    if (total <= 0) return;
-    setScrollProgress(scrollLeft / total);
-  };
+  useEffect(() => {
+    const next: Record<string, number> = {};
+    for (const item of items) {
+      next[item.slug] = readProgressPct(item.slug, item.topicCount);
+    }
+    setProgressMap(next);
+  }, [items]);
 
-  const scroll = (dir: 'left' | 'right') => {
-    if (!containerRef.current) return;
-    const delta = containerRef.current.clientWidth * 0.72;
-    containerRef.current.scrollBy({
-      left: dir === 'left' ? -delta : delta,
-      behavior: 'smooth',
-    });
-  };
+  const visibleItems = showAll ? items : items.slice(0, 6);
 
   return (
     <section
-      id="roadmaps"
-      className="relative w-full py-16 md:py-20"
-      style={{
-        background: 'var(--color-bg)',
-        borderTop: '1px solid rgba(139,92,246,0.1)',
-      }}
+      id="percorsi-personali"
+      className="relative w-full border-b border-white/[0.08] bg-[#090A14] py-14 md:py-16"
     >
       <div className="container">
-        {/* Section Header */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-violet-500/15 pb-5">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <span className="font-mono text-[10px] tracking-[0.28em] text-violet-400 uppercase">
-              // 02 . {isEn ? 'PERSONAL TRACKS' : 'PERCORSI PERSONALI'}
+            <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-violet-400 uppercase">
+              // 01 · {isEn ? 'PERSONAL TRACKS' : 'PERCORSI PERSONALI'}
             </span>
-            <h2 className="font-space-grotesk mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
-              {isEn ? 'Explore Personal Roadmaps' : 'Esplora i Percorsi Personali'}
+            <h2 className="font-space-grotesk mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {isEn ? 'Personal Learning' : 'Percorsi'}{' '}
+              <span className="gradient-text">
+                {isEn ? 'Paths' : 'Personali'}
+              </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={localizePath('/roadmaps', lang)}
-              className="hidden items-center gap-1.5 rounded-full border border-violet-500/25 bg-[#12122A] px-4 py-2 font-mono text-[11px] font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-white sm:inline-flex"
-            >
-              <Layers className="h-3.5 w-3.5 text-cyan-400" />
-              <span>
-                {t(lang, 'roadmaps.all')} ({totalCount})
-              </span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => scroll('left')}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-violet-500/20 bg-[#12122A] text-slate-300 transition-colors hover:border-violet-400/50 hover:text-white"
-              aria-label={isEn ? 'Previous' : 'Precedente'}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scroll('right')}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-violet-500/20 bg-[#12122A] text-slate-300 transition-colors hover:border-violet-400/50 hover:text-white"
-              aria-label={isEn ? 'Next' : 'Successivo'}
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+          <a
+            href={localizePath('/roadmaps', lang)}
+            data-astro-prefetch="hover"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-white"
+          >
+            <Layers className="h-3.5 w-3.5 text-cyan-400" />
+            <span>
+              {t(lang, 'roadmaps.all')} ({totalCount})
+            </span>
+          </a>
         </div>
 
-        {/* Horizontal Snap Slider (Lightweight pure CSS cards) */}
-        <div
-          ref={containerRef}
-          onScroll={handleScroll}
-          className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-6 scroll-smooth"
-        >
-          {items.map((roadmap, i) => (
-            <a
-              key={roadmap.slug}
-              href={localizePath(`/${roadmap.slug}`, lang)}
-              className="group relative flex h-[320px] w-[285px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-violet-500/15 bg-[#12122A] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/45 hover:bg-[#161634] hover:shadow-[0_14px_35px_rgba(139,92,246,0.16)]"
-            >
-              {/* Top subtle gradient edge */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-violet-400/40 to-transparent opacity-60 transition-opacity group-hover:opacity-100" />
+        {/* Compact 3x2 responsive grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleItems.map((roadmap, i) => {
+            const pct = progressMap[roadmap.slug] ?? 0;
+            return (
+              <a
+                key={roadmap.slug}
+                href={localizePath(`/${roadmap.slug}`, lang)}
+                data-astro-prefetch="hover"
+                className="surface-card group flex flex-col justify-between p-5 hover:-translate-y-0.5"
+              >
+                <div>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-violet-400 tabular-nums">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-cyan-300 uppercase">
+                      {t(lang, 'roadmaps.personal')}
+                    </span>
+                  </div>
 
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-violet-400">
-                    // {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-violet-300 uppercase">
-                    {roadmap.tag}
-                  </span>
+                  <h3 className="font-space-grotesk text-base font-bold tracking-tight text-white transition-colors group-hover:text-cyan-300 sm:text-lg">
+                    {roadmap.title}
+                  </h3>
+
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                    {roadmap.description}
+                  </p>
                 </div>
 
-                <h3 className="font-space-grotesk text-lg font-bold tracking-tight text-slate-100 transition-colors group-hover:text-cyan-300">
-                  {roadmap.title}
-                </h3>
-              </div>
+                <div className="mt-4 border-t border-white/[0.06] pt-3.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-slate-400">
+                      <BookOpen className="h-3.5 w-3.5 text-violet-400" />
+                      {roadmap.topicCount} {t(lang, 'roadmaps.topics')}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono font-semibold text-cyan-300">
+                      {pct > 0 ? `${pct}%` : ''}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
 
-              <p className="line-clamp-3 text-xs leading-relaxed text-slate-400">
-                {roadmap.description}
-              </p>
-
-              <div className="flex items-center justify-between border-t border-violet-500/10 pt-4">
-                <span className="truncate font-mono text-[10px] text-slate-400 uppercase">
-                  {roadmap.moduleTitles[0] || 'IT_notes'}
-                </span>
-
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-violet-500/20 bg-white/[0.03] text-slate-300 transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/15 group-hover:text-cyan-300">
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </a>
-          ))}
+                  <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-300"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              </a>
+            );
+          })}
         </div>
 
-        {/* Scroll Progress Bar */}
-        <div className="mt-2 flex flex-col items-center gap-2">
-          <div className="h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-violet-500/15">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-150"
-              style={{ width: `${Math.max(scrollProgress * 100, 8)}%` }}
-            />
+        {items.length > 6 && (
+          <div className="mt-7 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white"
+            >
+              {showAll ? (
+                <>
+                  <span>{isEn ? 'Show fewer' : 'Mostra meno'}</span>
+                  <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  <span>
+                    {isEn
+                      ? `Show all ${items.length} personal paths`
+                      : `Mostra tutti i ${items.length} percorsi`}
+                  </span>
+                  <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </button>
           </div>
-          <span className="font-mono text-[9px] tracking-widest text-slate-500 uppercase">
-            {isEn ? 'SCROLL TO EXPLORE' : 'SCORRI PER ESPLORARE'}
-          </span>
-        </div>
+        )}
       </div>
     </section>
   );
@@ -172,6 +179,7 @@ export function buildSliderItems(
         r.frontmatter.type === 'role'
           ? t(lang, 'roadmaps.role')
           : t(lang, 'roadmaps.skill'),
+      topicCount: r.topicCount,
       moduleTitles:
         r.frontmatter.otherGroups.length > 0
           ? [

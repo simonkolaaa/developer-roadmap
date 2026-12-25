@@ -2,11 +2,12 @@
 import '../styles/global.css';
 
 import { CommandMenu } from '../components/CommandMenu/CommandMenu';
+import { CookieBanner } from '../components/CookieBanner';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation/Navigation.astro';
 import { PageProgress } from '../components/PageProgress';
-import { Toaster } from '../components/Toast';
 import { Preloader } from '../components/Preloader';
+import { Toaster } from '../components/Toast';
 import { cn } from '../lib/classname';
 import { localizePath } from '../i18n/ui';
 
@@ -32,6 +33,7 @@ const rawPath = Astro.locals.originalPathname ?? Astro.url.pathname;
 const siteOrigin = (Astro.site?.toString() || 'https://my-dev-roadmap.vercel.app').replace(/\/$/, '');
 const itUrl = `${siteOrigin}${localizePath(rawPath, 'it')}`;
 const enUrl = `${siteOrigin}${localizePath(rawPath, 'en')}`;
+const canonicalUrl = lang === 'en' ? enUrl : itUrl;
 
 const {
   title = 'Dev.Roadmaps — Simon Kola',
@@ -39,8 +41,8 @@ const {
   bodyClassName,
   description =
     lang === 'en'
-      ? 'Curated developer roadmaps, university notes, interactive blueprints, and AI roadmap studio for modern software development.'
-      : 'Roadmap interattive, appunti personali, guide tecniche e generatore AI per sviluppatori e architetti del software.',
+      ? 'Curated developer roadmaps, structured engineering notes, best practices, and a custom roadmap studio.'
+      : 'Roadmap interattive, appunti personali curati, best practice e studio di creazione personalizzato per sviluppatori.',
   keywords = [
     'roadmap',
     'developer',
@@ -62,6 +64,7 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="it" href={itUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={itUrl} />
@@ -73,34 +76,38 @@ const {
     {noIndex && <meta name="robots" content="noindex" />}
     <meta
       name="viewport"
-      content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
     />
     <meta http-equiv="Content-Language" content={lang} />
 
     <link rel="icon" href="/manifest/favicon.ico" type="image/x-icon" />
-    <meta name="theme-color" content="#0D0D1F" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#090A14" />
 
     <slot name="after-header" />
   </head>
   <body
     class={cn(
-      'flex min-h-screen flex-col bg-[#0D0D1F] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-cyan-200',
-      bodyClassName
+      'flex min-h-screen flex-col bg-[#090A14] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-cyan-200',
+      bodyClassName,
     )}
   >
+    <a href="#main-content" class="skip-nav">
+      {lang === 'en' ? 'Skip to content' : 'Salta al contenuto'}
+    </a>
+
     <Preloader client:only="react" />
+
+    <!-- Fixed top gradient mask behind floating navbar so scrolling content never collides visually -->
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 z-[9980] h-24 bg-gradient-to-b from-[#090A14] via-[#090A14]/88 to-transparent"
+      aria-hidden="true"
+    ></div>
+
     <slot name="page-header">
       <Navigation />
     </slot>
 
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
       <slot />
     </main>
 
@@ -110,8 +117,76 @@ const {
 
     <Toaster client:only="react" />
     <CommandMenu lang={lang} client:idle />
-    <PageProgress client:idle />
+    <CookieBanner lang={lang} client:idle />
+    <PageProgress initialMessage="" client:idle />
 
     <slot name="after-footer" />
+
+    <script>
+      let revealObserver: IntersectionObserver | null = null;
+      let revealFallbackTimer: number | null = null;
+
+      function setupScrollReveals() {
+        if (revealObserver) {
+          revealObserver.disconnect();
+          revealObserver = null;
+        }
+        if (revealFallbackTimer) {
+          window.clearTimeout(revealFallbackTimer);
+          revealFallbackTimer = null;
+        }
+
+        const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (els.length === 0) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !('IntersectionObserver' in window)) {
+          els.forEach((el) => {
+            el.classList.remove('reveal-pending');
+            el.classList.add('reveal-visible');
+          });
+          return;
+        }
+
+        els.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.classList.remove('reveal-pending');
+            el.classList.add('reveal-visible');
+          } else {
+            el.classList.add('reveal-pending');
+          }
+        });
+
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('reveal-pending');
+                entry.target.classList.add('reveal-visible');
+                revealObserver?.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: '0px 0px -30px 0px' },
+        );
+
+        els.forEach((el) => {
+          if (el.classList.contains('reveal-pending')) {
+            revealObserver?.observe(el);
+          }
+        });
+
+        // Safety fallback so no element can ever stay stuck invisible
+        revealFallbackTimer = window.setTimeout(() => {
+          els.forEach((el) => {
+            el.classList.remove('reveal-pending');
+            el.classList.add('reveal-visible');
+          });
+        }, 1200);
+      }
+
+      document.addEventListener('astro:page-load', setupScrollReveals);
+    </script>
   </body>
 </html>

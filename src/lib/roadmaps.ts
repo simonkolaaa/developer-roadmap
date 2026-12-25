@@ -13,6 +13,7 @@ import {
 export interface RoadmapSummary {
   slug: string;
   frontmatter: RoadmapFrontmatterV2;
+  topicCount: number;
 }
 
 export interface RoadmapDetail {
@@ -29,11 +30,25 @@ export interface RoadmapTopicDetail {
   entry: TopicContentEntry | null;
 }
 
+type TreeCountShape = {
+  sections?: Array<{
+    topics?: Array<{ id?: string; children?: unknown[] }>;
+  }>;
+};
+
 const roadmapMdModules = import.meta.glob<string>(
   '/src/data/roadmaps/*/*.md',
   {
     eager: true,
     query: '?raw',
+    import: 'default',
+  },
+);
+
+const roadmapTreeMetaModules = import.meta.glob<TreeCountShape>(
+  ['/src/data/roadmaps/*/*.json', '!/src/data/roadmaps/*/content.json'],
+  {
+    eager: true,
     import: 'default',
   },
 );
@@ -51,18 +66,40 @@ const bpMdModules = import.meta.glob<string>(
   },
 );
 
+const bpTreeMetaModules = import.meta.glob<TreeCountShape>(
+  [
+    '/src/data/best-practices/*/*.json',
+    '!/src/data/best-practices/*/content.json',
+  ],
+  {
+    eager: true,
+    import: 'default',
+  },
+);
+
 const bpTreeModules = import.meta.glob<{ default: unknown }>(
   '/src/data/best-practices/*/*.json',
 );
 
+function countTopics(tree?: TreeCountShape): number {
+  if (!tree?.sections || !Array.isArray(tree.sections)) return 0;
+  let total = 0;
+  for (const sec of tree.sections) {
+    if (Array.isArray(sec.topics)) {
+      total += sec.topics.length;
+    }
+  }
+  return total;
+}
+
 function parseRoadmapSummaries(
   mdModules: Record<string, string>,
+  treeMetaModules: Record<string, TreeCountShape>,
   prefix: string,
 ): RoadmapSummary[] {
   const results: RoadmapSummary[] = [];
 
   for (const [filePath, raw] of Object.entries(mdModules)) {
-    // Only match /src/data/<kind>/<slug>/<slug>.md
     const rel = filePath.replace(prefix, '');
     const parts = rel.split('/');
     if (parts.length !== 2) continue;
@@ -73,10 +110,15 @@ function parseRoadmapSummaries(
       const parsed = matter(raw);
       const valid = RoadmapFrontmatterV2Schema.safeParse(parsed.data);
       if (valid.success) {
-        results.push({ slug, frontmatter: valid.data });
+        const treeKey = `${prefix}${slug}/${slug}.json`;
+        results.push({
+          slug,
+          frontmatter: valid.data,
+          topicCount: countTopics(treeMetaModules[treeKey]),
+        });
       }
     } catch {
-      // Ignore legacy/invalid markdown files during migration
+      // Ignore invalid markdown entries
     }
   }
 
@@ -137,8 +179,13 @@ const bpDetailCache = new Map<string, RoadmapDetail | null>();
 export function listRoadmaps(): RoadmapSummary[] {
   return (cachedRoadmaps ??= parseRoadmapSummaries(
     roadmapMdModules,
+    roadmapTreeMetaModules,
     '/src/data/roadmaps/',
   ));
+}
+
+export function getRoadmapsIndex(): RoadmapSummary[] {
+  return listRoadmaps();
 }
 
 export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
@@ -161,6 +208,12 @@ export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
   );
   roadmapDetailCache.set(normalized, detail);
   return detail;
+}
+
+export async function getRoadmapDetail(
+  slug: string,
+): Promise<RoadmapDetail | null> {
+  return getRoadmap(slug);
 }
 
 export async function getTopic(
@@ -200,6 +253,7 @@ export async function getTopic(
 export function listBestPractices(): RoadmapSummary[] {
   return (cachedBestPractices ??= parseRoadmapSummaries(
     bpMdModules,
+    bpTreeMetaModules,
     '/src/data/best-practices/',
   ));
 }

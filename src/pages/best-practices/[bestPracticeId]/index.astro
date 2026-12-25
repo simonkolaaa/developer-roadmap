@@ -33,18 +33,18 @@ const displayDesc = frontmatter.description[lang];
   resourceId={bp.slug}
   resourceType="best-practice"
 >
-  <main class="min-h-screen bg-[#030307] pt-28 pb-28 text-zinc-100 sm:pt-36">
-    <header class="mx-auto mb-10 max-w-[1400px] border-b border-white/10 px-4 pb-8 sm:px-8">
+  <div class="min-h-screen bg-[#090A14] pt-28 pb-28 text-zinc-100 sm:pt-32">
+    <header class="mx-auto mb-10 max-w-[1400px] border-b border-white/[0.08] px-4 pb-8 sm:px-8">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
+        <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
           <a
             href={localizePath('/best-practices', lang)}
-            class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-bold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 font-semibold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
           >
             ← {t(lang, 'nav.bestPractices')}
           </a>
-          <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 font-bold text-purple-300">
-            {tree.sections.reduce((acc, s) => acc + s.topics.length, 0)} CHECKS
+          <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-semibold text-violet-300">
+            {tree.sections.reduce((acc, s) => acc + s.topics.length, 0)} {t(lang, 'roadmaps.topics')}
           </span>
         </div>
 
@@ -55,10 +55,10 @@ const displayDesc = frontmatter.description[lang];
         />
       </div>
 
-      <h1 class="font-display mb-3 text-4xl font-black tracking-tight text-white uppercase sm:text-6xl">
+      <h1 class="font-display mb-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
         {displayTitle}
       </h1>
-      <p class="max-w-3xl text-base leading-relaxed font-light text-zinc-400 sm:text-lg">
+      <p class="max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">
         {displayDesc}
       </p>
     </header>
@@ -75,13 +75,13 @@ const displayDesc = frontmatter.description[lang];
       />
 
       {frontmatter.faqs && frontmatter.faqs.length > 0 && (
-        <section class="mt-14 rounded-3xl border border-white/10 bg-[#080814] p-6 sm:p-8">
-          <h2 class="mb-5 text-xl font-bold text-white uppercase">
+        <section class="surface-card mt-14 rounded-3xl p-6 sm:p-8">
+          <h2 class="mb-5 text-xl font-bold text-white">
             {t(lang, 'roadmap.faqs')}
           </h2>
           <div class="space-y-3">
             {frontmatter.faqs.map((faq) => (
-              <details class="group rounded-2xl border border-white/10 bg-black/40 p-5 open:border-purple-400/50">
+              <details class="group rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 open:border-violet-400/40">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
                   <span>{faq.q[lang]}</span>
                   <span class="font-mono text-xs text-cyan-400 transition-transform group-open:rotate-180">
@@ -97,5 +97,5 @@ const displayDesc = frontmatter.description[lang];
         </section>
       )}
     </div>
-  </main>
+  </div>
 </BaseLayout>

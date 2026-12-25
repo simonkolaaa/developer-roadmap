@@ -1,18 +1,17 @@
 ---
 import { localizePath, t } from '../i18n/ui';
-import { listBestPractices, listRoadmaps } from '../lib/roadmaps';
+import { getRoadmapsIndex, listBestPractices } from '../lib/roadmaps';
 import { getAllVideos } from '../lib/video';
 
 const lang = Astro.locals.lang ?? 'it';
-const roadmapCount = listRoadmaps().length;
+const isEn = lang === 'en';
+const roadmapCount = getRoadmapsIndex().length;
 const bpCount = listBestPractices().length;
 const videoCount = (await getAllVideos()).length;
 ---
 
-<footer
-  style="background: #08081A; border-top: 1px solid rgba(139,92,246,0.15);"
->
-  <div class="container py-14 pb-10">
+<footer class="border-t border-white/[0.08] bg-[#06070F] pb-[env(safe-area-inset-bottom)]">
+  <div class="container py-12 pb-10">
     <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
       <!-- Brand column -->
       <div class="max-w-[360px]">
@@ -21,17 +20,11 @@ const videoCount = (await getAllVideos()).length;
           class="group inline-flex items-center gap-2.5"
           aria-label="Home — Dev.Roadmaps"
         >
-          <div
-            class="flex h-8 w-8 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110"
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105"
             style="background: linear-gradient(135deg, #8B5CF6, #22D3EE);"
           >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path
                 d="M2 2h3v3H2zM7 2h3v3H7zM2 7h3v3H2zM7 9.5L10 7"
                 stroke="white"
@@ -40,9 +33,9 @@ const videoCount = (await getAllVideos()).length;
                 stroke-linejoin="round"
               ></path>
             </svg>
-          </div>
+          </span>
           <span class="font-space-grotesk text-[15px] font-semibold">
-            <span class="text-violet-400">Dev</span><span class="font-light text-slate-400">.Roadmaps</span>
+            <span class="text-violet-300">Dev</span><span class="font-normal text-slate-300">.Roadmaps</span>
           </span>
         </a>
 
@@ -50,43 +43,35 @@ const videoCount = (await getAllVideos()).length;
           {t(lang, 'footer.tagline')}
         </p>
 
-        <!-- Social links -->
-        <div class="mt-6 flex items-center gap-3">
-          <a
-            href="https://github.com/simonkolaaa"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-violet-500/20 bg-violet-500/10 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-violet-300"
-            aria-label="GitHub profile"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-            </svg>
-          </a>
-
+        <!-- Direct links -->
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
           <a
             href="https://simonkolaaa.github.io"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-violet-500/20 bg-violet-500/10 text-slate-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:text-cyan-300"
-            aria-label="Personal website"
+            class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-white"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 8v4"></path>
-              <path d="M12 16h.01"></path>
-            </svg>
+            <span>Portfolio — Simon Kola</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://github.com/simonkolaaa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-violet-400/45 hover:text-white"
+          >
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <!-- Built with badges -->
         <div class="mt-5 flex flex-wrap items-center gap-2">
           <span class="font-mono text-[9px] tracking-widest text-slate-500 uppercase">
-            Built with
+            {isEn ? 'Built with' : 'Realizzato con'}
           </span>
           {
-            ['Astro 5', 'React 19', 'Tailwind', 'Gemini / Ollama'].map((tech) => (
-              <span class="rounded border border-violet-500/20 bg-violet-500/10 px-2 py-0.5 font-mono text-[9px] tracking-wider text-violet-300 uppercase">
+            ['Astro 5', 'React 19', 'Tailwind v4'].map((tech) => (
+              <span class="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] tracking-wider text-slate-300 uppercase">
                 {tech}
               </span>
             ))
@@ -95,35 +80,35 @@ const videoCount = (await getAllVideos()).length;
       </div>
 
       <!-- Nav columns -->
-      <div class="flex flex-wrap gap-10">
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-10">
         <div>
-          <p class="mb-4 font-mono text-[10px] tracking-[0.25em] text-slate-400 uppercase">
-            {lang === 'en' ? 'Navigation' : 'Navigazione'}
+          <p class="mb-3 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
+            {isEn ? 'Navigation' : 'Navigazione'}
           </p>
-          <nav class="flex flex-col gap-2.5 text-sm text-slate-400">
-            <a href={localizePath('/', lang)} class="transition-colors hover:text-violet-300">
+          <nav class="flex flex-col gap-2 text-sm text-slate-400">
+            <a href={localizePath('/', lang)} class="transition-colors hover:text-white">
               {t(lang, 'nav.home')}
             </a>
-            <a href={localizePath('/roadmaps', lang)} class="transition-colors hover:text-violet-300">
+            <a href={localizePath('/roadmaps', lang)} class="transition-colors hover:text-white">
               {t(lang, 'nav.roadmaps')} ({roadmapCount})
             </a>
-            <a href={localizePath('/ai', lang)} class="transition-colors hover:text-violet-300">
+            <a href={localizePath('/ai', lang)} class="transition-colors hover:text-white">
               {t(lang, 'nav.ai')}
             </a>
-            <a href={localizePath('/my-roadmap', lang)} class="transition-colors hover:text-violet-300">
+            <a href={localizePath('/my-roadmap', lang)} class="transition-colors hover:text-white">
               {t(lang, 'nav.myRoadmaps')}
             </a>
-            <a href={localizePath('/about', lang)} class="transition-colors hover:text-violet-300">
+            <a href={localizePath('/about', lang)} class="transition-colors hover:text-white">
               {t(lang, 'nav.about')}
             </a>
           </nav>
         </div>
 
         <div>
-          <p class="mb-4 font-mono text-[10px] tracking-[0.25em] text-slate-400 uppercase">
-            {lang === 'en' ? 'Resources' : 'Risorse'}
+          <p class="mb-3 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
+            {isEn ? 'Resources' : 'Risorse'}
           </p>
-          <nav class="flex flex-col gap-2.5 text-sm text-slate-400">
+          <nav class="flex flex-col gap-2 text-sm text-slate-400">
             <a href={localizePath('/best-practices', lang)} class="transition-colors hover:text-cyan-300">
               {t(lang, 'nav.bestPractices')} ({bpCount})
             </a>
@@ -138,17 +123,34 @@ const videoCount = (await getAllVideos()).length;
             </a>
           </nav>
         </div>
+
+        <div class="col-span-2 sm:col-span-1">
+          <p class="mb-3 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
+            {isEn ? 'Legal' : 'Legale'}
+          </p>
+          <nav class="flex flex-col gap-2 text-sm text-slate-400">
+            <a href={localizePath('/privacy-policy', lang)} class="transition-colors hover:text-white">
+              {t(lang, 'legal.privacy')}
+            </a>
+            <a href={localizePath('/cookie-policy', lang)} class="transition-colors hover:text-white">
+              {t(lang, 'legal.cookies')}
+            </a>
+            <button
+              type="button"
+              onclick="window.dispatchEvent(new CustomEvent('open-cookie-settings'))"
+              class="cursor-pointer text-left text-sm text-slate-400 transition-colors hover:text-cyan-300"
+            >
+              {t(lang, 'legal.manageCookies')}
+            </button>
+          </nav>
+        </div>
       </div>
     </div>
 
-    <!-- Bottom bar -->
-    <div
-      class="mt-10 flex flex-col items-center justify-between gap-3 pt-6 text-[11px] text-slate-500 sm:flex-row"
-      style="border-top: 1px solid rgba(139,92,246,0.1);"
-    >
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-500 sm:flex-row">
       <p>&copy; {new Date().getFullYear()} Dev.Roadmaps — Simon Kola.</p>
       <p class="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
-        IT &amp; EN &bull; {roadmapCount} Roadmaps &bull; {bpCount} Best Practices
+        {roadmapCount} {isEn ? 'Roadmaps' : 'Roadmap'} · {bpCount} Best Practices · {videoCount} Video
       </p>
     </div>
   </div>

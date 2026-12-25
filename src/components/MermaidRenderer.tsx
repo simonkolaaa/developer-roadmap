@@ -104,35 +104,41 @@ export const MermaidRenderer = ({
     };
 
     if (!window.mermaid) {
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
-      script.async = true;
-      script.onload = () => {
-        window.mermaid.initialize({
-          startOnLoad: false,
-          theme: 'dark',
-          securityLevel: 'loose',
-          themeVariables: {
-            primaryColor: '#8B5CF6',
-            primaryTextColor: '#F8FAFC',
-            primaryBorderColor: '#8B5CF6',
-            lineColor: '#38BDF8',
-            secondaryColor: '#0F172A',
-            tertiaryColor: '#090914',
-            mainBkg: '#0B0B1A',
-            nodeBorder: '#8B5CF6',
-            clusterBkg: '#111128',
-            titleColor: '#F8FAFC',
-            fontFamily: 'Space Grotesk, DM Sans, sans-serif',
-          },
-          flowchart: {
-            htmlLabels: true,
-            curve: 'basis',
-          },
+      let cancelled = false;
+      import('mermaid')
+        .then(({ default: mermaid }) => {
+          if (cancelled) return;
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: 'dark',
+            securityLevel: 'loose',
+            themeVariables: {
+              primaryColor: '#8B5CF6',
+              primaryTextColor: '#F8FAFC',
+              primaryBorderColor: '#8B5CF6',
+              lineColor: '#38BDF8',
+              secondaryColor: '#0F172A',
+              tertiaryColor: '#090914',
+              mainBkg: '#0B0B1A',
+              nodeBorder: '#8B5CF6',
+              clusterBkg: '#111128',
+              titleColor: '#F8FAFC',
+              fontFamily: 'Space Grotesk, DM Sans, sans-serif',
+            },
+            flowchart: {
+              htmlLabels: true,
+              curve: 'basis',
+            },
+          });
+          window.mermaid = mermaid;
+          setIsLoaded(true);
+        })
+        .catch(() => {
+          // ignore lazy import failure
         });
-        setIsLoaded(true);
+      return () => {
+        cancelled = true;
       };
-      document.body.appendChild(script);
     } else {
       setIsLoaded(true);
     }

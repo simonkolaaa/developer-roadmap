@@ -15,6 +15,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // https://astro.build/config
 export default defineConfig({
   site: 'https://my-dev-roadmap.vercel.app/',
+  prefetch: {
+    prefetchAll: false,
+    defaultStrategy: 'hover',
+  },
   redirects: {
     '/ai-tutor': {
       status: 301,

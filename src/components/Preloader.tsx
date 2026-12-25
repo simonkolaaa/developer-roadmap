@@ -1,10 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-/**
- * 23 font che ciclano rapidamente sul nome prima dell'entrata nel sito.
- * Mix di Google Fonts + web-safe per variazione visiva istantanea.
- */
 const CYCLING_FONTS = [
   '"Courier New", monospace',
   '"Georgia", serif',
@@ -28,7 +24,7 @@ const CYCLING_FONTS = [
   '"Baskerville", serif',
   '"Optima", sans-serif',
   '"Franklin Gothic", sans-serif',
-  '"Orbitron", sans-serif', // Font finale
+  '"Orbitron", sans-serif',
 ];
 
 export const Preloader = () => {
@@ -41,13 +37,19 @@ export const Preloader = () => {
     try {
       sessionStorage.setItem('intro_played', 'true');
     } catch {}
-    document.body.style.overflow = 'unset';
+    document.body.style.overflow = '';
     setPhase('exit');
-    setTimeout(() => setShouldRender(false), 450);
+    window.setTimeout(() => setShouldRender(false), 320);
   }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        sessionStorage.setItem('intro_played', 'true');
+      } catch {}
+      return;
+    }
     try {
       if (sessionStorage.getItem('intro_played')) {
         return;
@@ -57,51 +59,48 @@ export const Preloader = () => {
     setShouldRender(true);
   }, []);
 
-  // Font cycling: cambia font ogni 120ms attraverso tutti i 23 font
   useEffect(() => {
     if (!shouldRender || cycleComplete) return;
 
-    const interval = setInterval(() => {
+    const interval = window.setInterval(() => {
       setCurrentFontIndex((prev) => {
         const next = prev + 1;
         if (next >= CYCLING_FONTS.length) {
           setCycleComplete(true);
-          clearInterval(interval);
+          window.clearInterval(interval);
           return CYCLING_FONTS.length - 1;
         }
         return next;
       });
-    }, 120);
+    }, 105);
 
-    return () => clearInterval(interval);
+    return () => window.clearInterval(interval);
   }, [shouldRender, cycleComplete]);
 
-  // Dopo il cycling, avvia reveal -> exit
   useEffect(() => {
     if (!cycleComplete) return;
 
-    const revealTimer = setTimeout(() => {
+    const revealTimer = window.setTimeout(() => {
       setPhase('reveal');
-    }, 550);
+    }, 450);
 
-    const exitTimer = setTimeout(() => {
+    const exitTimer = window.setTimeout(() => {
       setPhase('exit');
-    }, 1250);
+    }, 950);
 
-    const removeTimer = setTimeout(() => {
-      document.body.style.overflow = 'unset';
+    const removeTimer = window.setTimeout(() => {
+      document.body.style.overflow = '';
       setShouldRender(false);
-    }, 2000);
+    }, 1450);
 
     return () => {
-      clearTimeout(revealTimer);
-      clearTimeout(exitTimer);
-      clearTimeout(removeTimer);
-      document.body.style.overflow = 'unset';
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+      document.body.style.overflow = '';
     };
   }, [cycleComplete]);
 
-  // Lock scroll & keyboard skip durante il cycling
   useEffect(() => {
     if (!shouldRender) return;
     document.body.style.overflow = 'hidden';
@@ -115,7 +114,7 @@ export const Preloader = () => {
 
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [shouldRender, dismissNow]);
 
@@ -133,105 +132,70 @@ export const Preloader = () => {
           className="fixed inset-0 z-[100000] flex cursor-pointer items-center justify-center bg-[#020617] select-none"
           exit={{
             opacity: 0,
-            scale: 1.08,
-            filter: 'blur(10px)',
-            transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
+            scale: 1.05,
+            transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
           }}
         >
-          {/* Flash visivo al cambio font */}
-          <motion.div
-            key={currentFontIndex}
-            className="pointer-events-none absolute inset-0 bg-white/[0.015]"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 0.1 }}
-          />
-
-          {/* Contenuto centrato */}
           <div className="flex flex-col items-center justify-center gap-3 px-4">
-            {/* SIMON — sempre bianco */}
-            <div className="overflow-hidden">
-              <div className="text-center">
-                <span
-                  className="block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none transition-none sm:text-7xl md:text-8xl lg:text-9xl"
-                  style={{ fontFamily: currentFont }}
-                >
-                  SIMON
-                </span>
-              </div>
-            </div>
+            <span
+              className="block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
+              style={{ fontFamily: currentFont }}
+            >
+              SIMON
+            </span>
+            <span
+              className="block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
+              style={{
+                fontFamily: currentFont,
+                background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              KOLA
+            </span>
 
-            {/* KOLA — gradiente blu->viola */}
-            <div className="overflow-hidden">
-              <div className="text-center">
-                <span
-                  className="block text-5xl font-black leading-none tracking-tighter uppercase select-none transition-none sm:text-7xl md:text-8xl lg:text-9xl"
-                  style={{
-                    fontFamily: currentFont,
-                    background: 'linear-gradient(90deg, #60a5fa, #a855f7)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
-                  KOLA
-                </span>
-              </div>
-            </div>
-
-            {/* Linea decorativa — appare solo con il font finale */}
             <motion.div
               initial={{ scaleX: 0, opacity: 0 }}
               animate={isFinalFont ? { scaleX: 1, opacity: 1 } : {}}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="h-[1px] w-24 origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent"
             />
 
-            {/* Sottotitolo — appare solo con il font finale */}
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={isFinalFont ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className="text-center font-mono text-[10px] tracking-[0.5em] text-slate-500 uppercase sm:text-xs"
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="text-center font-mono text-[10px] tracking-[0.5em] text-slate-400 uppercase sm:text-xs"
             >
               Developer Roadmaps
             </motion.p>
 
-            {/* Indicatore di cycling */}
-            <motion.div
-              className="mt-6 h-[2px] w-32 overflow-hidden rounded-full bg-white/10"
-              animate={isFinalFont ? { opacity: 0, y: -10 } : { opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500"
+            <div className="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-100"
                 style={{
                   width: `${((currentFontIndex + 1) / CYCLING_FONTS.length) * 100}%`,
                 }}
-                transition={{ duration: 0.08 }}
               />
-            </motion.div>
+            </div>
 
-            {/* Font name indicator */}
-            <motion.span
-              key={currentFont}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isFinalFont ? 0 : 0.3 }}
-              className="mt-1 font-mono text-[8px] tracking-widest text-white/30 uppercase"
+            <span
+              className="mt-1 font-mono text-[9px] tracking-widest text-white/35 uppercase transition-opacity duration-200"
+              style={{ opacity: isFinalFont ? 0 : 0.45 }}
             >
               {currentFont.split(',')[0].replace(/"/g, '')}
-            </motion.span>
+            </span>
           </div>
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-purple-900/8 via-transparent to-blue-900/8" />
         </motion.div>
       ) : (
         <motion.div
           key="preloader-exit"
           className="pointer-events-none fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617]"
           initial={{ opacity: 1 }}
-          animate={{ opacity: 0, scale: 1.08, filter: 'blur(10px)' }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
         >
           <div className="flex flex-col items-center justify-center gap-3 px-4">
             <span className="font-orbitron block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl">
@@ -240,7 +204,7 @@ export const Preloader = () => {
             <span
               className="font-orbitron block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
               style={{
-                background: 'linear-gradient(90deg, #60a5fa, #a855f7)',
+                background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',

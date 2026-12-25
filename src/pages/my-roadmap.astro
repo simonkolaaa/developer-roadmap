@@ -1,11 +1,32 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SavedRoadmapViewer } from '../components/SavedRoadmapViewer';
+import { getRoadmapsIndex, listBestPractices } from '../lib/roadmaps';
 import { localizePath, t } from '../i18n/ui';
 
 export const prerender = false;
 
 const lang = Astro.locals.lang ?? 'it';
+const roadmaps = getRoadmapsIndex();
+const bps = listBestPractices();
+
+const catalogItems = [
+  ...roadmaps.map((r) => ({
+    slug: r.slug,
+    titleIt: r.frontmatter.title.it,
+    titleEn: r.frontmatter.title.en,
+    type: 'roadmap' as const,
+    href: `/${r.slug}`,
+  })),
+  ...bps.map((bp) => ({
+    slug: bp.slug,
+    titleIt: bp.frontmatter.title.it,
+    titleEn: bp.frontmatter.title.en,
+    type: 'best-practice' as const,
+    href: `/best-practices/${bp.slug}`,
+  })),
+];
 ---
 
 <BaseLayout
@@ -13,22 +34,18 @@ const lang = Astro.locals.lang ?? 'it';
   description={t(lang, 'my.subtitle')}
   permalink="/my-roadmap"
 >
-  <div class="min-h-screen bg-[#0D0D1F] pt-24 text-slate-100">
-    <div class="border-y border-violet-500/15 bg-[#12122A]/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-3 font-mono text-xs sm:px-8">
-        <a
-          href={localizePath('/', lang)}
-          class="text-slate-400 transition-colors hover:text-cyan-400"
-        >
-          DEV.ROADMAPS // {t(lang, 'roadmap.home')}
-        </a>
-        <span class="text-slate-600">/</span>
-        <span class="font-bold text-violet-300 uppercase">
-          {t(lang, 'nav.myRoadmaps')}
-        </span>
-      </div>
-    </div>
+  <PageHeader
+    kicker={lang === 'en' ? 'Personal Dashboard' : 'Dashboard Personale'}
+    title={lang === 'en' ? 'Your Custom' : 'Le Tue'}
+    highlight={lang === 'en' ? 'Maps' : 'Mappe'}
+    description={t(lang, 'my.subtitle')}
+    breadcrumbs={[
+      { label: t(lang, 'nav.home'), href: localizePath('/', lang) },
+      { label: t(lang, 'nav.myRoadmaps') },
+    ]}
+  />
 
-    <SavedRoadmapViewer lang={lang} client:only="react" />
-  </div>
+  <section class="min-h-[60vh] bg-[#090A14] py-10 pb-24 text-slate-100">
+    <SavedRoadmapViewer lang={lang} catalogItems={catalogItems} client:only="react" />
+  </section>
 </BaseLayout>

@@ -53,7 +53,7 @@ const LINK_KIND_ICONS: Record<TopicLinkKind, React.ReactNode> = {
   doc: <BookOpen className="h-3.5 w-3.5 text-cyan-400" />,
   wiki: <Globe className="h-3.5 w-3.5 text-violet-400" />,
   forum: <MessageSquare className="h-3.5 w-3.5 text-amber-400" />,
-  video: <Video className="h-3.5 w-3.5 text-lime-400" />,
+  video: <Video className="h-3.5 w-3.5 text-emerald-400" />,
 };
 
 export function RoadmapRenderer({
@@ -69,9 +69,24 @@ export function RoadmapRenderer({
   const [selected, setSelected] = useState<SelectedNodeState | null>(null);
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');
   const [hydrated, setHydrated] = useState(false);
+  const [obsidianEnabled, setObsidianEnabled] = useState(false);
 
   useEffect(() => {
     setHydrated(true);
+    if (window.innerWidth < 768) {
+      setViewMode('list');
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('obsidian') === '1') {
+        localStorage.setItem('dev-roadmaps-obsidian', '1');
+      } else if (params.get('obsidian') === '0') {
+        localStorage.removeItem('dev-roadmaps-obsidian');
+      }
+      setObsidianEnabled(localStorage.getItem('dev-roadmaps-obsidian') === '1');
+    } catch {
+      setObsidianEnabled(false);
+    }
   }, []);
 
   // Pan & Zoom state for the interactive graph canvas
@@ -284,7 +299,7 @@ export function RoadmapRenderer({
   const statusBadge = (id: string) => {
     const st = progress[id];
     if (st === 'done') {
-      return <CheckCircle2 className="h-4 w-4 shrink-0 text-lime-400" />;
+      return <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />;
     }
     if (st === 'learning') {
       return <Clock className="h-4 w-4 shrink-0 text-cyan-400" />;
@@ -301,10 +316,10 @@ export function RoadmapRenderer({
   return (
     <div className="relative w-full" data-hydrated={hydrated ? 'true' : 'false'}>
       {/* Progress & Controls HUD */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#080814]/90 p-4 backdrop-blur-xl">
+      <div className="surface-card mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
-            <span className="inline-block h-2 w-2 rounded-full bg-lime-400 shadow-[0_0_8px_#a3e635]" />
+            <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
             <span className="uppercase tracking-wider text-zinc-400">
               {t(lang, 'roadmap.progress')}:
             </span>
@@ -315,7 +330,7 @@ export function RoadmapRenderer({
 
           <div className="h-2 w-36 overflow-hidden rounded-full bg-white/10 sm:w-48">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-purple-500 via-cyan-400 to-lime-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-500"
               style={{ width: `${stats.pct}%` }}
             />
           </div>
@@ -325,14 +340,14 @@ export function RoadmapRenderer({
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-xl border border-white/10 bg-black/40 p-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-xl border border-white/[0.08] bg-[#090A14]/70 p-1">
             <button
               type="button"
               onClick={() => setViewMode('graph')}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+              className={`flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 viewMode === 'graph'
-                  ? 'bg-purple-600 text-white'
+                  ? 'bg-violet-600 text-white'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -342,9 +357,9 @@ export function RoadmapRenderer({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+              className={`flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 viewMode === 'list'
-                  ? 'bg-purple-600 text-white'
+                  ? 'bg-violet-600 text-white'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -354,14 +369,14 @@ export function RoadmapRenderer({
           </div>
 
           {viewMode === 'graph' && (
-            <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#090A14]/70 p-1">
               <button
                 type="button"
                 title={t(lang, 'roadmap.zoomOut')}
                 onClick={() =>
                   setZoom((z) => Math.max(0.55, Number((z - 0.15).toFixed(2))))
                 }
-                className="cursor-pointer rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-[40px] min-w-[36px] cursor-pointer items-center justify-center rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <ZoomOut className="h-3.5 w-3.5" />
               </button>
@@ -374,7 +389,7 @@ export function RoadmapRenderer({
                 onClick={() =>
                   setZoom((z) => Math.min(1.65, Number((z + 0.15).toFixed(2))))
                 }
-                className="cursor-pointer rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-[40px] min-w-[36px] cursor-pointer items-center justify-center rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
               </button>
@@ -385,7 +400,7 @@ export function RoadmapRenderer({
                   setZoom(1);
                   setPan({ x: 0, y: 0 });
                 }}
-                className="cursor-pointer rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-[40px] min-w-[36px] cursor-pointer items-center justify-center rounded-lg p-1.5 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </button>
@@ -404,7 +419,7 @@ export function RoadmapRenderer({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerLeave={onPointerUp}
-          className="relative overflow-x-auto overflow-y-auto rounded-3xl border border-white/10 bg-[#05050D] shadow-[0_25px_80px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing"
+          className="relative overflow-x-auto overflow-y-auto rounded-3xl border border-white/[0.08] bg-[#06070F] shadow-[0_25px_80px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing"
           style={{
             backgroundImage:
               'radial-gradient(rgba(139, 92, 246, 0.14) 1px, transparent 1px)',
@@ -428,9 +443,9 @@ export function RoadmapRenderer({
             >
               <defs>
                 <linearGradient id={`spine-${slug}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#a855f7" stopOpacity="0.85" />
-                  <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#a3e635" stopOpacity="0.7" />
+                  <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.85" />
+                  <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#10B981" stopOpacity="0.7" />
                 </linearGradient>
               </defs>
 
@@ -461,7 +476,7 @@ export function RoadmapRenderer({
                       <path
                         d={`M ${startX} ${startY} C ${startX + ctrlOffset} ${startY}, ${targetX - ctrlOffset} ${targetY}, ${targetX} ${targetY}`}
                         fill="none"
-                        stroke={isDone ? '#a3e635' : topic.optional ? '#64748b' : '#38bdf8'}
+                        stroke={isDone ? '#10B981' : topic.optional ? '#64748b' : '#22D3EE'}
                         strokeOpacity={isDone ? 0.85 : 0.45}
                         strokeWidth={topic.optional ? 1.5 : 2}
                         strokeDasharray={topic.optional ? '5 5' : undefined}
@@ -470,7 +485,7 @@ export function RoadmapRenderer({
                         cx={startX}
                         cy={startY}
                         r={4}
-                        fill={isDone ? '#a3e635' : '#22d3ee'}
+                        fill={isDone ? '#10B981' : '#22D3EE'}
                       />
                     </g>
                   );
@@ -490,11 +505,11 @@ export function RoadmapRenderer({
                 }}
                 className="z-10 flex items-center justify-center"
               >
-                <div className="flex w-full items-center justify-between gap-3 rounded-2xl border border-purple-400/40 bg-[#0D0D1E]/95 px-4 py-2.5 shadow-[0_0_25px_rgba(168,85,247,0.22)] backdrop-blur-md">
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-purple-300">
+                <div className="flex w-full items-center justify-between gap-3 rounded-2xl border border-violet-400/40 bg-[#0F1120]/95 px-4 py-2.5 shadow-[0_0_25px_rgba(139,92,246,0.2)] backdrop-blur-md">
+                  <span className="font-mono text-[10px] font-bold tracking-widest text-violet-300">
                     {String(sec.index + 1).padStart(2, '0')}
                   </span>
-                  <span className="truncate text-center text-xs font-extrabold tracking-wide text-white uppercase">
+                  <span className="truncate text-center text-xs font-bold tracking-wide text-white">
                     {sec.title}
                   </span>
                   <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
@@ -511,12 +526,12 @@ export function RoadmapRenderer({
                 const isSelected = selected?.id === topic.id;
                 const borderClass =
                   st === 'done'
-                    ? 'border-lime-400/60 bg-lime-950/20'
+                    ? 'border-emerald-400/50 bg-emerald-950/20'
                     : st === 'learning'
-                      ? 'border-cyan-400/60 bg-cyan-950/20'
+                      ? 'border-cyan-400/50 bg-cyan-950/20'
                       : st === 'skip'
                         ? 'border-zinc-700/60 bg-zinc-900/40 opacity-65'
-                        : 'border-white/15 bg-[#0A0A18]/95 hover:border-cyan-400/60';
+                        : 'border-white/[0.1] bg-[#0F1120]/95 hover:border-cyan-400/50';
 
                 return (
                   <div
@@ -581,13 +596,13 @@ export function RoadmapRenderer({
           {tree.sections.map((sec, sIdx) => (
             <section
               key={sec.id}
-              className="rounded-3xl border border-white/10 bg-[#080814]/90 p-6"
+              className="surface-card rounded-3xl p-5 sm:p-6"
             >
-              <div className="mb-4 flex items-center gap-3 border-b border-white/10 pb-3">
-                <span className="rounded-lg bg-purple-500/20 px-2.5 py-1 font-mono text-xs font-bold text-purple-300">
+              <div className="mb-4 flex items-center gap-3 border-b border-white/[0.08] pb-3">
+                <span className="rounded-lg bg-violet-500/20 px-2.5 py-1 font-mono text-xs font-bold text-violet-300">
                   {String(sIdx + 1).padStart(2, '0')}
                 </span>
-                <h2 className="text-lg font-extrabold tracking-tight text-white">
+                <h2 className="text-lg font-bold tracking-tight text-white">
                   {sec.title[lang]}
                 </h2>
               </div>
@@ -598,7 +613,7 @@ export function RoadmapRenderer({
                     key={topic.id}
                     type="button"
                     onClick={() => openTopic(topic, sec.title[lang])}
-                    className="flex cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-black/40 p-4 text-left transition-all hover:border-cyan-400/50 hover:bg-[#0D0D1F]"
+                    className="flex min-h-[52px] cursor-pointer flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#090A14]/70 p-4 text-left transition-all hover:border-cyan-400/40 hover:bg-[#0F1120]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-bold text-zinc-100">
@@ -635,14 +650,14 @@ export function RoadmapRenderer({
           <aside
             data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/15 bg-[#070712] p-6 text-zinc-100 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] sm:p-8"
+            className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/[0.1] bg-[#090A14] p-6 text-zinc-100 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] sm:p-8"
           >
-            <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
               <div>
-                <div className="mb-1.5 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-400 uppercase">
+                <div className="mb-1.5 font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-400 uppercase">
                   {roadmapTitle} // {selected.sectionTitle}
                 </div>
-                <h3 className="text-2xl font-black tracking-tight text-white">
+                <h3 className="text-2xl font-bold tracking-tight text-white">
                   {selected.title}
                 </h3>
               </div>
@@ -650,21 +665,21 @@ export function RoadmapRenderer({
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="cursor-pointer rounded-xl border border-white/10 bg-white/5 p-2 text-zinc-400 transition-colors hover:bg-white/15 hover:text-white"
+                className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] p-2 text-zinc-400 transition-colors hover:bg-white/15 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Progress controls */}
-            <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-black/40 p-3">
+            <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
               <button
                 type="button"
                 onClick={() => setNodeStatus(selected.id, 'done')}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
+                className={`flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                   progress[selected.id] === 'done'
-                    ? 'bg-lime-500 text-black'
-                    : 'bg-white/5 text-zinc-300 hover:bg-lime-500/20 hover:text-lime-300'
+                    ? 'bg-emerald-500 text-black'
+                    : 'bg-white/[0.05] text-zinc-300 hover:bg-emerald-500/20 hover:text-emerald-300'
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -673,10 +688,10 @@ export function RoadmapRenderer({
               <button
                 type="button"
                 onClick={() => setNodeStatus(selected.id, 'learning')}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
+                className={`flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                   progress[selected.id] === 'learning'
                     ? 'bg-cyan-400 text-black'
-                    : 'bg-white/5 text-zinc-300 hover:bg-cyan-500/20 hover:text-cyan-300'
+                    : 'bg-white/[0.05] text-zinc-300 hover:bg-cyan-500/20 hover:text-cyan-300'
                 }`}
               >
                 <Clock className="h-3.5 w-3.5" />
@@ -685,10 +700,10 @@ export function RoadmapRenderer({
               <button
                 type="button"
                 onClick={() => setNodeStatus(selected.id, 'skip')}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
+                className={`flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                   progress[selected.id] === 'skip'
                     ? 'bg-zinc-600 text-white'
-                    : 'bg-white/5 text-zinc-300 hover:bg-white/15'
+                    : 'bg-white/[0.05] text-zinc-300 hover:bg-white/15'
                 }`}
               >
                 <SkipForward className="h-3.5 w-3.5" />
@@ -698,7 +713,7 @@ export function RoadmapRenderer({
                 <button
                   type="button"
                   onClick={() => setNodeStatus(selected.id, null)}
-                  className="ml-auto flex cursor-pointer items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs text-zinc-400 hover:text-white"
+                  className="ml-auto flex min-h-[44px] cursor-pointer items-center gap-1 rounded-xl px-3 py-2 text-xs text-zinc-400 hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3" />
                   {t(lang, 'roadmap.resetStatus')}
@@ -735,16 +750,16 @@ export function RoadmapRenderer({
               </div>
             )}
 
-            {/* Obsidian Note Link */}
-            {selectedEntry?.notePath && (
-              <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
-                <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold tracking-wider text-amber-300 uppercase">
+            {/* Obsidian Note Link (opt-in via ?obsidian=1) */}
+            {obsidianEnabled && selectedEntry?.notePath && (
+              <div className="mt-6 rounded-2xl border border-violet-500/30 bg-violet-500/10 p-4">
+                <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold tracking-wider text-violet-300 uppercase">
                   <FileCode2 className="h-3.5 w-3.5" />
                   <span>{t(lang, 'roadmap.noteLabel')}: {selectedEntry.notePath}</span>
                 </div>
                 <a
                   href={`obsidian://open?vault=IT_notes&file=${encodeURIComponent(selectedEntry.notePath.replace(/\.md$/, ''))}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-amber-300"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-violet-500 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-violet-400"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   {t(lang, 'roadmap.openNote')}

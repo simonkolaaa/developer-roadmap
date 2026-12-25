@@ -15,21 +15,21 @@ export const CHANGELOG_ITEMS: ChangelogItem[] = [
       en: 'Dev.Roadmaps v2 — Independent Ecosystem, IT/EN & Dual-AI Generator',
     },
     description: {
-      it: 'Distacco completo dalle API esterne del progetto originale: nuova struttura dati locale a 3 file per roadmap, integrazione diretta con gli appunti personali IT_notes, supporto bilingue Italiano/Inglese e nuovo studio di creazione manuale, Gemini e Ollama.',
-      en: 'Full decoupling from upstream external APIs: unified 3-file roadmap schema, direct IT_notes personal vault integration, native Italian/English bilingual routing, and a new Manual + Gemini + Ollama roadmap builder.',
+      it: 'Distacco completo dalle API esterne del progetto originale: nuova struttura dati locale a 3 file per roadmap, appunti personali curati, supporto bilingue Italiano/Inglese e nuovo studio di creazione manuale, Gemini e Ollama.',
+      en: 'Full decoupling from upstream external APIs: unified 3-file roadmap schema, curated personal notes, native Italian/English bilingual routing, and a new Manual + Gemini + Ollama roadmap builder.',
     },
     highlights: {
       it: [
         'Renderer interattivo proprietario con spina centrale, rami SVG, zoom/pan, drawer Markdown e salvataggio progressi in localStorage.',
-        '12 percorsi personali estratti da IT_notes e mappe Mermaid locali + 63 roadmap community arricchite con Wikipedia e Stack Overflow.',
-        'Generatore in Home e su /ai con modalità Manuale (no AI), Gemini AI server-side e Ollama locale.',
-        'Design OLED #0D0D1F moderno, leggero e fluido con Astro ViewTransitions e zero dipendenze esterne.',
+        '12 percorsi personali curati con mappe Mermaid locali + 63 roadmap tecniche arricchite con Wikipedia e Stack Overflow.',
+        'Generatore in Home (Manuale/Gemini) e su /ai (Manuale/Gemini/Ollama locale).',
+        'Design OLED #090A14 moderno, responsive mobile-first e conforme GDPR/ePrivacy con font self-hosted.',
       ],
       en: [
         'Custom interactive renderer with central spine, SVG branches, pan/zoom, Markdown drawer, and localStorage progress tracking.',
-        '12 personal paths built from IT_notes & Mermaid maps + 63 community roadmaps enriched with Wikipedia and Stack Overflow.',
-        'Custom roadmap builder on Home and /ai supporting Manual (no AI), server-side Gemini AI, and local Ollama.',
-        'Modern, lightweight #0D0D1F OLED UI with Astro ViewTransitions and zero external runtime coupling.',
+        '12 curated personal paths with local Mermaid maps + 63 technical roadmaps enriched with Wikipedia and Stack Overflow.',
+        'Custom roadmap builder on Home (Manual/Gemini) and /ai (Manual/Gemini/local Ollama).',
+        'Modern #090A14 OLED mobile-first UI, GDPR/ePrivacy compliant with self-hosted fonts.',
       ],
     },
   },
@@ -37,12 +37,12 @@ export const CHANGELOG_ITEMS: ChangelogItem[] = [
     version: 'v1.5.0',
     createdAt: '2026-10-18',
     title: {
-      it: 'Awwwards Art Direction, Preloader Cinetico & Obsidian Sync',
-      en: 'Awwwards Art Direction, Kinetic Preloader & Obsidian Sync',
+      it: 'Preloader Cinetico & Appunti Personali',
+      en: 'Kinetic Preloader & Personal Notes',
     },
     description: {
-      it: 'Introduzione del Preloader con ciclo tipografico su Orbitron, shader WebGL reattivo al cursore, Art Director Studio HUD e collegamenti alle note IT_notes.',
-      en: 'Introduced the Orbitron font-cycling preloader, cursor-reactive WebGL shader, Art Director Studio HUD, and IT_notes links.',
+      it: 'Introduzione del Preloader con ciclo tipografico su Orbitron e integrazione opzionale con appunti personali in Markdown.',
+      en: 'Introduced the Orbitron font-cycling preloader and optional integration with personal Markdown notes.',
     },
     highlights: {
       it: [

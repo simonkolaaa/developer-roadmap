@@ -1,9 +1,37 @@
 import { defineMiddleware } from 'astro:middleware';
 
+const CACHEABLE_CONTENT_TYPES = ['text/html', 'application/json'];
+
+function withEdgeCache(response: Response, request: Request, pathname: string): Response {
+  if (
+    request.method !== 'GET' ||
+    pathname.startsWith('/api/') ||
+    response.status !== 200 ||
+    response.headers.has('Cache-Control')
+  ) {
+    return response;
+  }
+  const ct = response.headers.get('Content-Type') || '';
+  if (CACHEABLE_CONTENT_TYPES.some((t) => ct.includes(t))) {
+    const headers = new Headers(response.headers);
+    headers.set(
+      'Cache-Control',
+      'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
+    );
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+  return response;
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   // Preserve locale/originalPathname when Astro re-runs middleware after context.rewrite()
   if (context.locals.originalPathname) {
-    return next();
+    const res = await next();
+    return withEdgeCache(res, context.request, context.url.pathname);
   }
 
   const { pathname, search } = context.url;
@@ -32,5 +60,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   context.locals.lang = 'it';
   context.locals.originalPathname = pathname + search;
-  return next();
+  const res = await next();
+  return withEdgeCache(res, context.request, pathname);
 });

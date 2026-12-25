@@ -12,205 +12,289 @@ const cleanCurrent =
 
 const itHref = switchLangPath(currentPath, 'it');
 const enHref = switchLangPath(currentPath, 'en');
+
+const navItems = [
+  { href: '/', label: t(lang, 'nav.home'), active: cleanCurrent === '/' },
+  {
+    href: '/roadmaps',
+    label: t(lang, 'nav.roadmaps'),
+    active: cleanCurrent.startsWith('/roadmaps'),
+  },
+  {
+    href: '/best-practices',
+    label: t(lang, 'nav.bestPractices'),
+    active: cleanCurrent.startsWith('/best-practices'),
+  },
+  {
+    href: '/videos',
+    label: t(lang, 'nav.videos'),
+    active: cleanCurrent.startsWith('/videos'),
+  },
+  {
+    href: '/my-roadmap',
+    label: t(lang, 'nav.myRoadmaps'),
+    active: cleanCurrent.startsWith('/my-roadmap'),
+  },
+  {
+    href: '/about',
+    label: t(lang, 'nav.about'),
+    active: cleanCurrent.startsWith('/about'),
+  },
+];
 ---
 
 <header
   id="floating-nav"
-  class="fixed top-4 left-1/2 z-[9990] flex w-max max-w-[96vw] -translate-x-1/2 items-center gap-2 rounded-full border py-2 pr-2 pl-4 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 sm:gap-3"
-  style="background: rgba(13,13,31,0.82); border-color: rgba(139,92,246,0.2);"
+  class="fixed top-3 left-1/2 z-[9990] flex w-[calc(100%-1.5rem)] max-w-[1100px] -translate-x-1/2 items-center justify-between gap-2 rounded-full border border-white/[0.12] bg-[#0F1120]/90 py-1.5 pr-2 pl-4 shadow-[0_16px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-colors duration-200 sm:top-4"
 >
-  <!-- Logo -->
+  <!-- Left: Logo -->
   <a
-    class="group flex items-center gap-1.5 text-sm font-bold tracking-tight text-white transition-all"
+    class="group flex shrink-0 items-center gap-2 text-sm font-bold tracking-tight text-white"
     href={localizePath('/', lang)}
     aria-label="Home — Dev.Roadmaps"
   >
-    <div
-      class="flex h-6 w-6 items-center justify-center rounded-md transition-transform duration-300 group-hover:scale-110"
+    <span
+      class="flex h-7 w-7 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105"
       style="background: linear-gradient(135deg, #8B5CF6, #22D3EE);"
     >
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
         <path
           d="M2 2h3v3H2zM7 2h3v3H7zM2 7h3v3H2zM7 9.5L10 7"
           stroke="white"
-          stroke-width="1.3"
+          stroke-width="1.35"
           stroke-linecap="round"
           stroke-linejoin="round"
         ></path>
       </svg>
-    </div>
-    <span class="font-space-grotesk text-xs font-semibold sm:text-sm">
-      <span class="text-violet-300 transition-colors duration-300 group-hover:text-violet-200">
-        Dev
-      </span><span class="font-light text-slate-300 transition-colors duration-300 group-hover:text-white">
-        .Roadmaps
-      </span>
+    </span>
+    <span class="font-space-grotesk text-sm font-semibold whitespace-nowrap">
+      <span class="text-violet-300">Dev</span><span class="font-normal text-slate-200">.Roadmaps</span>
     </span>
   </a>
 
-  <div class="h-4 w-px bg-violet-500/20"></div>
-
-  <!-- Navigation Links with sliding pill indicator -->
-  <nav class="relative z-10 flex items-center" aria-label="Main Navigation">
-    <div
-      id="nav-indicator"
-      class="pointer-events-none absolute top-0 left-0 -z-10 h-full rounded-full opacity-0 transition-all duration-300"
-      style="width: 0px;"
-    ></div>
-
-    <a
-      href={localizePath('/', lang)}
-      class="nav-link rounded-full px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:px-3"
-      data-path="/"
-      data-active={cleanCurrent === '/' ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.home')}
-    </a>
-    <a
-      href={localizePath('/roadmaps', lang)}
-      class="nav-link rounded-full px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:px-3"
-      data-path="/roadmaps"
-      data-active={cleanCurrent.startsWith('/roadmaps') ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.roadmaps')}
-    </a>
-    <a
-      href={localizePath('/best-practices', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white md:inline-block"
-      data-path="/best-practices"
-      data-active={cleanCurrent.startsWith('/best-practices') ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.bestPractices')}
-    </a>
-    <a
-      href={localizePath('/videos', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white sm:inline-block"
-      data-path="/videos"
-      data-active={cleanCurrent.startsWith('/videos') ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.videos')}
-    </a>
-    <a
-      href={localizePath('/my-roadmap', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white lg:inline-block"
-      data-path="/my-roadmap"
-      data-active={cleanCurrent.startsWith('/my-roadmap') ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.myRoadmaps')}
-    </a>
-    <a
-      href={localizePath('/about', lang)}
-      class="nav-link hidden rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors duration-200 hover:text-white xl:inline-block"
-      data-path="/about"
-      data-active={cleanCurrent.startsWith('/about') ? 'true' : 'false'}
-    >
-      {t(lang, 'nav.about')}
-    </a>
+  <!-- Center: Desktop Nav Links -->
+  <nav
+    class="relative hidden items-center gap-0.5 lg:flex"
+    aria-label={lang === 'en' ? 'Main Navigation' : 'Navigazione principale'}
+  >
+    {
+      navItems.map((item) => (
+        <a
+          href={localizePath(item.href, lang)}
+          data-astro-prefetch="hover"
+          class:list={[
+            'nav-link rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150',
+            item.active
+              ? 'bg-violet-500/20 text-white'
+              : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))
+    }
   </nav>
 
-  <!-- IT / EN Language Switcher -->
-  <div
-    class="flex items-center rounded-full border border-violet-500/20 bg-black/30 p-0.5 font-mono text-[10px] font-bold"
-    aria-label="Language switcher"
-  >
-    <a
-      href={itHref}
-      data-testid="lang-switch-it"
-      class:list={[
-        'rounded-full px-2 py-1 transition-colors',
-        lang === 'it'
-          ? 'bg-violet-500 text-white'
-          : 'text-slate-400 hover:text-white',
-      ]}
+  <!-- Right Controls -->
+  <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+    <!-- IT / EN Switcher -->
+    <div
+      class="flex items-center rounded-full border border-white/[0.1] bg-[#090A14]/80 p-0.5 font-mono text-[10px] font-bold"
+      aria-label={lang === 'en' ? 'Language switcher' : 'Cambio lingua'}
     >
-      IT
-    </a>
-    <a
-      href={enHref}
-      data-testid="lang-switch-en"
-      class:list={[
-        'rounded-full px-2 py-1 transition-colors',
-        lang === 'en'
-          ? 'bg-violet-500 text-white'
-          : 'text-slate-400 hover:text-white',
-      ]}
+      <a
+        href={itHref}
+        data-testid="lang-switch-it"
+        class:list={[
+          'inline-flex min-h-[30px] min-w-[30px] items-center justify-center rounded-full px-2 transition-colors',
+          lang === 'it'
+            ? 'bg-violet-500 text-white'
+            : 'text-slate-400 hover:text-white',
+        ]}
+      >
+        IT
+      </a>
+      <a
+        href={enHref}
+        data-testid="lang-switch-en"
+        class:list={[
+          'inline-flex min-h-[30px] min-w-[30px] items-center justify-center rounded-full px-2 transition-colors',
+          lang === 'en'
+            ? 'bg-violet-500 text-white'
+            : 'text-slate-400 hover:text-white',
+        ]}
+      >
+        EN
+      </a>
+    </div>
+
+    <!-- Search Trigger -->
+    <button
+      type="button"
+      id="nav-search-btn"
+      aria-label={lang === 'en' ? 'Search (Cmd+K)' : 'Cerca (Cmd+K)'}
+      title="Ctrl+K / Cmd+K"
+      class="flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white"
     >
-      EN
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="text-cyan-400"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <span class="hidden sm:inline">⌘K</span>
+    </button>
+
+    <!-- Desktop Studio AI CTA -->
+    <a
+      href={localizePath('/ai', lang)}
+      id="nav-ai-btn"
+      data-astro-prefetch="hover"
+      class="hidden min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-3.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-violet-500 sm:inline-flex"
+      aria-label={t(lang, 'nav.ai')}
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+        ></path>
+      </svg>
+      <span>{lang === 'en' ? 'Studio AI' : 'Studio AI'}</span>
     </a>
+
+    <!-- Mobile / Tablet Hamburger -->
+    <button
+      type="button"
+      id="nav-mobile-toggle"
+      aria-controls="nav-mobile-drawer"
+      aria-expanded="false"
+      aria-label={lang === 'en' ? 'Toggle menu' : 'Apri menu'}
+      class="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white lg:hidden"
+    >
+      <svg
+        id="nav-icon-open"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg
+        id="nav-icon-close"
+        class="hidden"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
   </div>
-
-  <!-- Quick Search CMD+K Trigger -->
-  <button
-    type="button"
-    id="nav-search-btn"
-    aria-label="Search (Cmd+K)"
-    title="Ctrl+K / Cmd+K"
-    class="flex cursor-pointer items-center gap-1.5 rounded-full border border-violet-500/20 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="text-cyan-400"
-    >
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.3-4.3"></path>
-    </svg>
-    <span class="hidden sm:inline">⌘K</span>
-  </button>
-
-  <!-- AI CTA Button -->
-  <a
-    href={localizePath('/ai', lang)}
-    id="nav-ai-btn"
-    class="relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-wider text-white uppercase transition-transform duration-300 hover:scale-105"
-    style="background: linear-gradient(135deg, #7C3AED, #0891B2);"
-    aria-label={t(lang, 'nav.ai')}
-  >
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="relative z-10"
-    >
-      <path
-        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
-      ></path>
-    </svg>
-    <span class="relative z-10">AI</span>
-  </a>
 </header>
 
+<!-- Accessible Mobile / Tablet Drawer -->
+<div
+  id="nav-mobile-backdrop"
+  class="fixed inset-0 z-[9985] hidden bg-black/65 backdrop-blur-sm lg:hidden"
+  aria-hidden="true"
+></div>
+
+<nav
+  id="nav-mobile-drawer"
+  aria-label={lang === 'en' ? 'Mobile Navigation' : 'Menu mobile'}
+  class="fixed inset-x-3 top-20 z-[9988] hidden max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1120] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:hidden"
+>
+  <div class="flex flex-col gap-1">
+    {
+      navItems.map((item) => (
+        <a
+          href={localizePath(item.href, lang)}
+          class:list={[
+            'flex min-h-[44px] items-center rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
+            item.active
+              ? 'bg-violet-500/20 text-white'
+              : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="mt-3 border-t border-white/[0.08] pt-3">
+    <a
+      href={localizePath('/ai', lang)}
+      class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+        ></path>
+      </svg>
+      <span>{t(lang, 'nav.ai')}</span>
+    </a>
+  </div>
+</nav>
+
 <script>
-  let cleanupNavScroll: (() => void) | null = null;
+  let cleanupNav: (() => void) | null = null;
 
   function setupNavigation() {
-    if (cleanupNavScroll) {
-      cleanupNavScroll();
-      cleanupNavScroll = null;
+    if (cleanupNav) {
+      cleanupNav();
+      cleanupNav = null;
     }
 
-    const nav = document.getElementById('floating-nav');
-    const indicator = document.getElementById('nav-indicator');
     const searchBtn = document.getElementById('nav-search-btn');
-    const links = document.querySelectorAll('.nav-link');
+    const toggleBtn = document.getElementById('nav-mobile-toggle');
+    const drawer = document.getElementById('nav-mobile-drawer');
+    const backdrop = document.getElementById('nav-mobile-backdrop');
+    const iconOpen = document.getElementById('nav-icon-open');
+    const iconClose = document.getElementById('nav-icon-close');
 
     if (searchBtn) {
       searchBtn.onclick = () => {
@@ -218,69 +302,40 @@ const enHref = switchLangPath(currentPath, 'en');
       };
     }
 
-    let activeLink: HTMLElement | null = null;
-
-    function resetToActive() {
-      if (!indicator) return;
-      if (activeLink && activeLink.offsetParent !== null) {
-        const rect = activeLink.getBoundingClientRect();
-        const parentRect = activeLink.parentElement!.getBoundingClientRect();
-        indicator.style.width = `${rect.width}px`;
-        indicator.style.left = `${rect.left - parentRect.left}px`;
-        indicator.style.opacity = '1';
-        indicator.style.background =
-          'linear-gradient(135deg, rgba(139,92,246,0.28), rgba(34,211,238,0.16))';
-      } else {
-        indicator.style.opacity = '0';
-        indicator.style.width = '0px';
-      }
-    }
-
-    links.forEach((link) => {
-      const el = link as HTMLElement;
-      const isActive = el.getAttribute('data-active') === 'true';
-      if (isActive) {
-        activeLink = el;
-        el.classList.add('text-white');
-        el.classList.remove('text-slate-300');
-      } else {
-        el.classList.remove('text-white');
-        el.classList.add('text-slate-300');
-      }
-
-      el.onmouseenter = () => {
-        if (!indicator || !el.parentElement) return;
-        const rect = el.getBoundingClientRect();
-        const parentRect = el.parentElement.getBoundingClientRect();
-        indicator.style.width = `${rect.width}px`;
-        indicator.style.left = `${rect.left - parentRect.left}px`;
-        indicator.style.opacity = '1';
-        indicator.style.background = 'rgba(139, 92, 246, 0.14)';
-      };
-    });
-
-    const linksContainer = indicator?.parentElement;
-    if (linksContainer) {
-      linksContainer.onmouseleave = resetToActive;
-    }
-
-    resetToActive();
-
-    if (!nav) return;
-
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        nav.style.background = 'rgba(8, 8, 22, 0.94)';
-        nav.style.borderColor = 'rgba(139, 92, 246, 0.32)';
-      } else {
-        nav.style.background = 'rgba(13, 13, 31, 0.82)';
-        nav.style.borderColor = 'rgba(139, 92, 246, 0.2)';
-      }
+    const setDrawer = (open: boolean) => {
+      if (!toggleBtn || !drawer || !backdrop) return;
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.classList.toggle('hidden', !open);
+      backdrop.classList.toggle('hidden', !open);
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    cleanupNavScroll = () => window.removeEventListener('scroll', handleScroll);
+    const onToggle = () => {
+      const isOpen = toggleBtn?.getAttribute('aria-expanded') === 'true';
+      setDrawer(!isOpen);
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawer(false);
+    };
+
+    const onBackdrop = () => setDrawer(false);
+
+    toggleBtn?.addEventListener('click', onToggle);
+    backdrop?.addEventListener('click', onBackdrop);
+    window.addEventListener('keydown', onKey);
+    drawer?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setDrawer(false));
+    });
+
+    setDrawer(false);
+
+    cleanupNav = () => {
+      toggleBtn?.removeEventListener('click', onToggle);
+      backdrop?.removeEventListener('click', onBackdrop);
+      window.removeEventListener('keydown', onKey);
+    };
   }
 
   document.addEventListener('astro:page-load', setupNavigation);

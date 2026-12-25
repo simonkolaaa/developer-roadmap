@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Layers, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Layers, Plus, Trash2 } from 'lucide-react';
 import type { CustomRoadmapPayload } from '../lib/roadmap-schema';
 import {
   deleteCustomRoadmap,
@@ -29,77 +29,65 @@ export function MyRoadmapsList({ lang = 'it' }: { lang?: Lang }) {
 
   return (
     <section className="py-12">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
-          <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-lime-300 uppercase">
-            // LOCAL VAULT
+          <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-cyan-400 uppercase">
+            // {lang === 'en' ? 'LOCAL ARCHIVE' : 'ARCHIVIO LOCALE'}
           </span>
-          <h2 className="font-display mt-1 text-2xl font-black tracking-tight text-white uppercase sm:text-3xl">
+          <h2 className="font-space-grotesk mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {t(lang, 'my.title')}
           </h2>
         </div>
 
         <a
-          href={localizePath('/ai', lang)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-cyan-300 uppercase hover:border-cyan-400"
+          href={localizePath('/my-roadmap', lang)}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
         >
           <Plus className="h-3.5 w-3.5" />
-          <span>{t(lang, 'home.createCta')}</span>
+          <span>{t(lang, 'my.open')}</span>
         </a>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {roadmaps.map((rm) => {
-          const totalNodes = rm.tree.sections.reduce(
-            (acc, s) => acc + s.topics.length,
-            0,
-          );
-          return (
-            <div
-              key={rm.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080814]/90 p-5 transition-all hover:border-purple-400/50"
-            >
-              <div>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-300 uppercase">
-                    <Sparkles className="h-3 w-3" />
-                    {rm.frontmatter.source}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => deleteCustomRoadmap(rm.id)}
-                    aria-label={t(lang, 'my.delete')}
-                    className="cursor-pointer rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-rose-500/15 hover:text-rose-400"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                <h3 className="font-display mb-1.5 text-lg font-bold text-white">
-                  {rm.frontmatter.title[lang] || rm.frontmatter.title.it}
-                </h3>
-                <p className="line-clamp-2 text-xs text-zinc-400">
-                  {rm.frontmatter.brief[lang] || rm.frontmatter.brief.it}
-                </p>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400">
-                  <Layers className="h-3 w-3 text-cyan-400" />
-                  {rm.tree.sections.length}s / {totalNodes}n
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {roadmaps.map((item) => (
+          <div
+            key={item.id}
+            className="surface-card flex flex-col justify-between p-5"
+          >
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-violet-300 uppercase">
+                  <Layers className="h-3 w-3" />
+                  {item.frontmatter.source}
                 </span>
-
-                <a
-                  href={`${localizePath('/my-roadmap', lang)}?id=${encodeURIComponent(rm.id)}`}
-                  className="inline-flex items-center gap-1 font-mono text-xs font-bold text-cyan-300 hover:text-white"
+                <button
+                  type="button"
+                  onClick={() => deleteCustomRoadmap(item.id)}
+                  className="flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+                  aria-label={t(lang, 'my.delete')}
                 >
-                  <span>{t(lang, 'my.open')}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                  <Trash2 className="h-4 w-4" />
+                </button>
               </div>
+              <h3 className="font-space-grotesk text-base font-bold text-white">
+                {item.frontmatter.title[lang] || item.frontmatter.title.it}
+              </h3>
+              <p className="mt-1 line-clamp-2 text-xs text-slate-400">
+                {item.frontmatter.brief[lang] || item.frontmatter.brief.it}
+              </p>
             </div>
-          );
-        })}
+
+            <div className="mt-4 border-t border-white/[0.06] pt-3">
+              <a
+                href={`${localizePath('/my-roadmap', lang)}?id=${encodeURIComponent(item.id)}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-white"
+              >
+                <span>{t(lang, 'my.open')}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -43,9 +43,11 @@ const staticPages = [
   '/my-roadmap',
   '/changelog',
   '/get-started',
+  '/privacy-policy',
+  '/cookie-policy',
 ];
 
-test.describe('NEXUS v2 full route & functionality suite', () => {
+test.describe('Dev.Roadmaps v2 full route, GDPR, mobile & functionality suite', () => {
   test('all core pages return <400 with zero console/page errors in IT and EN', async ({
     page,
   }) => {
@@ -263,5 +265,80 @@ test.describe('NEXUS v2 full route & functionality suite', () => {
       data: { topic: '   ', level: 'beginner', lang: 'it' },
     });
     expect(res.status()).toBe(400);
+  });
+
+  test('/search-index.json returns compact payload under 25 KB', async ({
+    request,
+  }) => {
+    const res = await request.get('/search-index.json');
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    const byteSize = Buffer.byteLength(body, 'utf8');
+    expect(byteSize).toBeLessThan(25 * 1024);
+    const json = JSON.parse(body);
+    expect(Array.isArray(json)).toBe(true);
+    expect(json.length).toBeGreaterThanOrEqual(75);
+  });
+
+  test('bookmark toggle saves to localStorage without navigating and appears in /my-roadmap', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.addInitScript(() => {
+      sessionStorage.setItem('intro_played', 'true');
+    });
+    await page.goto('/best-practices', { waitUntil: 'domcontentloaded' });
+    const favBtn = page.locator('button[data-is-favorite]').first();
+    await expect(favBtn).toBeVisible({ timeout: 15_000 });
+    await favBtn.click();
+    expect(page.url()).toContain('/best-practices');
+    await expect(favBtn).toHaveAttribute('data-is-favorite', 'true');
+
+    await page.goto('/my-roadmap', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('saved-bookmarks-section')).toBeVisible({
+      timeout: 15_000,
+    });
+  });
+
+  test('mobile 390x844 has no horizontal overflow, working hamburger drawer, and list view default', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !/compute-pressure/i.test(msg.text())) {
+        errors.push(`console.error: ${msg.text()}`);
+      }
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      sessionStorage.setItem('intro_played', 'true');
+    });
+
+    for (const route of ['/', '/roadmaps', '/about', '/maturita']) {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `Horizontal overflow on ${route} at 390px`).toBeLessThanOrEqual(1);
+    }
+
+    // Check mobile hamburger drawer
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const toggle = page.locator('#nav-mobile-toggle');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    // Check /maturita defaults to list view on mobile (graph canvas not rendered initially)
+    await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('[data-testid^="roadmap-node-"]')).toHaveCount(0);
+
+    expect(errors, `Mobile console/page errors: ${errors.join('\n')}`).toEqual([]);
   });
 });

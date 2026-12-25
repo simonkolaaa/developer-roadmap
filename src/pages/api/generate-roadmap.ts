@@ -11,10 +11,57 @@ import {
 export const prerender = false;
 
 const RequestBodySchema = z.object({
-  topic: z.string().trim().min(1, 'Topic is required'),
+  topic: z
+    .string()
+    .trim()
+    .min(2, 'Topic must be at least 2 characters')
+    .max(120, 'Topic must be at most 120 characters'),
   level: z.enum(['beginner', 'intermediate', 'advanced']).default('intermediate'),
   lang: z.enum(['it', 'en']).default('it'),
 });
+
+// Best-effort in-memory sliding-window rate limiter per client IP
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQ = 8;
+const rateLimitBuckets = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const fwd = request.headers.get('x-forwarded-for');
+  if (fwd) return fwd.split(',')[0].trim();
+  const realIp = request.headers.get('x-real-ip');
+  if (realIp) return realIp.trim();
+  return 'local';
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const recent = (rateLimitBuckets.get(ip) ?? []).filter((ts) => ts > windowStart);
+
+  if (recent.length >= RATE_LIMIT_MAX_REQ) {
+    const oldest = recent[0];
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000),
+    );
+    rateLimitBuckets.set(ip, recent);
+    return { allowed: false, retryAfterSec };
+  }
+
+  recent.push(now);
+  rateLimitBuckets.set(ip, recent);
+
+  // Light housekeeping to avoid unbounded map growth
+  if (rateLimitBuckets.size > 500) {
+    for (const [key, timestamps] of rateLimitBuckets.entries()) {
+      const kept = timestamps.filter((ts) => ts > windowStart);
+      if (kept.length === 0) rateLimitBuckets.delete(key);
+      else rateLimitBuckets.set(key, kept);
+    }
+  }
+
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 const AiOutputSchema = z.object({
   titleIt: z.string().min(1),
@@ -80,6 +127,25 @@ function slugify(s: string): string {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(ip);
+  if (!limit.allowed) {
+    return new Response(
+      JSON.stringify({
+        error: 'Too many requests',
+        messageIt: `Hai raggiunto il limite di richieste AI (${RATE_LIMIT_MAX_REQ} ogni 10 minuti). Riprova tra ${limit.retryAfterSec} secondi oppure usa Manuale/Ollama.`,
+        messageEn: `AI rate limit reached (${RATE_LIMIT_MAX_REQ} requests per 10 minutes). Please retry in ${limit.retryAfterSec} seconds or use Manual/Ollama mode.`,
+      }),
+      {
+        status: 429,
+        headers: {
+          'Content-Type': 'application/json',
+          'Retry-After': String(limit.retryAfterSec),
+        },
+      },
+    );
+  }
+
   let rawBody: unknown;
   try {
     rawBody = await request.json();
@@ -98,9 +164,9 @@ export const POST: APIRoute = async ({ request }) => {
   if (!reqParsed.success) {
     return new Response(
       JSON.stringify({
-        error: 'Topic is required',
-        messageIt: 'Inserisci un argomento valido per generare la roadmap.',
-        messageEn: 'Please provide a non-empty topic to generate a roadmap.',
+        error: 'Invalid topic',
+        messageIt: 'Inserisci un argomento valido (tra 2 e 120 caratteri) per generare la roadmap.',
+        messageEn: 'Please provide a valid topic (2 to 120 characters) to generate a roadmap.',
       }),
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     );

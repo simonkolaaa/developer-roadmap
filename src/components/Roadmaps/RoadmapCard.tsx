@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react';
+import { BookOpen, ArrowRight } from 'lucide-react';
 import { useIsMounted } from '../../hooks/use-is-mounted';
 import { MarkFavorite } from '../FeaturedItems/MarkFavorite';
-import { ArrowUpRight } from 'lucide-react';
 import { localizePath, t, type Lang } from '../../i18n/ui';
 
 export interface RoadmapCardItem {
@@ -9,6 +10,7 @@ export interface RoadmapCardItem {
   link: string;
   type: 'role' | 'skill' | 'best-practice';
   source?: 'personal' | 'community' | 'ai' | 'custom';
+  topicCount?: number;
 }
 
 type RoadmapCardProps = {
@@ -19,49 +21,81 @@ type RoadmapCardProps = {
 export function RoadmapCard({ roadmap, lang }: RoadmapCardProps) {
   const isMounted = useIsMounted();
   const href = localizePath(roadmap.link, lang);
+  const [pct, setPct] = useState(0);
+
+  useEffect(() => {
+    if (!roadmap.topicCount || roadmap.topicCount <= 0) return;
+    try {
+      const raw = localStorage.getItem(`dev-roadmaps-progress:${roadmap.slug}`);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      const done = Object.values(parsed).filter((v) => v === 'done').length;
+      setPct(Math.min(100, Math.round((done / roadmap.topicCount) * 100)));
+    } catch {
+      setPct(0);
+    }
+  }, [roadmap.slug, roadmap.topicCount]);
 
   return (
     <a
       href={href}
-      className="group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-xl border border-violet-500/15 bg-[#12122A] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-500/50 hover:bg-[#171735] hover:shadow-[0_0_25px_rgba(139,92,246,0.18)]"
+      data-astro-prefetch="hover"
+      className="surface-card group relative flex min-h-[108px] cursor-pointer flex-col justify-between p-4 text-left hover:-translate-y-0.5"
     >
-      <div className="absolute inset-y-0 left-0 w-0.5 bg-gradient-to-b from-violet-500 to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-      <div className="flex flex-col gap-0.5 pr-3">
-        <span className="font-semibold text-slate-200 transition-colors group-hover:text-white">
-          {roadmap.title}
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[9px] tracking-widest text-slate-500 uppercase group-hover:text-violet-400">
-            {roadmap.type === 'role'
-              ? `// ${t(lang, 'roadmaps.role')}`
-              : roadmap.type === 'best-practice'
-                ? `// ${t(lang, 'roadmaps.bestPractice')}`
-                : `// ${t(lang, 'roadmaps.skill')}`}
-          </span>
-          {roadmap.source === 'personal' && (
-            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-[8px] font-bold text-cyan-300 uppercase">
-              {t(lang, 'roadmaps.personal')}
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+              {roadmap.type === 'role'
+                ? t(lang, 'roadmaps.role')
+                : roadmap.type === 'best-practice'
+                  ? t(lang, 'roadmaps.bestPractice')
+                  : t(lang, 'roadmaps.skill')}
             </span>
-          )}
+            {roadmap.source === 'personal' && (
+              <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2 py-0.5 font-mono text-[8px] font-semibold text-cyan-300 uppercase">
+                {t(lang, 'roadmaps.personal')}
+              </span>
+            )}
+          </div>
+          <span className="font-space-grotesk block text-sm font-bold leading-snug text-slate-100 transition-colors group-hover:text-white sm:text-base">
+            {roadmap.title}
+          </span>
         </div>
-      </div>
 
-      <div className="flex items-center gap-2">
-        {isMounted && (
-          <div className="text-slate-500 transition-colors group-hover:text-violet-400">
+        <div className="shrink-0">
+          {isMounted && (
             <MarkFavorite
               resourceId={roadmap.slug}
               resourceType={
                 roadmap.type === 'best-practice' ? 'best-practice' : 'roadmap'
               }
-              className="data-[is-favorite=true]:opacity-100"
+              className="flex min-h-[36px] min-w-[36px] items-center justify-center text-slate-400 hover:text-cyan-300 data-[is-favorite=true]:opacity-100"
+            />
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 border-t border-white/[0.06] pt-2.5">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="inline-flex items-center gap-1 font-mono text-slate-400">
+            <BookOpen className="h-3 w-3 text-violet-400" />
+            {roadmap.topicCount ?? 0} {t(lang, 'roadmaps.topics')}
+          </span>
+          <span className="inline-flex items-center gap-1 font-mono text-cyan-300">
+            {pct > 0 ? `${pct}%` : ''}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </div>
+
+        {pct > 0 && (
+          <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.06]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400"
+              style={{ width: `${pct}%` }}
             />
           </div>
         )}
-        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/10 group-hover:text-cyan-300">
-          <ArrowUpRight size={13} />
-        </span>
       </div>
     </a>
   );

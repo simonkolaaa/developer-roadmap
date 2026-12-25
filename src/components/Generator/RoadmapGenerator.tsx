@@ -119,8 +119,10 @@ export function RoadmapGenerator({
   // Persistence feedback
   const [savedNotice, setSavedNotice] = useState(false);
   const [copiedNotice, setCopiedNotice] = useState(false);
+  const [ollamaCopied, setOllamaCopied] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const ollamaCorsCmd = 'OLLAMA_ORIGINS=* ollama serve';
 
   useEffect(() => {
     setHydrated(true);
@@ -502,23 +504,29 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
     <section
       className={
         compact
-          ? 'my-16 rounded-3xl border border-white/15 bg-[#070712]/90 p-6 shadow-[0_25px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-10'
+          ? 'surface-card my-16 rounded-3xl p-6 shadow-[0_25px_90px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-10'
           : 'space-y-8'
       }
       data-testid="roadmap-generator"
       data-hydrated={hydrated ? 'true' : 'false'}
     >
       {/* Header */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-300 uppercase">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-300 uppercase">
             <Sparkles className="h-3 w-3" />
             <span>{t(lang, 'gen.badge')}</span>
           </div>
-          <h2 className="font-display text-2xl font-black tracking-tight text-white uppercase sm:text-4xl">
-            {t(lang, 'gen.title')}
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+          {compact ? (
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {t(lang, 'gen.title')}
+            </h2>
+          ) : (
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              {t(lang, 'gen.title')}
+            </h1>
+          )}
+          <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base">
             {t(lang, 'gen.subtitle')}
           </p>
         </div>
@@ -528,7 +536,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
             type="button"
             onClick={handleSave}
             data-testid="gen-save-btn"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-[1.02]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-[1.02]"
           >
             {savedNotice ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
             <span>{savedNotice ? t(lang, 'gen.saved') : t(lang, 'gen.save')}</span>
@@ -537,16 +545,16 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           <button
             type="button"
             onClick={handleCopyShareLink}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-cyan-400/50 hover:text-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-cyan-400/50 hover:text-white"
           >
-            {copiedNotice ? <Check className="h-3.5 w-3.5 text-lime-400" /> : <Share2 className="h-3.5 w-3.5" />}
+            {copiedNotice ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
             <span>{copiedNotice ? t(lang, 'gen.linkCopied') : t(lang, 'gen.shareLink')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-purple-400/50 hover:text-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-violet-400/50 hover:text-white"
           >
             <Download className="h-3.5 w-3.5" />
             <span>{t(lang, 'gen.exportJson')}</span>
@@ -555,7 +563,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-purple-400/50 hover:text-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-violet-400/50 hover:text-white"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>{t(lang, 'gen.importJson')}</span>
@@ -571,7 +579,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           {compact && (
             <a
               href={localizePath('/ai', lang)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2.5 font-mono text-xs font-bold text-cyan-300 hover:bg-cyan-400/20"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2.5 font-mono text-xs font-bold text-cyan-300 hover:bg-cyan-400/20"
             >
               <span>Studio</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -589,10 +597,10 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
             setActiveTab('manual');
             setErrorMsg(null);
           }}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
+          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
             activeTab === 'manual'
-              ? 'border-lime-400/60 bg-lime-400/15 text-lime-200'
-              : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
+              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white'
           }`}
         >
           <Wrench className="h-3.5 w-3.5" />
@@ -606,10 +614,10 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
             setActiveTab('gemini');
             setErrorMsg(null);
           }}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
+          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
             activeTab === 'gemini'
-              ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
-              : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
+              ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
+              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white'
           }`}
         >
           <Bot className="h-3.5 w-3.5" />
@@ -623,10 +631,10 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
             setActiveTab('ollama');
             setErrorMsg(null);
           }}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
+          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
             activeTab === 'ollama'
-              ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
-              : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
+              ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
+              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white'
           }`}
         >
           <Laptop className="h-3.5 w-3.5" />
@@ -663,7 +671,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                 <select
                   value={selectedTemplate}
                   onChange={(e) => handleCloneTemplate(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#090915] px-3 py-1.5 font-mono text-[11px] text-zinc-200 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] rounded-xl border border-white/[0.12] bg-[#0F1120] px-3 py-2 text-base text-zinc-200 focus:border-cyan-400 focus:outline-none"
                 >
                   <option value="">{t(lang, 'gen.cloneTemplate')}...</option>
                   {templates.map((tpl) => (
@@ -694,7 +702,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                     },
                   }));
                 }}
-                className="w-full rounded-xl border border-white/15 bg-[#090915] px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0F1120] px-3.5 py-2 text-base text-white focus:border-cyan-400 focus:outline-none"
               />
             </div>
 
@@ -935,8 +943,15 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
       {activeTab === 'gemini' && (
         <form
           onSubmit={handleGenerateGemini}
-          className="mb-8 rounded-2xl border border-purple-500/30 bg-purple-950/10 p-6"
+          className="mb-8 space-y-4 rounded-2xl border border-violet-500/30 bg-violet-950/15 p-6"
         >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-violet-200 uppercase">
+              <Bot className="h-3 w-3" />
+              {t(lang, 'gen.aiNotice')}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-7">
               <label className="mb-1.5 block font-mono text-[10px] font-bold text-zinc-300 uppercase">
@@ -947,7 +962,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                 value={topicInput}
                 onChange={(e) => setTopicInput(e.target.value)}
                 placeholder={t(lang, 'gen.topicPlaceholder')}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-purple-400 focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-4 py-3 text-base text-white placeholder-zinc-500 focus:border-violet-400 focus:outline-none"
               />
             </div>
             <div className="md:col-span-3">
@@ -957,7 +972,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as any)}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-4 py-3 text-sm text-white focus:border-purple-400 focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-4 py-3 text-base text-white focus:border-violet-400 focus:outline-none"
               >
                 <option value="beginner">{t(lang, 'gen.level.beginner')}</option>
                 <option value="intermediate">{t(lang, 'gen.level.intermediate')}</option>
@@ -968,7 +983,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <button
                 type="submit"
                 disabled={isGenerating}
-                className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 px-4 py-3 font-mono text-xs font-bold tracking-wider text-white uppercase disabled:opacity-50"
+                className="min-h-[48px] w-full cursor-pointer rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-3 font-mono text-xs font-bold tracking-wider text-white uppercase disabled:opacity-50"
               >
                 {isGenerating ? t(lang, 'gen.generating') : t(lang, 'gen.generate')}
               </button>
@@ -983,6 +998,40 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           onSubmit={handleGenerateOllama}
           className="mb-8 space-y-4 rounded-2xl border border-cyan-500/30 bg-cyan-950/10 p-6"
         >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-cyan-200 uppercase">
+              <Laptop className="h-3 w-3" />
+              {t(lang, 'gen.aiNotice')}
+            </span>
+
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-bold uppercase ${
+                ollamaStatus === 'ready'
+                  ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                  : ollamaStatus === 'checking'
+                    ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
+                    : 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  ollamaStatus === 'ready'
+                    ? 'bg-emerald-400'
+                    : ollamaStatus === 'checking'
+                      ? 'animate-pulse bg-cyan-400'
+                      : 'bg-rose-400'
+                }`}
+              />
+              {ollamaStatus === 'ready'
+                ? 'Online'
+                : ollamaStatus === 'checking'
+                  ? lang === 'en'
+                    ? 'Checking...'
+                    : 'Verifica...'
+                  : 'Offline'}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
             <div className="md:col-span-5">
               <label className="mb-1.5 block font-mono text-[10px] font-bold text-zinc-300 uppercase">
@@ -992,7 +1041,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                 type="text"
                 value={ollamaUrl}
                 onChange={(e) => setOllamaUrl(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-3.5 py-2.5 font-mono text-xs text-white"
+                className="min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-3.5 py-2.5 font-mono text-base text-white"
               />
             </div>
             <div className="md:col-span-5">
@@ -1002,11 +1051,11 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-3.5 py-2.5 font-mono text-xs text-white"
+                className="min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-3.5 py-2.5 font-mono text-base text-white"
               >
                 {ollamaModels.length === 0 ? (
                   <option value="">
-                    {ollamaStatus === 'checking' ? '...' : 'No local models detected'}
+                    {ollamaStatus === 'checking' ? '...' : lang === 'en' ? 'No local models detected' : 'Nessun modello locale rilevato'}
                   </option>
                 ) : (
                   ollamaModels.map((m) => (
@@ -1021,17 +1070,34 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <button
                 type="button"
                 onClick={checkOllama}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 py-2.5 font-mono text-xs font-bold text-cyan-200 hover:bg-cyan-400/20"
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-3 py-2.5 font-mono text-xs font-bold text-cyan-200 hover:bg-cyan-400/20"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
+                <RefreshCw className={`h-3.5 w-3.5 ${ollamaStatus === 'checking' ? 'animate-spin' : ''}`} />
                 <span>{t(lang, 'gen.ollamaRefresh')}</span>
               </button>
             </div>
           </div>
 
           {ollamaStatus === 'offline' && (
-            <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200">
-              {t(lang, 'gen.ollamaHelp')}
+            <div className="space-y-3 rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100">
+              <p>{t(lang, 'gen.ollamaHelp')}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#090A14] px-3 py-2">
+                <code className="font-mono text-xs text-cyan-300">{ollamaCorsCmd}</code>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard?.writeText(ollamaCorsCmd);
+                      setOllamaCopied(true);
+                      setTimeout(() => setOllamaCopied(false), 2000);
+                    } catch {}
+                  }}
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-200 hover:bg-cyan-400/20"
+                >
+                  {ollamaCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{ollamaCopied ? (lang === 'en' ? 'Copied' : 'Copiato') : (lang === 'en' ? 'Copy' : 'Copia')}</span>
+                </button>
+              </div>
             </div>
           )}
 
@@ -1042,14 +1108,14 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                 value={topicInput}
                 onChange={(e) => setTopicInput(e.target.value)}
                 placeholder={t(lang, 'gen.topicPlaceholder')}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-4 py-3 text-sm text-white placeholder-zinc-500"
+                className="min-h-[48px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-4 py-3 text-base text-white placeholder-zinc-500"
               />
             </div>
             <div className="md:col-span-3">
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as any)}
-                className="w-full rounded-xl border border-white/15 bg-[#080814] px-4 py-3 text-sm text-white"
+                className="min-h-[48px] w-full rounded-xl border border-white/[0.12] bg-[#090A14] px-4 py-3 text-base text-white"
               >
                 <option value="beginner">{t(lang, 'gen.level.beginner')}</option>
                 <option value="intermediate">{t(lang, 'gen.level.intermediate')}</option>
@@ -1060,7 +1126,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <button
                 type="submit"
                 disabled={isGenerating || ollamaModels.length === 0}
-                className="w-full cursor-pointer rounded-xl bg-cyan-500 px-4 py-3 font-mono text-xs font-bold tracking-wider text-black uppercase disabled:opacity-40"
+                className="min-h-[48px] w-full cursor-pointer rounded-xl bg-cyan-500 px-4 py-3 font-mono text-xs font-bold tracking-wider text-black uppercase disabled:opacity-40"
               >
                 {isGenerating ? t(lang, 'gen.generating') : t(lang, 'gen.generate')}
               </button>

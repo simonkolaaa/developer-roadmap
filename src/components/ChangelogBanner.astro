@@ -6,21 +6,21 @@ const lang = Astro.locals.lang ?? 'it';
 const latest = CHANGELOG_ITEMS.slice(0, 3);
 ---
 
-<div class="border-t border-white/10 bg-[#05050C] py-12 text-left text-zinc-200 sm:py-16 sm:text-center">
+<div class="border-t border-white/[0.08] bg-[#090A14] py-12 text-left text-zinc-200 sm:py-16 sm:text-center">
   <div class="mx-auto max-w-2xl px-4">
-    <p class="font-display text-2xl font-black tracking-tight text-white uppercase sm:text-4xl">
+    <p class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
       {lang === 'en' ? 'Actively Maintained' : 'Ecosistema Attivo'}
     </p>
     <p class="mt-2 mb-6 text-sm leading-relaxed text-zinc-400 sm:text-base">
       {lang === 'en'
-        ? 'Independent blueprints, personal IT_notes sync, and continuous upgrades.'
-        : 'Mappe indipendenti, sincronizzazione con IT_notes e aggiornamenti continui.'}
+        ? 'Independent blueprints, curated personal notes, and continuous upgrades.'
+        : 'Mappe indipendenti, appunti personali curati e aggiornamenti continui.'}
     </p>
 
     <ul class="space-y-3 text-left">
       {
         latest.map((item) => (
-          <li class="rounded-2xl border border-white/10 bg-[#080814] px-5 py-3.5 transition-colors hover:border-cyan-400/40">
+          <li class="surface-card rounded-2xl px-5 py-3.5 transition-colors hover:border-cyan-400/40">
             <a
               href={localizePath('/changelog', lang)}
               class="flex flex-col justify-between gap-1 sm:flex-row sm:items-center"
@@ -40,7 +40,7 @@ const latest = CHANGELOG_ITEMS.slice(0, 3);
     <div class="mt-8 flex justify-center">
       <a
         href={localizePath('/changelog', lang)}
-        class="rounded-full border border-white/15 bg-white/5 px-6 py-2.5 font-mono text-xs font-bold tracking-wider text-zinc-200 uppercase transition-colors hover:border-cyan-400/50 hover:text-white"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] px-6 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-cyan-400/50 hover:text-white"
       >
         {t(lang, 'nav.changelog')} →
       </a>

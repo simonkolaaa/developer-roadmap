@@ -54,7 +54,7 @@ function buildDefaultPages(lang: Lang): PageType[] {
       url: localizePath('/my-roadmap', lang),
       title: lang === 'en' ? 'My Custom Maps' : 'Le Mie Mappe Salvate',
       group: lang === 'en' ? 'Navigation' : 'Navigazione',
-      icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-lime-400" />,
+      icon: <RoadmapIcon className="mr-2.5 h-4 w-4 stroke-2 text-cyan-400" />,
     },
     {
       id: 'best-practices',
@@ -113,7 +113,6 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
       setIsActive(true);
     }
 
-    getAllPages();
     window.addEventListener('command.k', handleToggleTopic);
     return () => {
       window.removeEventListener('command.k', handleToggleTopic);
@@ -121,8 +120,17 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
   }, []);
 
   useEffect(() => {
-    if (!isActive || !inputRef.current) return;
-    inputRef.current.focus();
+    if (!isActive) return;
+    getAllPages();
+    inputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSearchedText('');
+        setIsActive(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [isActive]);
 
   async function getAllPages() {
@@ -130,7 +138,7 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
 
     let response: PageType[] | null = null;
     try {
-      const res = await fetch('/pages.json');
+      const res = await fetch('/search-index.json');
       if (res.ok) response = await res.json();
     } catch {
       response = null;
@@ -187,7 +195,7 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
             autoFocus={true}
             type="text"
             value={searchedText}
-            className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none sm:text-base"
+            className="w-full bg-transparent text-base text-white placeholder-slate-500 focus:outline-none"
             placeholder={
               lang === 'en'
                 ? 'Search roadmaps, best practices or videos...'

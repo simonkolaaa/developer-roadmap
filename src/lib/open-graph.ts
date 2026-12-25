@@ -15,7 +15,7 @@ export function getOpenGraphImageUrl(params: RoadmapOpenGraphQuery) {
 
 export async function getDefaultOpenGraphImageBuffer() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="#0D0D1F"/>
+    <rect width="1200" height="630" fill="#090A14"/>
     <text x="80" y="290" fill="#F8FAFC" font-family="sans-serif" font-size="64" font-weight="bold">Dev.Roadmaps — Simon Kola</text>
     <text x="80" y="360" fill="#22D3EE" font-family="monospace" font-size="28">INTERACTIVE DEVELOPER ROADMAPS</text>
   </svg>`;
@@ -35,7 +35,7 @@ export async function getResourceOpenGraph(
         <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
       </linearGradient>
     </defs>
-    <rect width="1200" height="630" fill="#0D0D1F"/>
+    <rect width="1200" height="630" fill="#090A14"/>
     <rect width="1200" height="630" fill="url(#g)"/>
     <text x="80" y="210" fill="#22D3EE" font-family="monospace" font-size="24">DEV.ROADMAPS // ${safeType}</text>
     <text x="80" y="310" fill="#F8FAFC" font-family="sans-serif" font-size="68" font-weight="bold">${safeId}</text>

@@ -30,22 +30,22 @@ const title = `${roadmap.frontmatter.title[lang]} — ${t(lang, 'roadmap.project
   description={roadmap.frontmatter.description[lang]}
   noIndex={projects.length === 0}
 >
-  <main class="min-h-screen bg-[#0D0D1F] pt-28 pb-24 text-zinc-100 sm:pt-36">
+  <div class="min-h-screen bg-[#090A14] pt-28 pb-24 text-zinc-100 sm:pt-32">
     <div class="mx-auto max-w-[1280px] px-4 sm:px-8">
-      <div class="mb-8 border-b border-white/10 pb-6">
+      <div class="mb-8 border-b border-white/[0.08] pb-6">
         <a
           href={localizePath(`/${roadmap.slug}`, lang)}
-          class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs font-bold text-cyan-300 hover:border-cyan-400/50 hover:text-white"
+          class="mb-4 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-semibold text-cyan-300 hover:border-cyan-400/50 hover:text-white"
         >
           ← {t(lang, 'roadmap.backToRoadmap')}
         </a>
-        <h1 class="font-display text-3xl font-black tracking-tight text-white uppercase sm:text-5xl">
+        <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
           {title}
         </h1>
       </div>
 
       {projects.length === 0 ? (
-        <div class="rounded-3xl border border-white/10 bg-[#080814] p-10 text-center text-zinc-400">
+        <div class="surface-card rounded-3xl p-10 text-center text-zinc-400">
           {lang === 'en'
             ? 'No practice projects linked to this roadmap yet.'
             : 'Nessun progetto pratico collegato a questa roadmap.'}
@@ -53,10 +53,10 @@ const title = `${roadmap.frontmatter.title[lang]} — ${t(lang, 'roadmap.project
       ) : (
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((proj) => (
-            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080814]/90 p-6 transition-colors hover:border-cyan-400/50">
+            <article class="surface-card flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-cyan-400/40">
               <div>
                 <div class="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
-                  <span class="rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-0.5 text-purple-300">
+                  <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 text-violet-300">
                     {proj.difficulty}
                   </span>
                   <span class="text-zinc-500">{proj.nature}</span>
@@ -71,7 +71,7 @@ const title = `${roadmap.frontmatter.title[lang]} — ${t(lang, 'roadmap.project
               {proj.skills.length > 0 && (
                 <div class="mt-4 flex flex-wrap gap-1.5">
                   {proj.skills.map((s) => (
-                    <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+                    <span class="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
                       {s}
                     </span>
                   ))}
@@ -82,5 +82,5 @@ const title = `${roadmap.frontmatter.title[lang]} — ${t(lang, 'roadmap.project
         </div>
       )}
     </div>
-  </main>
+  </div>
 </BaseLayout>

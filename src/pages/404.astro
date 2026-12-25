@@ -14,15 +14,15 @@ const totalRoadmaps = listRoadmaps().length;
   permalink="/404"
   noIndex={true}
 >
-  <main class="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#030307] px-4 pt-28 pb-20 text-white">
-    <div class="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/15 blur-[140px]"></div>
+  <main class="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#090A14] px-4 pt-28 pb-20 text-white">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/15 blur-[140px]"></div>
 
-    <div class="relative z-10 max-w-xl rounded-3xl border border-white/15 bg-[#080812]/90 p-8 text-center shadow-[0_30px_90px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:p-12">
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.22em] text-rose-300 uppercase">
-        <span>ERR // 404 NODE NOT FOUND</span>
+    <div class="surface-card relative z-10 max-w-xl rounded-3xl p-8 text-center backdrop-blur-2xl sm:p-12">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-violet-300 uppercase">
+        <span>404 · {t(lang, 'notFound.title')}</span>
       </div>
 
-      <h1 class="font-display mb-3 text-6xl font-black tracking-tighter text-white sm:text-7xl">
+      <h1 class="font-display mb-3 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-6xl font-black tracking-tight text-transparent sm:text-7xl">
         404
       </h1>
 
@@ -33,19 +33,19 @@ const totalRoadmaps = listRoadmaps().length;
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a
           href={localizePath('/', lang)}
-          class="cursor-pointer rounded-full bg-white px-6 py-3 font-mono text-xs font-bold tracking-wider text-black uppercase transition-transform hover:scale-105"
+          class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
         >
           {t(lang, 'notFound.back')}
         </a>
         <a
           href={localizePath('/roadmaps', lang)}
-          class="cursor-pointer rounded-full border border-cyan-400/40 bg-cyan-400/10 px-6 py-3 font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase transition-colors hover:bg-cyan-400/20"
+          class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-cyan-400/50 hover:text-white"
         >
           {t(lang, 'nav.roadmaps')} ({totalRoadmaps})
         </a>
         <a
           href={localizePath('/ai', lang)}
-          class="cursor-pointer rounded-full border border-purple-400/40 bg-purple-500/15 px-6 py-3 font-mono text-xs font-bold tracking-wider text-purple-200 uppercase transition-colors hover:bg-purple-500/30"
+          class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-violet-400/40 bg-violet-500/10 px-6 py-2.5 text-sm font-semibold text-violet-200 transition-colors hover:bg-violet-500/20"
         >
           {t(lang, 'home.createCta')}
         </a>
