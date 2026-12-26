@@ -163,8 +163,6 @@ export const UI_DICT = {
     'roadmap.priorityAlt': 'Alternativa',
     'roadmap.priorityOptional': 'Opzionale',
     'roadmap.hasDiagram': 'Appunti + Mappa concettuale',
-    'roadmap.copyNodeLink': 'Copia link diretto al nodo',
-    'roadmap.nodeLinkCopied': 'Link copiato!',
     'roadmap.simonNote': 'Nota di Simon',
     'roadmap.fromMyStudio': 'Dal mio studio · Simon Kola',
     'roadmap.openProjects': 'Esplora progetti',
@@ -193,8 +191,6 @@ export const UI_DICT = {
     'gen.saved': 'Salvata!',
     'gen.exportJson': 'Esporta JSON',
     'gen.importJson': 'Importa JSON',
-    'gen.shareLink': 'Copia Link Condivisibile',
-    'gen.linkCopied': 'Link copiato!',
     'gen.addSection': 'Aggiungi Sezione',
     'gen.addTopic': 'Aggiungi Nodo',
     'gen.cloneTemplate': 'Duplica da modello',
@@ -239,7 +235,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Inizia →',
     'tour.home.1.title': 'Esplora le Roadmaps',
     'tour.home.1.desc':
-      'Scegli tra 17 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
+      'Scegli tra 19 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
     'tour.home.2.title': 'Ricerca rapida ⌘K',
     'tour.home.2.desc':
       'Premi ⌘K / Ctrl+K oppure questo pulsante per saltare subito a qualsiasi roadmap o Best Practice.',
@@ -346,8 +342,6 @@ export const UI_DICT = {
     'roadmap.priorityAlt': 'Alternative',
     'roadmap.priorityOptional': 'Optional',
     'roadmap.hasDiagram': 'In-depth Notes + Concept Map',
-    'roadmap.copyNodeLink': 'Copy direct node link',
-    'roadmap.nodeLinkCopied': 'Link copied!',
     'roadmap.simonNote': 'Simon’s Note',
     'roadmap.fromMyStudio': 'From my studio · Simon Kola',
     'roadmap.openProjects': 'Explore projects',
@@ -376,8 +370,6 @@ export const UI_DICT = {
     'gen.saved': 'Saved!',
     'gen.exportJson': 'Export JSON',
     'gen.importJson': 'Import JSON',
-    'gen.shareLink': 'Copy Share Link',
-    'gen.linkCopied': 'Link copied!',
     'gen.addSection': 'Add Section',
     'gen.addTopic': 'Add Node',
     'gen.cloneTemplate': 'Clone from existing',
@@ -422,7 +414,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Start →',
     'tour.home.1.title': 'Explore Roadmaps',
     'tour.home.1.desc':
-      'Browse 17 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
+      'Browse 19 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
     'tour.home.2.title': 'Quick Search ⌘K',
     'tour.home.2.desc':
       'Press ⌘K / Ctrl+K or click here to jump directly to any roadmap or Best Practice.',

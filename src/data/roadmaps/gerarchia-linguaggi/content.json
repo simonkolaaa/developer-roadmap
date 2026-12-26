@@ -1,0 +1,562 @@
+{
+  "tax-prog-vs-others": {
+    "it": {
+      "body": "Nel lavoro quotidiano si usano 5 famiglie di linguaggi con ruoli completamente diversi:\n\n- **Programmazione (Turing-complete)**: logica, algoritmi, stato e flusso (`C`, `Python`, `Java`, `Rust`, `Go`, `JS/TS`).\n- **Markup**: descrivono struttura e gerarchia di un documento (`HTML`, `XML`, `Markdown`).\n- **Stile**: definiscono aspetto visuale e layout (`CSS`, `SCSS`).\n- **Configurazione & Dati**: scambio dati e impostazioni (`JSON`, `YAML`, `TOML`, `.env`).\n- **Query**: interrogano e trasformano dati in modo dichiarativo (`SQL`, `GraphQL`)."
+    },
+    "en": {
+      "body": "Day-to-day engineering uses 5 distinct language families with different jobs:\n\n- **Programming (Turing-complete)**: algorithms, state, and control flow (`C`, `Python`, `Java`, `Rust`, `Go`, `JS/TS`).\n- **Markup**: document structure and hierarchy (`HTML`, `XML`, `Markdown`).\n- **Stylesheet**: visual presentation and layout (`CSS`, `SCSS`).\n- **Data & Config**: structured payloads and settings (`JSON`, `YAML`, `TOML`, `.env`).\n- **Query**: declarative data retrieval and manipulation (`SQL`, `GraphQL`)."
+    },
+    "links": [
+      {
+        "title": "MDN — Web Technologies Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TD\n  ROOT[\"Linguaggi in Informatica\"] --> PROG[\"Programmazione (Python, C, Rust, TS)\"]\n  ROOT --> MARK[\"Markup (HTML, XML, Markdown)\"]\n  ROOT --> STYLE[\"Stile (CSS, SCSS)\"]\n  ROOT --> CFG[\"Dati & Config (JSON, YAML, TOML)\"]\n  ROOT --> QRY[\"Query (SQL, GraphQL)\"]"
+  },
+  "tax-paradigms": {
+    "it": {
+      "body": "Quasi tutti i linguaggi moderni sono **multi-paradigma**, ma nascono con un’impronta dominante: **Imperativo/Procedurale** (C: sequenze di istruzioni passo-passo), **Object-Oriented** (Java, C#: stato e comportamento incapsulati in classi/oggetti) e **Funzionale** (immutabilità, funzioni pure, `map/filter/reduce` in Rust, TypeScript, Python)."
+    },
+    "en": {
+      "body": "Most modern languages are **multi-paradigm**, though each emphasizes core styles: **Imperative/Procedural** (C: step-by-step commands), **Object-Oriented** (Java, C#: encapsulated state and methods), and **Functional** (immutability, pure functions, `map/filter/reduce` in Rust, TypeScript, and Python)."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Programming Paradigm",
+        "url": "https://en.wikipedia.org/wiki/Programming_paradigm",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "tax-dsl": {
+    "it": {
+      "body": "Un **DSL (Domain-Specific Language)** risolve un solo dominio con enorme espressività (es. `SQL` per database relazionali, `Regex` per pattern di testo, `Mermaid` per diagrammi, `Terraform HCL` per infrastruttura cloud)."
+    },
+    "en": {
+      "body": "A **DSL (Domain-Specific Language)** targets one narrow domain with high expressiveness (such as `SQL` for relational databases, `Regex` for text patterns, `Mermaid` for diagrams, and `Terraform HCL` for cloud infrastructure)."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Domain-Specific Language",
+        "url": "https://en.wikipedia.org/wiki/Domain-specific_language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "abs-pyramid": {
+    "it": {
+      "body": "Salendo nella **piramide di astrazione** ti allontani dai circuiti della CPU e ti avvicini al linguaggio umano: scrivi meno codice e previeni più errori, pagando un piccolo costo in controllo diretto sull’hardware.\n\n- **Livello 0–1**: Transistor, Codice Macchina (`0101...`), Assembly.\n- **Livello 2 (Sistemi)**: C, C++, Rust.\n- **Livello 3 (Managed/Cloud)**: Go, Java, C#, Kotlin, Swift.\n- **Livello 4 (Alto Livello/Web/AI)**: Python, TypeScript, JavaScript, SQL."
+    },
+    "en": {
+      "body": "Climbing the **abstraction pyramid** moves away from CPU circuits toward human intent: you write less code and prevent whole bug classes while trading away direct hardware control.\n\n- **Level 0–1**: Transistors, Machine Code (`0101...`), Assembly.\n- **Level 2 (Systems)**: C, C++, Rust.\n- **Level 3 (Managed/Cloud)**: Go, Java, C#, Kotlin, Swift.\n- **Level 4 (High-Level/Web/AI)**: Python, TypeScript, JavaScript, SQL."
+    },
+    "links": [
+      {
+        "title": "MIT OCW — Structure and Interpretation of Computer Programs",
+        "url": "https://ocw.mit.edu/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  L4[\"Livello 4 · Alto Livello & DSL (Python, TypeScript, SQL)\"] --> L3[\"Livello 3 · Managed & Cloud (Java, C#, Go, Kotlin, Swift)\"]\n  L3 --> L2[\"Livello 2 · Sistemi & Performance (C, C++, Rust)\"]\n  L2 --> L1[\"Livello 1 · Assembly (x86 / ARM)\"]\n  L1 --> L0[\"Livello 0 · Codice Macchina (0/1) & CPU\"]",
+    "personalTip": {
+      "it": "C vs Python vs Rust in una riga: **C** ti dà controllo totale ma ti lascia spararti sui piedi; **Python** massimizza velocità di sviluppo e AI; **Rust** ti dà la velocità di C con garanzie di memoria controllate dal compilatore.",
+      "en": "C vs Python vs Rust in one line: **C** gives total control with zero guardrails; **Python** maximizes iteration speed and AI libraries; **Rust** delivers C speed with compile-time memory safety."
+    }
+  },
+  "abs-memory-models": {
+    "it": {
+      "body": "Il modo in cui un linguaggio gestisce la RAM determina prestazioni e sicurezza.\n\n- **Manuale (`C`, `C++`)**: massima velocità ma rischio *memory leak*, *use-after-free* e *buffer overflow*.\n- **Garbage Collector (`Java`, `C#`, `Go`, `Python`, `JS`)**: libera la memoria automaticamente in background con lievi pause/overhead.\n- **Ownership & Borrowing (`Rust`)**: verifica a tempo di compilazione chi possiede ogni dato — zero GC e zero memory error."
+    },
+    "en": {
+      "body": "How a language manages RAM defines its performance and safety profile.\n\n- **Manual (`C`, `C++`)**: peak control with risk of *memory leaks*, *use-after-free*, and *buffer overflows*.\n- **Garbage Collector (`Java`, `C#`, `Go`, `Python`, `JS`)**: automatic reclamation at minor runtime/memory overhead.\n- **Ownership & Borrowing (`Rust`)**: compile-time memory safety with no Garbage Collector pauses."
+    },
+    "links": [
+      {
+        "title": "The Rust Programming Language — Ownership",
+        "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "abs-tradeoffs": {
+    "it": {
+      "body": "Nessun livello è “superiore”: un firmware medico o un driver GPU richiedono controllo deterministico al byte (`C/Rust`), mentre uno script di analisi dati o un prototipo web vincono grazie alla rapidità espressiva di `Python` o `TypeScript`."
+    },
+    "en": {
+      "body": "No tier is inherently superior: medical firmware and GPU drivers demand byte-level determinism (`C/Rust`), while data pipelines and web apps thrive on the rapid iteration of `Python` or `TypeScript`."
+    },
+    "links": [
+      {
+        "title": "MDN — JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+        "kind": "doc"
+      }
+    ]
+  },
+  "exec-compiled-interp-jit": {
+    "it": {
+      "body": "Come il tuo sorgente diventa istruzioni eseguite dalla CPU:\n\n- **Compilati AOT (`C`, `C++`, `Rust`, `Go`)**: producono un eseguibile nativo velocissimo, privo di runtime pesante.\n- **Interpretati / Bytecode VM (`Python`, `PHP`, `Ruby`)**: avvio rapido e grande flessibilità, prestazioni CPU pure più basse.\n- **JIT — Just-In-Time (`Java JVM`, `C# .NET`, `JS V8`)**: compilano in codice macchina a caldo le funzioni eseguite spesso."
+    },
+    "en": {
+      "body": "How source code becomes CPU instructions:\n\n- **AOT Compiled (`C`, `C++`, `Rust`, `Go`)**: emit fast native binaries with minimal runtime footprint.\n- **Interpreted / Bytecode VM (`Python`, `PHP`, `Ruby`)**: fast edit-run loops and flexibility with lower raw CPU speed.\n- **JIT — Just-In-Time (`Java JVM`, `C# .NET`, `JS V8`)**: compile hot functions to machine code dynamically at runtime."
+    },
+    "links": [
+      {
+        "title": "V8 Engine — Ignition & TurboFan Pipeline",
+        "url": "https://v8.dev/docs",
+        "kind": "doc"
+      }
+    ]
+  },
+  "exec-static-dynamic": {
+    "it": {
+      "body": "Con la **tipizzazione statica** (`TypeScript`, `Rust`, `Go`, `Java`, `C#`) gli errori di tipo emergono nell’editor e in build prima di andare in produzione. Con la **tipizzazione dinamica** (`Python`, `JavaScript`) scrivi velocemente ma i bug di tipo emergono solo quando quel ramo di codice viene eseguito (ecco perché TypeScript e i type hints Python sono diventati standard)."
+    },
+    "en": {
+      "body": "**Static typing** (`TypeScript`, `Rust`, `Go`, `Java`, `C#`) catches type bugs in the editor and build step before shipping. **Dynamic typing** (`Python`, `JavaScript`) speeds up small scripts but defers type errors to runtime — explaining why TypeScript and Python type hints became standard."
+    },
+    "links": [
+      {
+        "title": "TypeScript Handbook — The Basics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "exec-strong-weak": {
+    "it": {
+      "body": "Non confondere statico/dinamico con forte/debole: **Python** è dinamico ma **forte** (`\"5\" + 2` lancia `TypeError`), mentre **JavaScript** è dinamico e **debole** (`\"5\" + 2` diventa `\"52\"` per coercizione implicita)."
+    },
+    "en": {
+      "body": "Do not confuse static/dynamic with strong/weak: **Python** is dynamic yet **strongly typed** (`\"5\" + 2` raises `TypeError`), whereas **JavaScript** is dynamic and **weakly typed** (`\"5\" + 2` coerces silently into `\"52\"`)."
+    },
+    "links": [
+      {
+        "title": "Python Docs — Built-in Types",
+        "url": "https://docs.python.org/3/library/stdtypes.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "low-machine-asm": {
+    "it": {
+      "body": "La CPU comprende soltanto **Codice Macchina** (sequenze binarie di opcode e operandi). Nel **1949** nasce l’**Assembly**, che associa mnemonici leggibili (`MOV`, `ADD`, `JMP`) uno-a-uno alle istruzioni della specifica architettura hardware."
+    },
+    "en": {
+      "body": "CPUs execute only **Machine Code** (binary opcodes and operands). **Assembly** emerged in **1949**, mapping human-readable mnemonics (`MOV`, `ADD`, `JMP`) 1-to-1 onto a specific processor’s instructions."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Assembly Language",
+        "url": "https://en.wikipedia.org/wiki/Assembly_language",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "low-registers-isa": {
+    "it": {
+      "body": "Ogni famiglia di processori definisce un **ISA (Instruction Set Architecture)**: **x86-64** domina PC e server tradizionali, mentre **ARM64** domina smartphone, Apple Silicon e sempre più server cloud per efficienza energetica. I **registri** sono la memoria più veloce dentro la CPU; lo **stack** gestisce chiamate a funzione e variabili locali."
+    },
+    "en": {
+      "body": "Each processor family defines an **ISA (Instruction Set Architecture)**: **x86-64** powers traditional PCs/servers, while **ARM64** dominates smartphones, Apple Silicon, and energy-efficient cloud servers. **Registers** are the fastest memory inside the CPU; the **stack** tracks function frames and locals."
+    },
+    "links": [
+      {
+        "title": "ARM Developer Architecture Overview",
+        "url": "https://developer.arm.com/Architectures",
+        "kind": "doc"
+      }
+    ]
+  },
+  "low-where-asm-lives": {
+    "it": {
+      "body": "Oggi si scrive Assembly a mano quasi solo in bootloader, sezioni critiche di kernel, crittografia SIMD/AES-NI, sistemi embedded ultra-vincolati e reverse engineering / sicurezza."
+    },
+    "en": {
+      "body": "Today handwritten Assembly appears mainly in bootloaders, critical kernel paths, SIMD/AES-NI cryptography, ultra-constrained microcontrollers, and security reverse engineering."
+    },
+    "links": [
+      {
+        "title": "Compiler Explorer (Godbolt)",
+        "url": "https://godbolt.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-c-1972": {
+    "it": {
+      "body": "Creato da Dennis Ritchie ai Bell Labs nel **1972** per riscrivere **Unix**, **C** ha introdotto la portabilità nei sistemi operativi. Ancora oggi Linux, SQLite, Redis, Git, Python (CPython) e gran parte dei sistemi embedded sono scritti in C."
+    },
+    "en": {
+      "body": "Created by Dennis Ritchie at Bell Labs in **1972** to rewrite **Unix**, **C** brought portability to operating systems. Linux, SQLite, Redis, Git, CPython, and most embedded firmware are still written in C today."
+    },
+    "links": [
+      {
+        "title": "cppreference — C Language Reference",
+        "url": "https://en.cppreference.com/w/c",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-c-pointers": {
+    "it": {
+      "body": "I **puntatori** in C contengono direttamente indirizzi di memoria, permettendo strutture dati velocissime, aritmetica di memoria e allocazione dinamica sullo heap (`malloc` / `free`). Capirli chiarisce per sempre il passaggio per valore vs riferimento in tutti gli altri linguaggi."
+    },
+    "en": {
+      "body": "C **pointers** store raw memory addresses, enabling ultra-fast data structures and manual heap management (`malloc` / `free`). Mastering pointers illuminates pass-by-value versus pass-by-reference in every other language."
+    },
+    "links": [
+      {
+        "title": "GNU C Reference Manual",
+        "url": "https://www.gnu.org/software/gnu-c-manual/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-c-ub": {
+    "it": {
+      "body": "La libertà totale di C ha un prezzo: circa il 70% delle vulnerabilità critiche storiche nei sistemi operativi e nei browser deriva da errori di memoria (buffer overflow, use-after-free, dereferenziazione NULL) — la spinta principale dietro la nascita di Rust."
+    },
+    "en": {
+      "body": "C’s unchecked freedom carries a cost: roughly 70% of historical high-severity OS and browser vulnerabilities stem from memory safety bugs (buffer overflows, use-after-free, null dereferences) — the core motivation behind Rust."
+    },
+    "links": [
+      {
+        "title": "OWASP — Buffer Overflow",
+        "url": "https://owasp.org/www-community/vulnerabilities/Buffer_Overflow",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-cpp-1985": {
+    "it": {
+      "body": "Creato da Bjarne Stroustrup (**1985**), **C++** estende C con **OOP (classi, ereditarietà, polimorfismo)**, **Template generici** e la **STL** (vettori, mappe, algoritmi) mantenendo compatibilità con il mondo C e prestazioni massime."
+    },
+    "en": {
+      "body": "Created by Bjarne Stroustrup (**1985**), **C++** extends C with **OOP (classes, inheritance, polymorphism)**, **generic Templates**, and the **STL** while keeping raw native performance."
+    },
+    "links": [
+      {
+        "title": "cppreference — C++ Reference",
+        "url": "https://en.cppreference.com/w/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-cpp-raii": {
+    "it": {
+      "body": "Il principio **RAII (Resource Acquisition Is Initialization)** lega il ciclo di vita di memoria, file e socket allo scope dell’oggetto, liberandoli automaticamente nel distruttore. In C++ moderno si usano `std::unique_ptr` e `std::shared_ptr` al posto di `new`/`delete` grezzi."
+    },
+    "en": {
+      "body": "**RAII (Resource Acquisition Is Initialization)** binds memory, file handles, and sockets to object scope so destructors release them deterministically. Modern C++ uses `std::unique_ptr` and `std::shared_ptr` over raw `new`/`delete`."
+    },
+    "links": [
+      {
+        "title": "C++ Core Guidelines",
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-cpp-domains": {
+    "it": {
+      "body": "C++ rimane pilastro indiscusso in **Game Engine** (Unreal Engine), motori browser (Chromium/V8), grafica 3D/CAD, trading ad alta frequenza, database ad alte prestazioni e robotica."
+    },
+    "en": {
+      "body": "C++ remains dominant in **Game Engines** (Unreal Engine), browser engines (Chromium/V8), 3D/CAD rendering, high-frequency trading, databases, and robotics."
+    },
+    "links": [
+      {
+        "title": "Standard C++ Foundation",
+        "url": "https://isocpp.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-python-1991": {
+    "it": {
+      "body": "Rilasciato da Guido van Rossum nel **1991**, **Python** mette al centro la leggibilità del codice (“*Readability counts*”). È il linguaggio preferito per imparare, scrivere automazioni rapide, bot e prototipi solidi."
+    },
+    "en": {
+      "body": "Released by Guido van Rossum in **1991**, **Python** prioritizes code readability (“*Readability counts*”). It is the go-to language for learning, automation, bots, and rapid prototyping."
+    },
+    "links": [
+      {
+        "title": "Python Official Documentation",
+        "url": "https://docs.python.org/3/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-python-ai-web": {
+    "it": {
+      "body": "Python domina **AI, Machine Learning e Data Science** (PyTorch, NumPy, Pandas, SDK Gemini/LangChain) e offre framework backend solidi e puliti come **Flask**, **FastAPI** e **Django**."
+    },
+    "en": {
+      "body": "Python dominates **AI, Machine Learning, and Data Science** (PyTorch, NumPy, Pandas, Gemini/AI SDKs) alongside productive web frameworks like **Flask**, **FastAPI**, and **Django**."
+    },
+    "links": [
+      {
+        "title": "FastAPI Official Docs",
+        "url": "https://fastapi.tiangolo.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-python-gil": {
+    "it": {
+      "body": "Il trucco dietro la velocità dell’AI in Python: Python funge da **collante leggibile**, mentre i calcoli numerici pesanti girano dentro librerie compilate in **C, C++, CUDA o Rust** (come NumPy, PyTorch, Pydantic e Ruff)."
+    },
+    "en": {
+      "body": "The secret behind Python’s AI speed: Python acts as **clean orchestration glue**, while heavy numeric loops run inside compiled **C, C++, CUDA, or Rust** extensions (NumPy, PyTorch, Pydantic, Ruff)."
+    },
+    "links": [
+      {
+        "title": "Python Docs — Extending with C/C++",
+        "url": "https://docs.python.org/3/extending/extending.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-java-1995": {
+    "it": {
+      "body": "Nato nel **1995** (Sun Microsystems), **Java** ha rivoluzionato il software enterprise con la **JVM (Java Virtual Machine)**: il codice si compila in bytecode portabile che gira ovunque, sostenuto da un ecosistema enorme (Spring Boot, Kafka, Android legacy)."
+    },
+    "en": {
+      "body": "Launched in **1995** (Sun Microsystems), **Java** transformed enterprise computing with the **JVM (Java Virtual Machine)**: compiling once to portable bytecode backed by a massive ecosystem (Spring Boot, Kafka, distributed backends)."
+    },
+    "links": [
+      {
+        "title": "Dev.java — Official Java Learning Portal",
+        "url": "https://dev.java/learn/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-csharp-2000": {
+    "it": {
+      "body": "Introdotto da Microsoft nel **2000** con `.NET`, **C#** unisce tipizzazione forte, `async/await` nativo, **LINQ** e prestazioni eccellenti in tre grandi aree: backend enterprise (**ASP.NET Core**), sviluppo giochi (**Unity**) e applicazioni desktop/cloud cross-platform."
+    },
+    "en": {
+      "body": "Introduced by Microsoft in **2000** with `.NET`, **C#** blends strong typing, first-class `async/await`, **LINQ**, and great performance across enterprise APIs (**ASP.NET Core**), game development (**Unity**), and cross-platform apps."
+    },
+    "links": [
+      {
+        "title": "Microsoft Learn — C# Documentation",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-enterprise-gc": {
+    "it": {
+      "body": "Sia JVM sia .NET CLR sfruttano compilatori **JIT** avanzatissimi e **Garbage Collector generazionali** che rendono Java e C# molto vicini alle prestazioni native su server backend longevi."
+    },
+    "en": {
+      "body": "Both the JVM and .NET CLR use sophisticated **JIT** compilers and **generational Garbage Collectors**, bringing long-running Java and C# backend services remarkably close to native speed."
+    },
+    "links": [
+      {
+        "title": "OpenJDK Official Site",
+        "url": "https://openjdk.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-js-1995": {
+    "it": {
+      "body": "Creato da Brendan Eich in 10 giorni nel **1995** per dare interattività al browser, **JavaScript** è diventato il linguaggio più diffuso al mondo. Con il motore **V8** e **Node.js (2009)** ha conquistato anche backend, CLI, desktop (Electron) e mobile."
+    },
+    "en": {
+      "body": "Created by Brendan Eich in 10 days in **1995** for browser scripting, **JavaScript** grew into the world’s most ubiquitous language. Powered by **V8** and **Node.js (2009)**, it expanded across backend APIs, CLIs, desktop, and mobile."
+    },
+    "links": [
+      {
+        "title": "MDN — JavaScript Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-php-1995": {
+    "it": {
+      "body": "Nato anch’esso nel **1995**, **PHP** ha reso il Web dinamico accessibile a milioni di siti (WordPress, e-commerce). Nella sua versione moderna (**PHP 8+**, Composer, tipi stretti, **Laravel/Symfony**) resta un’opzione pragmatica e veloce per web app server-rendered."
+    },
+    "en": {
+      "body": "Also born in **1995**, **PHP** democratized dynamic websites (WordPress, CMS, e-commerce). Modern **PHP 8+** with Composer, strict typing, and **Laravel/Symfony** remains a pragmatic, fast stack for server-rendered web apps."
+    },
+    "links": [
+      {
+        "title": "PHP Official Documentation",
+        "url": "https://www.php.net/docs.php",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-web-evolution": {
+    "it": {
+      "body": "Il Web si è evoluto da pagine HTML statiche a SPA interattive (React, Vue) fino alle moderne architetture ibride (Astro, Next.js) dove solo le isole interattive idratano JavaScript nel browser."
+    },
+    "en": {
+      "body": "The Web evolved from static HTML pages to rich SPAs (React, Vue) and modern hybrid architectures (Astro, Next.js) that ship minimal JavaScript only for interactive islands."
+    },
+    "links": [
+      {
+        "title": "Astro Architecture — Islands",
+        "url": "https://docs.astro.build/en/concepts/islands/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-go-2009": {
+    "it": {
+      "body": "Progettato in Google nel **2009** (Ken Thompson, Rob Pike, Robert Griesemer), **Go** punta su semplicità estrema, compilazione istantanea, binario statico singolo e concorrenza nativa tramite **goroutine e channel**. Docker, Kubernetes e Terraform sono scritti in Go."
+    },
+    "en": {
+      "body": "Designed at Google in **2009** (Ken Thompson, Rob Pike, Robert Griesemer), **Go** prizes simplicity, instant builds, single static binaries, and native concurrency via **goroutines and channels**. Docker, Kubernetes, and Terraform are written in Go."
+    },
+    "links": [
+      {
+        "title": "Go Official Documentation",
+        "url": "https://go.dev/doc/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-rust-2010": {
+    "it": {
+      "body": "Avviato in Mozilla nel **2010** (v1.0 nel 2015), **Rust** garantisce **memory safety e thread safety a tempo di compilazione** senza Garbage Collector tramite il **Borrow Checker**. Oggi alimenta il kernel Linux, browser, infrastruttura Cloudflare, tool JS/Python (Vite/Rolldown, Ruff, uv) e WebAssembly."
+    },
+    "en": {
+      "body": "Started at Mozilla in **2010** (v1.0 in 2015), **Rust** enforces **compile-time memory and thread safety** with no Garbage Collector via its **Borrow Checker**. It powers Linux kernel modules, Cloudflare edge, modern JS/Python tooling (Ruff, uv), and WebAssembly."
+    },
+    "links": [
+      {
+        "title": "The Rust Programming Language Book",
+        "url": "https://doc.rust-lang.org/book/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "All’inizio il Borrow Checker di Rust sembra severo, ma ti insegna abitudini di architettura pulita che migliorano automaticamente anche il tuo codice in TypeScript, Python e Java.",
+      "en": "Rust’s Borrow Checker feels strict at first, yet it instills clean ownership habits that immediately elevate your TypeScript, Python, and Java code too."
+    }
+  },
+  "lang-go-vs-rust": {
+    "it": {
+      "body": "Scegli **Go** per API cloud, microservizi, CLI DevOps e team che vogliono produttività immediata con curva di apprendimento brevissima. Scegli **Rust** per sistemi ad altissima efficienza, latenza deterministica (zero GC), sicurezza critica, WebAssembly e motori di calcolo."
+    },
+    "en": {
+      "body": "Pick **Go** for cloud APIs, microservices, DevOps CLIs, and fast team onboarding. Pick **Rust** for peak efficiency, deterministic low latency (zero GC pauses), security-critical software, WebAssembly, and compute engines."
+    },
+    "links": [
+      {
+        "title": "Go Tour — Interactive Introduction",
+        "url": "https://go.dev/tour/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-ts-2012": {
+    "it": {
+      "body": "Creato da Microsoft nel **2012**, **TypeScript** è un superset tipizzato di JavaScript che si compila in JS standard. Ha reso manutenibili codebase web da centinaia di file grazie a autocompletamento preciso, refactoring sicuro e contratti condivisi tra frontend e backend."
+    },
+    "en": {
+      "body": "Created by Microsoft in **2012**, **TypeScript** adds static typing on top of JavaScript and compiles cleanly back to standard JS. It made large web codebases maintainable via IDE autocompletion, safe refactoring, and shared full-stack contracts."
+    },
+    "links": [
+      {
+        "title": "TypeScript Official Documentation",
+        "url": "https://www.typescriptlang.org/docs/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-kotlin-swift": {
+    "it": {
+      "body": "Due linguaggi moderni nati per sostituire tecnologie storiche sul mobile:\n\n- **Kotlin (2011, JetBrains)**: interoperabile al 100% con Java/JVM, linguaggio ufficiale di **Android** (con Jetpack Compose) e forte anche sul backend.\n- **Swift (2014, Apple)**: sicuro, veloce e leggibile, ha sostituito Objective-C per **iOS, macOS** (con SwiftUI) e servizi Apple."
+    },
+    "en": {
+      "body": "Two modern languages created to modernize mobile ecosystems:\n\n- **Kotlin (2011, JetBrains)**: 100% interoperable with Java/JVM, official **Android** language (with Jetpack Compose), and strong on backend.\n- **Swift (2014, Apple)**: safe, fast, and expressive successor to Objective-C for **iOS, macOS** (with SwiftUI), and Apple platforms."
+    },
+    "links": [
+      {
+        "title": "Kotlin Official Documentation",
+        "url": "https://kotlinlang.org/docs/home.html",
+        "kind": "doc"
+      },
+      {
+        "title": "Swift Official Documentation",
+        "url": "https://www.swift.org/documentation/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lang-null-safety": {
+    "it": {
+      "body": "Il “miliardo di dollari di errore” (`NullPointerException`) è stato affrontato dai linguaggi moderni con **tipi nullable espliciti** (`String?` in Kotlin/Swift, `string | null` in TypeScript strict, `Option<T>` in Rust) che obbligano a gestire il caso assente prima della compilazione."
+    },
+    "en": {
+      "body": "The “billion-dollar mistake” (`NullPointerException`) is tackled in modern languages through **explicit nullability** (`String?` in Kotlin/Swift, strict `string | null` in TypeScript, `Option<T>` in Rust) enforced at compile time."
+    },
+    "links": [
+      {
+        "title": "Kotlin Docs — Null Safety",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "timeline-1949-today": {
+    "it": {
+      "body": "Ogni generazione di linguaggi ha risolto i limiti della precedente: dall’hardware puro (1949) alla portabilità di sistema (1972), dalla produttività Web/Enterprise degli anni ’90 fino a sicurezza di memoria, concorrenza semplice e tipi statici del decennio moderno."
+    },
+    "en": {
+      "body": "Every generation of languages solved the pain points of the previous one: from raw hardware (1949) to portable systems (1972), 1990s web/enterprise productivity, and modern memory safety, simple concurrency, and ergonomic static types."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — History of Programming Languages",
+        "url": "https://en.wikipedia.org/wiki/History_of_programming_languages",
+        "kind": "wiki"
+      }
+    ],
+    "diagram": "flowchart LR\n  Y49[\"1949 · Assembly\"] --> Y72[\"1972 · C\"]\n  Y72 --> Y85[\"1985 · C++\"]\n  Y85 --> Y91[\"1991 · Python\"]\n  Y91 --> Y95[\"1995 · Java · JS · PHP\"]\n  Y95 --> Y00[\"2000 · C#\"]\n  Y00 --> Y09[\"2009–2010 · Go & Rust\"]\n  Y09 --> Y12[\"2011–2014 · Kotlin · TS · Swift\"]"
+  },
+  "choose-right-language": {
+    "it": {
+      "body": "Scegli in base al **problema e all’ecosistema**, non per moda:\n\n- **Web Full-Stack**: `TypeScript` (React/Astro/Next.js + Node.js).\n- **AI, Automazioni & Backend rapido**: `Python` (FastAPI/Flask, PyTorch).\n- **Cloud, Microservizi & CLI**: `Go`.\n- **Sistemi, Performance estreme & Sicurezza**: `Rust` o `C/C++`.\n- **Mobile Nativo**: `Kotlin` (Android) / `Swift` (iOS).\n- **Enterprise & Game Dev**: `Java` / `C#`."
+    },
+    "en": {
+      "body": "Pick by **problem domain and ecosystem**, not hype:\n\n- **Full-Stack Web**: `TypeScript` (React/Astro/Next.js + Node.js).\n- **AI, Automation & Rapid Backend**: `Python` (FastAPI/Flask, PyTorch).\n- **Cloud Services & DevOps CLIs**: `Go`.\n- **Systems, Peak Speed & Safety**: `Rust` or `C/C++`.\n- **Native Mobile**: `Kotlin` (Android) / `Swift` (iOS).\n- **Enterprise & Games**: `Java` / `C#`."
+    },
+    "links": [
+      {
+        "title": "Stack Overflow Developer Survey",
+        "url": "https://survey.stackoverflow.co/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Nel mio percorso la combinazione più potente si è rivelata **TypeScript** (Web/UI) + **Python** (AI/Scripting/Backend) + basi solide di **C/Rust/SQL** per capire davvero cosa succede sotto.",
+      "en": "In my own journey the strongest combo has been **TypeScript** (Web/UI) + **Python** (AI/Scripting/Backend) + solid **C/Rust/SQL** fundamentals to understand what runs underneath."
+    }
+  },
+  "polyglot-mindset": {
+    "it": {
+      "body": "I linguaggi cambiano ogni decennio, i **concetti fondamentali** (strutture dati, complessità, HTTP, SQL, concorrenza, testing, architettura) durano tutta la carriera. Una volta padroneggiati due linguaggi di famiglie diverse, impararne un terzo richiede giorni, non anni."
+    },
+    "en": {
+      "body": "Languages shift every decade, while **core principles** (data structures, complexity, HTTP, SQL, concurrency, testing, architecture) last an entire career. Once you master two languages from different families, learning a third takes days rather than years."
+    },
+    "links": [
+      {
+        "title": "Dev.Roadmaps — Programming Fundamentals",
+        "url": "https://developer-roadmap-simonkola.vercel.app/fondamenti-programmazione",
+        "kind": "doc"
+      }
+    ]
+  }
+}

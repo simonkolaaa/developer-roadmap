@@ -1,0 +1,456 @@
+{
+  "sections": [
+    {
+      "id": "fmt-mod-01",
+      "title": {
+        "it": "01 · Markdown & GFM",
+        "en": "01 · Markdown & GFM"
+      },
+      "personalNote": {
+        "it": "Markdown è la lingua franca degli sviluppatori: README chiari, tabelle GFM, blocchi di codice e frontmatter YAML valgono più di mille documenti Word.",
+        "en": "Markdown is the lingua franca of engineering: crisp READMEs, GFM tables, fenced code blocks, and YAML frontmatter beat Word docs every time."
+      },
+      "topics": [
+        {
+          "id": "md-gfm-syntax",
+          "title": {
+            "it": "Sintassi GFM, Tabelle & Checklist",
+            "en": "GFM Syntax, Tables & Task Lists"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "md-code-frontmatter",
+          "title": {
+            "it": "Blocchi Codice & Frontmatter YAML",
+            "en": "Code Fences & YAML Frontmatter"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "md-mdx-alerts",
+          "title": {
+            "it": "Alert GitHub & MDX",
+            "en": "GitHub Alerts & MDX"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-02",
+      "title": {
+        "it": "02 · HTML & XML",
+        "en": "02 · HTML & XML"
+      },
+      "topics": [
+        {
+          "id": "html-semantic",
+          "title": {
+            "it": "HTML Semantico & Struttura DOM",
+            "en": "Semantic HTML & DOM Structure"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "xml-structure-xsd",
+          "title": {
+            "it": "XML, Attributi & Schema XSD",
+            "en": "XML, Attributes & XSD Schemas"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "svg-markup",
+          "title": {
+            "it": "SVG come Markup Vettoriale",
+            "en": "SVG as Vector Markup"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-03",
+      "title": {
+        "it": "03 · Diagrammi & Docs Tecnici",
+        "en": "03 · Diagrams & Technical Docs"
+      },
+      "topics": [
+        {
+          "id": "docs-mermaid",
+          "title": {
+            "it": "Mermaid (Flowchart, ER, GitGraph)",
+            "en": "Mermaid (Flowchart, ER, GitGraph)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "docs-latex-katex",
+          "title": {
+            "it": "LaTeX & KaTeX per Formule",
+            "en": "LaTeX & KaTeX for Math"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "docs-as-code",
+          "title": {
+            "it": "Docs-as-Code & ADR",
+            "en": "Docs-as-Code & ADRs"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-04",
+      "title": {
+        "it": "04 · JSON (Sintassi & Limiti)",
+        "en": "04 · JSON (Syntax & Limits)"
+      },
+      "personalNote": {
+        "it": "JSON è il re delle API, ma ha tre limiti che devi ricordare sempre: niente commenti, niente virgole finali e nessun tipo nativo per date o commenti.",
+        "en": "JSON rules web APIs, yet remember its three strict limits: no comments, no trailing commas, and no native Date type."
+      },
+      "topics": [
+        {
+          "id": "json-types-syntax",
+          "title": {
+            "it": "Tipi JSON & Regole Rigide",
+            "en": "JSON Types & Strict Rules"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "json-limits-jsonc",
+          "title": {
+            "it": "Limiti di JSON, JSONC & JSONL",
+            "en": "JSON Limits, JSONC & JSONL"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "json-serialization",
+          "title": {
+            "it": "Serializzazione & BigInt / Date",
+            "en": "Serialization & BigInt / Dates"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-05",
+      "title": {
+        "it": "05 · Validazione & Schemi",
+        "en": "05 · Validation & Schemas"
+      },
+      "topics": [
+        {
+          "id": "json-schema",
+          "title": {
+            "it": "JSON Schema & Contratti API",
+            "en": "JSON Schema & API Contracts"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "zod-runtime-ts",
+          "title": {
+            "it": "Zod & Validazione Runtime TS",
+            "en": "Zod & Runtime TS Validation"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pydantic-python",
+          "title": {
+            "it": "Pydantic in Python",
+            "en": "Pydantic in Python"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-06",
+      "title": {
+        "it": "06 · CSV & TSV",
+        "en": "06 · CSV & TSV"
+      },
+      "topics": [
+        {
+          "id": "csv-rfc4180",
+          "title": {
+            "it": "CSV, Delimitatori & Escape RFC 4180",
+            "en": "CSV, Delimiters & RFC 4180 Escaping"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tsv-encoding",
+          "title": {
+            "it": "TSV, UTF-8 BOM & Excel Traps",
+            "en": "TSV, UTF-8 BOM & Excel Traps"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "csv-streaming",
+          "title": {
+            "it": "Streaming File Tabellari Grandi",
+            "en": "Streaming Large Tabular Files"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-07",
+      "title": {
+        "it": "07 · YAML & Trappole Reali",
+        "en": "07 · YAML & Real Pitfalls"
+      },
+      "personalNote": {
+        "it": "In YAML usa sempre 2 spazi (mai Tab!), quota stringhe come \"1.0\" o \"NO\" e valida sempre docker-compose.yml e workflow CI prima del push.",
+        "en": "In YAML always use 2 spaces (never Tabs!), quote strings like \"1.0\" or \"NO\", and validate docker-compose.yml and CI workflows before pushing."
+      },
+      "topics": [
+        {
+          "id": "yaml-indentation",
+          "title": {
+            "it": "Indentazione, Liste & Mappe",
+            "en": "Indentation, Lists & Maps"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "yaml-anchors-multiline",
+          "title": {
+            "it": "Ancore (&/*) & Stringhe Multiriga",
+            "en": "Anchors (&/*) & Multiline Strings"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "yaml-pitfalls",
+          "title": {
+            "it": "Trappole YAML (Norway Problem)",
+            "en": "YAML Pitfalls (Norway Problem)"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-08",
+      "title": {
+        "it": "08 · TOML (Python & Rust)",
+        "en": "08 · TOML (Python & Rust)"
+      },
+      "topics": [
+        {
+          "id": "toml-syntax",
+          "title": {
+            "it": "Tabelle [section], Tipi & Date",
+            "en": "Tables [section], Types & Dates"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "toml-pyproject-cargo",
+          "title": {
+            "it": "pyproject.toml & Cargo.toml",
+            "en": "pyproject.toml & Cargo.toml"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "toml-vs-yaml",
+          "title": {
+            "it": "Quando Preferire TOML a YAML",
+            "en": "When TOML Beats YAML"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-09",
+      "title": {
+        "it": "09 · .env & INI",
+        "en": "09 · .env & INI"
+      },
+      "topics": [
+        {
+          "id": "dotenv-secrets",
+          "title": {
+            "it": "File .env, .env.example & Segreti",
+            "en": ".env, .env.example & Secrets"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ini-legacy-config",
+          "title": {
+            "it": "Formato INI (.gitconfig, pytest.ini)",
+            "en": "INI Format (.gitconfig, pytest.ini)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "env-validation",
+          "title": {
+            "it": "Validare Env Vars all’Avvio",
+            "en": "Validating Env Vars at Boot"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-10",
+      "title": {
+        "it": "10 · Matrice Decisionale",
+        "en": "10 · Format Decision Matrix"
+      },
+      "personalNote": {
+        "it": "Non esiste un formato \"migliore\" in assoluto: API → JSON, Config umane → TOML/YAML, Segreti → .env, Documenti → Markdown, Contratti ad alta banda → Protobuf.",
+        "en": "No single format wins everywhere: APIs → JSON, Human configs → TOML/YAML, Secrets → .env, Docs → Markdown, High-throughput RPC → Protobuf."
+      },
+      "topics": [
+        {
+          "id": "matrix-compare",
+          "title": {
+            "it": "JSON vs YAML vs TOML vs XML",
+            "en": "JSON vs YAML vs TOML vs XML"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "matrix-human-vs-machine",
+          "title": {
+            "it": "Leggibilità Umana vs Machine Speed",
+            "en": "Human Readability vs Machine Speed"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "matrix-schema-evolution",
+          "title": {
+            "it": "Evoluzione Schemi & Retrocompatibilità",
+            "en": "Schema Evolution & Compatibility"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-11",
+      "title": {
+        "it": "11 · Formati Binari",
+        "en": "11 · Binary Formats"
+      },
+      "topics": [
+        {
+          "id": "binary-protobuf",
+          "title": {
+            "it": "Protocol Buffers (Protobuf)",
+            "en": "Protocol Buffers (Protobuf)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "binary-msgpack-cbor",
+          "title": {
+            "it": "MessagePack & CBOR",
+            "en": "MessagePack & CBOR"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "binary-parquet-arrow",
+          "title": {
+            "it": "Parquet per Analytics & Big Data",
+            "en": "Parquet for Analytics & Data"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fmt-mod-12",
+      "title": {
+        "it": "12 · Sicurezza nel Parsing",
+        "en": "12 · Parsing Security"
+      },
+      "topics": [
+        {
+          "id": "sec-xxe-billion-laughs",
+          "title": {
+            "it": "XXE & Billion Laughs (XML/YAML)",
+            "en": "XXE & Billion Laughs (XML/YAML)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sec-yaml-safe-load",
+          "title": {
+            "it": "YAML safe_load & Deserializzazione",
+            "en": "YAML safe_load & Deserialization"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sec-csv-proto-pollution",
+          "title": {
+            "it": "CSV Formula Injection & Prototype Pollution",
+            "en": "CSV Injection & Prototype Pollution"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

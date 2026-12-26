@@ -1,0 +1,117 @@
+{
+  "sections": [
+    {
+      "id": "dk-bp-images",
+      "title": {
+        "it": "01 · Immagini Snelle & Caching",
+        "en": "01 · Slim Images & Layer Caching"
+      },
+      "personalNote": {
+        "it": "Copia sempre `package.json` o `requirements.txt` prima del codice sorgente nel Dockerfile: risparmi minuti di build a ogni modifica.",
+        "en": "Always copy `package.json` or `requirements.txt` before source code in your Dockerfile: it saves minutes on every rebuild."
+      },
+      "topics": [
+        {
+          "id": "dk-multistage",
+          "title": {
+            "it": "Build Multi-Stage & Immagini Slim/Alpine",
+            "en": "Multi-Stage Builds & Slim/Alpine Bases"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-layer-cache",
+          "title": {
+            "it": "Ordine Layer & .dockerignore",
+            "en": "Layer Ordering & .dockerignore"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-pin-versions",
+          "title": {
+            "it": "Blocca Versioni Immagine (No :latest)",
+            "en": "Pin Base Image Tags (No :latest)"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "dk-bp-security",
+      "title": {
+        "it": "02 · Sicurezza & Segreti",
+        "en": "02 · Security & Secrets"
+      },
+      "topics": [
+        {
+          "id": "dk-non-root",
+          "title": {
+            "it": "Esegui con Utente Non-Root (USER)",
+            "en": "Run as Non-Root User (USER)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-no-secrets-image",
+          "title": {
+            "it": "Mai Segreti nel Dockerfile (Solo Runtime Env)",
+            "en": "Never Bake Secrets into Images"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-scan-minimal",
+          "title": {
+            "it": "Scan Vulnerabilità & Superficie Minima",
+            "en": "Vulnerability Scanning & Minimal Surface"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "dk-bp-runtime",
+      "title": {
+        "it": "03 · Runtime, Volumi & Compose",
+        "en": "03 · Runtime, Volumes & Compose"
+      },
+      "topics": [
+        {
+          "id": "dk-volumes-state",
+          "title": {
+            "it": "Volumi Persistenti per DB e Stato",
+            "en": "Persistent Volumes for DB & State"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-healthcheck-sigterm",
+          "title": {
+            "it": "HEALTHCHECK, Restart Policy & SIGTERM",
+            "en": "HEALTHCHECK, Restart Policy & SIGTERM"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dk-logs-limits",
+          "title": {
+            "it": "Log su stdout & Limiti CPU/RAM",
+            "en": "Log to stdout & CPU/RAM Limits"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

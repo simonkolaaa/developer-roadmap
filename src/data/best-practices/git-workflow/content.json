@@ -1,0 +1,138 @@
+{
+  "git-atomic": {
+    "it": {
+      "body": "Evita commit giganteschi tipo `\"varie modifiche\"`. Raggruppa solo file coerenti con un singolo scopo usando `git add -p` così `git blame`, code review e rollback restano immediati."
+    },
+    "en": {
+      "body": "Avoid giant `\"misc changes\"` commits. Stage only files belonging to one cohesive intent via `git add -p` so `git blame`, code reviews, and rollbacks stay painless."
+    },
+    "links": [
+      {
+        "title": "Git Docs — Interactive Staging",
+        "url": "https://git-scm.com/book/en/v2/Git-Tools-Interactive-Staging",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "gitGraph\n  commit id: \"chore: init\"\n  branch feat/split-modal\n  checkout feat/split-modal\n  commit id: \"feat: add split modal\"\n  commit id: \"test: add e2e check\"\n  checkout main\n  merge feat/split-modal id: \"PR #12 squash\" tag: \"v1.1.0\""
+  },
+  "git-conventional": {
+    "it": {
+      "body": "Usa prefissi standard (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`) con imperativo breve (`fix: fit vertical mermaid SVG in modal`). Permette changelog automatici e cronologia subito leggibile."
+    },
+    "en": {
+      "body": "Prefix messages consistently (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`) using a crisp imperative summary. Enables automated changelogs and scannable history."
+    },
+    "links": [
+      {
+        "title": "Conventional Commits v1.0",
+        "url": "https://www.conventionalcommits.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-gitignore-secrets": {
+    "it": {
+      "body": "Escludi fin dal primo commit `.env`, `node_modules/`, `.venv/`, file DB locali e cartelle di build. Se una chiave API finisce nella history, **revocala subito** dal provider: cancellarla in un commit successivo non la rimuove dalla cronologia."
+    },
+    "en": {
+      "body": "Exclude `.env`, `node_modules/`, `.venv/`, local DBs, and build output from commit zero. If an API key ever enters Git history, **rotate it immediately** — deleting it later leaves it exposed in past commits."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Secret Scanning",
+        "url": "https://docs.github.com/en/code-security/secret-scanning",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-short-branches": {
+    "it": {
+      "body": "Crea branch piccoli e focalizzati (`feat/auth-cookie`, `fix/mobile-nav`) che vivono 1–3 giorni al massimo: branch lunghi settimane accumulano conflitti dolorosi e regressioni."
+    },
+    "en": {
+      "body": "Keep branches short and focused (`feat/auth-cookie`, `fix/mobile-nav`) lasting 1–3 days max: multi-week branches accumulate painful merge conflicts and hidden regressions."
+    },
+    "links": [
+      {
+        "title": "GitHub Flow Guide",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-small-pr": {
+    "it": {
+      "body": "Una Pull Request piccola (200–400 righe) con descrizione chiara (*Cosa, Perché, Come testare* + screenshot UI) viene revisionata meglio e in un decimo del tempo rispetto a una PR da 2.000 righe."
+    },
+    "en": {
+      "body": "A focused Pull Request (200–400 lines) with a clear *What, Why, How to test* summary and UI screenshots earns deeper reviews in a tenth of the time compared to a 2,000-line dump."
+    },
+    "links": [
+      {
+        "title": "Google — Small CLs Best Practices",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-sizes.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-branch-protection": {
+    "it": {
+      "body": "Attiva le regole di protezione su `main`: nessun push diretto senza controlli verdi (build, lint, unit/E2E test) e divieto di force-push."
+    },
+    "en": {
+      "body": "Enable branch protection on `main`: require passing status checks (build, lint, unit/E2E tests) and block force-pushes."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Protected Branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-semver-tags": {
+    "it": {
+      "body": "Etichetta i rilasci con **Semantic Versioning (`MAJOR.MINOR.PATCH`)**: `PATCH` per bugfix compatibili, `MINOR` per nuove feature compatibili, `MAJOR` per breaking change."
+    },
+    "en": {
+      "body": "Tag releases using **Semantic Versioning (`MAJOR.MINOR.PATCH`)**: `PATCH` for backward-compatible bug fixes, `MINOR` for new compatible features, `MAJOR` for breaking changes."
+    },
+    "links": [
+      {
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-revert-vs-reset": {
+    "it": {
+      "body": "Su branch già pushati e condivisi usa **sempre `git revert`** (aggiunge un nuovo commit inverso senza riscrivere la storia). Riserva `git reset --hard` solo al tuo lavoro locale non condiviso."
+    },
+    "en": {
+      "body": "On shared or pushed branches always use **`git revert`** (appends an inverse commit without rewriting history). Reserve `git reset --hard` strictly for unpushed local drafts."
+    },
+    "links": [
+      {
+        "title": "Git Docs — git-revert",
+        "url": "https://git-scm.com/docs/git-revert",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-reflog-rescue": {
+    "it": {
+      "body": "Prima di farti prendere dal panico dopo un rebase o un reset sbagliato, esegui `git reflog`: Git conserva localmente per settimane ogni precedente posizione di `HEAD`, permettendoti di recuperare quasi qualsiasi commit."
+    },
+    "en": {
+      "body": "Before panicking after a botched rebase or reset, run `git reflog`: Git records every recent `HEAD` position locally for weeks, letting you restore almost any lost commit."
+    },
+    "links": [
+      {
+        "title": "Git Docs — git-reflog",
+        "url": "https://git-scm.com/docs/git-reflog",
+        "kind": "doc"
+      }
+    ]
+  }
+}

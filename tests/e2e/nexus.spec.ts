@@ -40,7 +40,7 @@ const staticPages = [
   '/cookie-policy',
 ];
 
-test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Screen Modal & WebGL', () => {
+test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Screen Modal & WebGL', () => {
   test('all core pages return <400 with zero console/page errors in IT and EN', async ({
     page,
   }) => {
@@ -68,12 +68,12 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     expect(errors, `Errors found: ${errors.join('\n')}`).toEqual([]);
   });
 
-  test('all 29 roadmaps + 5 best practices JSON endpoints return 200', async ({
+  test('all 31 roadmaps + 9 best practices JSON endpoints return 200', async ({
     request,
   }) => {
     test.setTimeout(60_000);
-    expect(roadmapSlugs.length).toBe(29);
-    expect(bpSlugs.length).toBe(5);
+    expect(roadmapSlugs.length).toBe(31);
+    expect(bpSlugs.length).toBe(9);
 
     for (const slug of roadmapSlugs) {
       const res = await request.get(`/${slug}.json`);
@@ -90,7 +90,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     }
   });
 
-  test('all 29 roadmaps and 5 best practices render HTML in IT and EN', async ({
+  test('all 31 roadmaps and 9 best practices render HTML in IT and EN', async ({
     request,
   }) => {
     test.setTimeout(240_000);
@@ -229,15 +229,43 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     expect(codePseudo.before).toBe('none');
     expect(codePseudo.after).toBe('none');
 
-    // Split-Screen Modal on desktop (node WITH concept map diagram) vs Compact Centered Modal (WITHOUT diagram)
+    // Split-Screen Modal on desktop (node WITH vertical concept map diagram) vs Compact Centered Modal (WITHOUT diagram)
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/sistemi-e-reti?topic=osi-7-layers', { waitUntil: 'domcontentloaded' });
     const splitModal = page.getByTestId('roadmap-node-modal');
     await expect(splitModal).toBeVisible({ timeout: 15_000 });
     await expect(splitModal).toHaveAttribute('data-layout', 'split');
+    // "Copia link diretto al nodo" button must be completely removed
+    await expect(splitModal).not.toContainText(/Copia link diretto al nodo|Copy direct node link/i);
     const diagramPane = page.getByTestId('modal-diagram-pane');
     await expect(diagramPane).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('mermaid-fullscreen-btn')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('mermaid-fit-btn')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('mermaid-completed-counter')).toContainText('(0/5)');
+    // Wait for Mermaid SVG to render and auto-fit cleanly INSIDE mermaid-viewport without giant overflow
+    await expect(page.getByTestId('mermaid-viewport').locator('svg')).toBeVisible({ timeout: 15_000 });
+    await expect
+      .poll(
+        async () =>
+          await page.evaluate(() => {
+            const vp = document.querySelector('[data-testid="mermaid-viewport"]')?.getBoundingClientRect();
+            const svg = document.querySelector('[data-testid="mermaid-viewport"] svg')?.getBoundingClientRect();
+            if (!vp || !svg || svg.width <= 0 || svg.height <= 0) return null;
+            return {
+              fitsWidth: svg.width <= vp.width + 4,
+              fitsHeight: svg.height <= vp.height + 4,
+              insideTop: svg.top >= vp.top - 4,
+              insideBottom: svg.bottom <= vp.bottom + 4,
+            };
+          }),
+        { timeout: 10_000 },
+      )
+      .toEqual({
+        fitsWidth: true,
+        fitsHeight: true,
+        insideTop: true,
+        insideBottom: true,
+      });
     // Verify side-by-side placement on desktop (diagram pane to the right, aligned at top)
     const splitBoxes = await page.evaluate(() => {
       const m = document.querySelector('[data-testid="roadmap-node-modal"]')!;
@@ -338,13 +366,13 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     });
   });
 
-  test('/search-index.json is ultra-compact under 12 KB', async ({ request }) => {
+  test('/search-index.json is ultra-compact under 15 KB', async ({ request }) => {
     const res = await request.get('/search-index.json');
     expect(res.status()).toBe(200);
     const body = await res.text();
-    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(12 * 1024);
+    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(15 * 1024);
     const json = JSON.parse(body);
-    expect(json.length).toBe(34);
+    expect(json.length).toBe(40);
   });
 
   test('POST /api/generate-roadmap returns 400 on empty topic', async ({
@@ -480,7 +508,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     await page.keyboard.press('ArrowRight');
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 5');
     await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Avanti →');
-    await expect(popover.locator('.driver-popover-description')).toContainText('17 percorsi personali');
+    await expect(popover.locator('.driver-popover-description')).toContainText('19 percorsi personali');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
 
@@ -502,7 +530,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     await page.waitForTimeout(900);
     await expect(popover).toHaveCount(0);
 
-    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 29 / 17 / 12 / 5
+    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 31 / 19 / 12 / 9
     await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
     await expect(page.locator('#hero-title-heading')).toHaveClass(/hero-title-aurora/);
     await expect(page.locator('.hero-title-sweep')).toHaveCount(1);
@@ -510,7 +538,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
       .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
         timeout: 5_000,
       })
-      .toEqual(['29', '17', '12', '5']);
+      .toEqual(['31', '19', '12', '9']);
 
     // Manual restart from navbar ? button works even when muted
     await page.getByTestId('nav-tour-btn').click();
@@ -543,10 +571,28 @@ test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Sc
     await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
-    // Verify all 4 new personal roadmaps load in /roadmaps under Percorsi Personali
+    // Verify all 6 new personal roadmaps load in /roadmaps under Percorsi Personali
     await page.goto('/roadmaps', { waitUntil: 'domcontentloaded' });
-    for (const slug of ['ai-e-utilizzo-pratico', 'sistemi-e-reti', 'tpsit', 'gpoi']) {
+    for (const slug of [
+      'ai-e-utilizzo-pratico',
+      'sistemi-e-reti',
+      'tpsit',
+      'gpoi',
+      'formati-dati-e-markup',
+      'gerarchia-linguaggi',
+    ]) {
       await expect(page.locator(`a[href="/${slug}"]`).first()).toBeVisible();
+    }
+
+    // Verify all 9 Best Practices render on /best-practices (3x3 grid)
+    await page.goto('/best-practices', { waitUntil: 'domcontentloaded' });
+    for (const bpSlug of [
+      'git-workflow',
+      'clean-code-architettura',
+      'docker-produzione',
+      'database-sql-design',
+    ]) {
+      await expect(page.locator(`a[href="/best-practices/${bpSlug}"]`).first()).toBeVisible();
     }
 
     // Navigate to /maturita with unseen map tour -> discrete bottom-right pillola appears & dismisses cleanly

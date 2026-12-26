@@ -1,13 +1,13 @@
 # Dev.Roadmaps — Simon Kola
 
-Piattaforma bilingue (Italiano / Inglese) focalizzata su **17 roadmap personali curate + 12 percorsi Core selezionati + 5 Best Practices**, progettata con estetica OLED `#090A14` (`#8B5CF6` Viola / `#22D3EE` Ciano), **Mappe 2D a Fasi e Regioni (`@xyflow/react`)**, **Modale Centrato Split-Screen con Mappe Concettuali Mermaid**, **WebGL nativo leggero nella Hero**, **mobile/tablet-first** e conformità **GDPR / EU AI Act**.
+Piattaforma bilingue (Italiano / Inglese) focalizzata su **19 roadmap personali curate + 12 percorsi Core selezionati + 9 Best Practices**, progettata con estetica OLED `#090A14` (`#8B5CF6` Viola / `#22D3EE` Ciano), **Mappe 2D a Fasi e Regioni (`@xyflow/react`)**, **Modale Centrato Split-Screen con Mappe Concettuali Mermaid Auto-Fit**, **WebGL nativo leggero nella Hero**, **mobile/tablet-first** e conformità **GDPR / EU AI Act**.
 
 Demo / Sito: **[developer-roadmap-simonkola.vercel.app](https://developer-roadmap-simonkola.vercel.app)** · Licenza: [MIT](license)
 
 ## Com'è fatto
 
 ```text
-[Appunti Personali + Catalogo 29 mappe] --(scripts/build-catalog-index.ts)--> [src/data/catalog-index.json]
+[Appunti Personali + Catalogo 31 mappe] --(scripts/build-catalog-index.ts)--> [src/data/catalog-index.json]
                                                                                        |
 [Browser (IT o /en)] <--(Astro 5 Hybrid Static + ClientRouter + Vercel)--+
         |
@@ -18,7 +18,7 @@ Demo / Sito: **[developer-roadmap-simonkola.vercel.app](https://developer-roadma
 ```
 
 ### Punti chiave
-- **Catalogo snello e curato**: **29 roadmap** (**17 personali**, guidate da **`come-iniziare-un-progetto`** e arricchite da **`ai-e-utilizzo-pratico`**, **`sistemi-e-reti`**, **`tpsit`**, **`gpoi`** ed **`maturita` (80/100)**, + **12 Core** non duplicate: Frontend, Backend, Full-Stack, AI Engineer, System Design, API Design, SQL, DevOps, Linux, Git & GitHub, TypeScript, Software Architect), **5 Best Practices** e progetti pratici collegati. I link video YouTube più utili sono integrati direttamente nelle risorse dei nodi rilevanti.
+- **Catalogo snello e curato**: **31 roadmap** (**19 personali**, guidate da **`come-iniziare-un-progetto`** e arricchite da **`ai-e-utilizzo-pratico`**, **`sistemi-e-reti`**, **`tpsit`**, **`gpoi`**, **`formati-dati-e-markup`**, **`gerarchia-linguaggi`** ed **`maturita` (80/100)**, + **12 Core** non duplicate: Frontend, Backend, Full-Stack, AI Engineer, System Design, API Design, SQL, DevOps, Linux, Git & GitHub, TypeScript, Software Architect), **9 Best Practices** in griglia 3×3 e progetti pratici collegati. I link video YouTube più utili sono integrati direttamente nelle risorse dei nodi rilevanti.
 - **Performance reali in dev e produzione**:
   - `src/lib/roadmaps.ts` legge le liste dal `catalog-index.json` precompilato (**zero `import.meta.glob(..., { eager: true })`**) e carica il dettaglio di un solo slug on-demand.
   - `@source not` in `src/styles/global.css` esclude `src/data/`, `IT_notes/`, `temp_it_repo/` e `scripts/` dallo scan Tailwind v4; `watch.ignored` evita sovraccarico su file watcher.
@@ -31,8 +31,8 @@ Demo / Sito: **[developer-roadmap-simonkola.vercel.app](https://developer-roadma
 - **WebGL, Scroll Reveal & Micro-interazioni Awwwards**:
   - Shader aurora viola-ciano nativo in `HeroWebGLCanvas.astro` (zero Three.js, cleanup `WEBGL_lose_context`) e **Interactive Dot-Grid** nella Hero (`mask-image: radial-gradient`, solo desktop).
   - Intro veloce con cycling di **20 font** distinti (`Preloader.tsx`, flag in memoria `window.__devRoadmapsIntroPlayed`: parte ad ogni `F5 / Ctrl+F5` in Home, mai nei cambi pagina interni), seguita dal **Tour guidato interattivo** bilingue con **`driver.js`** (`GuidedTour.tsx`, **Home 5 step** con benvenuto centrato `1/5` e opzione *"Non mostrare più"* / **Mappa 3 step**, riavviabile dal pulsante `?` in navbar/footer e azzerabile da *Cancella tutti i dati locali*).
-  - **Modale Centrato Split-Screen & Mappe Concettuali (`RoadmapRenderer.tsx`, `MermaidRenderer.tsx`)**: apertura via `createPortal` (`z-[200]`) in modalità **Split-Screen** (`max-w-6xl`, contenuti scrollabili a sinistra + mappa concettuale interattiva con `MAPPA ATTIVA //`, zoom/pan, fullscreen e legenda ambra/viola/smeraldo affiancata a destra; impilata pulitamente su mobile) o compatta centrata (`max-w-2xl`) sui nodi senza diagramma. I nodi con mappa concettuale ricevono un micro-accento ambra `#F59E0B` sulla mappa principale.
-  - **Count-up** sui contatori Hero (`29, 17, 12, 5`), shimmer + leggero effetto magnetico `±3px` sulle CTA principali, micro-animazione di conferma su completamento nodo/segnalibro, scrollbar dark sottile (`6px`) e scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina, spotlight radiale `--mx/--my`).
+  - **Modale Centrato Split-Screen & Mappe Concettuali Auto-Fit (`RoadmapRenderer.tsx`, `MermaidRenderer.tsx`)**: apertura via `createPortal` (`z-[200]`) in modalità **Split-Screen** (`max-w-6xl`, contenuti scrollabili a sinistra + mappa concettuale interattiva con `MAPPA ATTIVA //`, **auto-fit su `viewBox` reale tramite `ResizeObserver`**, pulsante **Adatta/Fit**, zoom/pan, fullscreen e legenda ambra/viola/smeraldo affiancata a destra; impilata pulitamente su mobile) o compatta centrata (`max-w-2xl`) sui nodi senza diagramma. I nodi con mappa concettuale ricevono un micro-accento ambra `#F59E0B` sulla mappa principale.
+  - **Count-up** sui contatori Hero (`31, 19, 12, 9`), shimmer + leggero effetto magnetico `±3px` sulle CTA principali, micro-animazione di conferma su completamento nodo/segnalibro, scrollbar dark sottile (`6px`) e scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina, spotlight radiale `--mx/--my`).
 - **Studio `/ai` unificato & GDPR Livello 1**:
   - Rimossa la duplicazione di `HomeQuickGenerator` dalla Home (sostituita da una card vetrina leggera verso `/ai`).
   - Su `/ai`: **Manuale (No AI)** e **Gemini AI** in primo piano, **Ollama (Locale)** sotto **Opzioni avanzate**, con trasparenza **EU AI Act**.
@@ -42,7 +42,7 @@ Demo / Sito: **[developer-roadmap-simonkola.vercel.app](https://developer-roadma
 
 ```bash
 npm install                   # installa le dipendenze
-npm run build:index           # rigenera src/data/catalog-index.json (29 mappe + 5 BP)
+npm run build:index           # rigenera src/data/catalog-index.json (31 mappe + 9 BP)
 npm run dev                   # avvia server dev su http://localhost:3000
 npm test                      # esegue unit test Vitest
 npm run test:e2e              # esegue suite E2E Playwright
@@ -65,10 +65,10 @@ npm run build                 # aggiorna catalog-index.json e compila build stat
 |  |  |- Roadmap/              # RoadmapFlowCanvas (Fasi+Regioni) & RoadmapRenderer (?topic=, Drawer)
 |  |  '- Generator/            # RoadmapGenerator (Manuale, Gemini AI, Ollama in Opzioni avanzate)
 |  |- data/
-|  |  |- catalog-index.json    # Indice statico precompilato (29 roadmap + 5 BP)
+|  |  |- catalog-index.json    # Indice statico precompilato (31 roadmap + 9 BP)
 |  |  |- personal-notes.ts     # Consigli bilingui "Nota di Simon" / "Dal mio studio"
-|  |  |- roadmaps/             # 29 cartelle (17 personali + 12 core)
-|  |  |- best-practices/       # 5 checklist di ingegneria
+|  |  |- roadmaps/             # 31 cartelle (19 personali + 12 core)
+|  |  |- best-practices/       # 9 checklist di ingegneria (griglia 3×3)
 |  |  '- projects/             # Progetti pratici locali
 |  |- lib/
 |  |  |- roadmaps.ts           # Liste da JSON statico + lazy glob per singolo slug

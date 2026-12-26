@@ -1,0 +1,138 @@
+{
+  "dk-multistage": {
+    "it": {
+      "body": "Con un **Dockerfile multi-stage** compili l’app nello stage `builder` (con compilatori e devDependencies) e copi solo gli artefatti finali in uno stage `runner` snello (`node:22-slim`, `python:3.12-slim` o `distroless`), tagliando spesso l’immagine da 1 GB a meno di 100 MB."
+    },
+    "en": {
+      "body": "With a **multi-stage Dockerfile**, compile inside a `builder` stage (with compilers and devDependencies) and copy only runtime artifacts into a lean `runner` stage (`node:22-slim`, `python:3.12-slim`, or `distroless`), often shrinking images from 1 GB to under 100 MB."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Multi-stage Builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  SRC[\"Source + Lockfile\"] --> BLD[\"Stage 1: builder (Install & Build)\"]\n  BLD -->|\"COPY --from=builder dist/\"| RUN[\"Stage 2: slim runner (USER nonroot)\"]\n  RUN --> PROD[\"Fast, Small, Secure Image\"]"
+  },
+  "dk-layer-cache": {
+    "it": {
+      "body": "Aggiungi sempre un **`.dockerignore`** (escludendo `.git`, `node_modules`, `.venv`, `.env`, `dist`) e ordina i layer dal meno frequente al più frequente (`COPY package*.json` → `RUN npm ci` → `COPY . .`)."
+    },
+    "en": {
+      "body": "Always add a **`.dockerignore`** (excluding `.git`, `node_modules`, `.venv`, `.env`, `dist`) and order instructions from least-changed to most-changed (`COPY package*.json` → `RUN npm ci` → `COPY . .`)."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Dockerfile Best Practices",
+        "url": "https://docs.docker.com/build/building/best-practices/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-pin-versions": {
+    "it": {
+      "body": "Evita `FROM python:latest` o `FROM node:latest`: un aggiornamento major imprevisto può rompere la build di venerdì sera. Specifica almeno versione major/minor (`python:3.12-slim`)."
+    },
+    "en": {
+      "body": "Avoid `FROM python:latest` or `FROM node:latest`: an unexpected major bump can break builds at the worst moment. Pin at least major/minor versions (`python:3.12-slim`)."
+    },
+    "links": [
+      {
+        "title": "Docker Hub Official Images",
+        "url": "https://hub.docker.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-non-root": {
+    "it": {
+      "body": "Crea un utente dedicato (`adduser --disabled-password appuser` o usa `USER node`) prima di `CMD`: principio del minimo privilegio applicato al container."
+    },
+    "en": {
+      "body": "Create a dedicated user (`adduser --disabled-password appuser` or use `USER node`) before `CMD`, enforcing least privilege inside the container."
+    },
+    "links": [
+      {
+        "title": "OWASP — Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-no-secrets-image": {
+    "it": {
+      "body": "Non scrivere **mai** chiavi API o password in `ENV` o `ARG` nel Dockerfile: restano leggibili nei layer dell’immagine con `docker history`. Iniettale solo a runtime tramite `env_file: .env` o Docker Secrets."
+    },
+    "en": {
+      "body": "Never bake API keys or passwords into Dockerfile `ENV` or `ARG`: they remain visible in image layers via `docker history`. Inject them only at runtime via `env_file` or secret managers."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Build Secrets",
+        "url": "https://docs.docker.com/build/building/secrets/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-scan-minimal": {
+    "it": {
+      "body": "Riduci i pacchetti OS installati (`--no-install-recommends`, pulizia cache `apt`) e controlla periodicamente le vulnerabilità note con `docker scout` o `trivy`."
+    },
+    "en": {
+      "body": "Minimize installed OS packages (`--no-install-recommends`, clean `apt` lists) and scan images regularly with `docker scout` or `trivy`."
+    },
+    "links": [
+      {
+        "title": "Docker Scout Overview",
+        "url": "https://docs.docker.com/scout/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-volumes-state": {
+    "it": {
+      "body": "Il filesystem del container è **effimero**: monta sempre volumi nominati o bind-mount (`./data:/app/data`) per database SQLite/Postgres, log e file di stato. Ricorda di creare i singoli file bind-mount prima di `docker compose up` per evitare che Docker li crei come cartelle."
+    },
+    "en": {
+      "body": "Container filesystems are **ephemeral**: always mount named volumes or bind mounts (`./data:/app/data`) for databases, logs, and state files. Create single bind-mounted files before `docker compose up` so Docker does not create directories instead."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-healthcheck-sigterm": {
+    "it": {
+      "body": "Usa la forma exec JSON (`CMD [\"python\", \"src/main.py\"]`, non shell string) così il tuo processo riceve correttamente **`SIGTERM`** per chiudere connessioni DB pulitamente, e aggiungi `HEALTHCHECK` + `restart: unless-stopped`."
+    },
+    "en": {
+      "body": "Use JSON exec form (`CMD [\"python\", \"src/main.py\"]`) so your app receives **`SIGTERM`** directly for graceful shutdown, paired with `HEALTHCHECK` and `restart: unless-stopped`."
+    },
+    "links": [
+      {
+        "title": "Docker Compose — Healthcheck Reference",
+        "url": "https://docs.docker.com/reference/compose-file/services/#healthcheck",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dk-logs-limits": {
+    "it": {
+      "body": "Scrivi i log su `stdout`/`stderr` (lasciando a Docker rotazione `max-size`/`max-file`) e imposta limiti di memoria/CPU in Compose per impedire che un singolo worker con memory leak abbatta l’intero host."
+    },
+    "en": {
+      "body": "Emit logs to `stdout`/`stderr` with Docker log rotation (`max-size`/`max-file`) and configure memory/CPU limits in Compose so one leaking container cannot starve the whole host."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Logging Drivers",
+        "url": "https://docs.docker.com/engine/logging/configure/",
+        "kind": "doc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "db-normalization": {
+    "it": {
+      "body": "Modella sempre in **3NF** per default per eliminare duplicazioni e anomalie di aggiornamento, usando tabelle ponte per relazioni N:N. Denormalizza solo dopo aver misurato un vero collo di bottiglia."
+    },
+    "en": {
+      "body": "Default to **3NF** to eliminate data duplication and update anomalies, using join tables for N:N relationships. Denormalize only after profiling a real bottleneck."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "erDiagram\n  USER ||--o{ ORDER : places\n  ORDER ||--|{ ORDER_ITEM : contains\n  PRODUCT ||--o{ ORDER_ITEM : referenced_by"
+  },
+  "db-constraints": {
+    "it": {
+      "body": "Dichiara sempre `PRIMARY KEY`, `FOREIGN KEY` (con `ON DELETE CASCADE` o `RESTRICT` esplicito), `NOT NULL` e `UNIQUE` nello schema SQL. In SQLite ricorda di abilitare `PRAGMA foreign_keys = ON;` sulla connessione."
+    },
+    "en": {
+      "body": "Always define `PRIMARY KEY`, `FOREIGN KEY` (explicit `ON DELETE CASCADE` or `RESTRICT`), `NOT NULL`, and `UNIQUE` in SQL. In SQLite remember to enable `PRAGMA foreign_keys = ON;` per connection."
+    },
+    "links": [
+      {
+        "title": "SQLite — Foreign Key Support",
+        "url": "https://www.sqlite.org/foreignkeys.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-types-timestamps": {
+    "it": {
+      "body": "Salva sempre i soldi in **interi (centesimi)** o `NUMERIC/DECIMAL` (mai `FLOAT`!) e le date in **UTC** (`TIMESTAMPTZ` in Postgres o ISO-8601 UTC in SQLite) convertendo nel fuso orario locale solo in UI."
+    },
+    "en": {
+      "body": "Store money as **integer cents** or `NUMERIC/DECIMAL` (never `FLOAT`!) and store timestamps in **UTC** (`TIMESTAMPTZ` in Postgres or ISO-8601 UTC in SQLite), converting time zones only in the UI."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL — Numeric & Date Types",
+        "url": "https://www.postgresql.org/docs/current/datatype.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-parameterized": {
+    "it": {
+      "body": "Usa **sempre placeholder parametrizzati** (`?` in SQLite, `$1` in Postgres, `%s` in psycopg) e non concatenare mai input utente dentro una stringa SQL. È la difesa definitiva contro **SQL Injection**."
+    },
+    "en": {
+      "body": "Always bind parameters via **placeholders** (`?` in SQLite, `$1` in Postgres) and never interpolate user input into SQL strings. This is the definitive defense against **SQL Injection**."
+    },
+    "links": [
+      {
+        "title": "OWASP — SQL Injection Prevention",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-indexes-explain": {
+    "it": {
+      "body": "Aggiungi indici sulle Foreign Key e sulle colonne usate frequentemente in `WHERE`, `JOIN` e `ORDER BY`, e verifica sempre il piano reale di esecuzione con **`EXPLAIN ANALYZE`** (o `EXPLAIN QUERY PLAN` in SQLite)."
+    },
+    "en": {
+      "body": "Index Foreign Keys and columns frequently used in `WHERE`, `JOIN`, and `ORDER BY`, then inspect real execution plans with **`EXPLAIN ANALYZE`** (or `EXPLAIN QUERY PLAN` in SQLite)."
+    },
+    "links": [
+      {
+        "title": "Use The Index, Luke — SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-avoid-nplus1": {
+    "it": {
+      "body": "Evita `SELECT *` (seleziona solo le colonne necessarie) e il classico **problema N+1** (lanciare una query dentro un ciclo `for` su N record): risolvi con un singolo `JOIN` o `WHERE id IN (...)` e aggiungi sempre paginazione (`LIMIT`/`OFFSET` o keyset)."
+    },
+    "en": {
+      "body": "Avoid `SELECT *` (project only needed columns) and the classic **N+1 trap** (running a query inside a `for` loop over N rows): replace with one `JOIN` or `WHERE id IN (...)` and paginate list endpoints."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL — Performance Tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-acid-tx": {
+    "it": {
+      "body": "Avvolgi sempre operazioni multi-tabella correlate (es. crea ordine + scala magazzino) dentro una **transazione (`BEGIN ... COMMIT / ROLLBACK`)** per garantire atomicità e consistenza anche in caso di crash improvviso."
+    },
+    "en": {
+      "body": "Wrap correlated multi-table mutations (e.g. create order + decrement stock) inside a **transaction (`BEGIN ... COMMIT / ROLLBACK`)** to guarantee atomicity and consistency even on mid-flight crashes."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL — Transactions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-migrations": {
+    "it": {
+      "body": "Gestisci ogni evoluzione di schema tramite **migrazioni numerate e versionate in Git** (`001_init.sql`, `002_add_index.sql`) applicate in ordine automatico, evitando modifiche manuali sul DB di produzione."
+    },
+    "en": {
+      "body": "Track every schema change through **numbered, Git-versioned migrations** (`001_init.sql`, `002_add_index.sql`) applied automatically rather than running ad-hoc `ALTER TABLE` commands in production."
+    },
+    "links": [
+      {
+        "title": "Prisma / SQL Migrations Concepts",
+        "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "db-backup-restore": {
+    "it": {
+      "body": "Un backup che non hai mai provato a ripristinare non è un backup. Automatizza dump cifrati giornalieri (`pg_dump` / snapshot gestiti) e testa periodicamente il ripristino su un database di prova."
+    },
+    "en": {
+      "body": "An untested backup is not a backup. Automate daily encrypted dumps (`pg_dump` / managed snapshots) and periodically rehearse restoring into a staging database."
+    },
+    "links": [
+      {
+        "title": "PostgreSQL — Backup and Restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html",
+        "kind": "doc"
+      }
+    ]
+  }
+}

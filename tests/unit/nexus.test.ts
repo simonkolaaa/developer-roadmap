@@ -358,4 +358,64 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
       expect.arrayContaining(['sistemi-e-reti', 'tpsit', 'gpoi']),
     );
   });
+
+  it('validates formati-dati-e-markup, gerarchia-linguaggi, and the 4 new Best Practices V2', () => {
+    for (const spec of [
+      { slug: 'formati-dati-e-markup', modules: 12, phaseNotes: 4, minDiagrams: 4 },
+      { slug: 'gerarchia-linguaggi', modules: 12, phaseNotes: 4, minDiagrams: 3 },
+    ]) {
+      const baseDir = path.resolve(process.cwd(), 'src/data/roadmaps', spec.slug);
+      const fm = RoadmapFrontmatterV2Schema.parse(
+        matter(fs.readFileSync(path.join(baseDir, `${spec.slug}.md`), 'utf8')).data,
+      );
+      expect(fm.source).toBe('personal');
+      expect(fm.type).toBe('skill');
+      expect(fm.isNew).toBe(true);
+      expect(fm.otherGroups).toContain('Percorsi Personali');
+
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, `${spec.slug}.json`), 'utf8')),
+      );
+      expect(tree.sections).toHaveLength(spec.modules);
+      expect(tree.sections.filter((s) => s.personalNote)).toHaveLength(spec.phaseNotes);
+
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+      );
+      const entries = Object.values(content);
+      expect(entries.filter((e) => e.diagram).length).toBeGreaterThanOrEqual(spec.minDiagrams);
+      for (const entry of entries) {
+        expect(entry.it.body.trim().endsWith(':')).toBe(false);
+        expect(entry.en.body.trim().endsWith(':')).toBe(false);
+      }
+    }
+
+    for (const bpSlug of [
+      'git-workflow',
+      'clean-code-architettura',
+      'docker-produzione',
+      'database-sql-design',
+    ]) {
+      const baseDir = path.resolve(process.cwd(), 'src/data/best-practices', bpSlug);
+      const fm = RoadmapFrontmatterV2Schema.parse(
+        matter(fs.readFileSync(path.join(baseDir, `${bpSlug}.md`), 'utf8')).data,
+      );
+      expect(fm.type).toBe('best-practice');
+      expect(fm.group).toBe('Best Practices');
+      expect(fm.isNew).toBe(true);
+
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, `${bpSlug}.json`), 'utf8')),
+      );
+      expect(tree.sections.length).toBeGreaterThanOrEqual(3);
+
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+      );
+      for (const entry of Object.values(content)) {
+        expect(entry.it.body.trim().endsWith(':')).toBe(false);
+        expect(entry.en.body.trim().endsWith(':')).toBe(false);
+      }
+    }
+  });
 });

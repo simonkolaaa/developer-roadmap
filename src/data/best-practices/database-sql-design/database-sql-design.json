@@ -1,0 +1,116 @@
+{
+  "sections": [
+    {
+      "id": "db-bp-schema",
+      "title": {
+        "it": "01 · Schema, Chiavi & Vincoli",
+        "en": "01 · Schema, Keys & Constraints"
+      },
+      "personalNote": {
+        "it": "Affida al database l’integrità dei dati (`NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`): il codice dell’app cambia, ma i vincoli SQL proteggono i dati da qualsiasi bug.",
+        "en": "Let the database enforce data integrity (`NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`): app code changes, while SQL constraints guard data against every bug."
+      },
+      "topics": [
+        {
+          "id": "db-normalization",
+          "title": {
+            "it": "Normalizzazione (1NF–3NF) & Relazioni N:N",
+            "en": "Normalization (1NF–3NF) & N:N Tables"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-constraints",
+          "title": {
+            "it": "PK, FK, NOT NULL, UNIQUE & CHECK",
+            "en": "PK, FK, NOT NULL, UNIQUE & CHECK"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-types-timestamps",
+          "title": {
+            "it": "Tipi Corretti (UTC Timestamps, Decimali)",
+            "en": "Right Types (UTC Timestamps, Decimals)"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "db-bp-queries",
+      "title": {
+        "it": "02 · Indici, Query & Sicurezza",
+        "en": "02 · Indexes, Queries & Security"
+      },
+      "topics": [
+        {
+          "id": "db-parameterized",
+          "title": {
+            "it": "Solo Query Parametrizzate (Zero SQLi)",
+            "en": "Parameterized Queries Only (Zero SQLi)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-indexes-explain",
+          "title": {
+            "it": "Indici Mirati & EXPLAIN ANALYZE",
+            "en": "Targeted Indexes & EXPLAIN ANALYZE"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-avoid-nplus1",
+          "title": {
+            "it": "Evita SELECT * e Query N+1",
+            "en": "Avoid SELECT * and N+1 Queries"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "db-bp-ops",
+      "title": {
+        "it": "03 · Transazioni, Migrazioni & Backup",
+        "en": "03 · Transactions, Migrations & Backups"
+      },
+      "topics": [
+        {
+          "id": "db-acid-tx",
+          "title": {
+            "it": "Transazioni ACID & Rollback Sicuro",
+            "en": "ACID Transactions & Safe Rollbacks"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-migrations",
+          "title": {
+            "it": "Migrazioni Versionate (Mai Edit Manuali)",
+            "en": "Versioned Migrations (No Ad-Hoc Edits)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "db-backup-restore",
+          "title": {
+            "it": "Backup Automatici & Test di Ripristino",
+            "en": "Automated Backups & Restore Drills"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "sections": [
+    {
+      "id": "lang-mod-01",
+      "title": {
+        "it": "01 · Tassonomia dei Linguaggi",
+        "en": "01 · Language Taxonomy"
+      },
+      "personalNote": {
+        "it": "Chiamare HTML o JSON \"linguaggi di programmazione\" fa subito storcere il naso ai colloqui: questa distinzione in 5 categorie ti chiarisce tutto in 2 minuti.",
+        "en": "Calling HTML or JSON a \"programming language\" raises eyebrows in interviews: this 5-category taxonomy clears up the distinction in 2 minutes."
+      },
+      "topics": [
+        {
+          "id": "tax-prog-vs-others",
+          "title": {
+            "it": "Programmazione vs Markup, Stile, Config, Query",
+            "en": "Programming vs Markup, Style, Config & Query"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tax-paradigms",
+          "title": {
+            "it": "Paradigmi: Imperativo, OOP, Funzionale",
+            "en": "Paradigms: Imperative, OOP, Functional"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tax-dsl",
+          "title": {
+            "it": "General-Purpose vs DSL (SQL, Regex)",
+            "en": "General-Purpose vs DSLs (SQL, Regex)"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-02",
+      "title": {
+        "it": "02 · Livelli di Astrazione",
+        "en": "02 · Abstraction Levels"
+      },
+      "topics": [
+        {
+          "id": "abs-pyramid",
+          "title": {
+            "it": "Piramide: Hardware → Basso → Alto Livello",
+            "en": "Pyramid: Hardware → Low → High Level"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "abs-memory-models",
+          "title": {
+            "it": "Gestione Memoria: Manuale, GC, Ownership",
+            "en": "Memory: Manual, GC & Ownership"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "abs-tradeoffs",
+          "title": {
+            "it": "Controllo Hardware vs Produttività",
+            "en": "Hardware Control vs Productivity"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-03",
+      "title": {
+        "it": "03 · Esecuzione & Tipizzazione",
+        "en": "03 · Execution & Type Systems"
+      },
+      "topics": [
+        {
+          "id": "exec-compiled-interp-jit",
+          "title": {
+            "it": "Compilati vs Interpretati vs JIT",
+            "en": "Compiled vs Interpreted vs JIT"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "exec-static-dynamic",
+          "title": {
+            "it": "Tipizzazione Statica vs Dinamica",
+            "en": "Static vs Dynamic Typing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "exec-strong-weak",
+          "title": {
+            "it": "Tipizzazione Forte vs Debole",
+            "en": "Strong vs Weak Typing"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-04",
+      "title": {
+        "it": "04 · Codice Macchina & Assembly (1949)",
+        "en": "04 · Machine Code & Assembly (1949)"
+      },
+      "personalNote": {
+        "it": "Anche se oggi programmi in Python o TypeScript, sapere cosa succede tra CPU, registri, stack e heap in C ti trasforma da semplice coder in ingegnere.",
+        "en": "Even if you write Python or TypeScript daily, knowing what happens across CPU registers, stack, and heap in C turns a coder into an engineer."
+      },
+      "topics": [
+        {
+          "id": "low-machine-asm",
+          "title": {
+            "it": "Codice Macchina (0/1) & Assembly (1949)",
+            "en": "Machine Code & Assembly (1949)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "low-registers-isa",
+          "title": {
+            "it": "Registri, Stack & ISA (x86 / ARM)",
+            "en": "Registers, Stack & ISAs (x86 / ARM)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "low-where-asm-lives",
+          "title": {
+            "it": "Dove Vive Ancora Assembly Oggi",
+            "en": "Where Assembly Still Lives Today"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-05",
+      "title": {
+        "it": "05 · C (1972) — Le Fondamenta",
+        "en": "05 · C (1972) — The Foundation"
+      },
+      "topics": [
+        {
+          "id": "lang-c-1972",
+          "title": {
+            "it": "C (1972): Unix, Kernel & Portabilità",
+            "en": "C (1972): Unix, Kernels & Portability"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-c-pointers",
+          "title": {
+            "it": "Puntatori, malloc/free & Stack/Heap",
+            "en": "Pointers, malloc/free & Stack/Heap"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-c-ub",
+          "title": {
+            "it": "Buffer Overflow & Undefined Behavior",
+            "en": "Buffer Overflows & Undefined Behavior"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-06",
+      "title": {
+        "it": "06 · C++ (1985) — OOP & Performance",
+        "en": "06 · C++ (1985) — OOP & Performance"
+      },
+      "topics": [
+        {
+          "id": "lang-cpp-1985",
+          "title": {
+            "it": "C++ (1985): Classi, Template & STL",
+            "en": "C++ (1985): Classes, Templates & STL"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-cpp-raii",
+          "title": {
+            "it": "RAII, Smart Pointers & Zero-Overhead",
+            "en": "RAII, Smart Pointers & Zero-Overhead"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-cpp-domains",
+          "title": {
+            "it": "Game Engine, Browser & Sistemi Real-Time",
+            "en": "Game Engines, Browsers & Real-Time"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-07",
+      "title": {
+        "it": "07 · Python (1991) — Semplicità & AI",
+        "en": "07 · Python (1991) — Clarity & AI"
+      },
+      "personalNote": {
+        "it": "Gli anni ’90 hanno inventato gli strumenti su cui gira ancora metà del mondo (Python 1991, Java/JS/PHP 1995, C# 2000): conoscerne la storia spiega il perché delle loro scelte di design.",
+        "en": "The 1990s created the workhorses still powering half the planet (Python 1991, Java/JS/PHP 1995, C# 2000): knowing their history explains their design trade-offs."
+      },
+      "topics": [
+        {
+          "id": "lang-python-1991",
+          "title": {
+            "it": "Python (1991): Leggibilità & Ecosistema",
+            "en": "Python (1991): Readability & Ecosystem"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-python-ai-web",
+          "title": {
+            "it": "Automazione, Data/AI & Web Backend",
+            "en": "Automation, Data/AI & Web Backend"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-python-gil",
+          "title": {
+            "it": "Bytecode CPython, C-Extensions & GIL",
+            "en": "CPython Bytecode, C-Extensions & GIL"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-08",
+      "title": {
+        "it": "08 · Java (1995) & C# (2000)",
+        "en": "08 · Java (1995) & C# (2000)"
+      },
+      "topics": [
+        {
+          "id": "lang-java-1995",
+          "title": {
+            "it": "Java (1995): JVM & Write Once Run Anywhere",
+            "en": "Java (1995): JVM & Portability"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-csharp-2000",
+          "title": {
+            "it": "C# (2000): .NET, LINQ, Web & Unity",
+            "en": "C# (2000): .NET, LINQ, Web & Unity"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-enterprise-gc",
+          "title": {
+            "it": "JIT, Garbage Collector & Backend Enterprise",
+            "en": "JIT, Garbage Collection & Enterprise"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-09",
+      "title": {
+        "it": "09 · JavaScript (1995) & PHP (1995)",
+        "en": "09 · JavaScript (1995) & PHP (1995)"
+      },
+      "topics": [
+        {
+          "id": "lang-js-1995",
+          "title": {
+            "it": "JavaScript (1995): Browser, V8 & Node.js",
+            "en": "JavaScript (1995): Browser, V8 & Node.js"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-php-1995",
+          "title": {
+            "it": "PHP (1995): Web Dinamico, WordPress & Laravel",
+            "en": "PHP (1995): Dynamic Web & Laravel"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-web-evolution",
+          "title": {
+            "it": "Da Script in Pagina ad App Full-Stack",
+            "en": "From Page Scripts to Full-Stack Apps"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-10",
+      "title": {
+        "it": "10 · Go (2009) & Rust (2010)",
+        "en": "10 · Go (2009) & Rust (2010)"
+      },
+      "personalNote": {
+        "it": "I linguaggi moderni nascono per correggere dolori precisi: Go semplifica il cloud concorrente, Rust dà sicurezza di memoria senza GC, TypeScript porta tipi solidi su tutto il Web.",
+        "en": "Modern languages solve sharp historical pain points: Go simplifies concurrent cloud servers, Rust gives memory safety without a GC, and TypeScript brings strong typing to the Web."
+      },
+      "topics": [
+        {
+          "id": "lang-go-2009",
+          "title": {
+            "it": "Go (2009): Goroutine, Cloud & Docker",
+            "en": "Go (2009): Goroutines, Cloud & Docker"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-rust-2010",
+          "title": {
+            "it": "Rust (2010): Ownership & Zero-Cost Safety",
+            "en": "Rust (2010): Ownership & Memory Safety"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-go-vs-rust",
+          "title": {
+            "it": "Go vs Rust: Quando Scegliere Chi",
+            "en": "Go vs Rust: When to Pick Which"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-11",
+      "title": {
+        "it": "11 · TypeScript (2012), Kotlin (2011) & Swift (2014)",
+        "en": "11 · TypeScript (2012), Kotlin (2011) & Swift (2014)"
+      },
+      "topics": [
+        {
+          "id": "lang-ts-2012",
+          "title": {
+            "it": "TypeScript (2012): Tipi Statici sul Web",
+            "en": "TypeScript (2012): Static Types for JS"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-kotlin-swift",
+          "title": {
+            "it": "Kotlin (2011) & Swift (2014): Mobile Moderno",
+            "en": "Kotlin (2011) & Swift (2014): Modern Mobile"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "lang-null-safety",
+          "title": {
+            "it": "Null Safety & Ergonomia Moderna",
+            "en": "Null Safety & Modern Ergonomics"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lang-mod-12",
+      "title": {
+        "it": "12 · Timeline & Come Scegliere",
+        "en": "12 · Timeline & How to Choose"
+      },
+      "topics": [
+        {
+          "id": "timeline-1949-today",
+          "title": {
+            "it": "Timeline Cronologica 1949 → Oggi",
+            "en": "Chronological Timeline 1949 → Today"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "choose-right-language",
+          "title": {
+            "it": "Come Scegliere il Linguaggio Giusto",
+            "en": "How to Choose the Right Language"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "polyglot-mindset",
+          "title": {
+            "it": "Mentalità Poliglotta: Concetti > Sintassi",
+            "en": "Polyglot Mindset: Concepts > Syntax"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

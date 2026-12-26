@@ -12,7 +12,6 @@ import {
   Plus,
   RefreshCw,
   Save,
-  Share2,
   Sparkles,
   Trash2,
   Upload,
@@ -21,7 +20,6 @@ import {
 import type { CustomRoadmapPayload } from '../../lib/roadmap-schema';
 import {
   createBlankCustomRoadmap,
-  encodeSharePayload,
   exportRoadmapAsJson,
   makeCustomId,
   parseImportedRoadmapJson,
@@ -118,7 +116,6 @@ export function RoadmapGenerator({
 
   // Persistence feedback
   const [savedNotice, setSavedNotice] = useState(false);
-  const [copiedNotice, setCopiedNotice] = useState(false);
   const [ollamaCopied, setOllamaCopied] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -481,15 +478,6 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
     e.target.value = '';
   };
 
-  const handleCopyShareLink = async () => {
-    const encoded = await encodeSharePayload(draft);
-    const base = `${window.location.origin}${localizePath('/my-roadmap', lang)}`;
-    const fullUrl = `${base}#share=${encoded}`;
-    await navigator.clipboard?.writeText(fullUrl);
-    setCopiedNotice(true);
-    setTimeout(() => setCopiedNotice(false), 2200);
-  };
-
   const currentSection = draft.tree.sections[activeSectionIdx] ?? draft.tree.sections[0];
   const currentTopic = useMemo(() => {
     for (const s of draft.tree.sections) {
@@ -541,15 +529,6 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           >
             {savedNotice ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
             <span>{savedNotice ? t(lang, 'gen.saved') : t(lang, 'gen.save')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyShareLink}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 hover:border-cyan-400/50 hover:text-white"
-          >
-            {copiedNotice ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
-            <span>{copiedNotice ? t(lang, 'gen.linkCopied') : t(lang, 'gen.shareLink')}</span>
           </button>
 
           <button

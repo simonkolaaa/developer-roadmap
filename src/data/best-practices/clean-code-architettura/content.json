@@ -1,0 +1,138 @@
+{
+  "cc-naming": {
+    "it": {
+      "body": "Scegli nomi che rivelano l’intento (`calculateFitScale`, `isDiagramReady`, `userBookmarks`) evitando abbreviazioni oscure (`tmp2`, `procData`). I booleani iniziano con `is`, `has`, `can`, `should`."
+    },
+    "en": {
+      "body": "Choose intention-revealing names (`calculateFitScale`, `isDiagramReady`, `userBookmarks`) over cryptic abbreviations (`tmp2`, `procData`). Prefix booleans with `is`, `has`, `can`, or `should`."
+    },
+    "links": [
+      {
+        "title": "Refactoring.Guru — Clean Code & Smells",
+        "url": "https://refactoring.guru/refactoring/smells",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-early-returns": {
+    "it": {
+      "body": "Elimina piramidi di `if` annidati usando **guard clause** (early return) all’inizio della funzione: gestisci subito i casi invalidi e lascia il flusso principale piatto e leggibile."
+    },
+    "en": {
+      "body": "Flatten nested `if` pyramids with **guard clauses** (early returns) at the top of functions: bail out on invalid inputs early and keep the happy path flat."
+    },
+    "links": [
+      {
+        "title": "Refactoring.Guru — Replace Nested Conditional with Guard Clauses",
+        "url": "https://refactoring.guru/replace-nested-conditional-with-guard-clauses",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-comments-why": {
+    "it": {
+      "body": "Se devi spiegare *cosa* fa una riga, probabilmente puoi rinominare la variabile o estrarre una funzione. Riserva i commenti ai vincoli non ovvi, ai workaround di libreria e al *perché* di una decisione."
+    },
+    "en": {
+      "body": "If a comment explains *what* a line does, rename the symbol or extract a helper instead. Reserve comments for non-obvious constraints, workarounds, and the *why* behind trade-offs."
+    },
+    "links": [
+      {
+        "title": "Google Style Guides",
+        "url": "https://google.github.io/styleguide/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-layers": {
+    "it": {
+      "body": "Mantieni la **logica di dominio pura** (es. `src/lib/` o `src/core/`) priva di import UI/DOM/DB, le **route/componenti** snelli e l’accesso ai dati isolato nei **repository**. In questo modo puoi testare il cuore in millisecondi."
+    },
+    "en": {
+      "body": "Keep **pure domain logic** (e.g. `src/lib/` or `src/core/`) free of UI/DOM/DB imports, keep **routes/components** thin, and isolate persistence inside **repositories**. Core logic then tests in milliseconds."
+    },
+    "links": [
+      {
+        "title": "Martin Fowler — Presentation Domain Data Layering",
+        "url": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  UI[\"UI / Route Handler\"] --> CORE[\"Pure Domain Logic (Testable)\"]\n  CORE --> REPO[\"Repository / Adapter\"]\n  REPO --> DB[(\"Database / API / Storage\")]"
+  },
+  "cc-solid-kiss": {
+    "it": {
+      "body": "Applica **KISS** (soluzione più semplice che funziona) e **YAGNI** (non costruire oggi ciò che forse servirà tra un anno) prima di introdurre pattern complessi. Da **SOLID**, dai massima priorità a Single Responsibility e Dependency Inversion."
+    },
+    "en": {
+      "body": "Apply **KISS** (simplest working design) and **YAGNI** (don’t build speculative layers) before adding complex patterns. From **SOLID**, prioritize Single Responsibility and Dependency Inversion."
+    },
+    "links": [
+      {
+        "title": "Refactoring.Guru — Design Patterns",
+        "url": "https://refactoring.guru/design-patterns",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-composition": {
+    "it": {
+      "body": "Preferisci comporre piccoli moduli/funzioni collaboranti (*HAS-A*) invece di costruire gerarchie di ereditarietà profonde 4 livelli (*IS-A*) difficili da modificare senza effetti collaterali."
+    },
+    "en": {
+      "body": "Compose small collaborating helpers (*HAS-A*) instead of deep 4-level inheritance trees (*IS-A*) that break unexpectedly on change."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Composition Over Inheritance",
+        "url": "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "cc-errors-boundaries": {
+    "it": {
+      "body": "Non inghiottire eccezioni silenziosamente in `catch {}` sui percorsi critici: valida input ai confini dell’applicazione (API, form, file importati), logga contesto utile lato server e mostra messaggi chiari all’utente."
+    },
+    "en": {
+      "body": "Never swallow critical failures silently in empty `catch {}` blocks: validate inputs at system boundaries (APIs, forms, imports), log actionable context server-side, and display clear user feedback."
+    },
+    "links": [
+      {
+        "title": "MDN — Control Flow and Error Handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-pure-testable": {
+    "it": {
+      "body": "Una funzione pura (`stesso input → stesso output`, zero side effect globali) si legge in un colpo d’occhio e si testa senza mock complicati. Spingi I/O, date correnti e chiamate HTTP ai margini."
+    },
+    "en": {
+      "body": "A pure function (`same input → same output`, no hidden side effects) is trivial to reason about and unit-test without heavy mocks. Push I/O, clocks, and HTTP calls to the edges."
+    },
+    "links": [
+      {
+        "title": "Vitest Testing Guide",
+        "url": "https://vitest.dev/guide/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cc-boy-scout": {
+    "it": {
+      "body": "Rimuovi subito codice morto, file orfani, `console.log` dimenticati e dipendenze inutilizzate in `package.json`: ogni riga inutile è superficie di manutenzione e di bug."
+    },
+    "en": {
+      "body": "Delete dead code, orphan files, leftover `console.log` calls, and unused packages in `package.json` promptly: every unused line adds maintenance drag."
+    },
+    "links": [
+      {
+        "title": "Refactoring Catalog",
+        "url": "https://refactoring.com/catalog/",
+        "kind": "doc"
+      }
+    ]
+  }
+}

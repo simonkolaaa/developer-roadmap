@@ -1,0 +1,117 @@
+{
+  "sections": [
+    {
+      "id": "git-bp-commits",
+      "title": {
+        "it": "01 · Commit Atomici & Cronologia",
+        "en": "01 · Atomic Commits & History"
+      },
+      "personalNote": {
+        "it": "Un buon commit deve passare i test da solo ed essere reversibile con `git revert` senza tirare giù altre tre feature.",
+        "en": "A clean commit passes tests on its own and can be reverted with `git revert` without breaking three unrelated features."
+      },
+      "topics": [
+        {
+          "id": "git-atomic",
+          "title": {
+            "it": "Un Commit = Un Cambiamento Logico",
+            "en": "One Commit = One Logical Change"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-conventional",
+          "title": {
+            "it": "Conventional Commits (feat/fix/refactor)",
+            "en": "Conventional Commits (feat/fix/refactor)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-gitignore-secrets",
+          "title": {
+            "it": ".gitignore Rigoroso & Zero Segreti",
+            "en": "Strict .gitignore & Zero Secrets"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "git-bp-branching",
+      "title": {
+        "it": "02 · Branching & Pull Request",
+        "en": "02 · Branching & Pull Requests"
+      },
+      "topics": [
+        {
+          "id": "git-short-branches",
+          "title": {
+            "it": "Branch Corti (feature/, fix/)",
+            "en": "Short-Lived Branches (feature/, fix/)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-small-pr",
+          "title": {
+            "it": "Pull Request Piccole (< 400 righe)",
+            "en": "Small Pull Requests (< 400 lines)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-branch-protection",
+          "title": {
+            "it": "Protezione main & CI Obbligatoria",
+            "en": "Protected main & Required CI"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "git-bp-release",
+      "title": {
+        "it": "03 · Tag, Release & Recovery",
+        "en": "03 · Tags, Releases & Recovery"
+      },
+      "topics": [
+        {
+          "id": "git-semver-tags",
+          "title": {
+            "it": "Semantic Versioning (v1.2.0)",
+            "en": "Semantic Versioning (v1.2.0)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-revert-vs-reset",
+          "title": {
+            "it": "Revert su Condivisi, Reset solo Locale",
+            "en": "Revert on Shared, Reset Local Only"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-reflog-rescue",
+          "title": {
+            "it": "Salvataggio con git reflog",
+            "en": "Recovery with git reflog"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

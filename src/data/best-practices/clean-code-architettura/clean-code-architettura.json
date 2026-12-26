@@ -1,0 +1,117 @@
+{
+  "sections": [
+    {
+      "id": "cc-bp-readability",
+      "title": {
+        "it": "01 · Leggibilità & Naming",
+        "en": "01 · Readability & Naming"
+      },
+      "personalNote": {
+        "it": "Il codice si legge 10 volte più spesso di quanto si scriva: un nome esplicito e un early-return valgono più di 20 righe di commenti.",
+        "en": "Code is read 10× more often than it is written: an explicit name and an early return beat 20 lines of explanatory comments."
+      },
+      "topics": [
+        {
+          "id": "cc-naming",
+          "title": {
+            "it": "Nomi Espliciti & Intento Chiaro",
+            "en": "Explicit Names & Clear Intent"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-early-returns",
+          "title": {
+            "it": "Funzioni Corte & Guard Clause",
+            "en": "Short Functions & Guard Clauses"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-comments-why",
+          "title": {
+            "it": "Commenta il \"Perché\", non il \"Cosa\"",
+            "en": "Comment \"Why\", Not \"What\""
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "cc-bp-architecture",
+      "title": {
+        "it": "02 · Separazione & Principi",
+        "en": "02 · Separation & Principles"
+      },
+      "topics": [
+        {
+          "id": "cc-layers",
+          "title": {
+            "it": "Separa UI, Logica di Dominio e Dati",
+            "en": "Separate UI, Domain Logic & Data"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-solid-kiss",
+          "title": {
+            "it": "KISS, YAGNI & SOLID Pragmatico",
+            "en": "Pragmatic KISS, YAGNI & SOLID"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-composition",
+          "title": {
+            "it": "Composizione > Ereditarietà Profonda",
+            "en": "Composition Over Deep Inheritance"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "cc-bp-resilience",
+      "title": {
+        "it": "03 · Errori, Test & Refactoring",
+        "en": "03 · Errors, Tests & Refactoring"
+      },
+      "topics": [
+        {
+          "id": "cc-errors-boundaries",
+          "title": {
+            "it": "Valida ai Confini & Gestisci Errori",
+            "en": "Validate at Boundaries & Handle Errors"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-pure-testable",
+          "title": {
+            "it": "Funzioni Pure Facili da Testare",
+            "en": "Pure, Easily Testable Functions"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cc-boy-scout",
+          "title": {
+            "it": "Pulizia Continua & Codice Morto",
+            "en": "Continuous Cleanup & Dead Code"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

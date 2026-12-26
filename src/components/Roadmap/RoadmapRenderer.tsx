@@ -85,7 +85,6 @@ export function RoadmapRenderer({
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');
   const [hydrated, setHydrated] = useState(false);
   const [obsidianEnabled, setObsidianEnabled] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
   const [donePulse, setDonePulse] = useState(false);
   const [loadedContent, setLoadedContent] = useState<
     Partial<RoadmapContentMap> | undefined
@@ -823,30 +822,6 @@ export function RoadmapRenderer({
                       </div>
                     </div>
                   )}
-
-                  {/* Copy direct ?topic= link */}
-                  <div className="mt-6 border-t border-white/[0.08] pt-4">
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          const url = new URL(window.location.href);
-                          url.searchParams.set('topic', selected.id);
-                          await navigator.clipboard?.writeText(url.toString());
-                          setLinkCopied(true);
-                          window.setTimeout(() => setLinkCopied(false), 2000);
-                        } catch {}
-                      }}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 font-mono text-xs font-semibold text-cyan-400 hover:text-cyan-300"
-                    >
-                      <span>
-                        {linkCopied
-                          ? t(lang, 'roadmap.nodeLinkCopied')
-                          : t(lang, 'roadmap.copyNodeLink')}
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
                 </div>
 
                 {/* Right Split-Screen Column: Always-visible Full-Height Concept Map */}

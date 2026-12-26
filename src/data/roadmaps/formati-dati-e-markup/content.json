@@ -1,0 +1,562 @@
+{
+  "md-gfm-syntax": {
+    "it": {
+      "body": "**GitHub Flavored Markdown (GFM)** estende il Markdown classico con tabelle, liste di controllo (`- [x]`), testo barrato e autolink, rendendolo lo standard per `README.md`, Issue e Pull Request.\n\n```markdown\n| Formato | Commenti | Tipi | Uso tipico |\n| :--- | :---: | :---: | :--- |\n| JSON | No | Base | API REST |\n| TOML | Sì | Ricchi | Config App |\n```"
+    },
+    "en": {
+      "body": "**GitHub Flavored Markdown (GFM)** extends classic Markdown with tables, task lists (`- [x]`), strikethrough, and autolinks, making it the standard for `README.md`, Issues, and Pull Requests.\n\n```markdown\n| Format | Comments | Types | Typical Use |\n| :--- | :---: | :---: | :--- |\n| JSON | No | Basic | REST APIs |\n| TOML | Yes | Rich | App Configs |\n```"
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Basic Writing & Formatting",
+        "url": "https://docs.github.com/en/get-started/writing-on-github",
+        "kind": "doc"
+      }
+    ]
+  },
+  "md-code-frontmatter": {
+    "it": {
+      "body": "I blocchi di codice recintati (` ```ts `) attivano il syntax highlighting, mentre il **Frontmatter YAML** (delimitato da `---` in testa al file) permette a strumenti come Astro, Obsidian e Hugo di leggere metadati tipizzati insieme al testo.\n\n```yaml\n---\ntitle: \"Guida ai Formati\"\norder: 18\nisNew: true\n---\n```"
+    },
+    "en": {
+      "body": "Fenced code blocks (` ```ts `) enable syntax highlighting, while **YAML Frontmatter** (wrapped in `---` at the top of a file) lets tools like Astro, Obsidian, and Hugo pair typed metadata with prose.\n\n```yaml\n---\ntitle: \"Data Formats Guide\"\norder: 18\nisNew: true\n---\n```"
+    },
+    "links": [
+      {
+        "title": "Astro Docs — Markdown & Frontmatter",
+        "url": "https://docs.astro.build/en/guides/markdown-content/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "md-mdx-alerts": {
+    "it": {
+      "body": "Gli **Alert GitHub** (`> [!IMPORTANT]`, `> [!WARNING]`) evidenziano avvisi critici nella documentazione, mentre **MDX** permette di importare e montare componenti React/Astro interattivi direttamente dentro una pagina Markdown."
+    },
+    "en": {
+      "body": "**GitHub Alerts** (`> [!IMPORTANT]`, `> [!WARNING]`) spotlight critical notices in documentation, while **MDX** lets you import and render interactive React/Astro components right inside Markdown pages."
+    },
+    "links": [
+      {
+        "title": "MDX Official Documentation",
+        "url": "https://mdxjs.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "html-semantic": {
+    "it": {
+      "body": "**HTML5** non serve a stilizzare ma a dichiarare il **significato strutturale** della pagina (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`). Un HTML semantico pulito regala accessibilità da tastiera, screen reader funzionanti e SEO migliore a costo zero."
+    },
+    "en": {
+      "body": "**HTML5** declares **structural meaning** rather than visual appearance (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`). Clean semantic HTML gives you keyboard accessibility, screen-reader support, and better SEO for free."
+    },
+    "links": [
+      {
+        "title": "MDN — HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+        "kind": "doc"
+      }
+    ]
+  },
+  "xml-structure-xsd": {
+    "it": {
+      "body": "**XML** è verboso ma imbattibile quando servono namespace, attributi, documenti misti e validazione formale rigorosa tramite **XSD** (fatturazione elettronica, Maven `pom.xml`, Android Manifest, feed RSS/Atom).\n\n```xml\n<roadmap id=\"formats\" lang=\"it\">\n  <title>Formati Dati</title>\n</roadmap>\n```"
+    },
+    "en": {
+      "body": "**XML** is verbose yet unmatched when you need namespaces, attributes, mixed content, and strict **XSD** validation (e-invoicing, Maven `pom.xml`, Android Manifests, RSS/Atom feeds).\n\n```xml\n<roadmap id=\"formats\" lang=\"en\">\n  <title>Data Formats</title>\n</roadmap>\n```"
+    },
+    "links": [
+      {
+        "title": "MDN — XML Introduction",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction",
+        "kind": "doc"
+      }
+    ]
+  },
+  "svg-markup": {
+    "it": {
+      "body": "**SVG (Scalable Vector Graphics)** è un dialetto XML per grafica vettoriale nitida a qualsiasi risoluzione. Essendo testo puro, puoi stilizzarlo via CSS, versionarlo in Git e usarlo per icone, loghi, favicon e diagrammi interattivi."
+    },
+    "en": {
+      "body": "**SVG (Scalable Vector Graphics)** is an XML dialect for resolution-independent graphics. Because it is plain text, you can style it with CSS, diff it in Git, and use it for icons, favicons, and interactive charts."
+    },
+    "links": [
+      {
+        "title": "MDN — SVG Tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch",
+        "kind": "doc"
+      }
+    ]
+  },
+  "docs-mermaid": {
+    "it": {
+      "body": "**Mermaid** genera diagrammi di architettura, flussi, schema ER e `gitGraph` direttamente da testo dentro Markdown, così i diagrammi restano versionati in Git insieme al codice senza mai diventare immagini obsolete."
+    },
+    "en": {
+      "body": "**Mermaid** renders architecture flowcharts, ER diagrams, and `gitGraph` views straight from plain text inside Markdown, keeping diagrams version-controlled alongside code instead of rotting as static PNGs."
+    },
+    "links": [
+      {
+        "title": "Mermaid Official Syntax Docs",
+        "url": "https://mermaid.js.org/intro/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  MD[\"Markdown + Frontmatter\"] --> AST[\"Parser & Validation\"]\n  MD --> MER[\"Mermaid Text Diagrams\"]\n  MD --> TEX[\"LaTeX / KaTeX Math\"]\n  AST --> SITE[\"Static Docs / Web App\"]\n  MER --> SITE\n  TEX --> SITE"
+  },
+  "docs-latex-katex": {
+    "it": {
+      "body": "**LaTeX** (e **KaTeX** sul Web) è lo standard per scrivere formule matematiche, complessità algoritmiche e documenti accademici puliti (`O(n \\log n)`, sommatorie, matrici) in modo riproducibile."
+    },
+    "en": {
+      "body": "**LaTeX** (and **KaTeX** on the web) is the gold standard for typesetting equations, algorithmic complexity (`O(n \\log n)`), matrices, and academic papers reproducibly."
+    },
+    "links": [
+      {
+        "title": "KaTeX Supported Functions",
+        "url": "https://katex.org/docs/supported.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "docs-as-code": {
+    "it": {
+      "body": "**Docs-as-Code** applica alla documentazione gli stessi strumenti del software: file Markdown nel repository, Pull Request, lint automatici e **ADR (Architecture Decision Records)** numerati in `docs/decisions/` per spiegare *perché* hai fatto una scelta tecnica."
+    },
+    "en": {
+      "body": "**Docs-as-Code** treats documentation like source code: Markdown in Git, Pull Request reviews, automated checks, and numbered **ADRs (Architecture Decision Records)** under `docs/decisions/` explaining *why* key choices were made."
+    },
+    "links": [
+      {
+        "title": "ADR GitHub Organization",
+        "url": "https://adr.github.io/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "json-types-syntax": {
+    "it": {
+      "body": "**JSON** supporta esattamente 6 tipi: `object`, `array`, `string`, `number`, `boolean` e `null`. Ogni chiave e stringa deve usare **doppi apici** (`\"`).\n\n```json\n{\n  \"app\": \"Dev.Roadmaps\",\n  \"port\": 3000,\n  \"features\": [\"i18n\", \"ai\"],\n  \"active\": true\n}\n```"
+    },
+    "en": {
+      "body": "**JSON** supports exactly 6 types: `object`, `array`, `string`, `number`, `boolean`, and `null`. Every key and string must use **double quotes** (`\"`).\n\n```json\n{\n  \"app\": \"Dev.Roadmaps\",\n  \"port\": 3000,\n  \"features\": [\"i18n\", \"ai\"],\n  \"active\": true\n}\n```"
+    },
+    "links": [
+      {
+        "title": "RFC 8259 — The JSON Data Interchange Format",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8259",
+        "kind": "doc"
+      }
+    ]
+  },
+  "json-limits-jsonc": {
+    "it": {
+      "body": "JSON standard vieta commenti e virgole finali. Per file di configurazione come `tsconfig.json` gli editor supportano **JSONC** (JSON with Comments), mentre per log e dataset streaming si usa **JSONL / NDJSON** (un oggetto JSON valido per riga, leggibile riga per riga senza caricare tutto in RAM)."
+    },
+    "en": {
+      "body": "Standard JSON forbids comments and trailing commas. Tooling configs like `tsconfig.json` often allow **JSONC** (JSON with Comments), while logs and datasets rely on **JSONL / NDJSON** (one valid JSON object per line for low-memory streaming)."
+    },
+    "links": [
+      {
+        "title": "JSON Lines Specification",
+        "url": "https://jsonlines.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "json-serialization": {
+    "it": {
+      "body": "Attenzione ai tipi non nativi in JSON: rappresenta sempre le date in **ISO-8601 UTC** (`2026-12-26T15:00:00Z`) e gli interi a 64 bit (`BigInt` / ID Twitter/Snowflake) come **stringhe** per evitare perdite di precisione nei float IEEE-754 di JavaScript (`Number.MAX_SAFE_INTEGER`)."
+    },
+    "en": {
+      "body": "Watch out for non-native types in JSON: serialize timestamps as **ISO-8601 UTC** strings (`2026-12-26T15:00:00Z`) and 64-bit IDs (`BigInt` / Snowflakes) as **strings** to avoid IEEE-754 precision loss beyond `Number.MAX_SAFE_INTEGER`."
+    },
+    "links": [
+      {
+        "title": "MDN — JSON.stringify()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+        "kind": "doc"
+      }
+    ]
+  },
+  "json-schema": {
+    "it": {
+      "body": "**JSON Schema** descrive formalmente struttura, tipi, range numerici, pattern regex e campi obbligatori di un payload JSON. È indipendente dal linguaggio ed è alla base di OpenAPI, Structured Outputs degli LLM e autocompletamento negli IDE."
+    },
+    "en": {
+      "body": "**JSON Schema** formally describes structure, types, numeric bounds, regex patterns, and required fields of a JSON payload. It is language-agnostic and underpins OpenAPI, LLM Structured Outputs, and IDE autocompletion."
+    },
+    "links": [
+      {
+        "title": "JSON Schema Official Docs",
+        "url": "https://json-schema.org/learn/getting-started-step-by-step",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  RAW[\"Untrusted JSON / API Body\"] --> PARSE[\"JSON.parse()\"]\n  PARSE --> VAL[\"Zod / JSON Schema / Pydantic\"]\n  VAL -->|\"Valid\"| TYPED[\"Strongly Typed App Data\"]\n  VAL -->|\"Invalid\"| ERR[\"HTTP 400 + Field Errors\"]"
+  },
+  "zod-runtime-ts": {
+    "it": {
+      "body": "I tipi TypeScript spariscono a runtime! **Zod** risolve il problema definendo uno schema unico che valida i dati reali in ingresso e inferisce automaticamente il tipo TypeScript con `z.infer<typeof Schema>` — è esattamente ciò che valida tutte le roadmap di questo sito."
+    },
+    "en": {
+      "body": "TypeScript types vanish at runtime! **Zod** solves this with a single schema that validates real incoming data and infers the exact TypeScript type via `z.infer<typeof Schema>` — the exact pattern validating every roadmap on this site."
+    },
+    "links": [
+      {
+        "title": "Zod Official Documentation",
+        "url": "https://zod.dev/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Usa sempre `safeParse()` sugli endpoint API e restituisci messaggi leggibili al client, invece di lasciar esplodere un `parse()` non gestito in un 500 generico.",
+      "en": "Always call `safeParse()` inside API routes to return clean 400 validation errors instead of crashing with an uncaught 500."
+    }
+  },
+  "pydantic-python": {
+    "it": {
+      "body": "In Python **Pydantic v2** (cuore di FastAPI) offre validazione ultraveloce scritta in Rust partendo direttamente dai type hints Python, con conversioni controllate e serializzazione JSON integrata."
+    },
+    "en": {
+      "body": "In Python, **Pydantic v2** (powering FastAPI) delivers Rust-accelerated validation straight from Python type hints, complete with strict parsing and JSON serialization."
+    },
+    "links": [
+      {
+        "title": "Pydantic Official Documentation",
+        "url": "https://docs.pydantic.dev/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "csv-rfc4180": {
+    "it": {
+      "body": "**CSV (Comma-Separated Values)** rappresenta dati tabellari piatti. Sembra banale ma non va mai parsato con `.split(\",\")` perché un campo può contenere virgole, a-capo o doppi apici escapati (`\"\"`) secondo **RFC 4180**: usa sempre una libreria dedicata (`csv` in Python, PapaParse in JS)."
+    },
+    "en": {
+      "body": "**CSV (Comma-Separated Values)** stores flat tabular records. Never parse it with `.split(\",\")` because quoted cells can contain commas, newlines, or escaped quotes (`\"\"`) per **RFC 4180**: always use a real parser (`csv` in Python, PapaParse in JS)."
+    },
+    "links": [
+      {
+        "title": "RFC 4180 — Common Format for CSV Files",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4180",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tsv-encoding": {
+    "it": {
+      "body": "**TSV (Tab-Separated Values)** evita molti conflitti con le virgole decimali europee (dove Excel italiano usa spesso `;` al posto di `,`). Esporta sempre in **UTF-8** (con BOM opzionale solo se il target principale è Excel su Windows) per non corrompere vocali accentate."
+    },
+    "en": {
+      "body": "**TSV (Tab-Separated Values)** avoids clashes with European decimal commas (where localized Excel expects `;`). Always export **UTF-8** (adding BOM only if Windows Excel compatibility is required) to preserve accented characters."
+    },
+    "links": [
+      {
+        "title": "Python Docs — csv Module",
+        "url": "https://docs.python.org/3/library/csv.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "csv-streaming": {
+    "it": {
+      "body": "Su file CSV/JSONL da centinaia di MB non caricare l’intero file con `readFileSync`: usa **stream riga per riga** (`createReadStream` / generatori Python) per mantenere l’uso di memoria costante `O(1)`."
+    },
+    "en": {
+      "body": "For multi-hundred-MB CSV/JSONL exports, never load the entire file into RAM: process rows via **streaming iterators** (`createReadStream` / Python generators) to keep memory usage `O(1)`."
+    },
+    "links": [
+      {
+        "title": "Node.js Docs — Streams",
+        "url": "https://nodejs.org/api/stream.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "yaml-indentation": {
+    "it": {
+      "body": "**YAML** usa l’indentazione (rigorosamente **spazi**, mai Tab) per esprimere annidamento, liste (`- voce`) e mappe (`chiave: valore`). È lo standard di Docker Compose, Kubernetes e GitHub Actions.\n\n```yaml\nservices:\n  api:\n    image: node:22-alpine\n    ports:\n      - \"3000:3000\"\n```"
+    },
+    "en": {
+      "body": "**YAML** uses indentation (strictly **spaces**, never Tabs) for nesting, sequences (`- item`), and mappings (`key: value`). It powers Docker Compose, Kubernetes, and GitHub Actions.\n\n```yaml\nservices:\n  api:\n    image: node:22-alpine\n    ports:\n      - \"3000:3000\"\n```"
+    },
+    "links": [
+      {
+        "title": "YAML 1.2 Official Specification",
+        "url": "https://yaml.org/spec/1.2.2/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "yaml-anchors-multiline": {
+    "it": {
+      "body": "YAML offre due scorciatoie utilissime: **blocchi multiriga** (`|` conserva gli a-capo, `>` li unisce in spazi) e **ancore/alias** (`&defaults` + `<<: *defaults`) per riutilizzare blocchi di configurazione senza duplicarli."
+    },
+    "en": {
+      "body": "YAML includes two handy shortcuts: **multiline blocks** (`|` preserves newlines, `>` folds them into spaces) and **anchors/aliases** (`&defaults` + `<<: *defaults`) to reuse shared config blocks cleanly."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Compose File Reference",
+        "url": "https://docs.docker.com/reference/compose-file/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "yaml-pitfalls": {
+    "it": {
+      "body": "Le tre trappole classiche di YAML: il **Norway Problem** (`NO`, `yes`, `off` convertiti in booleani in YAML 1.1), i numeri ottali o versioni non quotate (`3.10` diventa `3.1`!) e le porte tipo `22:22` interpretate come sessagesimali. Regola semplice: **metti sempre tra virgolette stringhe critiche, porte e versioni**."
+    },
+    "en": {
+      "body": "Three classic YAML traps: the **Norway Problem** (`NO`, `yes`, `off` coerced into booleans in YAML 1.1), unquoted version floats (`3.10` turning into `3.1`), and unquoted ports like `22:22`. Simple rule: **always quote ports, country codes, and version strings**."
+    },
+    "links": [
+      {
+        "title": "NoYaml — Common YAML Pitfalls",
+        "url": "https://noyaml.com/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Quando un workflow GitHub Actions o un `docker-compose.yml` si comporta in modo misterioso, controlla sempre due cose: spazi di indentazione e valori non quotati come `on:` o `3.10`.",
+      "en": "When a GitHub Actions workflow or `docker-compose.yml` behaves strangely, inspect two things first: indentation alignment and unquoted scalars like `on:` or `3.10`."
+    }
+  },
+  "toml-syntax": {
+    "it": {
+      "body": "**TOML (Tom’s Obvious Minimal Language)** combina la semplicità dei file INI con tipi espliciti (stringhe, interi, float, booleani, date native, array e tabelle `[sezione]`) senza alcuna dipendenza dall’indentazione.\n\n```toml\n[project]\nname = \"dev-roadmaps\"\nversion = \"2.0.0\"\ntags = [\"astro\", \"react\"]\n```"
+    },
+    "en": {
+      "body": "**TOML (Tom’s Obvious Minimal Language)** blends INI simplicity with explicit types (strings, integers, floats, booleans, native dates, arrays, and `[section]` tables) with zero indentation sensitivity.\n\n```toml\n[project]\nname = \"dev-roadmaps\"\nversion = \"2.0.0\"\ntags = [\"astro\", \"react\"]\n```"
+    },
+    "links": [
+      {
+        "title": "TOML Official v1.0 Specification",
+        "url": "https://toml.io/en/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "toml-pyproject-cargo": {
+    "it": {
+      "body": "TOML è diventato lo standard di configurazione degli ecosistemi moderni: **`Cargo.toml`** in Rust, **`pyproject.toml`** in Python (PEP 518/621, `uv`, `pytest`, `ruff`) e **`wrangler.toml`** su Cloudflare."
+    },
+    "en": {
+      "body": "TOML has become the default config format across modern toolchains: **`Cargo.toml`** in Rust, **`pyproject.toml`** in Python (PEP 518/621, `uv`, `pytest`, `ruff`), and **`wrangler.toml`** on Cloudflare."
+    },
+    "links": [
+      {
+        "title": "Python Packaging — pyproject.toml Guide",
+        "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "toml-vs-yaml": {
+    "it": {
+      "body": "Scegli **TOML** per file di configurazione piatti o a 2–3 livelli scritti da esseri umani (chiarissimo nei diff Git). Scegli **YAML** solo dove è imposto dall’ecosistema (Kubernetes, Docker Compose, GitHub Actions) o per strutture molto annidate."
+    },
+    "en": {
+      "body": "Choose **TOML** for flat or 2–3 level human-maintained configs (super clean in Git diffs). Reach for **YAML** mainly where ecosystems require it (Kubernetes, Docker Compose, GitHub Actions) or for deeply nested manifests."
+    },
+    "links": [
+      {
+        "title": "Cargo Book — The Manifest Format",
+        "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dotenv-secrets": {
+    "it": {
+      "body": "I file **`.env`** memorizzano configurazioni per ambiente (`DATABASE_URL`, `GEMINI_API_KEY`, `PORT`) come coppie `CHIAVE=valore`.\n\n- **Mai** committare `.env` in Git (inseriscilo subito in `.gitignore`).\n- Committa invece un **`.env.example`** con tutte le chiavi e valori segnaposto così chi clona il repo sa subito cosa configurare."
+    },
+    "en": {
+      "body": "**`.env`** files hold per-environment settings (`DATABASE_URL`, `GEMINI_API_KEY`, `PORT`) as `KEY=value` pairs.\n\n- **Never** commit `.env` to Git (add it to `.gitignore` on day one).\n- Commit **`.env.example`** listing required keys with placeholder values so teammates can bootstrap immediately."
+    },
+    "links": [
+      {
+        "title": "Twelve-Factor App — Config",
+        "url": "https://12factor.net/config",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ini-legacy-config": {
+    "it": {
+      "body": "Il formato **INI** (`[sezione]` + `chiave = valore`) è privo di standard formale rigido ma ancora diffusissimo in `.gitconfig`, `.editorconfig`, `pytest.ini` e `php.ini`. Tratta ogni valore come stringa finché il tuo codice non lo converte."
+    },
+    "en": {
+      "body": "The **INI** format (`[section]` + `key = value`) lacks one strict spec yet remains ubiquitous in `.gitconfig`, `.editorconfig`, `pytest.ini`, and `php.ini`. Treat every value as a string until explicitly parsed."
+    },
+    "links": [
+      {
+        "title": "EditorConfig Official Docs",
+        "url": "https://editorconfig.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "env-validation": {
+    "it": {
+      "body": "Invece di scoprire un `undefined` a mezzanotte in produzione, valida tutte le variabili d’ambiente **all’avvio dell’app** (con Zod in Node/TS o `config.validate()` in Python) facendo fallire subito il processo con un messaggio esplicito su quale chiave manca."
+    },
+    "en": {
+      "body": "Instead of crashing on `undefined` at midnight in production, validate all environment variables **at startup** (with Zod in Node/TS or `config.validate()` in Python) and fail fast with a clear message naming any missing key."
+    },
+    "links": [
+      {
+        "title": "Vercel Docs — Environment Variables",
+        "url": "https://vercel.com/docs/environment-variables",
+        "kind": "doc"
+      }
+    ]
+  },
+  "matrix-compare": {
+    "it": {
+      "body": "Ecco lo stesso blocco di configurazione a confronto e la regola pratica di scelta:\n\n- **JSON**: scambio dati API REST, browser, storage strutturato (zero ambiguità, parsing nativo).\n- **TOML**: configurazioni progetto umane (commenti sì, tipi chiari, nessuna trappola d’indentazione).\n- **YAML**: infrastruttura e CI/CD (Docker, K8s, GitHub Actions).\n- **XML**: standard documentali/enterprise con XSD e namespace."
+    },
+    "en": {
+      "body": "Quick decision rules across the four core text formats:\n\n- **JSON**: REST APIs, browsers, structured payloads (unambiguous, native parsing).\n- **TOML**: human-edited project configs (comments, clear types, indentation-safe).\n- **YAML**: infrastructure and CI/CD (Docker, K8s, GitHub Actions).\n- **XML**: enterprise/document contracts requiring XSD schemas and namespaces."
+    },
+    "links": [
+      {
+        "title": "MDN — Web Data Formats Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TD\n  Q1{\"Cosa devi rappresentare?\"} -->|\"API Web / Dati App\"| JSON[\"JSON + Zod / JSON Schema\"]\n  Q1 -->|\"Config Progetto Umana\"| Q2{\"Tooling K8s / Docker / CI?\"}\n  Q2 -->|\"Sì\"| YAML[\"YAML (quota stringhe!)\"]\n  Q2 -->|\"No\"| TOML[\"TOML (.toml)\"]\n  Q1 -->|\"Segreti / Env\"| ENV[\".env (in .gitignore)\"]\n  Q1 -->|\"Docs / Appunti\"| MD[\"Markdown + Mermaid\"]\n  Q1 -->|\"Microservizi High-Speed\"| BIN[\"Protobuf / gRPC\"]",
+    "personalTip": {
+      "it": "Salva mentalmente questo albero: risolve in 3 secondi ogni dubbio su quale estensione dare al prossimo file del tuo progetto.",
+      "en": "Keep this decision tree in mind: it settles in 3 seconds which file format to pick for your next config or API."
+    }
+  },
+  "matrix-human-vs-machine": {
+    "it": {
+      "body": "I formati testuali (JSON, YAML, TOML, CSV) ottimizzano **leggibilità e debug**; i formati binari (Protobuf, Parquet) ottimizzano **byte sul cavo e CPU**. Parti sempre da testo leggibile e passa al binario solo davanti a metriche reali."
+    },
+    "en": {
+      "body": "Text formats (JSON, YAML, TOML, CSV) optimize **human readability and debugging**; binary formats (Protobuf, Parquet) optimize **wire size and CPU**. Always start with readable text and optimize to binary only when measurements justify it."
+    },
+    "links": [
+      {
+        "title": "Protobuf Documentation — Overview",
+        "url": "https://protobuf.dev/overview/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "matrix-schema-evolution": {
+    "it": {
+      "body": "Per aggiornare un formato dati senza rompere i client vecchi segui due regole: **aggiungi solo campi opzionali con default sicuri** e **non cambiare mai il tipo o il significato di un campo esistente** (in Protobuf non riutilizzare mai i field tag rimossi)."
+    },
+    "en": {
+      "body": "To evolve data formats without breaking older clients, follow two rules: **only add optional fields with safe defaults** and **never mutate the type or semantics of an existing field** (and in Protobuf never reuse deleted field tags)."
+    },
+    "links": [
+      {
+        "title": "Protobuf — Updating a Message Type",
+        "url": "https://protobuf.dev/programming-guides/proto3/#updating",
+        "kind": "doc"
+      }
+    ]
+  },
+  "binary-protobuf": {
+    "it": {
+      "body": "**Protocol Buffers (Protobuf)** di Google definisce i messaggi in un file `.proto` tipizzato e genera automaticamente codice di serializzazione compatto in Go, Rust, Python, Java e TypeScript. È il formato standard di **gRPC**."
+    },
+    "en": {
+      "body": "Google’s **Protocol Buffers (Protobuf)** defines typed message schemas in `.proto` files and generates compact serialization code across Go, Rust, Python, Java, and TypeScript. It is the default wire format for **gRPC**."
+    },
+    "links": [
+      {
+        "title": "Protobuf Language Guide (proto3)",
+        "url": "https://protobuf.dev/programming-guides/proto3/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "binary-msgpack-cbor": {
+    "it": {
+      "body": "**MessagePack** e **CBOR (RFC 8949)** sono “JSON in formato binario” schema-less: mantengono lo stesso modello dati di JSON riducendo dimensioni e tempi di parsing, utili su WebSocket, IoT e token WebAuthn/Passkey (che usano CBOR)."
+    },
+    "en": {
+      "body": "**MessagePack** and **CBOR (RFC 8949)** act as schema-less binary JSON: they keep JSON’s data model while shrinking payload size and parse time, widely used in WebSockets, IoT, and WebAuthn/Passkeys (CBOR)."
+    },
+    "links": [
+      {
+        "title": "RFC 8949 — CBOR Specification",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8949",
+        "kind": "doc"
+      }
+    ]
+  },
+  "binary-parquet-arrow": {
+    "it": {
+      "body": "**Apache Parquet** archivia i dati **per colonne** invece che per righe con compressione elevatissima: leggere 2 colonne su un dataset da 50 milioni di righe è ordini di grandezza più veloce rispetto a CSV o JSON."
+    },
+    "en": {
+      "body": "**Apache Parquet** stores tabular data in **columnar** form with aggressive compression: querying 2 columns out of 50 million rows runs orders of magnitude faster than scanning CSV or JSON."
+    },
+    "links": [
+      {
+        "title": "Apache Parquet Documentation",
+        "url": "https://parquet.apache.org/docs/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "sec-xxe-billion-laughs": {
+    "it": {
+      "body": "I parser XML configurati male subiscono due attacchi classici: **XXE (XML External Entity)** che permette di leggere file locali del server (`/etc/passwd`) e **Billion Laughs** (entità nidificate che espandono pochi KB in gigabyte di RAM). Disabilita sempre DTD ed entità esterne (es. `defusedxml` in Python)."
+    },
+    "en": {
+      "body": "Misconfigured XML parsers face two classic attacks: **XXE (XML External Entity)** exposing local server files (`/etc/passwd`) and **Billion Laughs** (nested entity expansion blowing up RAM). Always disable DTDs and external entities (e.g. `defusedxml` in Python)."
+    },
+    "links": [
+      {
+        "title": "OWASP — XML External Entity (XXE) Prevention",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  IN[\"External File / Payload\"] --> LIM[\"Size & Depth Limits\"]\n  LIM --> SAFE[\"Safe Parser (No DTD / yaml.safe_load)\"]\n  SAFE --> VAL[\"Strict Schema Validation\"]\n  VAL --> APP[\"Safe Application State\"]"
+  },
+  "sec-yaml-safe-load": {
+    "it": {
+      "body": "In Python chiamare `yaml.load(data)` con il loader insicuro permette l’esecuzione di codice arbitrario (RCE) tramite tag YAML speciali (`!!python/object/apply`). Usa **sempre `yaml.safe_load()`** e non deserializzare mai file `pickle` provenienti da utenti esterni."
+    },
+    "en": {
+      "body": "In Python, calling `yaml.load(data)` with an unsafe loader enables Remote Code Execution (RCE) through custom tags (`!!python/object/apply`). Always use **`yaml.safe_load()`** and never unpickle untrusted user payloads."
+    },
+    "links": [
+      {
+        "title": "OWASP — Deserialization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Regola d’oro di sicurezza: deserializzare dati non fidati in oggetti eseguibili (`yaml.load`, `pickle`, `eval`) equivale a regalare una shell sul tuo server.",
+      "en": "Golden security rule: deserializing untrusted input into executable objects (`yaml.load`, `pickle`, `eval`) is equivalent to handing out a remote shell."
+    }
+  },
+  "sec-csv-proto-pollution": {
+    "it": {
+      "body": "Due bug sottili su formati comuni:\n\n- **CSV Formula Injection**: una cella che inizia con `=`, `+`, `-`, `@` può eseguire formule pericolose quando aperta in Excel — prefissa un apice o sanitizza in export.\n- **Prototype Pollution (JSON/JS)**: non fare merge ricorsivi ciechi di oggetti JSON con chiavi `__proto__`, `constructor` o `prototype`; valida sempre con Zod o schema a whitelist."
+    },
+    "en": {
+      "body": "Two subtle bugs in everyday formats:\n\n- **CSV Formula Injection**: cells beginning with `=`, `+`, `-`, or `@` can execute formulas when opened in Excel — neutralize them on export.\n- **Prototype Pollution (JSON/JS)**: never blindly deep-merge untrusted JSON containing `__proto__`, `constructor`, or `prototype`; enforce a strict whitelist schema with Zod."
+    },
+    "links": [
+      {
+        "title": "OWASP — CSV Injection",
+        "url": "https://owasp.org/www-community/attacks/CSV_Injection",
+        "kind": "doc"
+      }
+    ]
+  }
+}

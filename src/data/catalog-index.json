@@ -1012,6 +1012,136 @@
       "topicCount": 27
     },
     {
+      "slug": "formati-dati-e-markup",
+      "frontmatter": {
+        "title": {
+          "it": "Formati Dati, Config & Markup",
+          "en": "Data, Config & Markup Formats"
+        },
+        "brief": {
+          "it": "Guida pratica a Markdown, HTML/XML, JSON, Zod, CSV, YAML, TOML, .env, Protobuf e sicurezza nel parsing — con esempi reali e matrice decisionale.",
+          "en": "Practical guide to Markdown, HTML/XML, JSON, Zod, CSV, YAML, TOML, .env, Protobuf, and safe parsing — with real examples and a decision matrix."
+        },
+        "description": {
+          "it": "Padroneggia tutti i formati che uno sviluppatore tocca ogni giorno: dal markup editoriale (Markdown, HTML, XML, Mermaid, LaTeX) ai dati strutturati (JSON, JSON Schema, Zod, CSV), dai file di configurazione (YAML, TOML, .env, INI) fino ai formati binari e alla difesa dagli errori di parsing.",
+          "en": "Master every format engineers work with daily: editorial markup (Markdown, HTML, XML, Mermaid, LaTeX), structured data (JSON, JSON Schema, Zod, CSV), configuration files (YAML, TOML, .env, INI), binary protocols, and safe parsing practices."
+        },
+        "group": "Computer Science",
+        "otherGroups": [
+          "Percorsi Personali",
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 18,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "gerarchia-linguaggi",
+          "tpsit",
+          "api-design",
+          "come-iniziare-un-progetto"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quando conviene scegliere TOML invece di YAML o JSON per un file di configurazione?",
+              "en": "When should I choose TOML over YAML or JSON for a config file?"
+            },
+            "a": {
+              "it": "TOML è ideale per configurazioni scritte da umani come pyproject.toml o Cargo.toml: supporta commenti (assenti in JSON) ed evita le trappole di indentazione e coercizione implicita tipiche di YAML.",
+              "en": "TOML shines for human-edited configs like pyproject.toml or Cargo.toml: it supports comments (unlike JSON) while avoiding YAML indentation pitfalls and implicit type coercion."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la trappola più famosa di YAML (il cosiddetto Norway Problem)?",
+              "en": "What is YAML’s most famous pitfall (the Norway Problem)?"
+            },
+            "a": {
+              "it": "In YAML 1.1 parole non quotate come NO (codice ISO della Norvegia), yes, off o on vengono interpretate come booleani (false/true) invece che stringhe. Metti sempre tra virgolette codici, versioni e stringhe ambigue.",
+              "en": "In YAML 1.1 unquoted scalars such as NO (Norway’s country code), yes, off, or on are parsed as booleans (false/true) instead of strings. Always quote ambiguous codes and version strings."
+            }
+          },
+          {
+            "q": {
+              "it": "Quando ha senso passare da JSON a un formato binario come Protobuf?",
+              "en": "When does switching from JSON to a binary format like Protobuf make sense?"
+            },
+            "a": {
+              "it": "Solo quando misuri un vero collo di bottiglia su banda, latenza o CPU tra microservizi ad alto traffico (es. gRPC): per API web pubbliche e debugging quotidiano JSON rimane più semplice e ispezionabile.",
+              "en": "Only when you measure a genuine bandwidth, latency, or CPU bottleneck in high-throughput microservice links (e.g. gRPC): for public web APIs and daily debugging JSON remains simpler and easier to inspect."
+            }
+          }
+        ]
+      },
+      "topicCount": 36
+    },
+    {
+      "slug": "gerarchia-linguaggi",
+      "frontmatter": {
+        "title": {
+          "it": "Gerarchia & Evoluzione dei Linguaggi",
+          "en": "Language Hierarchy & Evolution"
+        },
+        "brief": {
+          "it": "Tassonomia chiara (programmazione vs markup/stile/config/query), piramide di astrazione e timeline storica dal 1949 a oggi: Assembly, C, C++, Python, Java, JS, Go, Rust, TypeScript, Kotlin e Swift.",
+          "en": "Clear taxonomy (programming vs markup/style/config/query), abstraction pyramid, and historical timeline from 1949 to today: Assembly, C, C++, Python, Java, JS, Go, Rust, TypeScript, Kotlin, and Swift."
+        },
+        "description": {
+          "it": "Metti ordine una volta per tutte nell’universo dei linguaggi: cosa è davvero un linguaggio di programmazione rispetto a HTML/CSS/SQL/JSON, come funzionano compilatori, interpreti e JIT, e come si sono evoluti i linguaggi dall’Assembly (1949) fino a Go, Rust, TypeScript, Kotlin e Swift.",
+          "en": "Make sense of the programming language universe once and for all: what truly distinguishes programming languages from HTML/CSS/SQL/JSON, how compilers, interpreters, and JITs work, and how languages evolved from Assembly (1949) to Go, Rust, TypeScript, Kotlin, and Swift."
+        },
+        "group": "Languages / Platforms",
+        "otherGroups": [
+          "Percorsi Personali",
+          "Computer Science"
+        ],
+        "type": "skill",
+        "order": 19,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "fondamenti-programmazione",
+          "formati-dati-e-markup",
+          "rust",
+          "python"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "HTML, CSS, SQL e JSON sono linguaggi di programmazione?",
+              "en": "Are HTML, CSS, SQL, and JSON programming languages?"
+            },
+            "a": {
+              "it": "No: HTML è un linguaggio di Markup (struttura), CSS è un linguaggio di Stile (presentazione), JSON/YAML/TOML sono formati di Configurazione/Dati e SQL è un linguaggio di Query dichiarativo per database. I linguaggi di programmazione general-purpose esprimono algoritmi, stato e controllo di flusso.",
+              "en": "No: HTML is a Markup language (structure), CSS is a Stylesheet language (presentation), JSON/YAML/TOML are Data/Config formats, and SQL is a declarative Query language. General-purpose programming languages express algorithms, state, and control flow."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza tra linguaggio compilato, interpretato e con JIT?",
+              "en": "What is the difference between compiled, interpreted, and JIT languages?"
+            },
+            "a": {
+              "it": "Un compilato (C, C++, Rust, Go) viene tradotto in codice macchina nativo prima dell’esecuzione; un interpretato legge ed esegue istruzioni tramite un runtime; i motori JIT moderni (JVM, V8 JavaScript, .NET CLR) compilano dinamicamente a caldo i percorsi più usati unendo portabilità e alte prestazioni.",
+              "en": "Compiled languages (C, C++, Rust, Go) translate to native machine code ahead of time; interpreted runtimes execute bytecode or AST dynamically; modern JIT engines (JVM, V8 JavaScript, .NET CLR) compile hot code paths on the fly for both portability and high speed."
+            }
+          },
+          {
+            "q": {
+              "it": "Quale linguaggio conviene imparare per primo oggi?",
+              "en": "Which programming language should you learn first today?"
+            },
+            "a": {
+              "it": "Python o JavaScript/TypeScript per vedere risultati subito su web, automazioni e AI; poi C o Rust per capire davvero memoria, puntatori e prestazioni sotto il cofano.",
+              "en": "Start with Python or JavaScript/TypeScript for fast feedback across web, automation, and AI; then learn C or Rust to truly understand memory, pointers, and systems performance."
+            }
+          }
+        ]
+      },
+      "topicCount": 36
+    },
+    {
       "slug": "frontend",
       "frontmatter": {
         "title": {
@@ -1896,6 +2026,171 @@
         ]
       },
       "topicCount": 49
+    },
+    {
+      "slug": "git-workflow",
+      "frontmatter": {
+        "title": {
+          "it": "Git & Workflow Collaborativo",
+          "en": "Git & Collaborative Workflow"
+        },
+        "brief": {
+          "it": "Checklist pratica per commit atomici, Conventional Commits, branching pulito, Pull Request efficaci, protezione di main e sicurezza dei segreti.",
+          "en": "Practical checklist for atomic commits, Conventional Commits, clean branching, effective Pull Requests, protected main branches, and secret hygiene."
+        },
+        "description": {
+          "it": "Standard operativi per lavorare con Git in solitaria o in team senza mai sporcare la cronologia, perdere codice o esporre credenziali.",
+          "en": "Operational standards for using Git solo or in teams without mangling history, losing work, or leaking credentials."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 6,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "git-github",
+          "come-iniziare-un-progetto",
+          "tpsit"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quando usare Merge Commit, Squash Merge o Rebase?",
+              "en": "When should I use Merge Commit, Squash Merge, or Rebase?"
+            },
+            "a": {
+              "it": "Usa Squash Merge sulle Pull Request di feature per mantenere main lineare e leggibile (1 PR = 1 commit), Rebase solo sui tuoi branch locali non condivisi per aggiornarli, e mai force-push su main.",
+              "en": "Use Squash Merge on feature PRs for a crisp linear main history (1 PR = 1 commit), Rebase only on private local branches to stay current, and never force-push main."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
+    },
+    {
+      "slug": "clean-code-architettura",
+      "frontmatter": {
+        "title": {
+          "it": "Clean Code & Architettura",
+          "en": "Clean Code & Architecture"
+        },
+        "brief": {
+          "it": "Checklist concreta per codice leggibile, principi SOLID/KISS/YAGNI, separazione UI/Logica/Dati, gestione errori pulita e refactoring sicuro.",
+          "en": "Concrete checklist for readable code, SOLID/KISS/YAGNI principles, UI/Logic/Data separation, clean error handling, and safe refactoring."
+        },
+        "description": {
+          "it": "Regole pratiche per mantenere un progetto veloce da capire e facile da estendere nel tempo senza cadere nella sovra-ingegneria.",
+          "en": "Pragmatic rules for keeping codebases effortless to read and extend over time without falling into over-engineering."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 7,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "programmazione-oggetti",
+          "software-architect",
+          "come-iniziare-un-progetto"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quando l’astrazione diventa dannosa (sovra-ingegneria)?",
+              "en": "When does abstraction become harmful (over-engineering)?"
+            },
+            "a": {
+              "it": "Quando crei interfacce, factory o livelli extra per un solo caso d’uso ipotetico futuro. Applica la Rule of Three: un po’ di duplicazione chiara è preferibile a un’astrazione sbagliata.",
+              "en": "When you introduce factories, interfaces, or extra layers for a single hypothetical future case. Follow the Rule of Three: a little clear duplication beats the wrong abstraction."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
+    },
+    {
+      "slug": "docker-produzione",
+      "frontmatter": {
+        "title": {
+          "it": "Docker & Container in Produzione",
+          "en": "Docker & Production Containers"
+        },
+        "brief": {
+          "it": "Checklist operativa per Dockerfile multi-stage leggeri, utente non-root, .dockerignore, caching dei layer, volumi persistenti, healthcheck e Compose.",
+          "en": "Operational checklist for slim multi-stage Dockerfiles, non-root users, .dockerignore, layer caching, persistent volumes, healthchecks, and Compose."
+        },
+        "description": {
+          "it": "Come portare container veloci, piccoli e sicuri dal proprio PC alla produzione senza esporre segreti o perdere dati al riavvio.",
+          "en": "How to ship fast, lean, secure containers from your laptop to production without leaking secrets or losing state on restarts."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 8,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "devops",
+          "linux",
+          "come-iniziare-un-progetto"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché non bisognerebbe mai far girare il processo principale come root dentro un container?",
+              "en": "Why should you avoid running the main container process as root?"
+            },
+            "a": {
+              "it": "Se un attaccante sfrutta una vulnerabilità dell’applicazione, un processo non-root limita drasticamente i permessi sul filesystem e riduce il rischio di container escape verso l’host.",
+              "en": "If an attacker compromises the app, running as a non-root user restricts filesystem access and lowers the blast radius of any container escape attempt."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
+    },
+    {
+      "slug": "database-sql-design",
+      "frontmatter": {
+        "title": {
+          "it": "Design Database & SQL",
+          "en": "Database Design & SQL Optimization"
+        },
+        "brief": {
+          "it": "Checklist completa per schema ER/normalizzazione, chiavi e vincoli, indici mirati, query sicure parametrizzate, transazioni ACID, migrazioni e backup.",
+          "en": "Complete checklist for ER modeling and normalization, keys and constraints, targeted indexes, parameterized SQL, ACID transactions, migrations, and backups."
+        },
+        "description": {
+          "it": "Dalla progettazione delle tabelle alle query veloci e sicure in produzione: come evitare N+1, SQL Injection, migrazioni distruttive e perdita dati.",
+          "en": "From table modeling to fast, safe queries in production: how to prevent N+1 queries, SQL Injection, destructive migrations, and data loss."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 9,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "sql",
+          "sviluppo-web-database",
+          "maturita",
+          "backend"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché non conviene mettere un indice su ogni singola colonna?",
+              "en": "Why shouldn’t you add an index to every single column?"
+            },
+            "a": {
+              "it": "Gli indici velocizzano le SELECT ma occupano spazio su disco e rallentano ogni INSERT, UPDATE e DELETE perché il database deve aggiornare tutti gli alberi B-Tree coinvolti. Crea indici solo sulle colonne filtrate o usate in JOIN/ORDER BY.",
+              "en": "Indexes speed up SELECTs but consume disk/RAM and slow down every INSERT, UPDATE, and DELETE because B-Trees must be maintained. Add indexes selectively on columns used in WHERE, JOIN, and ORDER BY."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
     }
   ]
 }
