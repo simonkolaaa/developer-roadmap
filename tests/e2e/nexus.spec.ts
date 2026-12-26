@@ -314,6 +314,45 @@ test.describe('Dev.Roadmaps v2 full route, GDPR, mobile & functionality suite', 
     expect(res.status()).toBe(400);
   });
 
+  test('/favicon.svg returns 200 and map hides React Flow attribution, toggles legend, and shows personal notes', async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(60_000);
+    const favRes = await request.get('/favicon.svg');
+    expect(favRes.status()).toBe(200);
+    expect(await favRes.text()).toContain('linearGradient');
+
+    await page.addInitScript(() => {
+      sessionStorage.setItem('intro_played', 'true');
+      localStorage.setItem(
+        'dev-roadmaps-consent',
+        JSON.stringify({
+          version: '2026-12',
+          necessary: true,
+          embeds: false,
+          expiresAt: Date.now() + 86_400_000,
+        }),
+      );
+    });
+    await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.react-flow__attribution')).toHaveCount(0);
+
+    // Legend toggle works cleanly
+    await page.getByTestId('map-legend-toggle').click();
+    await expect(page.getByTestId('map-legend-panel')).toBeVisible();
+    await page.getByTestId('map-legend-toggle').click();
+
+    // Focus Modulo 01 button works
+    await expect(page.getByTestId('map-focus-start-btn')).toBeVisible();
+
+    // Click first node -> drawer shows "Dal mio studio" highlight
+    await page.locator('[data-testid^="roadmap-node-"]').first().click();
+    await expect(page.getByTestId('drawer-personal-tip')).toBeVisible();
+  });
+
   test('/search-index.json returns compact payload under 25 KB', async ({
     request,
   }) => {

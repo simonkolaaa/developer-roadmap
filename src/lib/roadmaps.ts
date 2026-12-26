@@ -171,13 +171,24 @@ async function loadRoadmapDetail(
   }
 }
 
-let cachedRoadmaps: RoadmapSummary[] | null = null;
-let cachedBestPractices: RoadmapSummary[] | null = null;
-const roadmapDetailCache = new Map<string, RoadmapDetail | null>();
-const bpDetailCache = new Map<string, RoadmapDetail | null>();
+const g = globalThis as typeof globalThis & {
+  __devRoadmapsCache?: {
+    roadmaps: RoadmapSummary[] | null;
+    bestPractices: RoadmapSummary[] | null;
+    roadmapDetails: Map<string, RoadmapDetail | null>;
+    bpDetails: Map<string, RoadmapDetail | null>;
+  };
+};
+
+const cache = (g.__devRoadmapsCache ??= {
+  roadmaps: null,
+  bestPractices: null,
+  roadmapDetails: new Map<string, RoadmapDetail | null>(),
+  bpDetails: new Map<string, RoadmapDetail | null>(),
+});
 
 export function listRoadmaps(): RoadmapSummary[] {
-  return (cachedRoadmaps ??= parseRoadmapSummaries(
+  return (cache.roadmaps ??= parseRoadmapSummaries(
     roadmapMdModules,
     roadmapTreeMetaModules,
     '/src/data/roadmaps/',
@@ -196,8 +207,8 @@ export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
         ? 'cybersecurity'
         : slug;
 
-  if (roadmapDetailCache.has(normalized)) {
-    return roadmapDetailCache.get(normalized) ?? null;
+  if (cache.roadmapDetails.has(normalized)) {
+    return cache.roadmapDetails.get(normalized) ?? null;
   }
 
   const detail = await loadRoadmapDetail(
@@ -206,7 +217,7 @@ export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
     roadmapTreeModules,
     '/src/data/roadmaps/',
   );
-  roadmapDetailCache.set(normalized, detail);
+  cache.roadmapDetails.set(normalized, detail);
   return detail;
 }
 
@@ -251,7 +262,7 @@ export async function getTopic(
 }
 
 export function listBestPractices(): RoadmapSummary[] {
-  return (cachedBestPractices ??= parseRoadmapSummaries(
+  return (cache.bestPractices ??= parseRoadmapSummaries(
     bpMdModules,
     bpTreeMetaModules,
     '/src/data/best-practices/',
@@ -261,8 +272,8 @@ export function listBestPractices(): RoadmapSummary[] {
 export async function getBestPractice(
   slug: string,
 ): Promise<RoadmapDetail | null> {
-  if (bpDetailCache.has(slug)) {
-    return bpDetailCache.get(slug) ?? null;
+  if (cache.bpDetails.has(slug)) {
+    return cache.bpDetails.get(slug) ?? null;
   }
 
   const detail = await loadRoadmapDetail(
@@ -271,7 +282,7 @@ export async function getBestPractice(
     bpTreeModules,
     '/src/data/best-practices/',
   );
-  bpDetailCache.set(slug, detail);
+  cache.bpDetails.set(slug, detail);
   return detail;
 }
 

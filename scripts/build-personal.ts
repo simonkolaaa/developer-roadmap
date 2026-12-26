@@ -6,8 +6,10 @@ import { CATALOG, type CatalogEntry } from './catalog';
 import { callGeminiJson, loadEnvFile } from './lib/gemini-rate-limit';
 import {
   humanizeFilename,
+  normalizePersonalTitle,
   parseMermaidDiagram,
   parseNoteMarkdown,
+  shouldExcludeNote,
   slugifyId,
 } from './lib/personal-parser';
 import {
@@ -203,6 +205,9 @@ function collectNotesFromDir(
       const relPath = path.join(relDir, entry.name).replace(/\\/g, '/');
       const raw = fs.readFileSync(full, 'utf8');
       const parsed = parseNoteMarkdown(raw, entry.name);
+      if (shouldExcludeNote(relPath, parsed.title, parsed.body, Boolean(parsed.diagram))) {
+        continue;
+      }
       results.push({ relPath, ...parsed });
     }
   }
@@ -233,7 +238,7 @@ function buildSectionsFromItNotes(
         const notes = collectNotesFromDir(subRel);
         if (notes.length === 0) continue;
 
-        const secTitle = humanizeFilename(sub.name);
+        const secTitle = normalizePersonalTitle(humanizeFilename(sub.name));
         const topics: RoadmapTopic[] = [];
         for (const note of notes) {
           let tid = slugifyId(`${sub.name}-${path.basename(note.relPath, '.md')}`);
@@ -814,8 +819,8 @@ async function main() {
           en: `How should I study the ${entry.titleEn} path?`,
         },
         a: {
-          it: 'Segui le sezioni dall’alto verso il basso, segna i nodi completati e consulta gli appunti collegati in IT_notes.',
-          en: 'Follow the sections top to bottom, mark completed nodes, and review the linked IT_notes.',
+          it: 'Segui le sezioni dall’alto verso il basso, segna i nodi completati e consulta gli appunti personali curati.',
+          en: 'Follow the sections top to bottom, mark completed nodes, and review the curated personal notes.',
         },
       },
     ];

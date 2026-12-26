@@ -80,7 +80,11 @@ const {
     />
     <meta http-equiv="Content-Language" content={lang} />
 
-    <link rel="icon" href="/manifest/favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
     <meta name="theme-color" content="#090A14" />
 
     <slot name="after-header" />
@@ -99,7 +103,7 @@ const {
 
     <!-- Fixed top gradient mask behind floating navbar so scrolling content never collides visually -->
     <div
-      class="pointer-events-none fixed inset-x-0 top-0 z-[9980] h-24 bg-gradient-to-b from-[#090A14] via-[#090A14]/88 to-transparent"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[9980] h-28 bg-gradient-to-b from-[#090A14] via-[#090A14]/95 to-transparent"
       aria-hidden="true"
     ></div>
 
@@ -136,7 +140,9 @@ const {
           revealFallbackTimer = null;
         }
 
-        const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        const els = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-stagger]'),
+        );
         if (els.length === 0) return;
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,7 +156,7 @@ const {
 
         els.forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.92) {
+          if (rect.top < window.innerHeight * 0.94) {
             el.classList.remove('reveal-pending');
             el.classList.add('reveal-visible');
           } else {
@@ -168,7 +174,7 @@ const {
               }
             });
           },
-          { threshold: 0.05, rootMargin: '0px 0px -30px 0px' },
+          { threshold: 0.06, rootMargin: '0px 0px -36px 0px' },
         );
 
         els.forEach((el) => {
@@ -183,7 +189,7 @@ const {
             el.classList.remove('reveal-pending');
             el.classList.add('reveal-visible');
           });
-        }, 1200);
+        }, 3500);
       }
 
       document.addEventListener('astro:page-load', setupScrollReveals);

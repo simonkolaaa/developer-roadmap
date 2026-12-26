@@ -42,6 +42,7 @@ export const RoadmapTopicSchema = z.object({
   id: z.string().min(1),
   title: LocalizedTextSchema,
   optional: z.boolean().optional(),
+  priority: z.enum(['core', 'alternative', 'optional']).optional(),
   children: z.array(RoadmapChildTopicSchema).optional().default([]),
 });
 
@@ -50,6 +51,7 @@ export type RoadmapTopic = z.infer<typeof RoadmapTopicSchema>;
 export const RoadmapSectionSchema = z.object({
   id: z.string().min(1),
   title: LocalizedTextSchema,
+  personalNote: LocalizedTextSchema.optional(),
   topics: z.array(RoadmapTopicSchema).min(1),
 });
 
@@ -82,6 +84,7 @@ export const TopicContentEntrySchema = z.object({
   links: z.array(TopicLinkSchema).optional().default([]),
   diagram: z.string().optional(),
   notePath: z.string().optional(),
+  personalTip: LocalizedTextSchema.optional(),
   untranslated: z.boolean().optional(),
 });
 

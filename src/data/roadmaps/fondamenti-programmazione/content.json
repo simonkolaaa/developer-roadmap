@@ -1,24 +1,4 @@
 {
-  "00-introduzione-al-corso-00-piano-di-lavoro-modulo-00": {
-    "it": {
-      "body": "Curiosità, pazienza e una mente aperta. Questo è il punto di partenza assoluto. Al termine di questo modulo introduttivo, lo studente sarà in grado di comprendere le basi dello sviluppo."
-    },
-    "en": {
-      "body": "Curiosity, patience, and an open mind are the absolute starting points. Upon completing this introductory module, students will understand the fundamentals of development."
-    },
-    "links": [],
-    "notePath": "00_Introduzione_al_Corso/00_Piano_di_Lavoro_Modulo_00.md"
-  },
-  "00-introduzione-al-corso-01-scaletta-primo-giorno": {
-    "it": {
-      "body": "L'informatica non è solo usare il PC, ma risolvere problemi con metodo e logica. È affascinante ma richiede rigore, pazienza e una forte motivazione. La consegna dei file richiede convenzioni precise e vieta severamente il plagio."
-    },
-    "en": {
-      "body": "Computer science is not just using a PC; it is solving problems with method and logic. It is fascinating yet requires rigor, patience, and strong motivation. File submissions require strict naming conventions and plagiarism is strictly penalized."
-    },
-    "links": [],
-    "notePath": "00_Introduzione_al_Corso/01_Scaletta_Primo_Giorno.md"
-  },
   "00-introduzione-al-corso-02-storia-dei-linguaggi": {
     "it": {
       "body": "Immagina la storia dei linguaggi di programmazione come una serie di inventori geniali che hanno cercato modi migliori per comunicare con le macchine. All'inizio, scrivere codice macchina basato su sequenze di zeri e uni era estremamente complesso."
@@ -59,16 +39,6 @@
     "links": [],
     "notePath": "00_Introduzione_al_Corso/05_Glossario_Informatico.md"
   },
-  "01-introduzione-00-piano-di-lavoro-modulo-01": {
-    "it": {
-      "body": "Al termine di questo modulo, lo studente comprenderà i concetti di algoritmo e controllo di flusso. Saprà scrivere script Python di base utilizzando input, print, condizioni e cicli."
-    },
-    "en": {
-      "body": "Upon completing this module, students will understand algorithms and flow control concepts. They will be able to write basic Python scripts using input, print, conditionals, and loops."
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/00_Piano_di_Lavoro_Modulo_01.md"
-  },
   "01-introduzione-01-mappa-concettuale-introduzione": {
     "it": {
       "body": "Questa mappa riassume visivamente i concetti chiave che affronteremo in questa lezione introduttiva. Fornisce una panoramica strutturata degli argomenti principali."
@@ -89,26 +59,6 @@
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/02_Introduzione_alla_Programmazione.md"
-  },
-  "01-introduzione-03-mappa-generale-del-corso": {
-    "it": {
-      "body": "Questa risorsa contiene la versione renderizzata della mappa generale del corso. Consulta il documento per una visione completa del percorso di studio."
-    },
-    "en": {
-      "body": "This resource contains the rendered version of the general course map. Consult the document for a complete view of the study path."
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/03_Mappa_Generale_del_Corso.md"
-  },
-  "02-strumenti-dello-sviluppatore-00-piano-di-lavoro-modulo-02": {
-    "it": {
-      "body": "Al termine di questo modulo, lo studente saprà usare la shell, Git e GitHub. Inoltre, imparerà a gestire ambienti virtuali Python e a usare linter per la pulizia del codice."
-    },
-    "en": {
-      "body": "Upon completing this module, students will know how to use the shell, Git, and GitHub. Additionally, they will learn to manage Python virtual environments and use linters for code cleanup."
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/00_Piano_di_Lavoro_Modulo_02.md"
   },
   "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti": {
     "it": {
@@ -181,16 +131,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/07_Uso_Responsabile_dell_IA_GitHub_Copilot.md"
   },
-  "03-basi-della-programmazione-python-00-piano-di-lavoro-modulo-03": {
-    "it": {
-      "body": "- Completamento con successo dei Moduli 01 e 02. - Familiarità con l'ambiente di sviluppo (VS Code, terminale, Git).\n\nAl termine di questo modulo, lo studente sarà in grado di:\n\n- Utilizzare le principali strutture dati di Python: liste e dizionari. - Scrivere codice modulare progettando e utilizzando funzioni con parametri e valori di ritorno. - Leggere dati da file di testo e scrivere dati su di essi. - Gestire gli errori comuni (es. input non valido) in modo robusto tramite `try...except`. - Comprendere la differenza tra moduli e package per l'organizzazione del codice."
-    },
-    "en": {
-      "body": "- Successful completion of Modules 01 and 02. - Familiarity with the development environment (VS Code, terminal, Git).\n\nBy the end of this module, the student will be able to:\n\n- Use Python's main data structures: lists and dictionaries. - Write modular code by designing and using functions with parameters and return values. - Read data from text files and write data to them. - Handle common errors (e.g., invalid input) robustly using `try...except`. - Understand the difference between modules and packages for code organization."
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/00_Piano_di_Lavoro_Modulo_03.md"
-  },
   "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py": {
     "it": {
       "body": "Questa mappa delinea il percorso di apprendimento per i fondamenti della programmazione procedurale in Python."
@@ -262,16 +202,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/07_Riepilogo_Basi_di_Python_Mappa_Mentale.md"
   },
-  "04-testing-e-qualita-del-codice-00-piano-di-lavoro-modulo-04": {
-    "it": {
-      "body": "- Completamento con successo dei Moduli 01, 02 e 03. - Piena padronanza della scrittura di funzioni con parametri e valori di ritorno.\n\nAl termine di questo modulo, lo studente sarà in grado di:"
-    },
-    "en": {
-      "body": "- Successful completion of Modules 01, 02, and 03. - Full proficiency in writing functions with parameters and return values.\n\nBy the end of this module, the student will be able to:"
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/00_Piano_di_Lavoro_Modulo_04.md"
-  },
   "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing": {
     "it": {
       "body": "Questa mappa riassume i concetti chiave che affronteremo in questo modulo, introducendo il testing automatico come pratica fondamentale per uno sviluppatore professionista."
@@ -302,16 +232,6 @@
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/03_Il_Tuo_Primo_Unit_Test_con_Pytest.md"
-  },
-  "05-logica-e-manipolazione-dati-00-piano-di-lavoro-modulo-05": {
-    "it": {
-      "body": "Completamento con successo dei Moduli 01-04 e conoscenza solida di liste, dizionari, funzioni e testing di base. Al termine di questo modulo, lo studente sarà in grado di padroneggiare la logica avanzata."
-    },
-    "en": {
-      "body": "Successful completion of Modules 01-04 and solid knowledge of lists, dictionaries, functions, and basic testing. By the end of this module, the student will be able to master advanced programming logic."
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/00_Piano_di_Lavoro_Modulo_05.md"
   },
   "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica": {
     "it": {

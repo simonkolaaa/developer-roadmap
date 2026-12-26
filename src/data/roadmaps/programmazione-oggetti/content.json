@@ -1,14 +1,4 @@
 {
-  "01-modellazione-e-oggetti-00-piano-di-lavoro-modulo-01": {
-    "it": {
-      "body": "Richiede una piena padronanza dei concetti di programmazione imperativa come variabili, funzioni, cicli e condizionali, oltre alla familiarità con l'ambiente di sviluppo. Al termine di questo modulo, lo studente sarà in grado di progettare e implementare strutture a oggetti di base."
-    },
-    "en": {
-      "body": "Requires full mastery of imperative programming concepts such as variables, functions, loops, and conditionals, along with development environment familiarity. Upon completing this module, students will be able to design and implement basic object-oriented structures."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/00_Piano_di_Lavoro_Modulo_01.md"
-  },
   "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01": {
     "it": {
       "body": "Questa mappa riassume il flusso logico del modulo: dall'idea astratta di oggetto fino alla sua concreta implementazione. Utilizza UML come ponte fondamentale tra la fase di design e il codice sorgente."
@@ -41,16 +31,6 @@
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
     "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/03_Dal_Progetto_al_Codice_Python.md"
-  },
-  "02-costruzione-delle-classi-00-piano-di-lavoro-modulo-02": {
-    "it": {
-      "body": "Richiede la comprensione dei concetti di classe, oggetto, attributo e metodo, insieme alla capacità di creare diagrammi UML e classi Python semplici. Al termine del modulo, lo studente saprà gestire lo stato interno degli oggetti."
-    },
-    "en": {
-      "body": "Requires an understanding of classes, objects, attributes, and methods, along with the ability to create UML diagrams and simple Python classes. Upon completion, students will know how to manage internal object state."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/00_Piano_di_Lavoro_Modulo_02.md"
   },
   "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02": {
     "it": {
@@ -93,16 +73,6 @@
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/04_Metodi_Speciali.md"
-  },
-  "03-relazioni-tra-classi-00-piano-di-lavoro-modulo-03": {
-    "it": {
-      "body": "Richiede la piena padronanza dei costruttori, dell'incapsulamento e delle properties del Modulo 02. Al termine del modulo, lo studente sarà in grado di modellare gerarchie e associazioni complesse."
-    },
-    "en": {
-      "body": "Requires full mastery of constructors, encapsulation, and properties from Module 02. Upon completion, students will be able to model complex hierarchies and associations."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/00_Piano_di_Lavoro_Modulo_03.md"
   },
   "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03": {
     "it": {
@@ -147,16 +117,6 @@
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/03_L_Eroe_e_il_Mondo.md"
   },
-  "04-progettazione-sistemi-complessi-uml-00-piano-di-lavoro-modulo": {
-    "it": {
-      "body": "Richiede una padronanza avanzata di ereditarietà, composizione e modellazione UML di base. Al termine di questo modulo, lo studente saprà progettare architetture software scalabili e strutturate."
-    },
-    "en": {
-      "body": "Requires advanced mastery of inheritance, composition, and basic UML modeling. Upon completing this module, students will know how to design scalable and structured software architectures."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/00_Piano_di_Lavoro_Modulo_04.md"
-  },
   "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu": {
     "it": {
       "body": "Questa mappa mostra i due modi principali con cui le classi possono interagire, formando la struttura portante di un'applicazione a oggetti."
@@ -189,16 +149,6 @@
     "diagram": "flowchart TD\n    A[Parti da un'informazione del requisito] --> B{{\"È un dato semplice e primitivo?<br/>(es. nome, età, prezzo, un numero, una stringa...)\"}};\n    B -->|Sì| C[È un <b>Attributo</b> di una classe];\n\n    B -->|No| D{{\"Ha dati propri e comportamenti?<br/>(È un 'sostantivo' importante con delle sue caratteristiche?)\"}};\n    D -->|Sì| E{{\"È un tipo specializzato di un'altra classe?<br/>(Relazione 'IS-A')\"}};\n    E -->|Sì| F[È una <b>Classe Derivata</b><br/>Usa l'Ereditarietà];\n    E -->|No| G[È una <b>Classe Base</b>];\n\n    D -->|No| H[Probabilmente è una <b>Relazione</b> tra classi<br/>un verbo che le collega];",
     "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/03_Processo_di_Modellazione_Guidato.md"
   },
-  "05-contesto-e-qualita-del-codice-00-piano-di-lavoro-modulo-05": {
-    "it": {
-      "body": "Capacità di progettare e implementare un sistema di classi interconnesse. Conoscenza di base di pytest dal corso del terzo anno, per assicurare la massima qualità del software."
-    },
-    "en": {
-      "body": "Ability to design and implement an interconnected class system. Basic knowledge of pytest from the third-year course to ensure maximum software quality."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/00_Piano_di_Lavoro_Modulo_05.md"
-  },
   "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05": {
     "it": {
       "body": "Questa mappa mostra come, una volta costruito un sistema a oggetti, ci si assicura che funzioni correttamente (Qualità) e si definisce come può essere usato da altri (Contesto)."
@@ -229,16 +179,6 @@
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/03_Le_Licenze_Software.md"
-  },
-  "06-progetto-finale-00-piano-di-lavoro-modulo-06": {
-    "it": {
-      "body": "Piena padronanza di tutti i concetti e le competenze sviluppate nei moduli precedenti. Al termine di questo modulo, lo studente sarà in grado di gestire un progetto software di piccola scala dall'inizio alla fine."
-    },
-    "en": {
-      "body": "Full mastery of all concepts and skills developed in previous modules. At the end of this module, the student will be able to manage a small-scale software project from start to finish."
-    },
-    "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/06_Progetto_Finale/00_Piano_di_Lavoro_Modulo_06.md"
   },
   "06-progetto-finale-01-mappa-concettuale-modulo-06": {
     "it": {

@@ -32,6 +32,57 @@ export function humanizeFilename(filename: string): string {
     .trim();
 }
 
+export function normalizePersonalTitle(raw: string): string {
+  return raw
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+    .replace(/`/g, '')
+    .trim()
+    .replace(/^Lezione\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Lesson\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Esercizio\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Exercise\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Modulo\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Module\s+\d+\s*[:\-–]\s*/i, '')
+    .replace(/^Progetto\s+di\s+Natale\s*[:\-–]\s*/i, 'Progetto: ')
+    .replace(/^Christmas\s+Project\s*[:\-–]\s*/i, 'Project: ')
+    .replace(/\s*\(Classe\s+\d+\^?\)\s*/gi, ' ')
+    .replace(/\s*\(Class\s+\d+\^?\)\s*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function shouldExcludeNote(
+  relPath: string,
+  title: string,
+  body: string,
+  hasDiagram: boolean,
+): boolean {
+  const filename = relPath.split('/').pop() || relPath;
+  if (
+    /piano[_-\s]*di[_-\s]*lavoro/i.test(filename) ||
+    /scaletta[_-\s]*primo[_-\s]*giorno/i.test(filename) ||
+    /mappa[_-\s]*generale[_-\s]*del[_-\s]*corso/i.test(filename) ||
+    /^readme\.md$/i.test(filename)
+  ) {
+    return true;
+  }
+
+  const normalized = normalizePersonalTitle(title);
+  if (
+    /^piano\s+di\s+lavoro\b/i.test(normalized) ||
+    /scaletta\s+primo\s+giorno/i.test(normalized) ||
+    /^(argomenti|indice|sommario|todo|bozza)$/i.test(normalized)
+  ) {
+    return true;
+  }
+
+  if (body.trim().length < 25 && !hasDiagram) {
+    return true;
+  }
+
+  return false;
+}
+
 export function parseNoteMarkdown(raw: string, fallbackName: string): ParsedNote {
   const lines = raw.replace(/\r\n/g, '\n').split('\n');
 
@@ -96,10 +147,10 @@ export function parseNoteMarkdown(raw: string, fallbackName: string): ParsedNote
   }
 
   if (!body) {
-    body = `Appunto personale relativo a ${title}. Consulta la mappa concettuale o il file originale in IT_notes per i dettagli completi.`;
+    body = `Appunto personale relativo a ${title}. Consulta la mappa concettuale o gli appunti personali curati per i dettagli completi.`;
   }
 
-  return { title, body, diagram };
+  return { title: normalizePersonalTitle(title), body, diagram };
 }
 
 export function parseMermaidDiagram(diagram: string): ParsedMermaidGraph {

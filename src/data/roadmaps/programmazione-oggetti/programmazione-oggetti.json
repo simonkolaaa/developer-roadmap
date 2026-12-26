@@ -8,14 +8,6 @@
       },
       "topics": [
         {
-          "id": "01-modellazione-e-oggetti-00-piano-di-lavoro-modulo-01",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 01 - Modellazione e Oggetti",
-            "en": "Work Plan: Module 01 - Modeling and Objects"
-          },
-          "children": []
-        },
-        {
           "id": "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01",
           "title": {
             "it": "Mappa Concettuale: Modellazione e Oggetti",
@@ -26,16 +18,16 @@
         {
           "id": "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml",
           "title": {
-            "it": "Lezione 1: Dall'Idea al Progetto - Modellare con UML",
-            "en": "Lesson 1: From Idea to UML Design"
+            "it": "Dall'Idea al Progetto - Modellare con UML",
+            "en": "From Idea to UML Design"
           },
           "children": []
         },
         {
           "id": "01-modellazione-e-oggetti-03-dal-progetto-al-codice-python",
           "title": {
-            "it": "Lezione 2: Dal Progetto al Codice - La Sintassi `class`",
-            "en": "Lesson 2: From Design to Python Code - The class Syntax"
+            "it": "Dal Progetto al Codice - La Sintassi class",
+            "en": "From Design to Python Code - The class Syntax"
           },
           "children": []
         }
@@ -49,14 +41,6 @@
       },
       "topics": [
         {
-          "id": "02-costruzione-delle-classi-00-piano-di-lavoro-modulo-02",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 02 - Costruzione delle Classi",
-            "en": "Work Plan: Module 02 - Class Construction"
-          },
-          "children": []
-        },
-        {
           "id": "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02",
           "title": {
             "it": "Mappa Concettuale: Costruzione delle Classi",
@@ -67,24 +51,24 @@
         {
           "id": "02-costruzione-delle-classi-02-costruttori-e-incapsulamento",
           "title": {
-            "it": "Lezione 1: Costruttori e Incapsulamento",
-            "en": "Lesson 1: Constructors and Encapsulation"
+            "it": "Costruttori e Incapsulamento",
+            "en": "Constructors and Encapsulation"
           },
           "children": []
         },
         {
           "id": "02-costruzione-delle-classi-03-accesso-controllato-properties",
           "title": {
-            "it": "Lezione 2: Accesso Controllato con le Properties",
-            "en": "Lesson 2: Controlled Access with Properties"
+            "it": "Accesso Controllato con le Properties",
+            "en": "Controlled Access with Properties"
           },
           "children": []
         },
         {
           "id": "02-costruzione-delle-classi-04-metodi-speciali",
           "title": {
-            "it": "Lezione 3: Rendere le Classi Espressive con i Metodi Speciali",
-            "en": "Lesson 3: Expressive Classes Through Special Methods"
+            "it": "Rendere le Classi Espressive con i Metodi Speciali",
+            "en": "Expressive Classes Through Special Methods"
           },
           "children": []
         }
@@ -98,14 +82,6 @@
       },
       "topics": [
         {
-          "id": "03-relazioni-tra-classi-00-piano-di-lavoro-modulo-03",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 03 - Relazioni tra Classi",
-            "en": "Work Plan: Module 03 - Class Relationships"
-          },
-          "children": []
-        },
-        {
           "id": "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03",
           "title": {
             "it": "Mappa Concettuale: Relazioni tra Classi",
@@ -116,24 +92,24 @@
         {
           "id": "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo",
           "title": {
-            "it": "Lezione 1: Ereditarietà e Polimorfismo (Relazione \"IS-A\")",
-            "en": "Lesson 1: Inheritance and Polymorphism (IS-A Relationship)"
+            "it": "Ereditarietà e Polimorfismo (Relazione \"IS-A\")",
+            "en": "Inheritance and Polymorphism (IS-A Relationship)"
           },
           "children": []
         },
         {
           "id": "03-relazioni-tra-classi-03-associazioni-e-collaborazione",
           "title": {
-            "it": "Lezione 2: Associazioni e Collaborazione tra Oggetti (Relazione \"HAS-A\")",
-            "en": "Lesson 2: Associations and Object Collaboration (HAS-A Relationship)"
+            "it": "Associazioni e Collaborazione tra Oggetti (Relazione \"HAS-A\")",
+            "en": "Associations and Object Collaboration (HAS-A Relationship)"
           },
           "children": []
         },
         {
           "id": "03-relazioni-tra-classi-03-l-eroe-e-il-mondo",
           "title": {
-            "it": "Esercizio 03: L'Eroe e il Mondo - Ereditarietà e Composizione",
-            "en": "Exercise 03: The Hero and the World - Inheritance and Composition"
+            "it": "L'Eroe e il Mondo - Ereditarietà e Composizione",
+            "en": "The Hero and the World - Inheritance and Composition"
           },
           "children": []
         }
@@ -147,14 +123,6 @@
       },
       "topics": [
         {
-          "id": "04-progettazione-sistemi-complessi-uml-00-piano-di-lavoro-modulo",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 04 - Progettazione Sistemi Complessi (UML)",
-            "en": "Work Plan: Module 04 - Complex Systems Design (UML)"
-          },
-          "children": []
-        },
-        {
           "id": "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu",
           "title": {
             "it": "Mappa Concettuale: Relazioni tra Classi",
@@ -165,16 +133,16 @@
         {
           "id": "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-",
           "title": {
-            "it": "Lezione 1: Analisi dei Requisiti e Strategie di Design",
-            "en": "Lesson 1: Requirements Analysis and Design Strategies"
+            "it": "Analisi dei Requisiti e Strategie di Design",
+            "en": "Requirements Analysis and Design Strategies"
           },
           "children": []
         },
         {
           "id": "04-progettazione-sistemi-complessi-uml-03-processo-di-modellazio",
           "title": {
-            "it": "Lezione 2: Il Processo di Modellazione - Una Guida Pratica",
-            "en": "Lesson 2: The Modeling Process - A Practical Guide"
+            "it": "Il Processo di Modellazione - Una Guida Pratica",
+            "en": "The Modeling Process - A Practical Guide"
           },
           "children": []
         }
@@ -188,14 +156,6 @@
       },
       "topics": [
         {
-          "id": "05-contesto-e-qualita-del-codice-00-piano-di-lavoro-modulo-05",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 05 - Contesto e Qualità del Codice",
-            "en": "Work Plan: Module 05 - Context and Code Quality"
-          },
-          "children": []
-        },
-        {
           "id": "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05",
           "title": {
             "it": "Mappa Concettuale: Contesto e Qualità del Codice",
@@ -206,16 +166,16 @@
         {
           "id": "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti",
           "title": {
-            "it": "Lezione 1: Testare gli Oggetti con `pytest`",
-            "en": "Lesson 1: Testing Objects with pytest"
+            "it": "Testare gli Oggetti con pytest",
+            "en": "Testing Objects with pytest"
           },
           "children": []
         },
         {
           "id": "05-contesto-e-qualita-del-codice-03-le-licenze-software",
           "title": {
-            "it": "Lezione 2: Le Licenze Software",
-            "en": "Lesson 2: Software Licenses"
+            "it": "Le Licenze Software",
+            "en": "Software Licenses"
           },
           "children": []
         }
@@ -228,14 +188,6 @@
         "en": "Final Project"
       },
       "topics": [
-        {
-          "id": "06-progetto-finale-00-piano-di-lavoro-modulo-06",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 06 - Progetto Finale (Design-First)",
-            "en": "Work Plan: Module 06 - Final Project (Design-First)"
-          },
-          "children": []
-        },
         {
           "id": "06-progetto-finale-01-mappa-concettuale-modulo-06",
           "title": {

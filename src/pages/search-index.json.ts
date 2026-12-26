@@ -1,8 +1,6 @@
 import { getRoadmapsIndex, listBestPractices } from '../lib/roadmaps';
 import { getAllVideos } from '../lib/video';
 
-export const prerender = false;
-
 export async function GET() {
   const roadmaps = getRoadmapsIndex();
   const bestPractices = listBestPractices();

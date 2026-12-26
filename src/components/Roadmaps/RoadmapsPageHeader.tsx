@@ -16,7 +16,7 @@ export function RoadmapsPageHeader({
     : `Indice · ${roadmapCount} Roadmap · ${bpCount} Best Practices`;
 
   return (
-    <header className="relative overflow-hidden border-b border-white/[0.08] bg-[#090A14] pt-28 pb-10 sm:pt-32 sm:pb-12">
+    <header className="relative overflow-hidden border-b border-white/[0.08] bg-[#090A14] pt-32 pb-10 sm:pt-36 sm:pb-12">
       <div
         className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[640px] max-w-[90vw] -translate-x-1/2 rounded-full opacity-20 blur-[110px]"
         style={{ background: 'radial-gradient(circle, #8B5CF6 0%, #22D3EE 60%, transparent 100%)' }}

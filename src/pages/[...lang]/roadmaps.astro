@@ -1,0 +1,35 @@
+---
+import { RoadmapsPage } from '../../components/Roadmaps/RoadmapsPage';
+import { RoadmapsPageHeader } from '../../components/Roadmaps/RoadmapsPageHeader';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getRoadmapsIndex, listBestPractices } from '../../lib/roadmaps';
+import { t } from '../../i18n/ui';
+
+const lang = Astro.params.lang === 'en' ? 'en' : 'it';
+Astro.locals.lang = lang;
+Astro.locals.originalPathname = Astro.url.pathname;
+const roadmaps = getRoadmapsIndex();
+const bestPractices = listBestPractices();
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+---
+
+<BaseLayout
+  title={`${t(lang, 'roadmaps.title')} — Dev.Roadmaps`}
+  description={t(lang, 'roadmaps.subtitle')}
+  permalink="/roadmaps"
+>
+  <RoadmapsPageHeader
+    roadmapCount={roadmaps.length}
+    bpCount={bestPractices.length}
+    lang={lang}
+  />
+  <RoadmapsPage
+    roadmaps={roadmaps}
+    bestPractices={bestPractices}
+    lang={lang}
+    client:load
+  />
+</BaseLayout>

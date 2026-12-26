@@ -516,7 +516,7 @@
         {
           "id": "progetti-3m",
           "title": {
-            "it": "🐍 Progetto di Natale: Python Creative Challenge (Classe 3^)",
+            "it": "Progetto: Python Creative Challenge",
             "en": "Python Creative Challenge (Grade 11 / Year 3)"
           },
           "children": []
@@ -532,7 +532,7 @@
         {
           "id": "progetti-5m",
           "title": {
-            "it": "🎄 Progetto di Natale: Sviluppo Web con Flask",
+            "it": "Progetto: Sviluppo Web con Flask",
             "en": "Web Development with Flask Project"
           },
           "children": []

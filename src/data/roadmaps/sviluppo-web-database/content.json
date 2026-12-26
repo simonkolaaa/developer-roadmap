@@ -1,14 +1,4 @@
 {
-  "01-database-00-piano-di-lavoro-modulo-01": {
-    "it": {
-      "body": "Piena padronanza dei concetti di Programmazione Orientata agli Oggetti, come classi, oggetti e relazioni, appresi durante il quarto anno. Capacità di analizzare un problema reale per scomporlo efficacemente in entità logiche."
-    },
-    "en": {
-      "body": "Full mastery of Object-Oriented Programming concepts, such as classes, objects, and relationships, acquired during the fourth year. Ability to analyze real-world problems to decompose them effectively into logical entities."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/01_Database/00_Piano_di_Lavoro_Modulo_01.md"
-  },
   "01-database-01-mappa-concettuale-modulo-01": {
     "it": {
       "body": "Questa mappa illustra il percorso logico del modulo, partendo dai concetti teorici fondamentali fino alla progettazione avanzata e all'interazione pratica con un sistema di database."
@@ -212,16 +202,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/01_Database/16_SQL_Injection.md"
   },
-  "02-web-e-api-00-piano-di-lavoro-modulo-02": {
-    "it": {
-      "body": "Questo modulo richiede il completamento del primo modulo sui database e una conoscenza base di JSON. Al termine, lo studente sarà in grado di comprendere e implementare le basi dello sviluppo web e delle API."
-    },
-    "en": {
-      "body": "This module requires completion of the first database module and a basic understanding of JSON. Upon completion, students will be able to understand and implement the fundamentals of web development and APIs."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/00_Piano_di_Lavoro_Modulo_02.md"
-  },
   "02-web-e-api-01-mappa-concettuale-modulo-02": {
     "it": {
       "body": "Questa mappa illustra i pilastri fondamentali del modulo: il protocollo di comunicazione HTTP e lo stile architetturale REST per l'interazione tra applicazioni. Vengono analizzati i concetti chiave necessari per costruire comunicazioni web efficienti."
@@ -314,16 +294,6 @@
     "diagram": "sequenceDiagram\n    participant Utente\n    participant Browser\n    participant Internet\n    participant Nginx\n    participant Gunicorn\n    participant Flask\n\n    Utente->>Browser: Invia il form di login\n    Browser->>Internet: Richiesta POST /login (crittografata con HTTPS)\n    Internet->>Nginx: Inoltra la richiesta\n    Nginx->>Gunicorn: Decrittografa e passa la richiesta (standard WSGI)\n    Gunicorn->>Flask: Invoca la funzione della route /login\n    Flask->>Flask: Esegue la logica (controlla DB, etc.)\n    Flask-->>Gunicorn: Restituisce una Risposta HTTP 302 Redirect\n    Gunicorn-->>Nginx: Inoltra la risposta\n    Nginx-->>Internet: Crittografa la risposta e la invia\n    Internet-->>Browser: Inoltra la risposta\n    Browser->>Utente: Reindirizza alla dashboard (e inizia una nuova richiesta GET)",
     "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/09_Il_Ciclo_di_Vita_di_una_Richiesta_Web.md"
   },
-  "03-architettura-web-con-flask-00-piano-di-lavoro-modulo-03": {
-    "it": {
-      "body": "Questo modulo richiede una conoscenza di base di Python, HTML, CSS e dei concetti teorici del protocollo HTTP. Al termine del percorso, lo studente sarà in grado di progettare e strutturare un'applicazione web Flask modulare e professionale. Verranno acquisite le competenze chiave per organizzare il codice in pacchetti e utilizzare i template in modo efficiente."
-    },
-    "en": {
-      "body": "This module requires basic knowledge of Python, HTML, CSS, and theoretical concepts of the HTTP protocol. By the end of the module, students will be able to design and structure a modular and professional Flask web application. Key skills will be acquired for organizing code into packages and using templates efficiently."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/00_Piano_di_Lavoro_Modulo_03.md"
-  },
   "03-architettura-web-con-flask-01-mappa-concettuale-modulo-03": {
     "it": {
       "body": "Questa mappa illustra la struttura professionale adottata fin dal primo giorno per organizzare un'applicazione Flask. Essa separa chiaramente la configurazione dell'applicazione, la logica delle route e la visualizzazione dei template. Tale approccio garantisce manutenibilità, scalabilità e pulizia del codice sorgente."
@@ -365,16 +335,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/04_Jinja2_e_Templates.md"
   },
-  "04-accesso-dati-e-autenticazione-00-piano-di-lavoro-modulo-04": {
-    "it": {
-      "body": "Questo modulo si basa sulla struttura Flask creata in precedenza e sulle fondamenta del linguaggio SQL. Al termine dell'unità, lo studente sarà in grado di integrare un database relazionale e gestire l'autenticazione degli utenti. Si apprenderanno le tecniche per proteggere le credenziali e gestire le sessioni di navigazione."
-    },
-    "en": {
-      "body": "This module builds upon the previously created Flask application structure and core SQL fundamentals. Upon completion, students will be able to integrate a relational database and handle user authentication. Techniques for securing credentials and managing user sessions will be fully covered."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/00_Piano_di_Lavoro_Modulo_04.md"
-  },
   "04-accesso-dati-e-autenticazione-01-mappa-concettuale-modulo-04": {
     "it": {
       "body": "Questa mappa evidenzia l'architettura a tre livelli adottata per il progetto: Presentazione, Logica Applicativa e Accesso ai Dati. Mostra come le informazioni fluiscano in modo sicuro tra la vista web, il server Flask e il database relazionale. Viene inoltre illustrato il ruolo del Repository Pattern nel disaccoppiare la logica di business dai dati."
@@ -405,16 +365,6 @@
     },
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/03_Form_e_Auth.md"
-  },
-  "05-sviluppo-applicativo-crud-00-piano-di-lavoro-modulo-05": {
-    "it": {
-      "body": "Questo modulo richiede un sistema di autenticazione funzionante e una solida comprensione del Repository Pattern. Al termine delle lezioni, lo studente saprà implementare un'applicazione web CRUD completa con gestione delle relazioni tra entità. Saranno inoltre assimilate le migliori pratiche per l'autorizzazione e la protezione delle risorse."
-    },
-    "en": {
-      "body": "This module requires a working authentication system and a solid understanding of the Repository Pattern. By the end of the lessons, students will know how to implement a complete web CRUD application with entity relationships. Best practices for authorization and resource protection will also be mastered."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/00_Piano_di_Lavoro_Modulo_05.md"
   },
   "05-sviluppo-applicativo-crud-01-mappa-concettuale-modulo-05": {
     "it": {
@@ -456,16 +406,6 @@
     },
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/04_Update_Delete_Auth.md"
-  },
-  "06-deployment-00-piano-di-lavoro-modulo-06": {
-    "it": {
-      "body": "Il modulo prevede l'uso di un'applicazione Flask completa derivante dal Modulo 05 e la gestione del codice tramite un repository GitHub. Al termine del percorso, lo studente sarà in grado di configurare e pubblicare correttamente un'applicazione web nel cloud."
-    },
-    "en": {
-      "body": "The module requires a functional Flask application from Module 05 and managing the codebase via a GitHub repository. Upon completion, the student will be able to correctly configure and publish a web application to the cloud."
-    },
-    "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/00_Piano_di_Lavoro_Modulo_06.md"
   },
   "06-deployment-01-mappa-concettuale-modulo-06": {
     "it": {

@@ -10,7 +10,7 @@ export function getOpenGraphImageUrl(params: RoadmapOpenGraphQuery) {
   if (params.group === 'best-practice') {
     return `/og/best-practice/${params.resourceId}`;
   }
-  return `/img/og-img.png`;
+  return `/og/roadmap/default`;
 }
 
 export async function getDefaultOpenGraphImageBuffer() {

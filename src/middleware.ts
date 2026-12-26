@@ -2,7 +2,11 @@ import { defineMiddleware } from 'astro:middleware';
 
 const CACHEABLE_CONTENT_TYPES = ['text/html', 'application/json'];
 
-function withEdgeCache(response: Response, request: Request, pathname: string): Response {
+function withEdgeCache(
+  response: Response,
+  request: Request,
+  pathname: string,
+): Response {
   if (
     request.method !== 'GET' ||
     pathname.startsWith('/api/') ||
@@ -28,38 +32,27 @@ function withEdgeCache(response: Response, request: Request, pathname: string): 
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  // Preserve locale/originalPathname when Astro re-runs middleware after context.rewrite()
-  if (context.locals.originalPathname) {
-    const res = await next();
-    return withEdgeCache(res, context.request, context.url.pathname);
-  }
-
   const { pathname, search } = context.url;
 
-  // Never rewrite API endpoints or static asset directories
+  if (pathname.startsWith('/r/')) {
+    return context.redirect('/my-roadmap', 301);
+  }
+
+  context.locals.lang =
+    pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'it';
+  context.locals.originalPathname = pathname + search;
+
   if (
     pathname.startsWith('/api/') ||
     pathname.startsWith('/_astro/') ||
-    pathname.startsWith('/fonts/') ||
-    pathname.startsWith('/img/') ||
-    pathname.startsWith('/og-images/') ||
-    pathname.startsWith('/local-maps/') ||
-    pathname.startsWith('/manifest/')
+    pathname.startsWith('/favicon') ||
+    pathname.startsWith('/apple-touch-icon') ||
+    pathname.startsWith('/icon-') ||
+    pathname.startsWith('/site.webmanifest')
   ) {
-    context.locals.lang = 'it';
     return next();
   }
 
-  // Only rewrite when /en prefix is present (avoids rewrite loops)
-  if (pathname === '/en' || pathname.startsWith('/en/')) {
-    context.locals.lang = 'en';
-    context.locals.originalPathname = pathname + search;
-    const stripped = pathname === '/en' ? '/' : pathname.slice(3) || '/';
-    return context.rewrite(`${stripped}${search}`);
-  }
-
-  context.locals.lang = 'it';
-  context.locals.originalPathname = pathname + search;
   const res = await next();
   return withEdgeCache(res, context.request, pathname);
 });

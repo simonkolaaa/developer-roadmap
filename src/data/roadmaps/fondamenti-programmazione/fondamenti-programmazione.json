@@ -8,22 +8,6 @@
       },
       "topics": [
         {
-          "id": "00-introduzione-al-corso-00-piano-di-lavoro-modulo-00",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 00 - Benvenuti nel Mondo dello Sviluppo",
-            "en": "Work Plan: Module 00 - Welcome to the Development World"
-          },
-          "children": []
-        },
-        {
-          "id": "00-introduzione-al-corso-01-scaletta-primo-giorno",
-          "title": {
-            "it": "📚 Scaletta primo giorno di scuola – Informatica",
-            "en": "First Day Schedule - Computer Science"
-          },
-          "children": []
-        },
-        {
           "id": "00-introduzione-al-corso-02-storia-dei-linguaggi",
           "title": {
             "it": "La Storia dei Linguaggi di Programmazione",
@@ -65,14 +49,6 @@
       },
       "topics": [
         {
-          "id": "01-introduzione-00-piano-di-lavoro-modulo-01",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 01 - Introduzione alla Programmazione",
-            "en": "Work Plan: Module 01 - Introduction to Programming"
-          },
-          "children": []
-        },
-        {
           "id": "01-introduzione-01-mappa-concettuale-introduzione",
           "title": {
             "it": "Mappa Concettuale: Introduzione alla Programmazione",
@@ -87,14 +63,6 @@
             "en": "Introduction to Programming"
           },
           "children": []
-        },
-        {
-          "id": "01-introduzione-03-mappa-generale-del-corso",
-          "title": {
-            "it": "Argomenti",
-            "en": "Course Topics"
-          },
-          "children": []
         }
       ]
     },
@@ -105,14 +73,6 @@
         "en": "Developer Tools"
       },
       "topics": [
-        {
-          "id": "02-strumenti-dello-sviluppatore-00-piano-di-lavoro-modulo-02",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 02 - Strumenti dello Sviluppatore",
-            "en": "Work Plan: Module 02 - Developer Tools"
-          },
-          "children": []
-        },
         {
           "id": "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti",
           "title": {
@@ -179,14 +139,6 @@
       },
       "topics": [
         {
-          "id": "03-basi-della-programmazione-python-00-piano-di-lavoro-modulo-03",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 03 - Basi della Programmazione Python",
-            "en": "Work Plan: Module 03 - Python Programming Basics"
-          },
-          "children": []
-        },
-        {
           "id": "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py",
           "title": {
             "it": "Mappa Concettuale: Basi della Programmazione Python",
@@ -252,14 +204,6 @@
       },
       "topics": [
         {
-          "id": "04-testing-e-qualita-del-codice-00-piano-di-lavoro-modulo-04",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 04 - Testing e Qualità del Codice",
-            "en": "Work Plan: Module 04 - Testing and Code Quality"
-          },
-          "children": []
-        },
-        {
           "id": "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing",
           "title": {
             "it": "Mappa Concettuale: Testing e Qualità del Codice",
@@ -292,14 +236,6 @@
         "en": "Logic and Data Manipulation"
       },
       "topics": [
-        {
-          "id": "05-logica-e-manipolazione-dati-00-piano-di-lavoro-modulo-05",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 05 - Logica di Programmazione e Manipolazione Dati",
-            "en": "Work Plan: Module 05 - Programming Logic and Data Manipulation"
-          },
-          "children": []
-        },
         {
           "id": "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica",
           "title": {

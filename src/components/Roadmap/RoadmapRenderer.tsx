@@ -26,6 +26,7 @@ import type {
   TopicLinkKind,
 } from '../../lib/roadmap-schema';
 import { localizePath, t, type Lang } from '../../i18n/ui';
+import { getTopicPersonalTip } from '../../data/personal-notes';
 import { RoadmapFlowCanvas } from './RoadmapFlowCanvas';
 
 const LazyMermaidRenderer = React.lazy(() =>
@@ -301,6 +302,10 @@ export function RoadmapRenderer({
     selectedEntry?.en?.body ||
     '';
 
+  const personalTip = selected
+    ? getTopicPersonalTip(slug, selected.id, selectedEntry?.personalTip)
+    : undefined;
+
   return (
     <div className="relative w-full" data-hydrated={hydrated ? 'true' : 'false'}>
       {/* Progress & Controls HUD */}
@@ -391,10 +396,13 @@ export function RoadmapRenderer({
       {/* INTERACTIVE @xyflow/react MAP VIEW */}
       {viewMode === 'graph' && (
         <RoadmapFlowCanvas
+          slug={slug}
           tree={tree}
           lang={lang}
           progress={progress}
           selectedNodeId={selected?.id ?? null}
+          projectsCount={projectsCount}
+          projectsHref={projectsHref}
           onSelectTopic={openTopic}
           onSelectSubtopic={openSubtopic}
           onPrefetchContent={ensureContentLoaded}
@@ -574,6 +582,26 @@ export function RoadmapRenderer({
                 </button>
               )}
             </div>
+
+            {/* "Dal mio studio" personal highlight */}
+            {personalTip && (
+              <div
+                data-testid="drawer-personal-tip"
+                className="mb-5 rounded-2xl border border-violet-400/35 bg-violet-500/10 p-4"
+              >
+                <div className="mb-1.5 flex items-center gap-2">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br from-violet-500 to-cyan-400 font-mono text-[9px] font-bold text-white">
+                    SK
+                  </span>
+                  <span className="font-mono text-[10px] font-bold tracking-wider text-violet-200 uppercase">
+                    {t(lang, 'roadmap.fromMyStudio')}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-violet-50/90">
+                  {personalTip[lang] || personalTip.it || personalTip.en}
+                </p>
+              </div>
+            )}
 
             {/* Body Markdown (lazy fetched on demand) */}
             {isLoadingContent && !selectedBody ? (

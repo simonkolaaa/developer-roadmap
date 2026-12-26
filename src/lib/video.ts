@@ -1,6 +1,10 @@
-import type { MarkdownFileType } from './file';
-import type { AuthorFileType } from './author.ts';
-import { getAllAuthors } from './author.ts';
+export interface MarkdownFileType<T = Record<string, any>> {
+  frontmatter: T;
+  file: string;
+  url?: string;
+  rawContent?: () => string;
+  compiledContent?: () => string;
+}
 
 export interface VideoFrontmatter {
   title: string;
@@ -22,71 +26,46 @@ export interface VideoFrontmatter {
 
 export type VideoFileType = MarkdownFileType<VideoFrontmatter> & {
   id: string;
-  author: AuthorFileType;
 };
 
-/**
- * Generates id from the given video file
- * @param filePath Markdown file path
- *
- * @returns unique video identifier
- */
 function videoPathToId(filePath: string): string {
   const fileName = filePath.split('/').pop() || '';
-
   return fileName.replace('.md', '');
 }
 
-export async function getVideosByAuthor(
-  authorId: string,
-): Promise<VideoFileType[]> {
-  const allVideos = await getAllVideos();
+const g = globalThis as typeof globalThis & {
+  __devRoadmapsVideosCache?: VideoFileType[];
+};
 
-  return allVideos.filter((video) => video.author?.id === authorId);
-}
+const allVideoModules = import.meta.glob<VideoFileType>('/src/data/videos/*.md', {
+  eager: true,
+});
 
-/**
- * Gets all the videos sorted by the publishing date
- * @returns Promisifed video files
- */
 export async function getAllVideos(): Promise<VideoFileType[]> {
-  const videos = import.meta.glob<VideoFileType>('/src/data/videos/*.md', {
-    eager: true,
-  });
+  if (g.__devRoadmapsVideosCache) {
+    return g.__devRoadmapsVideosCache;
+  }
 
-  const allAuthors = await getAllAuthors();
+  const enrichedVideos = Object.values(allVideoModules)
+    .map((videoFile) => ({
+      ...videoFile,
+      id: videoPathToId(videoFile.file),
+    }))
+    .sort(
+      (a, b) =>
+        new Date(b.frontmatter.date).valueOf() -
+        new Date(a.frontmatter.date).valueOf(),
+    );
 
-  const videoFiles = Object.values(videos);
-  const enrichedVideos = videoFiles.map((videoFile) => ({
-    ...videoFile,
-    id: videoPathToId(videoFile.file),
-    author: allAuthors.find(
-      (author) => author.id === videoFile.frontmatter.authorId,
-    )!,
-  }));
-
-  return enrichedVideos.sort(
-    (a, b) =>
-      new Date(b.frontmatter.date).valueOf() -
-      new Date(a.frontmatter.date).valueOf(),
-  );
+  g.__devRoadmapsVideosCache = enrichedVideos;
+  return enrichedVideos;
 }
 
 export async function getVideoById(id: string): Promise<VideoFileType> {
-  const videoFilesMap: Record<string, VideoFileType> =
-    import.meta.glob<VideoFileType>('../data/videos/*.md', {
-      eager: true,
-    });
-
-  const videoFile = Object.values(videoFilesMap).find((videoFile) => {
-    return videoPathToId(videoFile.file) === id;
-  });
-  if (!videoFile) {
+  const all = await getAllVideos();
+  const found = all.find((videoFile) => videoFile.id === id);
+  if (!found) {
     throw new Error(`Video with ID ${id} not found`);
   }
-
-  return {
-    ...videoFile,
-    id: videoPathToId(videoFile.file),
-  };
+  return found;
 }

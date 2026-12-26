@@ -32,7 +32,6 @@
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.511.0",
-    "luxon": "^3.6.1",
     "markdown-it-async": "^2.2.0",
     "mermaid": "^13.0.0",
     "nanostores": "^1.0.1",

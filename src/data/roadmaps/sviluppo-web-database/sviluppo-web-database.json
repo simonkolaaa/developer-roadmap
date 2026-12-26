@@ -8,14 +8,6 @@
       },
       "topics": [
         {
-          "id": "01-database-00-piano-di-lavoro-modulo-01",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 01 - Fondamenti e Progettazione di Database Relazionali",
-            "en": "Work Plan: Module 01 - Foundations and Relational Database Design"
-          },
-          "children": []
-        },
-        {
           "id": "01-database-01-mappa-concettuale-modulo-01",
           "title": {
             "it": "Mappa Concettuale: Fondamenti e Progettazione di Database Relazionali",
@@ -185,14 +177,6 @@
       },
       "topics": [
         {
-          "id": "02-web-e-api-00-piano-di-lavoro-modulo-02",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 02 - Basi dello Sviluppo Web e API REST",
-            "en": "Work Plan: Module 02 - Web Basics and REST APIs"
-          },
-          "children": []
-        },
-        {
           "id": "02-web-e-api-01-mappa-concettuale-modulo-02",
           "title": {
             "it": "Mappa Concettuale: Basi dello Sviluppo Web e API REST",
@@ -243,7 +227,7 @@
         {
           "id": "02-web-e-api-07-consumare-api-con-python-requests",
           "title": {
-            "it": "Consumare API con Python e la Libreria `requests`",
+            "it": "Consumare API con Python e la Libreria requests",
             "en": "Consuming APIs with Python and Requests"
           },
           "children": []
@@ -274,14 +258,6 @@
       },
       "topics": [
         {
-          "id": "03-architettura-web-con-flask-00-piano-di-lavoro-modulo-03",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 03 - Architettura Web Professionale con Flask",
-            "en": "Work Plan: Module 03 - Professional Web Architecture with Flask"
-          },
-          "children": []
-        },
-        {
           "id": "03-architettura-web-con-flask-01-mappa-concettuale-modulo-03",
           "title": {
             "it": "Mappa Concettuale: Architettura Web con Flask",
@@ -292,24 +268,24 @@
         {
           "id": "03-architettura-web-con-flask-02-setup-e-factory",
           "title": {
-            "it": "Lezione 1: Setup Professionale e Application Factory",
-            "en": "Lesson 1: Professional Setup and Application Factory Pattern"
+            "it": "Setup Professionale e Application Factory",
+            "en": "Professional Setup and Application Factory Pattern"
           },
           "children": []
         },
         {
           "id": "03-architettura-web-con-flask-03-blueprints-e-routing",
           "title": {
-            "it": "Lezione 2: Routing Modulare con i Blueprints",
-            "en": "Lesson 2: Modular Routing with Blueprints"
+            "it": "Routing Modulare con i Blueprints",
+            "en": "Modular Routing with Blueprints"
           },
           "children": []
         },
         {
           "id": "03-architettura-web-con-flask-04-jinja2-e-templates",
           "title": {
-            "it": "Lezione 3: Il Motore di Template Jinja2",
-            "en": "Lesson 3: The Jinja2 Template Engine"
+            "it": "Il Motore di Template Jinja2",
+            "en": "The Jinja2 Template Engine"
           },
           "children": []
         }
@@ -323,14 +299,6 @@
       },
       "topics": [
         {
-          "id": "04-accesso-dati-e-autenticazione-00-piano-di-lavoro-modulo-04",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 04 - Accesso ai Dati e Autenticazione",
-            "en": "Work Plan: Module 04 - Data Access and Authentication"
-          },
-          "children": []
-        },
-        {
           "id": "04-accesso-dati-e-autenticazione-01-mappa-concettuale-modulo-04",
           "title": {
             "it": "Mappa Concettuale: Accesso Dati e Autenticazione",
@@ -341,16 +309,16 @@
         {
           "id": "04-accesso-dati-e-autenticazione-02-db-e-repository",
           "title": {
-            "it": "Lezione 1: Database SQL e Repository Pattern",
-            "en": "Lesson 1: SQL Database and Repository Pattern"
+            "it": "Database SQL e Repository Pattern",
+            "en": "SQL Database and Repository Pattern"
           },
           "children": []
         },
         {
           "id": "04-accesso-dati-e-autenticazione-03-form-e-auth",
           "title": {
-            "it": "Lezione 2: Form, POST e Autenticazione",
-            "en": "Lesson 2: Forms, POST Requests, and Authentication"
+            "it": "Form, POST e Autenticazione",
+            "en": "Forms, POST Requests, and Authentication"
           },
           "children": []
         }
@@ -364,14 +332,6 @@
       },
       "topics": [
         {
-          "id": "05-sviluppo-applicativo-crud-00-piano-di-lavoro-modulo-05",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 05 - Sviluppo Applicativo CRUD Completo",
-            "en": "Work Plan: Module 05 - Full CRUD Application Development"
-          },
-          "children": []
-        },
-        {
           "id": "05-sviluppo-applicativo-crud-01-mappa-concettuale-modulo-05",
           "title": {
             "it": "Mappa Concettuale: Sviluppo CRUD e Relazioni",
@@ -382,24 +342,24 @@
         {
           "id": "05-sviluppo-applicativo-crud-02-repository-dei-post",
           "title": {
-            "it": "Lezione 1: Il Repository dei Post e le Relazioni SQL",
-            "en": "Lesson 1: The Post Repository and SQL Relationships"
+            "it": "Il Repository dei Post e le Relazioni SQL",
+            "en": "The Post Repository and SQL Relationships"
           },
           "children": []
         },
         {
           "id": "05-sviluppo-applicativo-crud-03-blueprint-create-read",
           "title": {
-            "it": "Lezione 2: Visualizzare e Creare i Post",
-            "en": "Lesson 2: Displaying and Creating Posts"
+            "it": "Visualizzare e Creare i Post",
+            "en": "Displaying and Creating Posts"
           },
           "children": []
         },
         {
           "id": "05-sviluppo-applicativo-crud-04-update-delete-auth",
           "title": {
-            "it": "Lezione 3: Modifica e Cancellazione (Update/Delete)",
-            "en": "Lesson 3: Modification and Deletion (Update/Delete)"
+            "it": "Modifica e Cancellazione (Update/Delete)",
+            "en": "Modification and Deletion (Update/Delete)"
           },
           "children": []
         }
@@ -413,14 +373,6 @@
       },
       "topics": [
         {
-          "id": "06-deployment-00-piano-di-lavoro-modulo-06",
-          "title": {
-            "it": "Piano di Lavoro: Modulo 06 - Deployment in Cloud",
-            "en": "Work Plan: Module 06 - Cloud Deployment"
-          },
-          "children": []
-        },
-        {
           "id": "06-deployment-01-mappa-concettuale-modulo-06",
           "title": {
             "it": "Mappa Concettuale: Deployment e Produzione",
@@ -431,24 +383,24 @@
         {
           "id": "06-deployment-02-gunicorn-requirements",
           "title": {
-            "it": "Lezione 1: Prepararsi al Cloud (Gunicorn e Requirements)",
-            "en": "Lesson 1: Preparing for the Cloud (Gunicorn and Requirements)"
+            "it": "Prepararsi al Cloud (Gunicorn e Requirements)",
+            "en": "Preparing for the Cloud (Gunicorn and Requirements)"
           },
           "children": []
         },
         {
           "id": "06-deployment-03-variabili-ambiente",
           "title": {
-            "it": "Lezione 2: Sicurezza e Variabili d'Ambiente",
-            "en": "Lesson 2: Security and Environment Variables"
+            "it": "Sicurezza e Variabili d'Ambiente",
+            "en": "Security and Environment Variables"
           },
           "children": []
         },
         {
           "id": "06-deployment-04-render-deploy",
           "title": {
-            "it": "Lezione 3: Andiamo Live su Render.com",
-            "en": "Lesson 3: Going Live on Render.com"
+            "it": "Andiamo Live su Render.com",
+            "en": "Going Live on Render.com"
           },
           "children": []
         }

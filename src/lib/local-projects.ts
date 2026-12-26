@@ -21,10 +21,12 @@ const projectFiles = import.meta.glob<string>('/src/data/projects/*.md', {
   import: 'default',
 });
 
-let cachedProjects: LocalProjectItem[] | null = null;
+const g = globalThis as typeof globalThis & {
+  __devRoadmapsProjectsCache?: LocalProjectItem[];
+};
 
 export function listAllLocalProjects(): LocalProjectItem[] {
-  if (cachedProjects) return cachedProjects;
+  if (g.__devRoadmapsProjectsCache) return g.__devRoadmapsProjectsCache;
 
   const list: LocalProjectItem[] = [];
   for (const [filePath, raw] of Object.entries(projectFiles)) {
@@ -55,8 +57,8 @@ export function listAllLocalProjects(): LocalProjectItem[] {
     }
   }
 
-  cachedProjects = list.sort((a, b) => a.sort - b.sort);
-  return cachedProjects;
+  g.__devRoadmapsProjectsCache = list.sort((a, b) => a.sort - b.sort);
+  return g.__devRoadmapsProjectsCache;
 }
 
 export function listProjectsForRoadmap(roadmapId: string): LocalProjectItem[] {

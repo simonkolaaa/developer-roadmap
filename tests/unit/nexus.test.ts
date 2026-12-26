@@ -6,8 +6,10 @@ import {
   RoadmapTreeSchema,
 } from '../../src/lib/roadmap-schema';
 import {
+  normalizePersonalTitle,
   parseMermaidDiagram,
   parseNoteMarkdown,
+  shouldExcludeNote,
   slugifyId,
 } from '../../scripts/lib/personal-parser';
 import { localizePath, switchLangPath, t } from '../../src/i18n/ui';
@@ -84,6 +86,34 @@ describe('personal-parser', () => {
     expect(g.edges).toHaveLength(2);
   });
 
+  it('filters school meta notes and normalizes personal titles', () => {
+    expect(
+      shouldExcludeNote(
+        '00_Intro/00_Piano_di_Lavoro_Modulo_00.md',
+        'Piano di Lavoro: Modulo 00',
+        'Obiettivi del modulo',
+        false,
+      ),
+    ).toBe(true);
+    expect(
+      shouldExcludeNote(
+        '00_Intro/01_Scaletta_Primo_Giorno.md',
+        '📚 Scaletta primo giorno di scuola',
+        'Scaletta',
+        false,
+      ),
+    ).toBe(true);
+    expect(
+      shouldExcludeNote('01_Core/02_Variabili.md', 'Variabili', 'Testo lungo e completo per studiare bene le variabili.', false),
+    ).toBe(false);
+    expect(normalizePersonalTitle('🐍 Progetto di Natale: Python Challenge (Classe 3^)')).toBe(
+      'Progetto: Python Challenge',
+    );
+    expect(normalizePersonalTitle('Lezione 2: Costruttori e `class`')).toBe(
+      'Costruttori e class',
+    );
+  });
+
   it('slugifies accented strings cleanly', () => {
     expect(slugifyId('Ereditarietà & Polimorfismo!')).toBe(
       'ereditarieta-polimorfismo',
@@ -154,8 +184,9 @@ describe('roadmap-flow-layout', () => {
     ],
   });
 
-  it('builds milestones, balanced topics, dashed sub-nodes, and status edge colors', () => {
+  it('builds milestones, inline rows, fan stacks, 2xN grids, dashed sub-nodes, and status edge colors', () => {
     const flow = buildRoadmapFlow({
+      slug: 'fondamenti-programmazione',
       tree: sampleTree,
       lang: 'it',
       progress: { 't-1': 'done', 'c-1': 'learning' },
@@ -165,12 +196,14 @@ describe('roadmap-flow-layout', () => {
     const milestones = flow.nodes.filter((n) => n.type === 'milestone');
     const topics = flow.nodes.filter((n) => n.type === 'topic');
     const subtopics = flow.nodes.filter((n) => n.type === 'subtopic');
+    const notes = flow.nodes.filter((n) => n.type === 'simonNote');
 
     expect(milestones).toHaveLength(2);
     expect(topics).toHaveLength(3);
     expect(subtopics).toHaveLength(2);
+    expect(notes.length).toBeGreaterThanOrEqual(1);
 
-    // Alternating sides inside sec-1
+    // Alternating sides inside sec-1 (has children -> fan stack)
     expect(topics[0].position.x).toBeLessThan(0);
     expect(topics[1].position.x).toBeGreaterThan(0);
 
@@ -178,18 +211,72 @@ describe('roadmap-flow-layout', () => {
     expect(subtopics[0].position.x).toBeLessThan(topics[0].position.x);
     expect(subtopics[1].position.y).toBeGreaterThan(subtopics[0].position.y);
 
-    // Spine edge connects sec-1 -> sec-2
-    expect(flow.edges.some((e) => e.id === 'spine-milestone-sec-1-milestone-sec-2')).toBe(true);
+    // Single continuous vertical spine connects sec-1 -> sec-2
+    const spine = flow.edges.find(
+      (e) => e.id === 'spine-milestone-sec-1-milestone-sec-2',
+    );
+    expect(spine?.type).toBe('straight');
 
-    // Progress-colored edges
-    const doneEdge = flow.edges.find((e) => e.id === 'edge-milestone-sec-1-topic-t-1');
+    // Progress-colored edges (dashed Bezier curves)
+    const doneEdge = flow.edges.find(
+      (e) => e.id === 'edge-milestone-sec-1-topic-t-1',
+    );
     expect(doneEdge?.style.stroke).toBe('#10B981');
     expect(doneEdge?.type).toBe('default');
 
-    const subLearningEdge = flow.edges.find((e) => e.id === 'subedge-topic-t-1-sub-c-1');
+    const subLearningEdge = flow.edges.find(
+      (e) => e.id === 'subedge-topic-t-1-sub-c-1',
+    );
     expect(subLearningEdge?.style.stroke).toBe('#22D3EE');
-    expect(subLearningEdge?.style.strokeDasharray).toBe('5 5');
     expect(subLearningEdge?.animated).toBe(true);
+  });
+
+  it('uses compact 2xN grids for 8+ simple options and inline rows for 2-3 simple topics', () => {
+    const richTree = RoadmapTreeSchema.parse({
+      sections: [
+        {
+          id: 'inline-sec',
+          title: { it: 'Basi Web', en: 'Web Basics' },
+          topics: [
+            { id: 'html', title: { it: 'HTML', en: 'HTML' }, children: [] },
+            { id: 'css', title: { it: 'CSS', en: 'CSS' }, children: [] },
+            { id: 'js', title: { it: 'JS', en: 'JS' }, children: [] },
+          ],
+        },
+        {
+          id: 'grid-sec',
+          title: { it: 'Linguaggi', en: 'Languages' },
+          topics: Array.from({ length: 8 }, (_, i) => ({
+            id: `lang-${i}`,
+            title: { it: `Lang ${i}`, en: `Lang ${i}` },
+            children: [],
+          })),
+        },
+      ],
+    });
+
+    const flow = buildRoadmapFlow({
+      tree: richTree,
+      lang: 'it',
+      progress: {},
+      collapsedSections: {},
+    });
+
+    // Inline row: all 3 topics share the exact same Y below the milestone
+    const inlineTopics = flow.nodes.filter(
+      (n) => n.type === 'topic' && ['topic-html', 'topic-css', 'topic-js'].includes(n.id),
+    );
+    expect(inlineTopics).toHaveLength(3);
+    expect(inlineTopics[0].position.y).toBe(inlineTopics[1].position.y);
+    expect(inlineTopics[1].position.y).toBe(inlineTopics[2].position.y);
+
+    // 2xN grid: 4 distinct X columns (2 left, 2 right)
+    const gridTopics = flow.nodes.filter(
+      (n) => n.type === 'topic' && n.id.startsWith('topic-lang-'),
+    );
+    expect(gridTopics).toHaveLength(8);
+    const uniqueXs = new Set(gridTopics.map((n) => n.position.x));
+    expect(uniqueXs.size).toBe(4);
   });
 
   it('hides topics and subtopics when a section is collapsed', () => {

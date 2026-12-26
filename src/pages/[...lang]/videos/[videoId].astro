@@ -1,0 +1,91 @@
+---
+import PageHeader from '../../../components/PageHeader.astro';
+import { YouTubeConsentGate } from '../../../components/YouTubeConsentGate';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllVideos } from '../../../lib/video';
+import { formatDuration, localizePath, t } from '../../../i18n/ui';
+
+const lang = Astro.params.lang === 'en' ? 'en' : 'it';
+Astro.locals.lang = lang;
+Astro.locals.originalPathname = Astro.url.pathname;
+const { videoId } = Astro.params;
+const videos = await getAllVideos();
+const video = videos.find((v) => v.id === videoId);
+
+if (!video) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const raw = typeof video.rawContent === 'function' ? video.rawContent() : '';
+const iframeMatch = raw.match(/src=["'](https:\/\/www\.youtube\.com\/embed\/[^"']+)["']/i);
+const embedUrl = iframeMatch?.[1] ?? null;
+const durationLabel = video.frontmatter.duration
+  ? formatDuration(video.frontmatter.duration, lang)
+  : '';
+
+export async function getStaticPaths() {
+  const videos = await getAllVideos();
+  return [undefined, 'en'].flatMap((l) =>
+    videos.map((v) => ({ params: { lang: l, videoId: v.id } })),
+  );
+}
+---
+
+<BaseLayout
+  title={`${video.frontmatter.title} — Dev.Roadmaps`}
+  description={video.frontmatter.description}
+  permalink={`/videos/${videoId}`}
+>
+  <PageHeader
+    kicker={durationLabel ? `${t(lang, 'nav.videos')} · ${durationLabel}` : t(lang, 'nav.videos')}
+    title={video.frontmatter.title}
+    description={video.frontmatter.description}
+    breadcrumbs={[
+      { label: t(lang, 'nav.home'), href: localizePath('/', lang) },
+      { label: t(lang, 'nav.videos'), href: localizePath('/videos', lang) },
+      { label: video.frontmatter.title },
+    ]}
+  />
+
+  <section class="min-h-[60vh] bg-[#090A14] py-10 pb-24 text-slate-200">
+    <div class="mx-auto max-w-5xl px-4 sm:px-8">
+      <div class="surface-card overflow-hidden p-3 sm:p-6">
+        {embedUrl ? (
+          <YouTubeConsentGate
+            embedUrl={embedUrl}
+            title={video.frontmatter.title}
+            lang={lang}
+            client:load
+          />
+        ) : (
+          <div class="prose prose-invert max-w-none prose-headings:font-space-grotesk prose-a:text-cyan-400">
+            <video.Content />
+          </div>
+        )}
+      </div>
+
+      <div class="surface-card mt-8 flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+        <div class="text-xs text-slate-400 sm:text-sm">
+          {lang === 'en'
+            ? 'Want to explore an interactive roadmap?'
+            : 'Vuoi approfondire con una mappa interattiva?'}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={localizePath('/roadmaps', lang)}
+            class="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-2 text-xs font-semibold text-white transition-colors hover:border-violet-400/50 hover:bg-violet-500/15"
+          >
+            {t(lang, 'nav.roadmaps')} →
+          </a>
+          <a
+            href={localizePath('/ai', lang)}
+            class="inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-violet-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-violet-500"
+          >
+            {t(lang, 'home.createCta')} →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

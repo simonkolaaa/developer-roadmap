@@ -9,20 +9,20 @@ Demo / Sito: **[my-dev-roadmap.vercel.app](https://my-dev-roadmap.vercel.app)** 
 ```text
 [Appunti Personali + Catalogo] --(scripts/*.ts)--> [src/data/roadmaps/<slug>/ (3 file)]
                                                            |
-[Browser (IT o /en)] <--(Astro 5 SSR + Middleware Cache)--+
+[Browser (IT o /en)] <--(Astro 5 Hybrid Static [output:'static'] + Vercel)--+
         |
-        +--> [/search-index.json] (indice leggero caricato solo su ⌘K)
-        +--> [RoadmapRenderer React (@xyflow/react mappa / lista mobile, drawer, localStorage)]
+        +--> [HTML statico pre-compilato per 75 roadmap, 5 BP, 40 video, IT + EN]
+        +--> [RoadmapRenderer React (@xyflow/react mappa 2D / lista mobile, drawer, Nota di Simon)]
         +--> [Lazy fetch /<slug>.json?contentOnly=1&lang=it|en + React.lazy Mermaid]
-        +--> [Studio Crea: Manuale | Gemini (/api/generate-roadmap rate-limited) | Ollama locale]
+        +--> [POST /api/generate-roadmap (serverless rate-limited) + Ollama locale]
         +--> [CookieBanner GDPR Liv. 2 + YouTubeConsentGate (opt-in)]
 ```
 
 ### Caratteristiche principali
 - **Catalogo completo e coerente**: **75 roadmap** (**12 percorsi personali** + **63 percorsi tecnici** arricchiti offline con Wikipedia REST API e Stack Exchange API), **5 Best Practices** e **40 video masterclass** filtrabili.
-- **Navigazione veloce**: `getRoadmapsIndex()` separa i metadati leggeri dal dettaglio completo; le pagine roadmap caricano le spiegazioni on-demand in una sola lingua (`/<slug>.json?contentOnly=1&lang=it|en`) con cache client e prefetch idle. Il menu `⌘K` carica `/search-index.json` solo alla prima apertura. Rimosse `framer-motion`, `gsap` e `lenis` (`Preloader` animato in puro CSS); `prefetchAll: true` su hover in Astro.
-- **Vere mappe interattive (`@xyflow/react`)**: `src/lib/roadmap-flow-layout.ts` trasforma ogni `RoadmapTree` V2 in una spina di **Milestone collassabili** con rami bilanciati a sinistra/destra, curve **Bézier**, **sotto-nodi satellite tratteggiati**, **Minimappa**, indice rapido dei moduli, archi colorati per stato di progresso e collegamento diretto ai **progetti pratici** nell'HUD.
-- **Design System Unificato & Intro Cinetica**: palette unica `#090A14` / `#0F1120` con due soli accenti (`#8B5CF6` Viola, `#22D3EE` Ciano), tipografia title-case su `Space Grotesk` / `DM Sans` / `JetBrains Mono` / `Orbitron` **interamente self-hosted** (`@fontsource/*`, zero chiamate Google Fonts). Il `Preloader` mantiene il ciclo su 23 font e si smonta pulitamente dal DOM al termine.
+- **Velocità reale (`output: 'static'` ibrido + cache `globalThis`)**: tutte le rotte principali IT e EN (via `src/pages/[...lang]/`), le 75 roadmap, le 5 Best Practices, i 40 video e `/search-index.json` sono **pre-compilati staticamente**; restano serverless solo `/api/generate-roadmap`, i JSON dinamici e le pagine singolo topic/OG. Rimosse dipendenze inutili (`framer-motion`, `gsap`, `lenis`, `luxon`) e vecchi asset `roadmap.sh`.
+- **Mappa 2D modernizzata (`@xyflow/react`)**: `src/lib/roadmap-flow-layout.ts` genera una spina centrale unica di **Milestone viola/indaco**, righe inline orizzontali (`2–3` nodi), pile compatte a ventaglio (`4–7` nodi) con **curve Bézier tratteggiate**, **griglie 2×N** (`8+` nodi), handle nascosti, badge di priorità (**Core / Alternativa / Opzionale**), legenda collassabile, pulsante **Focus Modulo 01**, **Schermo intero**, **Minimappa**, watermark nascosto (`hideAttribution: true`) e callout editoriali **Nota di Simon** / **Dal mio studio**.
+- **Design System Unificato, Scroll Reveal & Brand**: palette unica `#090A14` / `#0F1120` (`#8B5CF6` Viola, `#22D3EE` Ciano), font self-hosted (`@fontsource/*`), **favicon custom Dev.Roadmaps** (`favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `site.webmanifest`), `Preloader` in puro CSS e **Scroll Reveal** GPU (`IntersectionObserver` + `[data-reveal-stagger]`).
 - **Mobile & Tablet First**: navbar con drawer accessibile (`Esc` e backdrop), `interactive-widget=resizes-content`, `input`/`select` a `>= 16px`, target touch `>= 44px`, `overflow-x: clip` per preservare gli sticky, e apertura automatica in **Vista Lista** su schermi `< 768px` dentro `RoadmapRenderer`.
 - **Conformità Europea (GDPR, ePrivacy & EU AI Act)**:
   - Banner cookie **Livello 2** (`CookieBanner.tsx`) con 3 scelte di pari peso (**Accetta Tutti**, **Solo Necessari**, **Personalizza**) e revoca permanente dal footer.

@@ -32,10 +32,6 @@ export default defineConfig({
       status: 301,
       destination: '/my-roadmap',
     },
-    '/r/[...slug]': {
-      status: 301,
-      destination: '/my-roadmap',
-    },
     '/local/fondamenti-programmazione': {
       status: 301,
       destination: '/fondamenti-programmazione',
@@ -119,7 +115,7 @@ export default defineConfig({
       ],
     ],
   },
-  output: 'server',
+  output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',
   integrations: [

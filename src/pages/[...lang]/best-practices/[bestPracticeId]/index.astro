@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { RoadmapRenderer } from '../../../../components/Roadmap/RoadmapRenderer';
+import { MarkFavorite } from '../../../../components/FeaturedItems/MarkFavorite';
+import { getBestPractice, listBestPractices } from '../../../../lib/roadmaps';
+import { localizePath, t } from '../../../../i18n/ui';
+
+const lang = Astro.params.lang === 'en' ? 'en' : 'it';
+Astro.locals.lang = lang;
+Astro.locals.originalPathname = Astro.url.pathname;
+const { bestPracticeId } = Astro.params;
+
+if (!bestPracticeId) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const bp = await getBestPractice(bestPracticeId);
+if (!bp) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const { frontmatter, tree } = bp;
+const displayTitle = frontmatter.title[lang];
+const displayDesc = frontmatter.description[lang];
+const contentUrl = `/best-practices/${bp.slug}.json?contentOnly=1&lang=${lang}`;
+
+export function getStaticPaths() {
+  const bps = listBestPractices();
+  return [undefined, 'en'].flatMap((l) =>
+    bps.map((bp) => ({ params: { lang: l, bestPracticeId: bp.slug } })),
+  );
+}
+---
+
+<BaseLayout
+  permalink={`/best-practices/${bp.slug}`}
+  title={`${displayTitle} | Simon Kola Best Practices`}
+  description={displayDesc}
+  resourceId={bp.slug}
+  resourceType="best-practice"
+>
+  <div class="min-h-screen bg-[#090A14] pt-32 pb-28 text-zinc-100 sm:pt-36">
+    <header class="mx-auto mb-10 max-w-[1400px] border-b border-white/[0.08] px-4 pb-8 sm:px-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+          <a
+            href={localizePath('/best-practices', lang)}
+            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 font-semibold text-cyan-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+          >
+            ← {t(lang, 'nav.bestPractices')}
+          </a>
+          <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-semibold text-violet-300">
+            {tree.sections.reduce((acc, s) => acc + s.topics.length, 0)} {t(lang, 'roadmaps.topics')}
+          </span>
+        </div>
+
+        <MarkFavorite
+          resourceId={bp.slug}
+          resourceType="best-practice"
+          client:only="react"
+        />
+      </div>
+
+      <h1 class="font-display mb-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+        {displayTitle}
+      </h1>
+      <p class="max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+        {displayDesc}
+      </p>
+    </header>
+
+    <div class="mx-auto max-w-[1400px] px-3 sm:px-8">
+      <RoadmapRenderer
+        slug={`bp-${bp.slug}`}
+        roadmapTitle={displayTitle}
+        tree={tree}
+        contentUrl={contentUrl}
+        lang={lang}
+        basePath="/best-practices"
+        client:load
+      />
+
+      {frontmatter.faqs && frontmatter.faqs.length > 0 && (
+        <section class="surface-card mt-14 rounded-3xl p-6 sm:p-8">
+          <h2 class="mb-5 text-xl font-bold text-white">
+            {t(lang, 'roadmap.faqs')}
+          </h2>
+          <div class="space-y-3">
+            {frontmatter.faqs.map((faq) => (
+              <details class="group rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 open:border-violet-400/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+                  <span>{faq.q[lang]}</span>
+                  <span class="font-mono text-xs text-cyan-400 transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                  {faq.a[lang]}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
+</BaseLayout>

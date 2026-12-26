@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { localizePath, t } from '../../i18n/ui';
+
+const lang = Astro.params.lang === 'en' ? 'en' : 'it';
+Astro.locals.lang = lang;
+Astro.locals.originalPathname = Astro.url.pathname;
+
+const tracks = [
+  {
+    slug: '/fondamenti-programmazione',
+    tag: '01 // CORE',
+    title:
+      lang === 'en'
+        ? 'Programming Fundamentals'
+        : 'Fondamenti di Programmazione',
+    desc:
+      lang === 'en'
+        ? 'Start from variables, control flow, algorithms, and data structures backed by curated personal notes.'
+        : 'Inizia da variabili, strutture di controllo, algoritmi e strutture dati con appunti personali curati.',
+  },
+  {
+    slug: '/frontend',
+    tag: '02 // WEB UI',
+    title: 'Frontend Developer',
+    desc:
+      lang === 'en'
+        ? 'HTML, CSS, JavaScript, TypeScript, accessibility, and modern UI frameworks.'
+        : 'HTML, CSS, JavaScript, TypeScript, accessibilità e framework UI moderni.',
+  },
+  {
+    slug: '/backend',
+    tag: '03 // SERVER',
+    title: 'Backend Developer',
+    desc:
+      lang === 'en'
+        ? 'APIs, relational & NoSQL databases, caching, authentication, and server architecture.'
+        : 'API, database relazionali e NoSQL, caching, autenticazione e architettura server.',
+  },
+  {
+    slug: '/devops',
+    tag: '04 // CLOUD',
+    title: 'DevOps Engineer',
+    desc:
+      lang === 'en'
+        ? 'Linux, Docker, CI/CD, Infrastructure as Code, Kubernetes, and observability.'
+        : 'Linux, Docker, CI/CD, Infrastructure as Code, Kubernetes e osservabilità.',
+  },
+  {
+    slug: '/maturita',
+    tag: '05 // EXAM',
+    title:
+      lang === 'en'
+        ? 'State Exam Full-Stack Review'
+        : 'Esame di Maturità — Ripasso Completo',
+    desc:
+      lang === 'en'
+        ? 'End-to-end interactive review from TCP/IP and E/R modeling to Flask and Deployment.'
+        : 'Ripasso completo dalla rete TCP/IP e modello E/R fino a Flask, sicurezza e deploy.',
+  },
+  {
+    slug: '/ai',
+    tag: '06 // STUDIO',
+    title:
+      lang === 'en'
+        ? 'Build a Custom Roadmap'
+        : 'Crea la tua Roadmap Personalizzata',
+    desc:
+      lang === 'en'
+        ? 'Design manually without AI, synthesize online with Gemini, or run locally with Ollama.'
+        : 'Progetta a mano senza AI, sintetizza con Gemini oppure in locale con Ollama.',
+  },
+];
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+---
+
+<BaseLayout
+  title={`${t(lang, 'nav.getStarted')} — Dev.Roadmaps`}
+  description={
+    lang === 'en'
+      ? 'Recommended starting paths for beginners, full-stack developers, and custom learners.'
+      : 'Percorsi consigliati per iniziare da zero o orientarsi tra le mappe interattive.'
+  }
+  permalink="/get-started"
+>
+  <PageHeader
+    kicker={lang === 'en' ? '// Onboarding · Recommended Tracks' : '// Percorsi consigliati per iniziare'}
+    title={t(lang, 'nav.getStarted')}
+    highlight={lang === 'en' ? 'Started' : 'Ora'}
+    description={
+      lang === 'en'
+        ? 'Choose your starting blueprint or build a tailored learning path from scratch.'
+        : 'Scegli il tuo punto di partenza oppure costruisci un percorso su misura.'
+    }
+    breadcrumbs={[
+      { label: t(lang, 'roadmap.home'), href: localizePath('/', lang) },
+      { label: t(lang, 'nav.getStarted') },
+    ]}
+  />
+
+  <main class="min-h-[70vh] bg-[#090A14] py-12 pb-28 text-zinc-200">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-8">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {
+          tracks.map((item) => (
+            <a
+              href={localizePath(item.slug, lang)}
+              class="surface-card group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40"
+            >
+              <div>
+                <span class="mb-4 inline-block rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-mono text-[10px] font-bold tracking-widest text-violet-300">
+                  {item.tag}
+                </span>
+                <h2 class="font-display mb-2 text-xl font-bold text-white group-hover:text-cyan-200">
+                  {item.title}
+                </h2>
+                <p class="text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+              </div>
+              <div class="mt-6 font-mono text-xs font-semibold text-cyan-400">
+                {lang === 'en' ? 'Open path →' : 'Apri percorso →'}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+</BaseLayout>
