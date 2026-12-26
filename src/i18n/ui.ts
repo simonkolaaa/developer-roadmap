@@ -217,6 +217,38 @@ export const UI_DICT = {
     'legal.cookies': 'Cookie Policy',
     'legal.manageCookies': 'Gestisci preferenze cookie',
 
+    // Guided Tour
+    'tour.navLabel': 'Avvia tour guidato',
+    'tour.footerLabel': 'Tour guidato',
+    'tour.pillHome': 'Prima visita? Tour rapido',
+    'tour.pillMap': 'Prima volta su una mappa?',
+    'tour.start': 'Inizia',
+    'tour.dismiss': 'Chiudi suggerimento tour',
+    'tour.next': 'Avanti →',
+    'tour.prev': '← Indietro',
+    'tour.done': 'Fine',
+    'tour.home.1.title': 'Esplora le Roadmaps',
+    'tour.home.1.desc':
+      'Scegli tra 12 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
+    'tour.home.2.title': 'Ricerca rapida ⌘K',
+    'tour.home.2.desc':
+      'Premi ⌘K / Ctrl+K oppure questo pulsante per saltare subito a qualsiasi roadmap o Best Practice.',
+    'tour.home.3.title': 'Studio AI & Manuale',
+    'tour.home.3.desc':
+      'Crea mappe personalizzate a mano oppure con Gemini AI (e Ollama locale sotto Opzioni avanzate).',
+    'tour.home.4.title': 'Le Mie Mappe',
+    'tour.home.4.desc':
+      'Qui ritrovi segnalibri, mappe create o importate in JSON e progressi salvati in locale nel browser.',
+    'tour.map.1.title': 'Fasi & Mappa Intera',
+    'tour.map.1.desc':
+      'Studia una fase alla volta (3 moduli leggibili) oppure apri Mappa Intera per vedere il percorso completo con minimappa.',
+    'tour.map.2.title': 'Apri un argomento',
+    'tour.map.2.desc':
+      'Clicca su qualsiasi nodo per aprire il drawer con spiegazione, note personali, diagrammi e stato di studio.',
+    'tour.map.3.title': 'Vista Mappa / Vista Lista',
+    'tour.map.3.desc':
+      'Passa quando vuoi dal grafo interattivo alla lista strutturata, ideale da tastiera e smartphone.',
+
     // Footer & misc
     'footer.tagline':
       'Piattaforma indipendente di percorsi ingegneristici, appunti personali curati e generatori di roadmap.',
@@ -361,6 +393,38 @@ export const UI_DICT = {
     'legal.privacy': 'Privacy Policy',
     'legal.cookies': 'Cookie Policy',
     'legal.manageCookies': 'Manage cookie preferences',
+
+    // Guided Tour
+    'tour.navLabel': 'Start guided tour',
+    'tour.footerLabel': 'Guided tour',
+    'tour.pillHome': 'First time here? Quick tour',
+    'tour.pillMap': 'New to the map view?',
+    'tour.start': 'Start',
+    'tour.dismiss': 'Dismiss tour prompt',
+    'tour.next': 'Next →',
+    'tour.prev': '← Back',
+    'tour.done': 'Done',
+    'tour.home.1.title': 'Explore Roadmaps',
+    'tour.home.1.desc':
+      'Browse 12 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
+    'tour.home.2.title': 'Quick Search ⌘K',
+    'tour.home.2.desc':
+      'Press ⌘K / Ctrl+K or click here to jump directly to any roadmap or Best Practice.',
+    'tour.home.3.title': 'AI & Manual Studio',
+    'tour.home.3.desc':
+      'Build custom paths manually or generate bilingual maps with Gemini AI (plus local Ollama under Advanced options).',
+    'tour.home.4.title': 'My Maps',
+    'tour.home.4.desc':
+      'All your bookmarks, custom or imported JSON maps, and study progress stay locally in your browser.',
+    'tour.map.1.title': 'Phases & Full Map',
+    'tour.map.1.desc':
+      'Focus on one phase at a time (3 clear modules) or switch to Full Map to see the whole track with minimap.',
+    'tour.map.2.title': 'Open any topic',
+    'tour.map.2.desc':
+      'Click a node to open the side drawer with explanations, curated notes, diagrams, and progress controls.',
+    'tour.map.3.title': 'Map / List Views',
+    'tour.map.3.desc':
+      'Switch anytime between the interactive graph and the clean structured list — great on mobile too.',
 
     // Footer & misc
     'footer.tagline':

@@ -22,6 +22,7 @@ export function MarkFavorite({
   const localStorageKey = `${resourceType}-${resourceId}-favorite`;
   const toast = useToast();
   const [isFavorite, setIsFavorite] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -35,6 +36,13 @@ export function MarkFavorite({
 
     const nextState = !isFavorite;
     setIsFavorite(nextState);
+    if (nextState) {
+      setJustSaved(false);
+      window.requestAnimationFrame(() => {
+        setJustSaved(true);
+        window.setTimeout(() => setJustSaved(false), 420);
+      });
+    }
     try {
       localStorage.setItem(localStorageKey, nextState ? '1' : '0');
     } catch {}
@@ -94,6 +102,7 @@ export function MarkFavorite({
       className={cn(
         'relative z-30 inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-cyan-400',
         isFavorite ? 'scale-105 text-amber-400 opacity-100' : 'text-zinc-400 opacity-60 hover:opacity-100',
+        justSaved && 'animate-confirm-pop',
         className,
       )}
       data-is-favorite={isFavorite}

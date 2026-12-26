@@ -91,6 +91,13 @@ const navItems = [
     {
       navItems.map((item) => (
         <a
+          id={
+            item.href === '/roadmaps'
+              ? 'nav-link-roadmaps'
+              : item.href === '/my-roadmap'
+                ? 'nav-link-my-roadmap'
+                : undefined
+          }
           href={localizePath(item.href, lang)}
           data-astro-prefetch="hover"
           class:list={[
@@ -165,12 +172,25 @@ const navItems = [
       <span class="hidden sm:inline">⌘K</span>
     </button>
 
+    <!-- Guided Tour Trigger -->
+    <button
+      type="button"
+      id="nav-tour-btn"
+      data-testid="nav-tour-btn"
+      aria-label={t(lang, 'tour.navLabel')}
+      title={t(lang, 'tour.navLabel')}
+      class="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] font-mono text-xs font-bold text-slate-300 transition-colors hover:border-violet-400/50 hover:text-white sm:min-h-[36px] sm:min-w-[36px]"
+    >
+      ?
+    </button>
+
     <!-- Desktop Studio AI CTA -->
     <a
       href={localizePath('/ai', lang)}
       id="nav-ai-btn"
+      data-magnetic
       data-astro-prefetch="hover"
-      class="hidden min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-3.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-violet-500 sm:inline-flex"
+      class="btn-shimmer hidden min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-violet-600 px-3.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-violet-500 sm:inline-flex"
       aria-label={t(lang, 'nav.ai')}
     >
       <svg
@@ -301,6 +321,7 @@ const navItems = [
     }
 
     const searchBtn = document.getElementById('nav-search-btn');
+    const tourBtn = document.getElementById('nav-tour-btn');
     const toggleBtn = document.getElementById('nav-mobile-toggle');
     const drawer = document.getElementById('nav-mobile-drawer');
     const backdrop = document.getElementById('nav-mobile-backdrop');
@@ -310,6 +331,12 @@ const navItems = [
     if (searchBtn) {
       searchBtn.onclick = () => {
         window.dispatchEvent(new CustomEvent('command.k'));
+      };
+    }
+
+    if (tourBtn) {
+      tourBtn.onclick = () => {
+        window.dispatchEvent(new CustomEvent('dev-roadmaps:start-tour'));
       };
     }
 

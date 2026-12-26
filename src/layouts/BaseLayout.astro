@@ -3,6 +3,7 @@ import '../styles/global.css';
 
 import { CommandMenu } from '../components/CommandMenu/CommandMenu';
 import { CookieBanner } from '../components/CookieBanner';
+import { GuidedTour } from '../components/GuidedTour';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation/Navigation.astro';
 import { PageProgress } from '../components/PageProgress';
@@ -121,6 +122,7 @@ const {
 
     <Toaster client:only="react" />
     <CommandMenu lang={lang} client:idle />
+    <GuidedTour lang={lang} client:load />
     <CookieBanner lang={lang} client:idle />
     <PageProgress initialMessage="" client:idle />
 
@@ -130,6 +132,9 @@ const {
       let revealObserver: IntersectionObserver | null = null;
       let revealFallbackTimer: number | null = null;
       let spotlightHandler: ((e: PointerEvent) => void) | null = null;
+      let heroGridHandler: ((e: PointerEvent) => void) | null = null;
+      let magneticMoveHandler: ((e: PointerEvent) => void) | null = null;
+      let magneticLeaveHandler: ((e: PointerEvent) => void) | null = null;
 
       function teardownPageEffects() {
         document.body.style.overflow = '';
@@ -145,6 +150,22 @@ const {
           document.removeEventListener('pointermove', spotlightHandler);
           spotlightHandler = null;
         }
+        if (heroGridHandler) {
+          document.removeEventListener('pointermove', heroGridHandler);
+          heroGridHandler = null;
+        }
+        if (magneticMoveHandler) {
+          document.removeEventListener('pointermove', magneticMoveHandler);
+          magneticMoveHandler = null;
+        }
+        if (magneticLeaveHandler) {
+          document.removeEventListener('pointerout', magneticLeaveHandler);
+          magneticLeaveHandler = null;
+        }
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+          el.style.removeProperty('--mag-x');
+          el.style.removeProperty('--mag-y');
+        });
       }
 
       function setupScrollReveals() {
@@ -203,7 +224,7 @@ const {
           }
         }
 
-        // Delegated spotlight border tracking on .surface-card
+        // Delegated spotlight border tracking on .surface-card + Hero Dot-Grid + subtle magnetic buttons
         if (!reduced) {
           spotlightHandler = (e: PointerEvent) => {
             const target = (e.target as HTMLElement | null)?.closest?.(
@@ -217,6 +238,58 @@ const {
           document.addEventListener('pointermove', spotlightHandler, {
             passive: true,
           });
+
+          const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+          const heroSection = document.getElementById('hero-section');
+          const heroDotGrid = document.getElementById('hero-dot-grid');
+          if (isFinePointer && heroSection && heroDotGrid) {
+            heroGridHandler = (e: PointerEvent) => {
+              const rect = heroSection.getBoundingClientRect();
+              if (e.clientY < rect.top - 40 || e.clientY > rect.bottom + 40) return;
+              heroDotGrid.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+              heroDotGrid.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+            };
+            document.addEventListener('pointermove', heroGridHandler, {
+              passive: true,
+            });
+          }
+
+          if (isFinePointer) {
+            let activeMag: HTMLElement | null = null;
+            magneticMoveHandler = (e: PointerEvent) => {
+              const el = (e.target as HTMLElement | null)?.closest?.(
+                '[data-magnetic]',
+              ) as HTMLElement | null;
+              if (activeMag && activeMag !== el) {
+                activeMag.style.setProperty('--mag-x', '0px');
+                activeMag.style.setProperty('--mag-y', '0px');
+              }
+              activeMag = el;
+              if (!el) return;
+              const rect = el.getBoundingClientRect();
+              const dx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 6;
+              const dy = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 6;
+              el.style.setProperty('--mag-x', `${Math.max(-3, Math.min(3, dx)).toFixed(2)}px`);
+              el.style.setProperty('--mag-y', `${Math.max(-3, Math.min(3, dy)).toFixed(2)}px`);
+            };
+            magneticLeaveHandler = (e: PointerEvent) => {
+              const el = (e.target as HTMLElement | null)?.closest?.(
+                '[data-magnetic]',
+              ) as HTMLElement | null;
+              if (!el) return;
+              const related = e.relatedTarget as Node | null;
+              if (related && el.contains(related)) return;
+              el.style.setProperty('--mag-x', '0px');
+              el.style.setProperty('--mag-y', '0px');
+              if (activeMag === el) activeMag = null;
+            };
+            document.addEventListener('pointermove', magneticMoveHandler, {
+              passive: true,
+            });
+            document.addEventListener('pointerout', magneticLeaveHandler, {
+              passive: true,
+            });
+          }
         }
       }
 

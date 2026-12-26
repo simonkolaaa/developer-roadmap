@@ -314,3 +314,177 @@
 .react-flow__attribution a {
   color: #64748b !important;
 }
+
+/* Custom slim dark scrollbar (6px) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.38) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.36);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* Interactive Dot-Grid in Hero (desktop only, follows pointer via CSS vars) */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(167, 139, 250, 0.28) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 42%),
+    rgba(0, 0, 0, 0.9) 0%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 42%),
+    rgba(0, 0, 0, 0.9) 0%,
+    transparent 75%
+  );
+}
+
+/* Shimmer + subtle magnetic hover (±3px) for primary CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+[data-magnetic] {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@keyframes confirm-pop {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  45% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+.animate-confirm-pop {
+  animation: confirm-pop 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dot-grid,
+  .btn-shimmer::after {
+    display: none;
+  }
+  [data-magnetic] {
+    transform: none !important;
+  }
+  .animate-confirm-pop {
+    animation: none !important;
+  }
+}
+
+/* driver.js OLED dark violet/cyan theme (z-[320] above CommandMenu, below Toast/Preloader) */
+.driver-overlay {
+  z-index: 319 !important;
+}
+.driver-active-element {
+  z-index: 320 !important;
+}
+.driver-popover.dev-roadmaps-tour-popover {
+  z-index: 321 !important;
+  background: #0F1120 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgba(139, 92, 246, 0.48) !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 32px rgba(139, 92, 246, 0.18) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  max-width: 340px !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-title {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.02em !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-description {
+  color: #CBD5E1 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  margin-top: 6px !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-progress-text {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  color: #22D3EE !important;
+  letter-spacing: 0.08em !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-footer button {
+  text-shadow: none !important;
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #E2E8F0 !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-footer button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(34, 211, 238, 0.5) !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-footer .driver-popover-next-btn {
+  background: #8B5CF6 !important;
+  border-color: #A78BFA !important;
+  color: #FFFFFF !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-footer .driver-popover-next-btn:hover {
+  background: #7C3AED !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-close-btn {
+  color: #94A3B8 !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-close-btn:hover {
+  color: #FFFFFF !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #0F1120 !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #0F1120 !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #0F1120 !important;
+}
+.driver-popover.dev-roadmaps-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #0F1120 !important;
+}

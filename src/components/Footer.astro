@@ -116,6 +116,13 @@ const bpCount = listBestPractices().length;
             <a href={localizePath('/get-started', lang)} class="transition-colors hover:text-cyan-300">
               {t(lang, 'nav.getStarted')}
             </a>
+            <button
+              type="button"
+              onclick="window.dispatchEvent(new CustomEvent('dev-roadmaps:start-tour'))"
+              class="cursor-pointer text-left text-sm text-slate-400 transition-colors hover:text-cyan-300"
+            >
+              {t(lang, 'tour.footerLabel')}
+            </button>
           </nav>
         </div>
 

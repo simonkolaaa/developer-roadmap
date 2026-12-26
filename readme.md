@@ -28,13 +28,14 @@ Demo / Sito: **[my-dev-roadmap.vercel.app](https://my-dev-roadmap.vercel.app)** 
   - **Stage Bar** in alto con apertura di default sulla **Fase 1** (3 moduli orizzontali a tutto schermo) + toggle **Mappa Intera**.
   - Ogni modulo è una **Regione** colorata per fase con titolo completo (zero `truncate`), progress bar integrata, **2–3 nodi Core evidenziati** (differenziazione reale delle priorità), **sotto-nodi cliccabili** e **Nota di Simon** integrata nel footer della regione.
   - Connessioni `smoothstep` pulite solo tra regioni, zero handle visibili, watermark rimosso (`hideAttribution: true`), legenda, fullscreen e minimappa proporzionata.
-- **WebGL & Scroll Reveal Awwwards**:
-  - Shader aurora viola-ciano nativo in `HeroWebGLCanvas.astro` (zero Three.js, cleanup `WEBGL_lose_context`).
-  - Scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina e spotlight radiale `--mx/--my` sulle `.surface-card`), con rispetto di `prefers-reduced-motion` e fallback di sicurezza anti-invisibilità.
-- **Studio `/ai` unificato & GDPR**:
+- **WebGL, Scroll Reveal & Micro-interazioni Awwwards**:
+  - Shader aurora viola-ciano nativo in `HeroWebGLCanvas.astro` (zero Three.js, cleanup `WEBGL_lose_context`) e **Interactive Dot-Grid** nella Hero (`mask-image: radial-gradient`, solo desktop).
+  - Intro veloce con cycling di **20 font** distinti (`Preloader.tsx`), seguita su prima visita dal **Tour guidato interattivo** bilingue con **`driver.js`** (`GuidedTour.tsx`, 2 percorsi contestuali: Home 4 step / Mappa 3 step, riavviabile dal pulsante `?` in navbar/footer e azzerabile da *Cancella tutti i dati locali*).
+  - **Count-up** sui contatori Hero (`24, 12, 12, 5`), shimmer + leggero effetto magnetico `±3px` sulle CTA principali, micro-animazione di conferma su completamento nodo/segnalibro, scrollbar dark sottile (`6px`) e scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina, spotlight radiale `--mx/--my`).
+- **Studio `/ai` unificato & GDPR Livello 1**:
   - Rimossa la duplicazione di `HomeQuickGenerator` dalla Home (sostituita da una card vetrina leggera verso `/ai`).
-  - Su `/ai`: **Manuale (No AI)** e **Gemini AI** in primo piano, **Ollama (Locale)** sotto **Opzioni avanzate**.
-  - Banner cookie **Livello 2**, pagine legali bilingui (`/privacy-policy`, `/cookie-policy`), font self-hosted (`@fontsource/*`), favicon custom Dev.Roadmaps e link Obsidian opt-in (`?obsidian=1`).
+  - Su `/ai`: **Manuale (No AI)** e **Gemini AI** in primo piano, **Ollama (Locale)** sotto **Opzioni avanzate**, con trasparenza **EU AI Act**.
+  - **GDPR Livello 1 (Default Pulito)**: zero cookie di profilazione, zero embed terzi, nessun banner invasivo all'ingresso; pannello tecnico apribile dal footer con pulsante self-service **Cancella tutti i dati locali**, pagine legali bilingui (`/privacy-policy`, `/cookie-policy`), font self-hosted (`@fontsource/*`), favicon custom Dev.Roadmaps e link Obsidian opt-in (`?obsidian=1`).
 
 ## Setup e comandi principali
 
@@ -58,7 +59,8 @@ npm run build                 # aggiorna catalog-index.json e compila build stat
 |- src/
 |  |- components/
 |  |  |- HeroWebGLCanvas.astro # Shader aurora WebGL nativo con cleanup Astro ViewTransitions
-|  |  |- HomePage.astro        # Homepage snella (Hero WebGL, Personali, Studio Card, Core, BP)
+|  |  |- GuidedTour.tsx        # Tour guidato interattivo lazy con driver.js (Home 4 step / Mappa 3 step)
+|  |  |- HomePage.astro        # Homepage snella (Hero WebGL + Dot-Grid, Personali, Studio Card, Core, BP)
 |  |  |- Roadmap/              # RoadmapFlowCanvas (Fasi+Regioni) & RoadmapRenderer (?topic=, Drawer)
 |  |  '- Generator/            # RoadmapGenerator (Manuale, Gemini AI, Ollama in Opzioni avanzate)
 |  |- data/

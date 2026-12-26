@@ -365,6 +365,7 @@ function RoadmapFlowInner({
       <div className="space-y-3" onPointerEnter={onPrefetchContent}>
         {/* STAGE BAR: Phase selector (default Phase 1) + Full Map */}
         <div
+          data-testid="roadmap-stage-bar"
           className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-[#0B0E1B]/90 p-2 backdrop-blur-md"
           role="tablist"
           aria-label={lang === 'en' ? 'Roadmap phases' : 'Fasi della roadmap'}

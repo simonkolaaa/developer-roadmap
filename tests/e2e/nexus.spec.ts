@@ -403,4 +403,62 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
 
     expect(errors, `Mobile console/page errors: ${errors.join('\n')}`).toEqual([]);
   });
+
+  test('guided tour launches after intro on fresh visit, works via ? trigger on Home and Map, and hero micro-effects settle cleanly', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Fresh visit (no intro_played, no tour seen) -> click intro to finish -> Home tour auto-launches
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const preloader = page.locator('[role="presentation"]').first();
+    await expect(preloader).toBeVisible({ timeout: 10_000 });
+    await preloader.click();
+
+    const popover = page.locator('.driver-popover.dev-roadmaps-tour-popover');
+    await expect(popover).toBeVisible({ timeout: 10_000 });
+
+    const zIndex = await popover.evaluate((el) => Number(getComputedStyle(el).zIndex));
+    expect(zIndex).toBeGreaterThan(250);
+    expect(zIndex).toBeLessThan(350);
+
+    // Home tour has 4 steps, advances with ArrowRight after entrance transition, closes with Escape
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 4');
+    await page.waitForTimeout(400);
+    await page.keyboard.press('ArrowRight');
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 4');
+    await page.keyboard.press('Escape');
+    await expect(popover).toHaveCount(0);
+
+    // Hero dot-grid present and count-up stats settle on exact totals 24 / 12 / 12 / 5
+    await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
+    await expect
+      .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
+        timeout: 5_000,
+      })
+      .toEqual(['24', '12', '12', '5']);
+
+    // Manual restart from navbar ? button works on Home
+    await page.getByTestId('nav-tour-btn').click();
+    await expect(popover).toBeVisible({ timeout: 5_000 });
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 4');
+    await page.keyboard.press('Escape');
+    await expect(popover).toHaveCount(0);
+
+    // Navigate to /maturita with unseen map tour -> discrete bottom-right pillola appears & dismisses cleanly
+    await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    const pill = page.getByTestId('tour-prompt-pill');
+    await expect(pill).toBeVisible({ timeout: 8_000 });
+    await page.getByTestId('tour-pill-dismiss').click();
+    await expect(pill).toHaveCount(0);
+
+    // Manual restart via ? button on map launches 3-step Map tour
+    await page.getByTestId('nav-tour-btn').click();
+    await expect(popover).toBeVisible({ timeout: 5_000 });
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 3');
+    await page.keyboard.press('Escape');
+    await expect(popover).toHaveCount(0);
+  });
 });

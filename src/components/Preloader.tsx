@@ -1,4 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
+
+declare global {
+  interface Window {
+    __devRoadmapsIntroPlaying?: boolean;
+    __devRoadmapsIntroDone?: boolean;
+  }
+}
 
 /**
  * 20 visually distinct fonts (Windows + macOS + self-hosted @fontsource)
@@ -32,6 +39,19 @@ export const Preloader = () => {
   const [phase, setPhase] = useState<'cycling' | 'reveal' | 'exit'>('cycling');
   const [currentFontIndex, setCurrentFontIndex] = useState(0);
   const [cycleComplete, setCycleComplete] = useState(false);
+  const introDoneSentRef = useRef(false);
+
+  const finishIntro = useCallback(() => {
+    setShouldRender(false);
+    if (typeof window !== 'undefined') {
+      window.__devRoadmapsIntroPlaying = false;
+      window.__devRoadmapsIntroDone = true;
+      if (!introDoneSentRef.current) {
+        introDoneSentRef.current = true;
+        window.dispatchEvent(new CustomEvent('dev-roadmaps:intro-done'));
+      }
+    }
+  }, []);
 
   const dismissNow = useCallback(() => {
     try {
@@ -39,8 +59,8 @@ export const Preloader = () => {
     } catch {}
     document.body.style.overflow = '';
     setPhase('exit');
-    window.setTimeout(() => setShouldRender(false), 600);
-  }, []);
+    window.setTimeout(() => finishIntro(), 600);
+  }, [finishIntro]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -52,10 +72,12 @@ export const Preloader = () => {
     }
     try {
       if (sessionStorage.getItem('intro_played')) {
+        window.__devRoadmapsIntroPlaying = false;
         return;
       }
       sessionStorage.setItem('intro_played', 'true');
     } catch {}
+    window.__devRoadmapsIntroPlaying = true;
     setShouldRender(true);
   }, []);
 
@@ -92,7 +114,7 @@ export const Preloader = () => {
 
     const removeTimer = window.setTimeout(() => {
       document.body.style.overflow = '';
-      setShouldRender(false);
+      finishIntro();
     }, 1580);
 
     return () => {
@@ -101,7 +123,7 @@ export const Preloader = () => {
       window.clearTimeout(removeTimer);
       document.body.style.overflow = '';
     };
-  }, [cycleComplete]);
+  }, [cycleComplete, finishIntro]);
 
   useEffect(() => {
     if (!shouldRender) return;

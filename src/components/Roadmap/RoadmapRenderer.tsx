@@ -84,6 +84,7 @@ export function RoadmapRenderer({
   const [hydrated, setHydrated] = useState(false);
   const [obsidianEnabled, setObsidianEnabled] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [donePulse, setDonePulse] = useState(false);
   const [loadedContent, setLoadedContent] = useState<
     Partial<RoadmapContentMap> | undefined
   >(() =>
@@ -181,6 +182,13 @@ export function RoadmapRenderer({
 
   const setNodeStatus = useCallback(
     (nodeId: string, status: NodeStatus | null) => {
+      if (status === 'done') {
+        setDonePulse(false);
+        window.requestAnimationFrame(() => {
+          setDonePulse(true);
+          window.setTimeout(() => setDonePulse(false), 420);
+        });
+      }
       setProgress((prev) => {
         const next = { ...prev };
         if (status === null) {
@@ -422,7 +430,10 @@ export function RoadmapRenderer({
             </a>
           )}
 
-          <div className="flex rounded-xl border border-white/[0.08] bg-[#090A14]/70 p-1">
+          <div
+            data-testid="roadmap-view-switch"
+            className="flex rounded-xl border border-white/[0.08] bg-[#090A14]/70 p-1"
+          >
             <button
               type="button"
               onClick={() => setViewMode('graph')}
@@ -495,6 +506,7 @@ export function RoadmapRenderer({
                   >
                     <button
                       type="button"
+                      data-testid={`roadmap-list-node-${topic.id}`}
                       onClick={() =>
                         openTopic(
                           topic,
@@ -602,7 +614,7 @@ export function RoadmapRenderer({
                   progress[selected.id] === 'done'
                     ? 'bg-emerald-500 text-black'
                     : 'bg-white/[0.05] text-zinc-300 hover:bg-emerald-500/20 hover:text-emerald-300'
-                }`}
+                } ${donePulse ? 'animate-confirm-pop' : ''}`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {t(lang, 'roadmap.done')}
