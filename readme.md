@@ -55,8 +55,7 @@ npm run build                 # aggiorna catalog-index.json e compila build stat
 .
 |- scripts/
 |  |- build-catalog-index.ts  # Genera src/data/catalog-index.json
-|  |- build-personal.ts       # Pipeline mappe personali con filtri di pulizia
-|  '- prune-and-polish.ts     # Script una-tantum di potatura 24+5 e migrazione link video
+|  '- build-personal.ts       # Pipeline mappe personali con filtri di pulizia
 |- src/
 |  |- components/
 |  |  |- HeroWebGLCanvas.astro # Shader aurora WebGL nativo con cleanup Astro ViewTransitions
