@@ -16,6 +16,7 @@ import {
   decodeSharePayload,
   encodeSharePayload,
 } from '../../src/lib/custom-roadmaps';
+import { buildRoadmapFlow } from '../../src/lib/roadmap-flow-layout';
 
 describe('roadmap-schema', () => {
   it('validates frontmatter, tree, and content map', () => {
@@ -113,5 +114,96 @@ describe('custom-roadmaps share encoder/decoder', () => {
     expect(decoded).not.toBeNull();
     expect(decoded?.frontmatter.title.it).toBe('Test Mappa');
     expect(decoded?.tree.sections[0].topics[0].id).toBe('introduzione');
+  });
+});
+
+describe('roadmap-flow-layout', () => {
+  const sampleTree = RoadmapTreeSchema.parse({
+    sections: [
+      {
+        id: 'sec-1',
+        title: { it: 'Fondamenti', en: 'Fundamentals' },
+        topics: [
+          {
+            id: 't-1',
+            title: { it: 'Variabili e Tipi', en: 'Variables & Types' },
+            children: [
+              { id: 'c-1', title: { it: 'Stringhe', en: 'Strings' } },
+              { id: 'c-2', title: { it: 'Numeri', en: 'Numbers' } },
+            ],
+          },
+          {
+            id: 't-2',
+            title: { it: 'Controllo di Flusso', en: 'Control Flow' },
+            optional: true,
+            children: [],
+          },
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: { it: 'Avanzato', en: 'Advanced' },
+        topics: [
+          {
+            id: 't-3',
+            title: { it: 'Async & Promises', en: 'Async & Promises' },
+            children: [],
+          },
+        ],
+      },
+    ],
+  });
+
+  it('builds milestones, balanced topics, dashed sub-nodes, and status edge colors', () => {
+    const flow = buildRoadmapFlow({
+      tree: sampleTree,
+      lang: 'it',
+      progress: { 't-1': 'done', 'c-1': 'learning' },
+      collapsedSections: {},
+    });
+
+    const milestones = flow.nodes.filter((n) => n.type === 'milestone');
+    const topics = flow.nodes.filter((n) => n.type === 'topic');
+    const subtopics = flow.nodes.filter((n) => n.type === 'subtopic');
+
+    expect(milestones).toHaveLength(2);
+    expect(topics).toHaveLength(3);
+    expect(subtopics).toHaveLength(2);
+
+    // Alternating sides inside sec-1
+    expect(topics[0].position.x).toBeLessThan(0);
+    expect(topics[1].position.x).toBeGreaterThan(0);
+
+    // Subtopics sit further out on the same side as their parent
+    expect(subtopics[0].position.x).toBeLessThan(topics[0].position.x);
+    expect(subtopics[1].position.y).toBeGreaterThan(subtopics[0].position.y);
+
+    // Spine edge connects sec-1 -> sec-2
+    expect(flow.edges.some((e) => e.id === 'spine-milestone-sec-1-milestone-sec-2')).toBe(true);
+
+    // Progress-colored edges
+    const doneEdge = flow.edges.find((e) => e.id === 'edge-milestone-sec-1-topic-t-1');
+    expect(doneEdge?.style.stroke).toBe('#10B981');
+    expect(doneEdge?.type).toBe('default');
+
+    const subLearningEdge = flow.edges.find((e) => e.id === 'subedge-topic-t-1-sub-c-1');
+    expect(subLearningEdge?.style.stroke).toBe('#22D3EE');
+    expect(subLearningEdge?.style.strokeDasharray).toBe('5 5');
+    expect(subLearningEdge?.animated).toBe(true);
+  });
+
+  it('hides topics and subtopics when a section is collapsed', () => {
+    const flow = buildRoadmapFlow({
+      tree: sampleTree,
+      lang: 'en',
+      progress: {},
+      collapsedSections: { 'sec-1': true },
+    });
+
+    expect(flow.nodes.filter((n) => n.type === 'milestone')).toHaveLength(2);
+    expect(flow.nodes.filter((n) => n.type === 'topic')).toHaveLength(1);
+    expect(flow.nodes.filter((n) => n.type === 'subtopic')).toHaveLength(0);
+    expect(flow.sectionIndex[0].collapsed).toBe(true);
+    expect(flow.sectionIndex[0].title).toBe('Fundamentals');
   });
 });

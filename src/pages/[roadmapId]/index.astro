@@ -22,11 +22,13 @@ if (!roadmap) {
   return Astro.rewrite('/404');
 }
 
-const { frontmatter, tree, content } = roadmap;
+const { frontmatter, tree } = roadmap;
 const displayTitle = frontmatter.title[lang];
 const displayDesc = frontmatter.description[lang];
 const allRoadmapsMap = new Map(listRoadmaps().map((r) => [r.slug, r]));
 const projectsCount = listProjectsForRoadmap(roadmap.slug).length;
+const projectsHref = localizePath(`/${roadmap.slug}/projects`, lang);
+const contentUrl = `/${roadmap.slug}.json?contentOnly=1&lang=${lang}`;
 ---
 
 <BaseLayout
@@ -103,7 +105,9 @@ const projectsCount = listProjectsForRoadmap(roadmap.slug).length;
         slug={roadmap.slug}
         roadmapTitle={displayTitle}
         tree={tree}
-        content={content}
+        contentUrl={contentUrl}
+        projectsCount={projectsCount}
+        projectsHref={projectsHref}
         lang={lang}
         client:load
       />

@@ -13,12 +13,29 @@ const cleanCurrent =
 const itHref = switchLangPath(currentPath, 'it');
 const enHref = switchLangPath(currentPath, 'en');
 
+const nonRoadmapPrefixes = [
+  '/best-practices',
+  '/videos',
+  '/my-roadmap',
+  '/about',
+  '/ai',
+  '/changelog',
+  '/get-started',
+  '/privacy-policy',
+  '/cookie-policy',
+  '/404',
+];
+const isRoadmapRoute =
+  cleanCurrent.startsWith('/roadmaps') ||
+  (cleanCurrent !== '/' &&
+    !nonRoadmapPrefixes.some((p) => cleanCurrent.startsWith(p)));
+
 const navItems = [
   { href: '/', label: t(lang, 'nav.home'), active: cleanCurrent === '/' },
   {
     href: '/roadmaps',
     label: t(lang, 'nav.roadmaps'),
-    active: cleanCurrent.startsWith('/roadmaps'),
+    active: isRoadmapRoute,
   },
   {
     href: '/best-practices',

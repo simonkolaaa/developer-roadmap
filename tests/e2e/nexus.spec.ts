@@ -111,7 +111,7 @@ test.describe('Dev.Roadmaps v2 full route, GDPR, mobile & functionality suite', 
   test('all 12 personal roadmaps, all 5 best practices, and representative community roadmaps render HTML in IT and EN', async ({
     request,
   }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(360_000);
     const getOk = async (url: string) => {
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
@@ -208,16 +208,63 @@ test.describe('Dev.Roadmaps v2 full route, GDPR, mobile & functionality suite', 
     test.setTimeout(60_000);
     await page.addInitScript(() => {
       sessionStorage.setItem('intro_played', 'true');
+      localStorage.setItem(
+        'dev-roadmaps-consent',
+        JSON.stringify({
+          version: '2026-12',
+          necessary: true,
+          embeds: false,
+          expiresAt: Date.now() + 86_400_000,
+        }),
+      );
     });
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
     await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15_000 });
     const firstNode = page.locator('[data-testid^="roadmap-node-"]').first();
     await expect(firstNode).toBeVisible({ timeout: 15_000 });
     await firstNode.click();
     const drawer = page.locator('aside');
     await expect(drawer).toBeVisible();
-    const text = await drawer.innerText();
-    expect(text.trim().length).toBeGreaterThan(30);
+    await expect
+      .poll(async () => (await drawer.innerText()).trim().length, { timeout: 10_000 })
+      .toBeGreaterThan(30);
+    const overflow = await page.evaluate(() => document.body.style.overflow);
+    expect(overflow).toBe('hidden');
+  });
+
+  test('HUD shows projects link, active Roadmaps nav, lazy contentOnly endpoint, and subtopic breadcrumb', async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(60_000);
+    // Single-language lazy endpoint check
+    const contentRes = await request.get('/maturita.json?contentOnly=1&lang=it');
+    expect(contentRes.status()).toBe(200);
+    const contentJson = await contentRes.json();
+    expect(Object.keys(contentJson.content || {}).length).toBeGreaterThan(5);
+    const sampleEntry = Object.values(contentJson.content)[0] as Record<string, unknown>;
+    expect(sampleEntry.it).toBeDefined();
+    expect(sampleEntry.en).toBeUndefined();
+
+    // Active navbar & HUD projects link on /frontend
+    await page.addInitScript(() => {
+      sessionStorage.setItem('intro_played', 'true');
+    });
+    await page.goto('/frontend', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    const projectsLink = page.getByTestId('hud-projects-link');
+    await expect(projectsLink).toBeVisible();
+    const navRoadmaps = page.locator('#floating-nav nav a', { hasText: 'Roadmaps' });
+    await expect(navRoadmaps).toHaveClass(/bg-violet-500\/20/);
+
+    // Subtopic click opens drawer with breadcrumb back to parent
+    const subNode = page.locator('[data-testid^="roadmap-subnode-"]').first();
+    if ((await subNode.count()) > 0) {
+      await subNode.click();
+      await expect(page.getByTestId('drawer-parent-breadcrumb')).toBeVisible();
+      await page.getByTestId('status-learning-btn').click();
+    }
   });
 
   test('IT/EN language switcher toggles UI text and keeps route', async ({

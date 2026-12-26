@@ -21,9 +21,10 @@ if (!bp) {
   return Astro.rewrite('/404');
 }
 
-const { frontmatter, tree, content } = bp;
+const { frontmatter, tree } = bp;
 const displayTitle = frontmatter.title[lang];
 const displayDesc = frontmatter.description[lang];
+const contentUrl = `/best-practices/${bp.slug}.json?contentOnly=1&lang=${lang}`;
 ---
 
 <BaseLayout
@@ -68,7 +69,7 @@ const displayDesc = frontmatter.description[lang];
         slug={`bp-${bp.slug}`}
         roadmapTitle={displayTitle}
         tree={tree}
-        content={content}
+        contentUrl={contentUrl}
         lang={lang}
         basePath="/best-practices"
         client:load

@@ -166,3 +166,46 @@
 @utility collapse-if-empty {
   &:empty { display: none; }
 }
+
+/* @xyflow/react OLED dark overrides */
+.react-flow__node {
+  pointer-events: all !important;
+}
+.react-flow__controls {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: rgba(9, 10, 20, 0.92) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #cbd5e1 !important;
+  fill: #cbd5e1 !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+.react-flow__controls-button:hover {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__minimap {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: rgba(9, 10, 20, 0.9) !important;
+}
+.react-flow__attribution {
+  background: rgba(9, 10, 20, 0.65) !important;
+  color: #64748b !important;
+  font-size: 9px !important;
+  border-top-left-radius: 6px;
+}
+.react-flow__attribution a {
+  color: #64748b !important;
+}

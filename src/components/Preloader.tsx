@@ -1,5 +1,4 @@
 import { useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const CYCLING_FONTS = [
   '"Courier New", monospace',
@@ -39,7 +38,7 @@ export const Preloader = () => {
     } catch {}
     document.body.style.overflow = '';
     setPhase('exit');
-    window.setTimeout(() => setShouldRender(false), 320);
+    window.setTimeout(() => setShouldRender(false), 380);
   }, []);
 
   useEffect(() => {
@@ -91,7 +90,7 @@ export const Preloader = () => {
     const removeTimer = window.setTimeout(() => {
       document.body.style.overflow = '';
       setShouldRender(false);
-    }, 1450);
+    }, 1480);
 
     return () => {
       window.clearTimeout(revealTimer);
@@ -122,99 +121,72 @@ export const Preloader = () => {
 
   const currentFont = CYCLING_FONTS[currentFontIndex];
   const isFinalFont = currentFontIndex === CYCLING_FONTS.length - 1;
+  const isExiting = phase === 'exit';
 
   return (
-    <AnimatePresence>
-      {phase !== 'exit' ? (
-        <motion.div
-          key="preloader"
-          onClick={dismissNow}
-          className="fixed inset-0 z-[100000] flex cursor-pointer items-center justify-center bg-[#020617] select-none"
-          exit={{
-            opacity: 0,
-            scale: 1.05,
-            transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
+    <div
+      onClick={dismissNow}
+      role="presentation"
+      className={`fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617] select-none transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        isExiting
+          ? 'pointer-events-none scale-105 opacity-0'
+          : 'cursor-pointer scale-100 opacity-100'
+      }`}
+    >
+      <div className="flex flex-col items-center justify-center gap-3 px-4">
+        <span
+          className="block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
+          style={{ fontFamily: currentFont }}
+        >
+          SIMON
+        </span>
+        <span
+          className="block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
+          style={{
+            fontFamily: currentFont,
+            background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
           }}
         >
-          <div className="flex flex-col items-center justify-center gap-3 px-4">
-            <span
-              className="block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
-              style={{ fontFamily: currentFont }}
-            >
-              SIMON
-            </span>
-            <span
-              className="block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
-              style={{
-                fontFamily: currentFont,
-                background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              KOLA
-            </span>
+          KOLA
+        </span>
 
-            <motion.div
-              initial={{ scaleX: 0, opacity: 0 }}
-              animate={isFinalFont ? { scaleX: 1, opacity: 1 } : {}}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="h-[1px] w-24 origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent"
-            />
+        <div
+          className="h-[1px] w-24 origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{
+            transform: isFinalFont ? 'scaleX(1)' : 'scaleX(0)',
+            opacity: isFinalFont ? 1 : 0,
+          }}
+        />
 
-            <motion.p
-              initial={{ opacity: 0, y: 6 }}
-              animate={isFinalFont ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="text-center font-mono text-[10px] tracking-[0.5em] text-slate-400 uppercase sm:text-xs"
-            >
-              Developer Roadmaps
-            </motion.p>
-
-            <div className="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-100"
-                style={{
-                  width: `${((currentFontIndex + 1) / CYCLING_FONTS.length) * 100}%`,
-                }}
-              />
-            </div>
-
-            <span
-              className="mt-1 font-mono text-[9px] tracking-widest text-white/35 uppercase transition-opacity duration-200"
-              style={{ opacity: isFinalFont ? 0 : 0.45 }}
-            >
-              {currentFont.split(',')[0].replace(/"/g, '')}
-            </span>
-          </div>
-        </motion.div>
-      ) : (
-        <motion.div
-          key="preloader-exit"
-          className="pointer-events-none fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617]"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
+        <p
+          className="text-center font-mono text-[10px] tracking-[0.5em] text-slate-400 uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-xs"
+          style={{
+            opacity: isFinalFont ? 1 : 0,
+            transform: isFinalFont ? 'translateY(0)' : 'translateY(6px)',
+          }}
         >
-          <div className="flex flex-col items-center justify-center gap-3 px-4">
-            <span className="font-orbitron block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl">
-              SIMON
-            </span>
-            <span
-              className="font-orbitron block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
-              style={{
-                background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              KOLA
-            </span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          Developer Roadmaps
+        </p>
+
+        <div className="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-100"
+            style={{
+              width: `${((currentFontIndex + 1) / CYCLING_FONTS.length) * 100}%`,
+            }}
+          />
+        </div>
+
+        <span
+          className="mt-1 font-mono text-[9px] tracking-widest text-white/35 uppercase transition-opacity duration-200"
+          style={{ opacity: isFinalFont ? 0 : 0.45 }}
+        >
+          {currentFont.split(',')[0].replace(/"/g, '')}
+        </span>
+      </div>
+    </div>
   );
 };
