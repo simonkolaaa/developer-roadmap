@@ -76,6 +76,11 @@
         "title": "Wikipedia (EN): CAP theorem",
         "url": "https://en.wikipedia.org/wiki/CAP_theorem",
         "kind": "wiki"
+      },
+      {
+        "title": "What is CAP Theorem?",
+        "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10",
+        "kind": "video"
       }
     ]
   },
@@ -156,6 +161,11 @@
         "title": "Wikipedia (EN): Event-driven architecture",
         "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
         "kind": "wiki"
+      },
+      {
+        "title": "System Design 101",
+        "url": "https://www.youtube.com/watch?v=Y-Gl4HEyeUQ",
+        "kind": "video"
       }
     ]
   },

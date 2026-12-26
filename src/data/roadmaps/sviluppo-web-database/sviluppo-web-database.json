@@ -8,14 +8,6 @@
       },
       "topics": [
         {
-          "id": "01-database-01-mappa-concettuale-modulo-01",
-          "title": {
-            "it": "Mappa Concettuale: Fondamenti e Progettazione di Database Relazionali",
-            "en": "Conceptual Map: Foundations and Relational Database Design"
-          },
-          "children": []
-        },
-        {
           "id": "01-database-02-fondamenti-di-database",
           "title": {
             "it": "Fondamenti di Database",
@@ -177,14 +169,6 @@
       },
       "topics": [
         {
-          "id": "02-web-e-api-01-mappa-concettuale-modulo-02",
-          "title": {
-            "it": "Mappa Concettuale: Basi dello Sviluppo Web e API REST",
-            "en": "Conceptual Map: Web Development and REST APIs"
-          },
-          "children": []
-        },
-        {
           "id": "02-web-e-api-02-http",
           "title": {
             "it": "Il Protocollo HTTP",
@@ -258,14 +242,6 @@
       },
       "topics": [
         {
-          "id": "03-architettura-web-con-flask-01-mappa-concettuale-modulo-03",
-          "title": {
-            "it": "Mappa Concettuale: Architettura Web con Flask",
-            "en": "Concept Map: Web Architecture with Flask"
-          },
-          "children": []
-        },
-        {
           "id": "03-architettura-web-con-flask-02-setup-e-factory",
           "title": {
             "it": "Setup Professionale e Application Factory",
@@ -299,14 +275,6 @@
       },
       "topics": [
         {
-          "id": "04-accesso-dati-e-autenticazione-01-mappa-concettuale-modulo-04",
-          "title": {
-            "it": "Mappa Concettuale: Accesso Dati e Autenticazione",
-            "en": "Concept Map: Data Access and Authentication"
-          },
-          "children": []
-        },
-        {
           "id": "04-accesso-dati-e-autenticazione-02-db-e-repository",
           "title": {
             "it": "Database SQL e Repository Pattern",
@@ -331,14 +299,6 @@
         "en": "CRUD Application Development"
       },
       "topics": [
-        {
-          "id": "05-sviluppo-applicativo-crud-01-mappa-concettuale-modulo-05",
-          "title": {
-            "it": "Mappa Concettuale: Sviluppo CRUD e Relazioni",
-            "en": "Concept Map: CRUD Development and Relationships"
-          },
-          "children": []
-        },
         {
           "id": "05-sviluppo-applicativo-crud-02-repository-dei-post",
           "title": {
@@ -372,14 +332,6 @@
         "en": "Deployment"
       },
       "topics": [
-        {
-          "id": "06-deployment-01-mappa-concettuale-modulo-06",
-          "title": {
-            "it": "Mappa Concettuale: Deployment e Produzione",
-            "en": "Conceptual Map: Deployment and Production"
-          },
-          "children": []
-        },
         {
           "id": "06-deployment-02-gunicorn-requirements",
           "title": {

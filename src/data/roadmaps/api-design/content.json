@@ -201,6 +201,11 @@
         "title": "Why Does OAuth v2 Have Both Access and Refresh Tokens?",
         "url": "https://stackoverflow.com/questions/3487991/why-does-oauth-v2-have-both-access-and-refresh-tokens",
         "kind": "forum"
+      },
+      {
+        "title": "Basic Authentication",
+        "url": "https://www.youtube.com/watch?v=mwccHwUn7Gc",
+        "kind": "video"
       }
     ]
   },
@@ -336,6 +341,11 @@
         "title": "Ignore files that have already been committed to a Git repository",
         "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
         "kind": "forum"
+      },
+      {
+        "title": "All about HTTP Caching",
+        "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+        "kind": "video"
       }
     ]
   }

@@ -7,7 +7,8 @@
       "body": "Imagine the history of programming languages as a series of brilliant inventors seeking better ways to communicate with machines. Initially, writing machine code based on sequences of zeros and ones was extremely complex."
     },
     "links": [],
-    "notePath": "00_Introduzione_al_Corso/02_Storia_dei_Linguaggi.md"
+    "notePath": "00_Introduzione_al_Corso/02_Storia_dei_Linguaggi.md",
+    "diagram": "graph TD\n    A[Introduzione alla<br>Programmazione] --> B[Cos'è la<br>Programmazione?];\n    A --> C[I Blocchi<br>Fondamentali];\n    A --> D[Il Contesto<br>Generale];\n\n    C --> C1[Variabili];\n    C --> C2[Istruzioni];\n    C --> C3[Controllo del<br>Flusso];\n    C3 --> C3a[Selezione<br>if/else];\n    C3 --> C3b[Iterazione<br>cicli];\n\n    D --> D1[Paradigmi di<br>Programmazione];\n    D1 --> D1a[Imperativo vs<br>Dichiarativo];\n\n    D --> D2[Livelli di<br>Astrazione];\n    D2 --> D2a[Basso Livello vs<br>Alto Livello];"
   },
   "00-introduzione-al-corso-03-confronto-tra-linguaggi": {
     "it": {
@@ -39,17 +40,6 @@
     "links": [],
     "notePath": "00_Introduzione_al_Corso/05_Glossario_Informatico.md"
   },
-  "01-introduzione-01-mappa-concettuale-introduzione": {
-    "it": {
-      "body": "Questa mappa riassume visivamente i concetti chiave che affronteremo in questa lezione introduttiva. Fornisce una panoramica strutturata degli argomenti principali."
-    },
-    "en": {
-      "body": "This map visually summarizes the key concepts we will address in this introductory lesson. It provides a structured overview of the main topics."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Introduzione alla<br>Programmazione] --> B[Cos'è la<br>Programmazione?];\n    A --> C[I Blocchi<br>Fondamentali];\n    A --> D[Il Contesto<br>Generale];\n\n    C --> C1[Variabili];\n    C --> C2[Istruzioni];\n    C --> C3[Controllo del<br>Flusso];\n    C3 --> C3a[Selezione<br>if/else];\n    C3 --> C3b[Iterazione<br>cicli];\n\n    D --> D1[Paradigmi di<br>Programmazione];\n    D1 --> D1a[Imperativo vs<br>Dichiarativo];\n\n    D --> D2[Livelli di<br>Astrazione];\n    D2 --> D2a[Basso Livello vs<br>Alto Livello];",
-    "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/01_Mappa_Concettuale_Introduzione.md"
-  },
   "01-introduzione-02-introduzione-alla-programmazione": {
     "it": {
       "body": "La programmazione è l'arte di dare istruzioni a un computer per fargli svolgere un compito tramite un linguaggio comprensibile. Ogni programma si basa su elementi fondamentali che formano il cuore dello sviluppo."
@@ -60,17 +50,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/02_Introduzione_alla_Programmazione.md"
   },
-  "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti": {
-    "it": {
-      "body": "Questa mappa riassume i principali strumenti che ogni sviluppatore deve conoscere. Approfondiremo ciascuno di questi argomenti nelle prossime lezioni."
-    },
-    "en": {
-      "body": "This map summarizes the primary tools every developer must know. We will explore each of these topics in upcoming lessons."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Strumenti dello<br>Sviluppatore] --> B[La Shell<br>e Bash];\n    A --> C[Controllo di Versione<br>con Git];\n    A --> D[Ambiente di<br>Sviluppo IDE];\n    A --> E[Ambienti Virtuali<br>Python];\n\n    B --> B1[Comandi<br>Essenziali];\n    C --> C1[Repository: Clonare,<br>Push, Pull];\n    D --> D1[VSCode];\n    D --> D2[WSL e SSH];",
-    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/01_Mappa_Concettuale_Strumenti.md"
-  },
   "02-strumenti-dello-sviluppatore-02-la-shell-e-i-comandi-bash": {
     "it": {
       "body": "La shell è un'interfaccia a riga di comando per interagire con il sistema operativo in modo rapido. Bash e PowerShell sono tra le shell più utilizzate per gestire file e processi."
@@ -79,7 +58,8 @@
       "body": "The shell is a command-line interface to interact with the operating system rapidly. Bash and PowerShell are among the most used shells for managing files and processes."
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/02_La_Shell_e_i_Comandi_Bash.md"
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/02_La_Shell_e_i_Comandi_Bash.md",
+    "diagram": "graph TD\n    A[Strumenti dello<br>Sviluppatore] --> B[La Shell<br>e Bash];\n    A --> C[Controllo di Versione<br>con Git];\n    A --> D[Ambiente di<br>Sviluppo IDE];\n    A --> E[Ambienti Virtuali<br>Python];\n\n    B --> B1[Comandi<br>Essenziali];\n    C --> C1[Repository: Clonare,<br>Push, Pull];\n    D --> D1[VSCode];\n    D --> D2[WSL e SSH];"
   },
   "02-strumenti-dello-sviluppatore-03-controllo-di-versione-con-git": {
     "it": {
@@ -131,17 +111,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/07_Uso_Responsabile_dell_IA_GitHub_Copilot.md"
   },
-  "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py": {
-    "it": {
-      "body": "Questa mappa delinea il percorso di apprendimento per i fondamenti della programmazione procedurale in Python."
-    },
-    "en": {
-      "body": "This map outlines the learning path for the fundamentals of procedural programming in Python."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Basi di<br>Python] --> B[Variabili, Tipi e<br>Strutture Dati];\n    B --> C[Funzioni e<br>Progettazione Modulare];\n    C --> D[Gestione dei<br>File];\n    D --> E[Gestione delle<br>Eccezioni];\n    E --> F[Organizzazione<br>del Codice];\n\n    B --> B1[Tipi Primitivi con<br>Type Hinting];\n    B --> B2[Liste, Tuple,<br>Dizionari];\n    B --> B3[JSON];\n\n    C --> C1[Definire<br>Funzioni];\n    C --> C2[Parametri: *args<br>e **kwargs];\n\n    F --> F1[Moduli];\n    F --> F2[Package];",
-    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/01_Mappa_Concettuale_Basi_Python.md"
-  },
   "03-basi-della-programmazione-python-02-variabili-tipi-e-struttur": {
     "it": {
       "body": "Una **variabile** è un contenitore a cui diamo un nome per memorizzare un dato. È uno dei concetti più fondamentali della programmazione.\n\nPython è un linguaggio a _tipizzazione dinamica_, il che significa che non siamo obbligati a dichiarare il tipo di dato che una variabile conterrà. Tuttavia, è una buona pratica usare il **Type Hinting** (suggerimento di tipo) per rendere il codice più chiaro e meno soggetto a errori.\n\nIl Type Hinting si scrive con i due punti (`:`) dopo il nome della variabile, seguito dal tipo."
@@ -149,8 +118,15 @@
     "en": {
       "body": "A **variable** is a named container used to store data. It is one of the most fundamental concepts in programming.\n\nPython is a _dynamically typed_ language, meaning we are not forced to declare the data type a variable will hold. However, it is a best practice to use **Type Hinting** to make the code clearer and less prone to errors.\n\nType hinting is written with a colon (`:`) after the variable name, followed by the type."
     },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/02_Variabili_Tipi_e_Strutture_Dati.md"
+    "links": [
+      {
+        "title": "What are Data Structures?",
+        "url": "https://www.youtube.com/watch?v=9rhT3P1MDHk",
+        "kind": "video"
+      }
+    ],
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/02_Variabili_Tipi_e_Strutture_Dati.md",
+    "diagram": "graph TD\n    A[Basi di<br>Python] --> B[Variabili, Tipi e<br>Strutture Dati];\n    B --> C[Funzioni e<br>Progettazione Modulare];\n    C --> D[Gestione dei<br>File];\n    D --> E[Gestione delle<br>Eccezioni];\n    E --> F[Organizzazione<br>del Codice];\n\n    B --> B1[Tipi Primitivi con<br>Type Hinting];\n    B --> B2[Liste, Tuple,<br>Dizionari];\n    B --> B3[JSON];\n\n    C --> C1[Definire<br>Funzioni];\n    C --> C2[Parametri: *args<br>e **kwargs];\n\n    F --> F1[Moduli];\n    F --> F2[Package];"
   },
   "03-basi-della-programmazione-python-03-funzioni-e-progettazione-": {
     "it": {
@@ -192,27 +168,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/06_Organizzazione_del_Codice_Moduli_e_Package.md"
   },
-  "03-basi-della-programmazione-python-07-riepilogo-basi-di-python-": {
-    "it": {
-      "body": "Render the file using <https://markmap.js.org/repl> Copy and paste the following code"
-    },
-    "en": {
-      "body": "Render the file using <https://markmap.js.org/repl> Copy and paste the following code"
-    },
-    "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/07_Riepilogo_Basi_di_Python_Mappa_Mentale.md"
-  },
-  "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing": {
-    "it": {
-      "body": "Questa mappa riassume i concetti chiave che affronteremo in questo modulo, introducendo il testing automatico come pratica fondamentale per uno sviluppatore professionista."
-    },
-    "en": {
-      "body": "This map summarizes the key concepts we will cover in this module, introducing automated testing as a fundamental practice for professional developers."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Testing<br>del Codice] --> B[Perché Scrivere<br>Test?];\n    A --> C[Unit Test];\n    A --> D[Pytest];\n\n    B --> B1[Limiti del Testing<br>Manuale con print];\n    B --> B2[Vantaggi del Testing<br>Automatico];\n    B2 --> B2a[Prevenzione delle<br>Regressioni];\n    B2 --> B2b[Documentazione<br>Vivente];\n    B2 --> B2c[Migliore<br>Progettazione];\n\n    C --> C1[Testare Piccole<br>Unità Isolate];\n    C1 --> C1a[Una Funzione è<br>un'Unità Perfetta];\n\n    D --> D1[Installazione e<br>Configurazione];\n    D --> D2[Convenzioni di<br>Pytest];\n    D --> D3[L'istruzione<br>'assert'];\n    D --> D4[Eseguire i<br>Test];",
-    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/01_Mappa_Concettuale_Testing.md"
-  },
   "04-testing-e-qualita-del-codice-02-perche-scrivere-test": {
     "it": {
       "body": "Fino ad ora, per verificare se il nostro codice funzionava, abbiamo probabilmente usato un metodo molto semplice: aggiungere delle istruzioni `print()` e lanciare lo script per vedere cosa succedeva. Questo si chiama **testing manuale**.\n\nIl testing manuale va bene per script di poche righe, ma ha enormi limiti quando i progetti crescono:"
@@ -221,7 +176,8 @@
       "body": "Until now, to check if our code worked, we probably used a very simple method: adding `print()` statements and running the script to see what happened. This is called **manual testing**.\n\nManual testing is fine for scripts of just a few lines, but it has huge limitations as projects grow:"
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md"
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md",
+    "diagram": "graph TD\n    A[Testing<br>del Codice] --> B[Perché Scrivere<br>Test?];\n    A --> C[Unit Test];\n    A --> D[Pytest];\n\n    B --> B1[Limiti del Testing<br>Manuale con print];\n    B --> B2[Vantaggi del Testing<br>Automatico];\n    B2 --> B2a[Prevenzione delle<br>Regressioni];\n    B2 --> B2b[Documentazione<br>Vivente];\n    B2 --> B2c[Migliore<br>Progettazione];\n\n    C --> C1[Testare Piccole<br>Unità Isolate];\n    C1 --> C1a[Una Funzione è<br>un'Unità Perfetta];\n\n    D --> D1[Installazione e<br>Configurazione];\n    D --> D2[Convenzioni di<br>Pytest];\n    D --> D3[L'istruzione<br>'assert'];\n    D --> D4[Eseguire i<br>Test];"
   },
   "04-testing-e-qualita-del-codice-03-il-tuo-primo-unit-test-con-py": {
     "it": {
@@ -233,17 +189,6 @@
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/03_Il_Tuo_Primo_Unit_Test_con_Pytest.md"
   },
-  "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica": {
-    "it": {
-      "body": "Questa mappa delinea il percorso che seguiremo per imparare a pensare da programmatori, trasformando problemi reali in soluzioni software attraverso la manipolazione efficace dei dati."
-    },
-    "en": {
-      "body": "This map outlines the path we will follow to learn how to think like programmers, turning real-world problems into software solutions through effective data manipulation."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Problem<br>Solving] --> B[Scomporre<br>il Problema];\n    A --> C[Scegliere la<br>Struttura Dati];\n    C --> C1[Lista];\n    C --> C2[Dizionario];\n\n    B --> D[Pattern di<br>Manipolazione Dati];\n\n    D --> E[Pattern<br>su Liste];\n    E --> E1[Ricerca];\n    E --> E2[Filtraggio];\n    E --> E3[Trasformazione<br>Mapping];\n    E --> E4[Aggregazione<br>Reducing];\n\n    D --> F[Pattern<br>su Dizionari];\n    F --> F1[Conteggio<br>Frequenze];\n    F --> F2[Raggruppamento<br>Dati];\n    F --> F3[Indicizzazione];\n\n    D --> G[Applicazione su<br>Dati Reali];\n    G --> G1[Lettura da File<br>CSV/JSON];\n    G --> G2[Creazione di<br>Report];",
-    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/01_Mappa_Concettuale_Logica.md"
-  },
   "05-logica-e-manipolazione-dati-02-dall-idea-al-codice-problem-so": {
     "it": {
       "body": "Sapere come funzionano cicli e strutture dati è come conoscere le regole grammaticali; ora dobbiamo imparare a scrivere storie trasformando un problema in un programma funzionante tramite il problem solving."
@@ -252,7 +197,8 @@
       "body": "Knowing how loops and data structures work is like knowing grammar rules; now we must learn to write stories by turning a problem into a working program through problem-solving steps."
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/02_Dall_Idea_al_Codice_Problem_Solving.md"
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/02_Dall_Idea_al_Codice_Problem_Solving.md",
+    "diagram": "graph TD\n    A[Problem<br>Solving] --> B[Scomporre<br>il Problema];\n    A --> C[Scegliere la<br>Struttura Dati];\n    C --> C1[Lista];\n    C --> C2[Dizionario];\n\n    B --> D[Pattern di<br>Manipolazione Dati];\n\n    D --> E[Pattern<br>su Liste];\n    E --> E1[Ricerca];\n    E --> E2[Filtraggio];\n    E --> E3[Trasformazione<br>Mapping];\n    E --> E4[Aggregazione<br>Reducing];\n\n    D --> F[Pattern<br>su Dizionari];\n    F --> F1[Conteggio<br>Frequenze];\n    F --> F2[Raggruppamento<br>Dati];\n    F --> F3[Indicizzazione];\n\n    D --> G[Applicazione su<br>Dati Reali];\n    G --> G1[Lettura da File<br>CSV/JSON];\n    G --> G2[Creazione di<br>Report];"
   },
   "05-logica-e-manipolazione-dati-03-pattern-comuni-su-liste": {
     "it": {
@@ -328,7 +274,13 @@
     "en": {
       "body": "Set of logical steps to solve a problem, measured for efficiency using Big O notation."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Big O Notation",
+        "url": "https://www.youtube.com/watch?v=Z0bH0cMY0E8",
+        "kind": "video"
+      }
+    ]
   },
   "architettura-fondamenti-della-programmazione-re": {
     "it": {

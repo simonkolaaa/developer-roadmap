@@ -10,6 +10,8 @@ dist/
 # dependencies
 node_modules/
 
+# local scratch / cloned vaults
+temp_it_repo/
 scripts/developer-roadmap
 
 # logs

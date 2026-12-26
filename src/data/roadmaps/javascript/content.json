@@ -61,7 +61,13 @@
     "en": {
       "body": "The core of JavaScript that manages asynchronous execution, preventing the browser from blocking during long operations."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Asynchronous JavaScript",
+        "url": "https://www.youtube.com/watch?v=VyIK6SV5f7o",
+        "kind": "video"
+      }
+    ]
   },
   "modern-esnext-event-loop-typescript-hc1": {
     "it": {
@@ -124,7 +130,18 @@
     "en": {
       "body": "React bases its architecture on the Virtual DOM and a structure of declarative, reusable components. Understanding how React reconciles the component tree is fundamental for optimizing rendering."
     },
-    "links": [],
+    "links": [
+      {
+        "title": "DOM, Shadow DOM, Virtual DOM",
+        "url": "https://www.youtube.com/watch?v=7Tok22qxPzQ",
+        "kind": "video"
+      },
+      {
+        "title": "Practical Introduction to React",
+        "url": "https://www.youtube.com/watch?v=NyG7YJWJd6s",
+        "kind": "video"
+      }
+    ],
     "diagram": "graph TD\n    RE[React.js] --> HOK[Hooks]\n    RE --> VDOM[Virtual DOM]\n    RE --> REND[Rendering]\n    \n    HOK --> H1[useState]\n    HOK --> H2[useEffect]\n    HOK --> H3[useContext]"
   },
   "react-architecture-hooks-rendering-lifecycle-hok": {
@@ -243,7 +260,13 @@
     "en": {
       "body": "React's native system for passing data through the component tree without prop drilling."
     },
-    "links": []
+    "links": [
+      {
+        "title": "JavaScript Fetch API",
+        "url": "https://www.youtube.com/watch?v=-ZI0ea5O2oA",
+        "kind": "video"
+      }
+    ]
   },
   "frontend-avanzato-ssr-performance-fa": {
     "it": {

@@ -25,7 +25,7 @@ import type {
   RoadmapTree,
   TopicLinkKind,
 } from '../../lib/roadmap-schema';
-import { localizePath, t, type Lang } from '../../i18n/ui';
+import { t, type Lang } from '../../i18n/ui';
 import { getTopicPersonalTip } from '../../data/personal-notes';
 import { RoadmapFlowCanvas } from './RoadmapFlowCanvas';
 
@@ -82,6 +82,7 @@ export function RoadmapRenderer({
   const [viewMode, setViewMode] = useState<'graph' | 'list'>('graph');
   const [hydrated, setHydrated] = useState(false);
   const [obsidianEnabled, setObsidianEnabled] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [loadedContent, setLoadedContent] = useState<
     Partial<RoadmapContentMap> | undefined
   >(() =>
@@ -177,15 +178,6 @@ export function RoadmapRenderer({
     };
   }, [selected]);
 
-  // Close drawer on Escape
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   const setNodeStatus = useCallback(
     (nodeId: string, status: NodeStatus | null) => {
       setProgress((prev) => {
@@ -206,6 +198,18 @@ export function RoadmapRenderer({
     [storageKey],
   );
 
+  const syncTopicQueryParam = useCallback((topicId: string | null) => {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      if (topicId) url.searchParams.set('topic', topicId);
+      else url.searchParams.delete('topic');
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore history errors
+    }
+  }, []);
+
   const openTopic = useCallback(
     (topic: RoadmapTopic, sectionTitle: string) => {
       ensureContentLoaded();
@@ -216,8 +220,9 @@ export function RoadmapRenderer({
         sectionTitle,
         children: topic.children ?? [],
       });
+      syncTopicQueryParam(topic.id);
     },
-    [lang, ensureContentLoaded],
+    [lang, ensureContentLoaded, syncTopicQueryParam],
   );
 
   const openSubtopic = useCallback(
@@ -235,9 +240,64 @@ export function RoadmapRenderer({
         children: [],
         parentTopic,
       });
+      syncTopicQueryParam(child.id);
     },
-    [lang, ensureContentLoaded],
+    [lang, ensureContentLoaded, syncTopicQueryParam],
   );
+
+  const closeDrawer = useCallback(() => {
+    setSelected(null);
+    syncTopicQueryParam(null);
+  }, [syncTopicQueryParam]);
+
+  // Close drawer on Escape
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeDrawer();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [closeDrawer]);
+
+  // Deep-link support: open drawer automatically when ?topic=<id> is present
+  useEffect(() => {
+    const openFromQuery = () => {
+      const targetId = new URLSearchParams(window.location.search).get('topic');
+      if (!targetId) return;
+      for (const sec of tree.sections) {
+        const secTitle = sec.title[lang] || sec.title.it || sec.title.en;
+        for (const top of sec.topics) {
+          if (top.id === targetId) {
+            ensureContentLoaded();
+            setSelected({
+              id: top.id,
+              title: top.title[lang] || top.title.it || top.title.en,
+              optional: top.optional,
+              sectionTitle: secTitle,
+              children: top.children ?? [],
+            });
+            return;
+          }
+          const child = top.children?.find((c) => c.id === targetId);
+          if (child) {
+            ensureContentLoaded();
+            setSelected({
+              id: child.id,
+              title: child.title[lang] || child.title.it || child.title.en,
+              optional: child.optional,
+              sectionTitle: secTitle,
+              children: [],
+              parentTopic: top,
+            });
+            return;
+          }
+        }
+      }
+    };
+    openFromQuery();
+    document.addEventListener('astro:page-load', openFromQuery);
+    return () => document.removeEventListener('astro:page-load', openFromQuery);
+  }, [tree, lang, ensureContentLoaded]);
 
   const allTopicIds = useMemo(() => {
     const ids: string[] = [];
@@ -292,9 +352,6 @@ export function RoadmapRenderer({
     }
     return <Circle className={`${size} shrink-0 text-zinc-600`} />;
   };
-
-  const topicPageHref = (topicId: string) =>
-    localizePath(`${basePath}/${slug}/${topicId}`, lang);
 
   const selectedBody =
     selectedEntry?.[lang]?.body ||
@@ -486,7 +543,7 @@ export function RoadmapRenderer({
       {selected && (
         <div
           className="fixed inset-0 z-[120] flex justify-end bg-black/65 backdrop-blur-sm"
-          onClick={() => setSelected(null)}
+          onClick={closeDrawer}
         >
           <aside
             onClick={(e) => e.stopPropagation()}
@@ -522,7 +579,7 @@ export function RoadmapRenderer({
               </div>
               <button
                 type="button"
-                onClick={() => setSelected(null)}
+                onClick={closeDrawer}
                 aria-label="Close"
                 className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] p-2 text-zinc-400 transition-colors hover:bg-white/15 hover:text-white"
               >
@@ -731,15 +788,28 @@ export function RoadmapRenderer({
               </div>
             )}
 
-            {/* Link to standalone SEO topic page */}
+            {/* Copy direct ?topic= link */}
             <div className="mt-8 border-t border-white/[0.08] pt-4">
-              <a
-                href={topicPageHref(selected.parentTopic?.id || selected.id)}
-                className="inline-flex min-h-[40px] items-center gap-2 font-mono text-xs font-semibold text-cyan-400 hover:text-cyan-300"
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('topic', selected.id);
+                    await navigator.clipboard?.writeText(url.toString());
+                    setLinkCopied(true);
+                    window.setTimeout(() => setLinkCopied(false), 2000);
+                  } catch {}
+                }}
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 font-mono text-xs font-semibold text-cyan-400 hover:text-cyan-300"
               >
-                <span>{t(lang, 'roadmap.fullTopicPage')}</span>
+                <span>
+                  {linkCopied
+                    ? t(lang, 'roadmap.nodeLinkCopied')
+                    : t(lang, 'roadmap.copyNodeLink')}
+                </span>
                 <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              </button>
             </div>
           </aside>
         </div>

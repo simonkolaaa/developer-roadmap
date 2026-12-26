@@ -1,15 +1,4 @@
 {
-  "01-database-01-mappa-concettuale-modulo-01": {
-    "it": {
-      "body": "Questa mappa illustra il percorso logico del modulo, partendo dai concetti teorici fondamentali fino alla progettazione avanzata e all'interazione pratica con un sistema di database."
-    },
-    "en": {
-      "body": "This map illustrates the module's logical path, starting from fundamental theoretical concepts through to advanced design and practical interaction with a database system."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Database Relazionali] --> B[Perché e Come?];\n    A --> C[Progettazione];\n    A --> D[Interazione e Sicurezza];\n\n    subgraph \"Teoria di Base\"\n        B --> B1[Concetti Fondamentali<br>DB, DBMS];\n        B --> B2[Modello Relazionale<br>Tabelle, Chiavi, Vincoli];\n    end\n\n    subgraph \"Dal Requisito allo Schema\"\n        C --> C1[Analisi dei Requisiti];\n        C1 --> C2[Diagramma Entità-Relazione];\n        C2 --> C3[Normalizzazione<br>1NF, 2NF, 3NF];\n        C3 --> C4[Schema Logico];\n    end\n\n    subgraph \"Dal Progetto al Codice\"\n        D --> D1[SQL DDL<br>CREATE TABLE];\n        D1 --> D2[SQL DML<br>CRUD & SELECT];\n        D2 --> D3[JOIN<br>Combinare Dati];\n        D3 --> D4[Principi di Sicurezza<br>Utenti, Permessi, SQL Injection];\n    end\n\n    C4 -.-> D1;",
-    "notePath": "03_Sviluppo_Web_e_Database/01_Database/01_Mappa_Concettuale_Modulo_01.md"
-  },
   "01-database-02-fondamenti-di-database": {
     "it": {
       "body": "I database sono essenziali nell'informatica moderna, poiché permettono la raccolta e il recupero efficiente di grandi quantità di dati. Questa lezione introduce le basi dei sistemi di gestione, garantendo integrità, consistenza e sicurezza."
@@ -18,7 +7,8 @@
       "body": "Databases are essential in modern computing as they allow for the efficient collection and retrieval of large amounts of data. This lesson introduces the basics of management systems, ensuring integrity, consistency, and security."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/01_Database/02_Fondamenti_di_Database.md"
+    "notePath": "03_Sviluppo_Web_e_Database/01_Database/02_Fondamenti_di_Database.md",
+    "diagram": "graph TD\n    A[Database Relazionali] --> B[Perché e Come?];\n    A --> C[Progettazione];\n    A --> D[Interazione e Sicurezza];\n\n    subgraph \"Teoria di Base\"\n        B --> B1[Concetti Fondamentali<br>DB, DBMS];\n        B --> B2[Modello Relazionale<br>Tabelle, Chiavi, Vincoli];\n    end\n\n    subgraph \"Dal Requisito allo Schema\"\n        C --> C1[Analisi dei Requisiti];\n        C1 --> C2[Diagramma Entità-Relazione];\n        C2 --> C3[Normalizzazione<br>1NF, 2NF, 3NF];\n        C3 --> C4[Schema Logico];\n    end\n\n    subgraph \"Dal Progetto al Codice\"\n        D --> D1[SQL DDL<br>CREATE TABLE];\n        D1 --> D2[SQL DML<br>CRUD & SELECT];\n        D2 --> D3[JOIN<br>Combinare Dati];\n        D3 --> D4[Principi di Sicurezza<br>Utenti, Permessi, SQL Injection];\n    end\n\n    C4 -.-> D1;"
   },
   "01-database-03-dbms": {
     "it": {
@@ -179,7 +169,13 @@
     "en": {
       "body": "Database security aims to protect the integrity, confidentiality, and availability of data (the CIA triad). Authentication via usernames, passwords, and multi-factor systems forms the first line of defense against unauthorized access."
     },
-    "links": [],
+    "links": [
+      {
+        "title": "Basic Authentication",
+        "url": "https://www.youtube.com/watch?v=mwccHwUn7Gc",
+        "kind": "video"
+      }
+    ],
     "notePath": "03_Sviluppo_Web_e_Database/01_Database/14_Nozioni_di_Sicurezza.md"
   },
   "01-database-15-gestione-utenti-permessi": {
@@ -202,17 +198,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/01_Database/16_SQL_Injection.md"
   },
-  "02-web-e-api-01-mappa-concettuale-modulo-02": {
-    "it": {
-      "body": "Questa mappa illustra i pilastri fondamentali del modulo: il protocollo di comunicazione HTTP e lo stile architetturale REST per l'interazione tra applicazioni. Vengono analizzati i concetti chiave necessari per costruire comunicazioni web efficienti."
-    },
-    "en": {
-      "body": "This map illustrates the core pillars of the module: the HTTP communication protocol and the REST architectural style for interaction between applications. It explores key concepts needed to build efficient web communications."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Sviluppo Web & API] --> B[Come Funziona il Web<br>I Protocolli];\n    A --> C[Come Parlano le Applicazioni<br>Le Architetture];\n    A --> D[Come si Implementa<br>Gli Strumenti];\n\n    subgraph \"Le Regole del Gioco\"\n        B --> B1[Modello Client-Server];\n        B --> B2[Protocollo HTTP/HTTPS];\n        B2 --> B3[Ciclo Richiesta-Risposta];\n        B3 --> B4[Metodi GET, POST... e Status Code];\n    end\n\n    subgraph \"Il Linguaggio Comune\"\n        C --> C1[API Application Programming Interface];\n        C1 --> C2[Stile Architetturale REST];\n        C2 --> C3[Risorse ed Endpoint URL];\n        C2 --> C4[Formato Dati: JSON];\n    end\n\n    subgraph \"La Pratica\"\n        D --> D1[Client Python<br>Libreria `requests`];\n        D --> D2[Server Python<br>WSGI / ASGI];\n        D --> D3[Introduzione ai<br>Web Framework];\n    end\n\n    B --- C;\n    C --- D;",
-    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/01_Mappa_Concettuale_Modulo_02.md"
-  },
   "02-web-e-api-02-http": {
     "it": {
       "body": "Il protocollo HTTP permette ai client di richiedere risorse dai server, agendo come linguaggio fondamentale del web. È un protocollo stateless, il che significa che ogni richiesta viene trattata come un evento indipendente senza memoria di quelle precedenti."
@@ -221,7 +206,8 @@
       "body": "The HTTP protocol allows clients to request resources from servers, serving as the fundamental language of the web. It is a stateless protocol, meaning each request is treated as an independent event without memory of previous ones."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/02_HTTP.md"
+    "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/02_HTTP.md",
+    "diagram": "graph TD\n    A[Sviluppo Web & API] --> B[Come Funziona il Web<br>I Protocolli];\n    A --> C[Come Parlano le Applicazioni<br>Le Architetture];\n    A --> D[Come si Implementa<br>Gli Strumenti];\n\n    subgraph \"Le Regole del Gioco\"\n        B --> B1[Modello Client-Server];\n        B --> B2[Protocollo HTTP/HTTPS];\n        B2 --> B3[Ciclo Richiesta-Risposta];\n        B3 --> B4[Metodi GET, POST... e Status Code];\n    end\n\n    subgraph \"Il Linguaggio Comune\"\n        C --> C1[API Application Programming Interface];\n        C1 --> C2[Stile Architetturale REST];\n        C2 --> C3[Risorse ed Endpoint URL];\n        C2 --> C4[Formato Dati: JSON];\n    end\n\n    subgraph \"La Pratica\"\n        D --> D1[Client Python<br>Libreria `requests`];\n        D --> D2[Server Python<br>WSGI / ASGI];\n        D --> D3[Introduzione ai<br>Web Framework];\n    end\n\n    B --- C;\n    C --- D;"
   },
   "02-web-e-api-03-https": {
     "it": {
@@ -294,17 +280,6 @@
     "diagram": "sequenceDiagram\n    participant Utente\n    participant Browser\n    participant Internet\n    participant Nginx\n    participant Gunicorn\n    participant Flask\n\n    Utente->>Browser: Invia il form di login\n    Browser->>Internet: Richiesta POST /login (crittografata con HTTPS)\n    Internet->>Nginx: Inoltra la richiesta\n    Nginx->>Gunicorn: Decrittografa e passa la richiesta (standard WSGI)\n    Gunicorn->>Flask: Invoca la funzione della route /login\n    Flask->>Flask: Esegue la logica (controlla DB, etc.)\n    Flask-->>Gunicorn: Restituisce una Risposta HTTP 302 Redirect\n    Gunicorn-->>Nginx: Inoltra la risposta\n    Nginx-->>Internet: Crittografa la risposta e la invia\n    Internet-->>Browser: Inoltra la risposta\n    Browser->>Utente: Reindirizza alla dashboard (e inizia una nuova richiesta GET)",
     "notePath": "03_Sviluppo_Web_e_Database/02_Web_e_API/09_Il_Ciclo_di_Vita_di_una_Richiesta_Web.md"
   },
-  "03-architettura-web-con-flask-01-mappa-concettuale-modulo-03": {
-    "it": {
-      "body": "Questa mappa illustra la struttura professionale adottata fin dal primo giorno per organizzare un'applicazione Flask. Essa separa chiaramente la configurazione dell'applicazione, la logica delle route e la visualizzazione dei template. Tale approccio garantisce manutenibilità, scalabilità e pulizia del codice sorgente."
-    },
-    "en": {
-      "body": "This map illustrates the professional structure adopted from day one to organize a Flask application. It clearly separates application configuration, routing logic, and template rendering. This approach ensures maintainability, scalability, and clean source code."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Progetto Flask] --> B[Entry Point<br>run.py];\n    A --> C[Package Applicativo<br>app/];\n\n    subgraph \"Configurazione (Lesson 1)\"\n        C --> C1[__init__.py];\n        C1 --> C2[Function create_app<br>Application Factory];\n    end\n\n    subgraph \"Logica di Routing (Lesson 2)\"\n        C --> D[Blueprints];\n        D --> D1[main.py<br>Gestione Pagine Statiche];\n        C2 -.->|Registra| D;\n    end\n\n    subgraph \"Presentazione (Lesson 3)\"\n        C --> E[Templates HTML];\n        E --> E1[base.html<br>Layout Comune];\n        E --> E2[home.html<br>Contenuto Specifico];\n        D1 -.->|Renderizza| E;\n    end",
-    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/01_Mappa_Concettuale_Modulo_03.md"
-  },
   "03-architettura-web-con-flask-02-setup-e-factory": {
     "it": {
       "body": "In questa lezione viene introdotto il pattern Application Factory per organizzare i progetti Python in modo professionale. Impareremo a usare il file speciale __init__.py per trasformare una cartella in un modulo Python importabile. Questo approccio evita di concentrare tutto il codice in un singolo file, migliorando la struttura complessiva."
@@ -313,7 +288,8 @@
       "body": "In this lesson, we introduce the Application Factory pattern to structure Python projects professionally. We will learn how to use the special __init__.py file to turn a directory into an importable Python module. This approach prevents bundling all code into a single file, significantly improving overall structure."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/02_Setup_e_Factory.md"
+    "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/02_Setup_e_Factory.md",
+    "diagram": "graph TD\n    A[Progetto Flask] --> B[Entry Point<br>run.py];\n    A --> C[Package Applicativo<br>app/];\n\n    subgraph \"Configurazione (Lesson 1)\"\n        C --> C1[__init__.py];\n        C1 --> C2[Function create_app<br>Application Factory];\n    end\n\n    subgraph \"Logica di Routing (Lesson 2)\"\n        C --> D[Blueprints];\n        D --> D1[main.py<br>Gestione Pagine Statiche];\n        C2 -.->|Registra| D;\n    end\n\n    subgraph \"Presentazione (Lesson 3)\"\n        C --> E[Templates HTML];\n        E --> E1[base.html<br>Layout Comune];\n        E --> E2[home.html<br>Contenuto Specifico];\n        D1 -.->|Renderizza| E;\n    end"
   },
   "03-architettura-web-con-flask-03-blueprints-e-routing": {
     "it": {
@@ -335,17 +311,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/03_Architettura_Web_con_Flask/04_Jinja2_e_Templates.md"
   },
-  "04-accesso-dati-e-autenticazione-01-mappa-concettuale-modulo-04": {
-    "it": {
-      "body": "Questa mappa evidenzia l'architettura a tre livelli adottata per il progetto: Presentazione, Logica Applicativa e Accesso ai Dati. Mostra come le informazioni fluiscano in modo sicuro tra la vista web, il server Flask e il database relazionale. Viene inoltre illustrato il ruolo del Repository Pattern nel disaccoppiare la logica di business dai dati."
-    },
-    "en": {
-      "body": "This concept map highlights the three-tier architecture adopted for the project: Presentation, Business Logic, and Data Access. It illustrates how information flows securely between the web view, the Flask server, and the relational database. Additionally, it shows the role of the Repository Pattern in decoupling business logic from storage."
-    },
-    "links": [],
-    "diagram": "graph TD\n    subgraph \"Livello Presentazione (HTML)\"\n        A[Form Registrazione/Login];\n    end\n\n    subgraph \"Livello Logico (Blueprint)\"\n        B[Blueprint auth.py];\n        B1[Gestione Request POST];\n        B2[Hashing Password];\n        B3[Gestione Sessione];\n    end\n\n    subgraph \"Livello Dati (Repository)\"\n        C[Repository user_repository.py];\n        C1[Funzione create_user];\n        C2[Funzione get_by_username];\n    end\n\n    subgraph \"Database\"\n        D[(SQLite DB)];\n    end\n\n    A -->|Invia Dati| B;\n    B -->|Chiama| C;\n    C -->|Esegue SQL| D;\n    D -->|Restituisce Dati| C;\n    C -->|Restituisce Oggetti| B;",
-    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/01_Mappa_Concettuale_Modulo_04.md"
-  },
   "04-accesso-dati-e-autenticazione-02-db-e-repository": {
     "it": {
       "body": "In questa lezione introduciamo SQLite per memorizzare in modo persistente i dati dell'applicazione. Creeremo uno schema SQL, uno script di inizializzazione e la nostra prima classe Repository. Il Repository Pattern permette di astrarre le query SQL dal resto del codice applicativo, rendendo i test e la manutenzione più semplici."
@@ -354,7 +319,8 @@
       "body": "In this lesson, we introduce SQLite to persistently store application data. We will create a SQL schema, an initialization script, and our first Repository class. The Repository Pattern allows us to abstract SQL queries from the application code, simplifying testing and maintenance."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/02_DB_e_Repository.md"
+    "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/02_DB_e_Repository.md",
+    "diagram": "graph TD\n    subgraph \"Livello Presentazione (HTML)\"\n        A[Form Registrazione/Login];\n    end\n\n    subgraph \"Livello Logico (Blueprint)\"\n        B[Blueprint auth.py];\n        B1[Gestione Request POST];\n        B2[Hashing Password];\n        B3[Gestione Sessione];\n    end\n\n    subgraph \"Livello Dati (Repository)\"\n        C[Repository user_repository.py];\n        C1[Funzione create_user];\n        C2[Funzione get_by_username];\n    end\n\n    subgraph \"Database\"\n        D[(SQLite DB)];\n    end\n\n    A -->|Invia Dati| B;\n    B -->|Chiama| C;\n    C -->|Esegue SQL| D;\n    D -->|Restituisce Dati| C;\n    C -->|Restituisce Oggetti| B;"
   },
   "04-accesso-dati-e-autenticazione-03-form-e-auth": {
     "it": {
@@ -366,17 +332,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/04_Accesso_Dati_e_Autenticazione/03_Form_e_Auth.md"
   },
-  "05-sviluppo-applicativo-crud-01-mappa-concettuale-modulo-05": {
-    "it": {
-      "body": "La mappa concettuale illustra il flusso completo per la gestione di un'entità complessa come i post di un blog. Viene mostrata l'interazione tra viste, controllori, repository e database relazionale. Inoltre, evidenzia l'integrazione dei controlli di sicurezza e di autorizzazione per ogni operazione."
-    },
-    "en": {
-      "body": "The concept map illustrates the complete workflow for managing a complex entity such as blog posts. It shows the interaction between views, controllers, repositories, and the relational database. Furthermore, it highlights the integration of security and authorization checks for each operation."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Utente Autenticato] --> B{Azione Richiesta};\n\n    subgraph \"READ\"\n        B -->|Vedi Homepage| C[Route index];\n        C --> D[Repo: get_all_posts];\n    end\n\n    subgraph \"CREATE\"\n        B -->|Crea Post| E[Route create];\n        E -->|Check @login_required| F[Repo: create_post];\n    end\n\n    subgraph \"UPDATE / DELETE\"\n        B -->|Modifica Post| G[Route edit/delete];\n        G -->|Check @login_required| H[Repo: get_post_by_id];\n        G --> I{È l'autore?};\n        I -- NO --> L[Errore 403 Forbidden];\n        I -- SI --> M[Repo: update/delete];\n    end\n\n    D -->|SELECT con JOIN| DB[(Database)];\n    F -->|INSERT con author_id| DB;\n    H -->|SELECT| DB;\n    M -->|UPDATE / DELETE| DB;",
-    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/01_Mappa_Concettuale_Modulo_05.md"
-  },
   "05-sviluppo-applicativo-crud-02-repository-dei-post": {
     "it": {
       "body": "Esamineremo come modellare la relazione Molti-a-Uno tra utenti e post nel database relazionale. Nel repository scriveremo query SQL avanzate che utilizzano la clausola JOIN per associare gli autori ai rispettivi articoli. Questo approccio garantisce la coerenza dei dati e un recupero efficiente delle informazioni."
@@ -385,7 +340,8 @@
       "body": "We will examine how to model the Many-to-One relationship between users and posts in the relational database. In the repository, we will write advanced SQL queries using JOIN clauses to associate authors with their articles. This approach ensures data consistency and efficient information retrieval."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/02_Repository_dei_Post.md"
+    "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/02_Repository_dei_Post.md",
+    "diagram": "graph TD\n    A[Utente Autenticato] --> B{Azione Richiesta};\n\n    subgraph \"READ\"\n        B -->|Vedi Homepage| C[Route index];\n        C --> D[Repo: get_all_posts];\n    end\n\n    subgraph \"CREATE\"\n        B -->|Crea Post| E[Route create];\n        E -->|Check @login_required| F[Repo: create_post];\n    end\n\n    subgraph \"UPDATE / DELETE\"\n        B -->|Modifica Post| G[Route edit/delete];\n        G -->|Check @login_required| H[Repo: get_post_by_id];\n        G --> I{È l'autore?};\n        I -- NO --> L[Errore 403 Forbidden];\n        I -- SI --> M[Repo: update/delete];\n    end\n\n    D -->|SELECT con JOIN| DB[(Database)];\n    F -->|INSERT con author_id| DB;\n    H -->|SELECT| DB;\n    M -->|UPDATE / DELETE| DB;"
   },
   "05-sviluppo-applicativo-crud-03-blueprint-create-read": {
     "it": {
@@ -407,17 +363,6 @@
     "links": [],
     "notePath": "03_Sviluppo_Web_e_Database/05_Sviluppo_Applicativo_CRUD/04_Update_Delete_Auth.md"
   },
-  "06-deployment-01-mappa-concettuale-modulo-06": {
-    "it": {
-      "body": "Questa mappa illustra in modo schematico il processo di trasformazione e migrazione dell'ambiente di lavoro, partendo dal computer locale dello studente fino al raggiungimento dell'infrastruttura Cloud."
-    },
-    "en": {
-      "body": "This map illustrates the transformation and migration process of the working environment, starting from the student's local computer through to the Cloud infrastructure."
-    },
-    "links": [],
-    "diagram": "graph TD\n    subgraph \"Ambiente Locale &lpar;Sviluppo&rpar;\"\n        A[Codice Sorgente] --> B[Server Flask Integrato];\n        B --> C[SQLite File];\n        A -->|Push| D[GitHub Repo];\n    end\n\n    subgraph \"Configurazione Produzione\"\n        E[requirements.txt<br>Dipendenze];\n        F[Procfile / Start Command<br>Avvio con Gunicorn];\n        G[Variabili d'Ambiente<br>Secrets & Config];\n    end\n\n    subgraph \"Ambiente Cloud &lpar;Render.com&rpar;\"\n        D -->|Deploy Automatico| H[Build System];\n        H -->|Installa| E;\n        H -->|Avvia| I[Gunicorn Server WSGI];\n        G -.->|Configura| I;\n        I --> L[PostgreSQL DB<br>&lpar;Opzionale/Pro&rpar;];\n        I --> M[Internet Pubblica];\n    end",
-    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/01_Mappa_Concettuale_Modulo_06.md"
-  },
   "06-deployment-02-gunicorn-requirements": {
     "it": {
       "body": "Il server di sviluppo di Flask non è adatto alla produzione poiché non garantisce le prestazioni e la sicurezza necessarie per il traffico web reale. Per andare online è fondamentale utilizzare Gunicorn, un server WSGI professionale in grado di gestire numerose richieste simultanee in modo stabile."
@@ -426,7 +371,8 @@
       "body": "The Flask development server is not suitable for production as it does not provide the performance or security required for real web traffic. To go live, it is essential to use Gunicorn, a professional WSGI server capable of handling numerous simultaneous requests reliably."
     },
     "links": [],
-    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/02_Gunicorn_Requirements.md"
+    "notePath": "03_Sviluppo_Web_e_Database/06_Deployment/02_Gunicorn_Requirements.md",
+    "diagram": "graph TD\n    subgraph \"Ambiente Locale &lpar;Sviluppo&rpar;\"\n        A[Codice Sorgente] --> B[Server Flask Integrato];\n        B --> C[SQLite File];\n        A -->|Push| D[GitHub Repo];\n    end\n\n    subgraph \"Configurazione Produzione\"\n        E[requirements.txt<br>Dipendenze];\n        F[Procfile / Start Command<br>Avvio con Gunicorn];\n        G[Variabili d'Ambiente<br>Secrets & Config];\n    end\n\n    subgraph \"Ambiente Cloud &lpar;Render.com&rpar;\"\n        D -->|Deploy Automatico| H[Build System];\n        H -->|Installa| E;\n        H -->|Avvia| I[Gunicorn Server WSGI];\n        G -.->|Configura| I;\n        I --> L[PostgreSQL DB<br>&lpar;Opzionale/Pro&rpar;];\n        I --> M[Internet Pubblica];\n    end"
   },
   "06-deployment-03-variabili-ambiente": {
     "it": {
@@ -501,7 +447,13 @@
     "en": {
       "body": "ACID properties (Atomicity, Consistency, Isolation, and Durability) represent the security standards for transactions in relational databases. They ensure that every operation is executed reliably, even in the event of system failure."
     },
-    "links": []
+    "links": [
+      {
+        "title": "ACID Explained",
+        "url": "https://www.youtube.com/watch?v=yaQ5YMWkxq4",
+        "kind": "video"
+      }
+    ]
   },
   "database-relazionali-sql-normalizzazione-nosql-r3": {
     "it": {
@@ -573,7 +525,13 @@
     "en": {
       "body": "Theorem stating that a distributed system cannot simultaneously guarantee Consistency, Availability, and Partition Tolerance."
     },
-    "links": []
+    "links": [
+      {
+        "title": "What is CAP Theorem?",
+        "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10",
+        "kind": "video"
+      }
+    ]
   },
   "api-design-rest-graphql-grpc-websockets-api": {
     "it": {

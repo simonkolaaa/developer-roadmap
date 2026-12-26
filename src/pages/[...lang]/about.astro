@@ -2,7 +2,7 @@
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getRoadmapsIndex, listBestPractices } from '../../lib/roadmaps';
-import { getAllVideos } from '../../lib/video';
+import { listAllLocalProjects } from '../../lib/local-projects';
 import { localizePath, t } from '../../i18n/ui';
 
 const lang = Astro.params.lang === 'en' ? 'en' : 'it';
@@ -12,7 +12,7 @@ const isEn = lang === 'en';
 const roadmaps = getRoadmapsIndex();
 const personalCount = roadmaps.filter((r) => r.frontmatter.source === 'personal').length;
 const bpCount = listBestPractices().length;
-const videoCount = (await getAllVideos()).length;
+const projectCount = listAllLocalProjects().length;
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
@@ -134,10 +134,10 @@ export function getStaticPaths() {
 
           <div class="rounded-xl border border-white/[0.08] bg-[#090A14] p-5">
             <div class="font-space-grotesk text-3xl font-extrabold text-cyan-300 tabular-nums">
-              {videoCount}
+              {projectCount}
             </div>
             <div class="mt-1 font-mono text-[10px] tracking-wider text-slate-400 uppercase">
-              {isEn ? 'Technical Videos · IT/EN' : 'Video Tecnici · 100% Locale'}
+              {isEn ? 'Practice Projects · Local' : 'Progetti Pratici · 100% Locale'}
             </div>
           </div>
         </div>

@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@source not '../data';
+@source not '../../IT_notes';
+@source not '../../temp_it_repo';
+@source not '../../scripts';
 @import '@fontsource/space-grotesk/400.css';
 @import '@fontsource/space-grotesk/500.css';
 @import '@fontsource/space-grotesk/600.css';
@@ -15,7 +19,7 @@
 @import '@fontsource/orbitron/800.css';
 @import '@fontsource/orbitron/900.css';
 
-@config '../../tailwind.config.cjs';
+@plugin '@tailwindcss/typography';
 @plugin 'tailwind-scrollbar';
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -45,6 +49,18 @@
   --font-dm-sans: 'DM Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-orbitron: 'Orbitron', 'Space Grotesk', sans-serif;
+  --animate-fade-slide-up: fade-slide-up 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--tw-translate-x, 0)) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(var(--tw-translate-x, 0)) translateY(0);
+  }
 }
 
 @layer base {
@@ -114,70 +130,110 @@
   top: 16px;
 }
 
-/* Unified surface card */
+/* Unified surface card with interactive radial spotlight */
 .surface-card {
+  position: relative;
   border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background-color: rgba(255, 255, 255, 0.03);
-  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+.surface-card::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(34, 211, 238, 0.14),
+    rgba(139, 92, 246, 0.09) 40%,
+    transparent 70%
+  );
 }
 .surface-card:hover {
-  border-color: rgba(139, 92, 246, 0.42);
-  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(139, 92, 246, 0.45);
+  background-color: rgba(255, 255, 255, 0.045);
+}
+.surface-card:hover::after {
+  opacity: 1;
 }
 
-/* GPU-accelerated scroll-reveal (visible by default unless JS marks .reveal-pending) */
+/* Dramatic GPU-accelerated scroll-reveal (visible by default unless JS marks .reveal-pending) */
 [data-reveal] {
   opacity: 1;
   transform: none;
   filter: none;
   transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 [data-reveal].reveal-pending {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(4px);
+  transform: translateY(36px) scale(0.98);
+  filter: blur(6px);
 }
 [data-reveal].reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   filter: blur(0);
+}
+
+[data-reveal-title] {
+  clip-path: inset(0 0 0% 0);
+  transform: translateY(0);
+  transition:
+    clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal-title].reveal-pending {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(18px);
+}
+[data-reveal-title].reveal-visible {
+  clip-path: inset(0 0 0% 0);
+  transform: translateY(0);
 }
 
 [data-reveal-stagger] > * {
   opacity: 1;
   transform: none;
   transition:
-    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-reveal-stagger].reveal-pending > * {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(28px) scale(0.985);
 }
 [data-reveal-stagger].reveal-visible > * {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
-[data-reveal-stagger].reveal-visible > *:nth-child(2) { transition-delay: 60ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(3) { transition-delay: 120ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(4) { transition-delay: 180ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(5) { transition-delay: 240ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(6) { transition-delay: 300ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(7) { transition-delay: 360ms; }
-[data-reveal-stagger].reveal-visible > *:nth-child(8) { transition-delay: 420ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(2) { transition-delay: 90ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(3) { transition-delay: 180ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(4) { transition-delay: 270ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(5) { transition-delay: 360ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(6) { transition-delay: 450ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(7) { transition-delay: 540ms; }
+[data-reveal-stagger].reveal-visible > *:nth-child(8) { transition-delay: 630ms; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
+  [data-reveal-title],
   [data-reveal-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    clip-path: none !important;
     transition: none !important;
+  }
+  .surface-card::after {
+    display: none;
   }
 }
 

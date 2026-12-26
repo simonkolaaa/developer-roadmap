@@ -61,6 +61,11 @@
         "title": "Wikipedia (EN): Load balancing (computing)",
         "url": "https://en.wikipedia.org/wiki/Load_balancing_(computing)",
         "kind": "wiki"
+      },
+      {
+        "title": "Load Balancers 101",
+        "url": "https://www.youtube.com/watch?v=galcDRNd5Ow",
+        "kind": "video"
       }
     ]
   },
@@ -131,6 +136,16 @@
         "title": "Ignore files that have already been committed to a Git repository",
         "url": "https://stackoverflow.com/questions/1139762/ignore-files-that-have-already-been-committed-to-a-git-repository",
         "kind": "forum"
+      },
+      {
+        "title": "All about HTTP Caching",
+        "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+        "kind": "video"
+      },
+      {
+        "title": "Content Delivery Networks (CDN)",
+        "url": "https://www.youtube.com/watch?v=6DXEPcXKQNY",
+        "kind": "video"
       }
     ]
   },
@@ -176,6 +191,11 @@
         "title": "Wikipedia (EN): Event-driven architecture",
         "url": "https://en.wikipedia.org/wiki/Event-driven_architecture",
         "kind": "wiki"
+      },
+      {
+        "title": "System Design 101",
+        "url": "https://www.youtube.com/watch?v=Y-Gl4HEyeUQ",
+        "kind": "video"
       }
     ]
   },
@@ -241,6 +261,11 @@
         "title": "Wikipedia (EN): CAP theorem",
         "url": "https://en.wikipedia.org/wiki/CAP_theorem",
         "kind": "wiki"
+      },
+      {
+        "title": "What is CAP Theorem?",
+        "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10",
+        "kind": "video"
       }
     ]
   },

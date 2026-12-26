@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev --port 3000",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "tsx scripts/build-catalog-index.ts && astro build",
+    "build:index": "tsx scripts/build-catalog-index.ts",
     "format": "prettier --write .",
     "astro": "astro",
     "build:personal": "tsx scripts/build-personal.ts",
@@ -32,7 +33,6 @@
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.511.0",
-    "markdown-it-async": "^2.2.0",
     "mermaid": "^13.0.0",
     "nanostores": "^1.0.1",
     "react": "^19.1.0",

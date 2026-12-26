@@ -15,7 +15,6 @@ const enHref = switchLangPath(currentPath, 'en');
 
 const nonRoadmapPrefixes = [
   '/best-practices',
-  '/videos',
   '/my-roadmap',
   '/about',
   '/ai',
@@ -41,11 +40,6 @@ const navItems = [
     href: '/best-practices',
     label: t(lang, 'nav.bestPractices'),
     active: cleanCurrent.startsWith('/best-practices'),
-  },
-  {
-    href: '/videos',
-    label: t(lang, 'nav.videos'),
-    active: cleanCurrent.startsWith('/videos'),
   },
   {
     href: '/my-roadmap',

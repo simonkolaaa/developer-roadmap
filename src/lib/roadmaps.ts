@@ -1,4 +1,5 @@
 import matter from 'gray-matter';
+import catalogIndexData from '../data/catalog-index.json';
 import {
   RoadmapContentMapSchema,
   RoadmapFrontmatterV2Schema,
@@ -30,129 +31,71 @@ export interface RoadmapTopicDetail {
   entry: TopicContentEntry | null;
 }
 
-type TreeCountShape = {
-  sections?: Array<{
-    topics?: Array<{ id?: string; children?: unknown[] }>;
-  }>;
-};
+interface CatalogIndexFile {
+  roadmaps: RoadmapSummary[];
+  bestPractices: RoadmapSummary[];
+}
 
-const roadmapMdModules = import.meta.glob<string>(
-  '/src/data/roadmaps/*/*.md',
-  {
-    eager: true,
-    query: '?raw',
-    import: 'default',
-  },
-);
+const catalogIndex = catalogIndexData as CatalogIndexFile;
 
-const roadmapTreeMetaModules = import.meta.glob<TreeCountShape>(
-  ['/src/data/roadmaps/*/*.json', '!/src/data/roadmaps/*/content.json'],
-  {
-    eager: true,
-    import: 'default',
-  },
-);
+// Lazy (non-eager) globs: load ONLY the single requested slug on demand
+const roadmapMdLoaders = import.meta.glob<string>('/src/data/roadmaps/*/*.md', {
+  query: '?raw',
+  import: 'default',
+});
 
-const roadmapTreeModules = import.meta.glob<{ default: unknown }>(
+const roadmapJsonLoaders = import.meta.glob<{ default: unknown }>(
   '/src/data/roadmaps/*/*.json',
 );
 
-const bpMdModules = import.meta.glob<string>(
+const bpMdLoaders = import.meta.glob<string>(
   '/src/data/best-practices/*/*.md',
   {
-    eager: true,
     query: '?raw',
     import: 'default',
   },
 );
 
-const bpTreeMetaModules = import.meta.glob<TreeCountShape>(
-  [
-    '/src/data/best-practices/*/*.json',
-    '!/src/data/best-practices/*/content.json',
-  ],
-  {
-    eager: true,
-    import: 'default',
-  },
-);
-
-const bpTreeModules = import.meta.glob<{ default: unknown }>(
+const bpJsonLoaders = import.meta.glob<{ default: unknown }>(
   '/src/data/best-practices/*/*.json',
 );
 
-function countTopics(tree?: TreeCountShape): number {
-  if (!tree?.sections || !Array.isArray(tree.sections)) return 0;
-  let total = 0;
-  for (const sec of tree.sections) {
-    if (Array.isArray(sec.topics)) {
-      total += sec.topics.length;
-    }
-  }
-  return total;
-}
+const g = globalThis as typeof globalThis & {
+  __devRoadmapsDetailCache?: {
+    roadmapDetails: Map<string, RoadmapDetail | null>;
+    bpDetails: Map<string, RoadmapDetail | null>;
+  };
+};
 
-function parseRoadmapSummaries(
-  mdModules: Record<string, string>,
-  treeMetaModules: Record<string, TreeCountShape>,
-  prefix: string,
-): RoadmapSummary[] {
-  const results: RoadmapSummary[] = [];
-
-  for (const [filePath, raw] of Object.entries(mdModules)) {
-    const rel = filePath.replace(prefix, '');
-    const parts = rel.split('/');
-    if (parts.length !== 2) continue;
-    const [slug, filename] = parts;
-    if (filename !== `${slug}.md`) continue;
-
-    try {
-      const parsed = matter(raw);
-      const valid = RoadmapFrontmatterV2Schema.safeParse(parsed.data);
-      if (valid.success) {
-        const treeKey = `${prefix}${slug}/${slug}.json`;
-        results.push({
-          slug,
-          frontmatter: valid.data,
-          topicCount: countTopics(treeMetaModules[treeKey]),
-        });
-      }
-    } catch {
-      // Ignore invalid markdown entries
-    }
-  }
-
-  return results.sort(
-    (a, b) =>
-      a.frontmatter.order - b.frontmatter.order ||
-      a.slug.localeCompare(b.slug),
-  );
-}
+const cache = (g.__devRoadmapsDetailCache ??= {
+  roadmapDetails: new Map<string, RoadmapDetail | null>(),
+  bpDetails: new Map<string, RoadmapDetail | null>(),
+});
 
 async function loadRoadmapDetail(
   slug: string,
-  mdModules: Record<string, string>,
-  jsonModules: Record<string, () => Promise<{ default: unknown }>>,
+  mdLoaders: Record<string, () => Promise<string>>,
+  jsonLoaders: Record<string, () => Promise<{ default: unknown }>>,
   prefix: string,
 ): Promise<RoadmapDetail | null> {
-  const mdKey = `${prefix}${slug}/${slug}.md`;
-  const treeKey = `${prefix}${slug}/${slug}.json`;
-  const contentKey = `${prefix}${slug}/content.json`;
+  const loadMd = mdLoaders[`${prefix}${slug}/${slug}.md`];
+  const loadTree = jsonLoaders[`${prefix}${slug}/${slug}.json`];
+  const loadContent = jsonLoaders[`${prefix}${slug}/content.json`];
 
-  const rawMd = mdModules[mdKey];
-  const loadTree = jsonModules[treeKey];
-  const loadContent = jsonModules[contentKey];
-
-  if (!rawMd || !loadTree || !loadContent) {
+  if (!loadMd || !loadTree || !loadContent) {
     return null;
   }
 
   try {
+    const [rawMd, treeMod, contentMod] = await Promise.all([
+      loadMd(),
+      loadTree(),
+      loadContent(),
+    ]);
     const parsedMd = matter(rawMd);
     const fmResult = RoadmapFrontmatterV2Schema.safeParse(parsedMd.data);
     if (!fmResult.success) return null;
 
-    const [treeMod, contentMod] = await Promise.all([loadTree(), loadContent()]);
     const treeResult = RoadmapTreeSchema.safeParse(treeMod.default ?? treeMod);
     const contentResult = RoadmapContentMapSchema.safeParse(
       contentMod.default ?? contentMod,
@@ -171,32 +114,12 @@ async function loadRoadmapDetail(
   }
 }
 
-const g = globalThis as typeof globalThis & {
-  __devRoadmapsCache?: {
-    roadmaps: RoadmapSummary[] | null;
-    bestPractices: RoadmapSummary[] | null;
-    roadmapDetails: Map<string, RoadmapDetail | null>;
-    bpDetails: Map<string, RoadmapDetail | null>;
-  };
-};
-
-const cache = (g.__devRoadmapsCache ??= {
-  roadmaps: null,
-  bestPractices: null,
-  roadmapDetails: new Map<string, RoadmapDetail | null>(),
-  bpDetails: new Map<string, RoadmapDetail | null>(),
-});
-
 export function listRoadmaps(): RoadmapSummary[] {
-  return (cache.roadmaps ??= parseRoadmapSummaries(
-    roadmapMdModules,
-    roadmapTreeMetaModules,
-    '/src/data/roadmaps/',
-  ));
+  return catalogIndex.roadmaps;
 }
 
 export function getRoadmapsIndex(): RoadmapSummary[] {
-  return listRoadmaps();
+  return catalogIndex.roadmaps;
 }
 
 export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
@@ -213,8 +136,8 @@ export async function getRoadmap(slug: string): Promise<RoadmapDetail | null> {
 
   const detail = await loadRoadmapDetail(
     normalized,
-    roadmapMdModules,
-    roadmapTreeModules,
+    roadmapMdLoaders,
+    roadmapJsonLoaders,
     '/src/data/roadmaps/',
   );
   cache.roadmapDetails.set(normalized, detail);
@@ -262,11 +185,7 @@ export async function getTopic(
 }
 
 export function listBestPractices(): RoadmapSummary[] {
-  return (cache.bestPractices ??= parseRoadmapSummaries(
-    bpMdModules,
-    bpTreeMetaModules,
-    '/src/data/best-practices/',
-  ));
+  return catalogIndex.bestPractices;
 }
 
 export async function getBestPractice(
@@ -278,8 +197,8 @@ export async function getBestPractice(
 
   const detail = await loadRoadmapDetail(
     slug,
-    bpMdModules,
-    bpTreeModules,
+    bpMdLoaders,
+    bpJsonLoaders,
     '/src/data/best-practices/',
   );
   cache.bpDetails.set(slug, detail);

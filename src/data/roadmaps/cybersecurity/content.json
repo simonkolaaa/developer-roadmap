@@ -6,7 +6,23 @@
     "en": {
       "body": "Study of the fundamental pillars of cybersecurity, including the CIA triad (Confidentiality, Integrity, Availability). Analysis of modern threats and protection frameworks for digital infrastructures."
     },
-    "links": [],
+    "links": [
+      {
+        "title": "Basic Authentication",
+        "url": "https://www.youtube.com/watch?v=mwccHwUn7Gc",
+        "kind": "video"
+      },
+      {
+        "title": "OSI Model Explained",
+        "url": "https://www.youtube.com/watch?v=dV8mjZd1OtU",
+        "kind": "video"
+      },
+      {
+        "title": "TCP/IP Model Explained",
+        "url": "https://www.youtube.com/watch?v=F5rni9fr1yE",
+        "kind": "video"
+      }
+    ],
     "diagram": "flowchart TD\n    CS[Cybersecurity Core] --> NET[Network & Protocol Security]\n    CS --> WEB[OWASP Top 10 & AppSec]\n    CS --> CRYPTO[Applied Cryptography]\n    CS --> OFF[Offensive Security & Pentesting]\n    CS --> DEF[Zero Trust & Blue Team Defense]\n    NET --> N1[TCP/IP, TLS 1.3, DNSSEC, VPN]\n    NET --> N2[Firewalls, WAF & IDS/IPS]\n    WEB --> W1[SQLi, XSS, CSRF, SSRF]\n    WEB --> W2[OAuth2 / OIDC & Session Hardening]\n    CRYPTO --> C1[AES-GCM, ChaCha20 & Hashing]\n    CRYPTO --> C2[RSA, ECC, PKI & Digital Signatures]\n    OFF --> O1[Reconnaissance, Nmap & Burp Suite]\n    DEF --> D1[SIEM, Incident Response & Hardening]"
   },
   "network-security-owasp-top-10-crypto-pentesting-net": {
@@ -16,7 +32,13 @@
     "en": {
       "body": "Analysis of network traffic, TLS 1.3 cryptographic handshakes, VLAN segmentation, WAF configuration, and DDoS mitigation."
     },
-    "links": []
+    "links": [
+      {
+        "title": "SSH vs TLS vs SSL",
+        "url": "https://www.youtube.com/watch?v=k3rFFLmQCuY",
+        "kind": "video"
+      }
+    ]
   },
   "network-security-owasp-top-10-crypto-pentesting-web": {
     "it": {
@@ -88,7 +110,13 @@
     "en": {
       "body": "Best practices for implementing secure authorization flows and protecting user session lifecycles using signed JWT tokens."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Session Based Authentication",
+        "url": "https://www.youtube.com/watch?v=gKkBEOq_shs",
+        "kind": "video"
+      }
+    ]
   },
   "network-security-owasp-top-10-crypto-pentesting-c1": {
     "it": {

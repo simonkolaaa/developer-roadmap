@@ -1,98 +1,77 @@
 # Dev.Roadmaps — Simon Kola
 
-Piattaforma bilingue (Italiano / Inglese) di roadmap tecniche interattive, progettata con estetica OLED `#090A14` (accenti `#8B5CF6` e `#22D3EE`), **mobile/tablet-first**, **conforme GDPR / ePrivacy / EU AI Act** e completamente indipendente da API esterne di terze parti.
+Piattaforma bilingue (Italiano / Inglese) focalizzata su **12 roadmap personali curate + 12 percorsi Core selezionati + 5 Best Practices**, progettata con estetica OLED `#090A14` (`#8B5CF6` Viola / `#22D3EE` Ciano), **Mappe 2D a Fasi e Regioni (`@xyflow/react`)**, **WebGL nativo leggero nella Hero**, **mobile/tablet-first** e conformità **GDPR / EU AI Act**.
 
 Demo / Sito: **[my-dev-roadmap.vercel.app](https://my-dev-roadmap.vercel.app)** · Licenza: [MIT](license)
 
 ## Com'è fatto
 
 ```text
-[Appunti Personali + Catalogo] --(scripts/*.ts)--> [src/data/roadmaps/<slug>/ (3 file)]
-                                                           |
-[Browser (IT o /en)] <--(Astro 5 Hybrid Static [output:'static'] + Vercel)--+
+[Appunti Personali + Catalogo 24 mappe] --(scripts/build-catalog-index.ts)--> [src/data/catalog-index.json]
+                                                                                       |
+[Browser (IT o /en)] <--(Astro 5 Hybrid Static + ClientRouter + Vercel)--+
         |
-        +--> [HTML statico pre-compilato per 75 roadmap, 5 BP, 40 video, IT + EN]
-        +--> [RoadmapRenderer React (@xyflow/react mappa 2D / lista mobile, drawer, Nota di Simon)]
-        +--> [Lazy fetch /<slug>.json?contentOnly=1&lang=it|en + React.lazy Mermaid]
-        +--> [POST /api/generate-roadmap (serverless rate-limited) + Ollama locale]
-        +--> [CookieBanner GDPR Liv. 2 + YouTubeConsentGate (opt-in)]
+        +--> [HeroWebGLCanvas (~110 righe WebGL nativo, pausa fuori viewport, DPR <= 1.5)]
+        +--> [RoadmapFlowCanvas (@xyflow/react: Stage Bar Fasi + Regioni 2D orizzontali)]
+        +--> [Deep-link ?topic=<id> nel Drawer + Lazy fetch ?contentOnly=1&lang=it|en + React.lazy Mermaid]
+        +--> [Studio /ai: Manuale | Gemini AI (rate-limited) | Opzioni avanzate: Ollama locale]
 ```
 
-### Caratteristiche principali
-- **Catalogo completo e coerente**: **75 roadmap** (**12 percorsi personali** + **63 percorsi tecnici** arricchiti offline con Wikipedia REST API e Stack Exchange API), **5 Best Practices** e **40 video masterclass** filtrabili.
-- **Velocità reale (`output: 'static'` ibrido + cache `globalThis`)**: tutte le rotte principali IT e EN (via `src/pages/[...lang]/`), le 75 roadmap, le 5 Best Practices, i 40 video e `/search-index.json` sono **pre-compilati staticamente**; restano serverless solo `/api/generate-roadmap`, i JSON dinamici e le pagine singolo topic/OG. Rimosse dipendenze inutili (`framer-motion`, `gsap`, `lenis`, `luxon`) e vecchi asset `roadmap.sh`.
-- **Mappa 2D modernizzata (`@xyflow/react`)**: `src/lib/roadmap-flow-layout.ts` genera una spina centrale unica di **Milestone viola/indaco**, righe inline orizzontali (`2–3` nodi), pile compatte a ventaglio (`4–7` nodi) con **curve Bézier tratteggiate**, **griglie 2×N** (`8+` nodi), handle nascosti, badge di priorità (**Core / Alternativa / Opzionale**), legenda collassabile, pulsante **Focus Modulo 01**, **Schermo intero**, **Minimappa**, watermark nascosto (`hideAttribution: true`) e callout editoriali **Nota di Simon** / **Dal mio studio**.
-- **Design System Unificato, Scroll Reveal & Brand**: palette unica `#090A14` / `#0F1120` (`#8B5CF6` Viola, `#22D3EE` Ciano), font self-hosted (`@fontsource/*`), **favicon custom Dev.Roadmaps** (`favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `site.webmanifest`), `Preloader` in puro CSS e **Scroll Reveal** GPU (`IntersectionObserver` + `[data-reveal-stagger]`).
-- **Mobile & Tablet First**: navbar con drawer accessibile (`Esc` e backdrop), `interactive-widget=resizes-content`, `input`/`select` a `>= 16px`, target touch `>= 44px`, `overflow-x: clip` per preservare gli sticky, e apertura automatica in **Vista Lista** su schermi `< 768px` dentro `RoadmapRenderer`.
-- **Conformità Europea (GDPR, ePrivacy & EU AI Act)**:
-  - Banner cookie **Livello 2** (`CookieBanner.tsx`) con 3 scelte di pari peso (**Accetta Tutti**, **Solo Necessari**, **Personalizza**) e revoca permanente dal footer.
-  - Embed **YouTube** bloccati preventivamente tramite `YouTubeConsentGate.tsx` fino al consenso esplicito.
-  - Pagine legali bilingui: `/privacy-policy` e `/cookie-policy` (e `/en/...`).
-  - Etichettatura esplicita **AI Assistant** sulle tab `Gemini AI` e `Ollama`.
-- **Generatore e Sicurezza API**:
-  - In **Home**: editor compatto con **Manuale (No AI)** e **Gemini AI**.
-  - Su **`/ai`**: Studio completo con **Manuale**, **Gemini AI** e **Ollama locale** (con health-check automatico, stato Online/Offline e comando `OLLAMA_ORIGINS=* ollama serve` copiabile).
-  - Endpoint `POST /api/generate-roadmap`: validazione Zod (`topic` 2–120 caratteri) e rate-limit per IP (8 richieste / 10 minuti, HTTP `429` + `Retry-After`).
-- **Appunti personali / Obsidian (opt-in)**: i riferimenti locali a Obsidian non sono esposti ai visitatori pubblici; per abilitarli sul proprio browser apri qualsiasi roadmap con **`?obsidian=1`** (disattivabile con **`?obsidian=0`**).
-- **Privacy dei dati utente**: progressi, segnalibri (`MarkFavorite`) e mappe custom restano esclusivamente nel `localStorage` del browser, esportabili in JSON o condivisibili via `#share=...`.
+### Punti chiave
+- **Catalogo snello e curato**: **24 roadmap** (**12 personali** ripulite da file scolastici/mappe ridondanti + **12 Core** non duplicate: Frontend, Backend, Full-Stack, AI Engineer, System Design, API Design, SQL, DevOps, Linux, Git & GitHub, TypeScript, Software Architect), **5 Best Practices** e progetti pratici collegati. I link video YouTube più utili sono integrati direttamente nelle risorse dei nodi rilevanti (rimossa la vecchia sezione `/videos`).
+- **Performance reali in dev e produzione**:
+  - `src/lib/roadmaps.ts` legge le liste dal `catalog-index.json` precompilato (**zero `import.meta.glob(..., { eager: true })`**) e carica il dettaglio di un solo slug on-demand.
+  - `@source not` in `src/styles/global.css` esclude `src/data/`, `IT_notes/`, `temp_it_repo/` e `scripts/` dallo scan Tailwind v4; `watch.ignored` evita sovraccarico su file watcher.
+  - Sostituite le vecchie rotte SSR `[...topicId].astro` con **`?topic=<id>`** che apre direttamente il drawer (rimosso `markdown-it-async`).
+  - `<ClientRouter />` (View Transitions) garantisce cambi pagina fluidi con cleanup completo di WebGL e `IntersectionObserver` su `astro:before-swap`.
+- **Mappe 2D a Fasi + Regioni (`@xyflow/react`)**:
+  - **Stage Bar** in alto con apertura di default sulla **Fase 1** (3 moduli orizzontali a tutto schermo) + toggle **Mappa Intera**.
+  - Ogni modulo è una **Regione** colorata per fase con titolo completo (zero `truncate`), progress bar integrata, **2–3 nodi Core evidenziati** (differenziazione reale delle priorità), **sotto-nodi cliccabili** e **Nota di Simon** integrata nel footer della regione.
+  - Connessioni `smoothstep` pulite solo tra regioni, zero handle visibili, watermark rimosso (`hideAttribution: true`), legenda, fullscreen e minimappa proporzionata.
+- **WebGL & Scroll Reveal Awwwards**:
+  - Shader aurora viola-ciano nativo in `HeroWebGLCanvas.astro` (zero Three.js, cleanup `WEBGL_lose_context`).
+  - Scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina e spotlight radiale `--mx/--my` sulle `.surface-card`), con rispetto di `prefers-reduced-motion` e fallback di sicurezza anti-invisibilità.
+- **Studio `/ai` unificato & GDPR**:
+  - Rimossa la duplicazione di `HomeQuickGenerator` dalla Home (sostituita da una card vetrina leggera verso `/ai`).
+  - Su `/ai`: **Manuale (No AI)** e **Gemini AI** in primo piano, **Ollama (Locale)** sotto **Opzioni avanzate**.
+  - Banner cookie **Livello 2**, pagine legali bilingui (`/privacy-policy`, `/cookie-policy`), font self-hosted (`@fontsource/*`), favicon custom Dev.Roadmaps e link Obsidian opt-in (`?obsidian=1`).
 
-## Setup e sviluppo locale
+## Setup e comandi principali
 
-Richiede **Node 20+** (consigliato Node 22+) e **npm**.
-
-### 1. Configurazione (`.env`)
-Copia `.env.example` in `.env`:
-- `GEMINI_API_KEY`: chiave Google AI Studio (necessaria solo per `/api/generate-roadmap`; il resto del sito e le modalità Manuale/Ollama funzionano senza).
-- `PUBLIC_OLLAMA_URL`: opzionale, endpoint locale Ollama (default `http://localhost:11434`). Per l'uso dal browser avvia: `OLLAMA_ORIGINS=* ollama serve`.
-
-### 2. Comandi principali
 ```bash
-npm install                   # installa le dipendenze (inclusi @fontsource/* e mermaid locale)
-npm run dev                   # avvia il server locale su http://localhost:3000
-npm run build:personal        # rigenera le 12 roadmap personali dagli appunti locali
-npm run build:community       # genera/aggiorna le 63 roadmap tecniche (riprendibile)
-npm run convert:bp            # converte le best practice nel formato bilingue V2
-npm test                      # esegue gli unit test Vitest
-npm run test:e2e              # esegue la suite E2E Playwright (desktop + mobile)
-npm run build                 # build di produzione Astro + Vercel
+npm install                   # installa le dipendenze
+npm run build:index           # rigenera src/data/catalog-index.json (24 mappe + 5 BP)
+npm run dev                   # avvia server dev su http://localhost:3000
+npm test                      # esegue unit test Vitest
+npm run test:e2e              # esegue suite E2E Playwright
+npm run build                 # aggiorna catalog-index.json e compila build statica ibrida
 ```
 
-## Struttura del progetto
+## Struttura essenziale
 
 ```text
 .
-|- docs/decisions/            # ADR (Architecture Decision Records)
-|- scripts/                   # Pipeline offline di generazione catalogo e mappe
+|- scripts/
+|  |- build-catalog-index.ts  # Genera src/data/catalog-index.json
+|  |- build-personal.ts       # Pipeline mappe personali con filtri di pulizia
+|  '- prune-and-polish.ts     # Script una-tantum di potatura 24+5 e migrazione link video
 |- src/
 |  |- components/
-|  |  |- CookieBanner.tsx     # Banner consenso GDPR Livello 2 (IT/EN)
-|  |  |- YouTubeConsentGate.tsx # Blocco preventivo embed YouTube (opt-in)
-|  |  |- PageHeader.astro     # Header condiviso uniforme (pt-28/32, breadcrumb, title-case)
-|  |  |- Preloader.tsx        # Intro cinetica (smontata dal DOM a fine animazione)
-|  |  |- MermaidRenderer.tsx  # Rendering Mermaid locale con lazy import()
-|  |  |- Generator/           # Studio di creazione Manuale / Gemini / Ollama
-|  |  |- Roadmap/             # RoadmapRenderer (HUD, lista, drawer) + RoadmapFlowCanvas (@xyflow/react)
-|  |  '- Roadmaps/            # Archivio con sidebar sticky a sinistra e ricerca live
+|  |  |- HeroWebGLCanvas.astro # Shader aurora WebGL nativo con cleanup Astro ViewTransitions
+|  |  |- HomePage.astro        # Homepage snella (Hero WebGL, Personali, Studio Card, Core, BP)
+|  |  |- Roadmap/              # RoadmapFlowCanvas (Fasi+Regioni) & RoadmapRenderer (?topic=, Drawer)
+|  |  '- Generator/            # RoadmapGenerator (Manuale, Gemini AI, Ollama in Opzioni avanzate)
 |  |- data/
-|  |  |- roadmaps/<slug>/     # 3 file per roadmap (<slug>.md, <slug>.json, content.json)
-|  |  |- best-practices/      # 3 file per best practice (5 checklist)
-|  |  |- projects/            # 69 progetti pratici locali (.md)
-|  |  '- videos/              # 40 video masterclass locali (.md)
-|  |- i18n/                   # Dizionario IT/EN, formatDuration() e helper URL
-|  |- lib/                    # Schema Zod, roadmap-flow-layout.ts, loader indicizzato, cookie-consent
-|  |- middleware.ts           # Rewrite /en + header Cache-Control Edge
-|  '- pages/                  # Route SSR, /search-index.json, /privacy-policy, /cookie-policy, /api/*
-'- tests/                     # Test unitari Vitest ed E2E Playwright
-```
-
-## Messa in produzione (Deploy su Vercel)
-
-Il progetto usa `@astrojs/vercel` (`output: 'server'`) per proteggere `GEMINI_API_KEY` lato server.
-
-```bash
-npx vercel build              # verifica il pacchetto serverless in locale
-npx vercel deploy             # deploy di anteprima su Vercel
-npx vercel deploy --prod      # promozione in produzione (imposta GEMINI_API_KEY nelle Env Vars)
+|  |  |- catalog-index.json    # Indice statico precompilato (24 roadmap + 5 BP)
+|  |  |- personal-notes.ts     # Consigli bilingui "Nota di Simon" / "Dal mio studio"
+|  |  |- roadmaps/             # 24 cartelle (12 personali + 12 core)
+|  |  |- best-practices/       # 5 checklist di ingegneria
+|  |  '- projects/             # Progetti pratici locali
+|  |- lib/
+|  |  |- roadmaps.ts           # Liste da JSON statico + lazy glob per singolo slug
+|  |  '- roadmap-flow-layout.ts # Builder puro Fasi + Regioni 2D
+|  '- pages/[...lang]/         # Route statiche IT + EN pre-compilate (zero /videos)
+'- tests/                      # Vitest (unit) + Playwright (E2E)
 ```
 
 ---

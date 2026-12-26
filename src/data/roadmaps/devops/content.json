@@ -36,6 +36,11 @@
         "title": "Wikipedia (EN): Computer network",
         "url": "https://en.wikipedia.org/wiki/Computer_network",
         "kind": "wiki"
+      },
+      {
+        "title": "OSI Model Explained",
+        "url": "https://www.youtube.com/watch?v=dV8mjZd1OtU",
+        "kind": "video"
       }
     ]
   },
@@ -56,6 +61,11 @@
         "title": "Wikipedia (EN): Scripting language",
         "url": "https://en.wikipedia.org/wiki/Scripting_language",
         "kind": "wiki"
+      },
+      {
+        "title": "Automate with GitHub Actions",
+        "url": "https://www.youtube.com/watch?v=nyKZTKQS_EQ",
+        "kind": "video"
       }
     ]
   },

@@ -8,14 +8,6 @@
       },
       "topics": [
         {
-          "id": "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01",
-          "title": {
-            "it": "Mappa Concettuale: Modellazione e Oggetti",
-            "en": "Concept Map: Modeling and Objects"
-          },
-          "children": []
-        },
-        {
           "id": "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml",
           "title": {
             "it": "Dall'Idea al Progetto - Modellare con UML",
@@ -40,14 +32,6 @@
         "en": "Class Construction"
       },
       "topics": [
-        {
-          "id": "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02",
-          "title": {
-            "it": "Mappa Concettuale: Costruzione delle Classi",
-            "en": "Concept Map: Class Construction"
-          },
-          "children": []
-        },
         {
           "id": "02-costruzione-delle-classi-02-costruttori-e-incapsulamento",
           "title": {
@@ -82,14 +66,6 @@
       },
       "topics": [
         {
-          "id": "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03",
-          "title": {
-            "it": "Mappa Concettuale: Relazioni tra Classi",
-            "en": "Concept Map: Class Relationships"
-          },
-          "children": []
-        },
-        {
           "id": "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo",
           "title": {
             "it": "Ereditarietà e Polimorfismo (Relazione \"IS-A\")",
@@ -123,14 +99,6 @@
       },
       "topics": [
         {
-          "id": "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu",
-          "title": {
-            "it": "Mappa Concettuale: Relazioni tra Classi",
-            "en": "Concept Map: Class Relationships"
-          },
-          "children": []
-        },
-        {
           "id": "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-",
           "title": {
             "it": "Analisi dei Requisiti e Strategie di Design",
@@ -156,14 +124,6 @@
       },
       "topics": [
         {
-          "id": "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05",
-          "title": {
-            "it": "Mappa Concettuale: Contesto e Qualità del Codice",
-            "en": "Concept Map: Context and Code Quality"
-          },
-          "children": []
-        },
-        {
           "id": "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti",
           "title": {
             "it": "Testare gli Oggetti con pytest",
@@ -176,23 +136,6 @@
           "title": {
             "it": "Le Licenze Software",
             "en": "Software Licenses"
-          },
-          "children": []
-        }
-      ]
-    },
-    {
-      "id": "06-progetto-finale",
-      "title": {
-        "it": "Progetto Finale",
-        "en": "Final Project"
-      },
-      "topics": [
-        {
-          "id": "06-progetto-finale-01-mappa-concettuale-modulo-06",
-          "title": {
-            "it": "Mappa Concettuale: Il Ciclo di Vita del Progetto Finale",
-            "en": "Concept Map: The Final Project Lifecycle"
           },
           "children": []
         }

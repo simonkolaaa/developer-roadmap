@@ -86,6 +86,11 @@
         "title": "What is the difference between POST and PUT in HTTP?",
         "url": "https://stackoverflow.com/questions/630453/what-is-the-difference-between-post-and-put-in-http",
         "kind": "forum"
+      },
+      {
+        "title": "JavaScript Fetch API",
+        "url": "https://www.youtube.com/watch?v=-ZI0ea5O2oA",
+        "kind": "video"
       }
     ]
   },
@@ -141,6 +146,16 @@
         "title": "How can I remove a specific item from an array in JavaScript?",
         "url": "https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript",
         "kind": "forum"
+      },
+      {
+        "title": "Asynchronous JavaScript",
+        "url": "https://www.youtube.com/watch?v=VyIK6SV5f7o",
+        "kind": "video"
+      },
+      {
+        "title": "All about Promises in JavaScript",
+        "url": "https://www.youtube.com/watch?v=BvrkobaCVVE",
+        "kind": "video"
       }
     ]
   },
@@ -171,6 +186,11 @@
         "title": "How do I check if an element is hidden in jQuery?",
         "url": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
         "kind": "forum"
+      },
+      {
+        "title": "DOM, Shadow DOM, Virtual DOM",
+        "url": "https://www.youtube.com/watch?v=7Tok22qxPzQ",
+        "kind": "video"
       }
     ]
   },
@@ -201,6 +221,11 @@
         "title": "Error message \"error:0308010C:digital envelope routines::unsupported\"",
         "url": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
         "kind": "forum"
+      },
+      {
+        "title": "Practical Introduction to React",
+        "url": "https://www.youtube.com/watch?v=NyG7YJWJd6s",
+        "kind": "video"
       }
     ]
   },

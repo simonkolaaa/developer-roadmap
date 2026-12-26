@@ -3,8 +3,8 @@
     {
       "id": "00-introduzione-al-corso",
       "title": {
-        "it": "Introduzione al Corso",
-        "en": "Course Introduction"
+        "it": "Introduzione e Fondamenti",
+        "en": "Introduction & Fundamentals"
       },
       "topics": [
         {
@@ -38,23 +38,6 @@
             "en": "Computer Science Glossary"
           },
           "children": []
-        }
-      ]
-    },
-    {
-      "id": "01-introduzione",
-      "title": {
-        "it": "Introduzione",
-        "en": "Introduction"
-      },
-      "topics": [
-        {
-          "id": "01-introduzione-01-mappa-concettuale-introduzione",
-          "title": {
-            "it": "Mappa Concettuale: Introduzione alla Programmazione",
-            "en": "Conceptual Map: Introduction to Programming"
-          },
-          "children": []
         },
         {
           "id": "01-introduzione-02-introduzione-alla-programmazione",
@@ -73,14 +56,6 @@
         "en": "Developer Tools"
       },
       "topics": [
-        {
-          "id": "02-strumenti-dello-sviluppatore-01-mappa-concettuale-strumenti",
-          "title": {
-            "it": "Mappa Concettuale: Strumenti dello Sviluppatore",
-            "en": "Conceptual Map: Developer Tools"
-          },
-          "children": []
-        },
         {
           "id": "02-strumenti-dello-sviluppatore-02-la-shell-e-i-comandi-bash",
           "title": {
@@ -139,14 +114,6 @@
       },
       "topics": [
         {
-          "id": "03-basi-della-programmazione-python-01-mappa-concettuale-basi-py",
-          "title": {
-            "it": "Mappa Concettuale: Basi della Programmazione Python",
-            "en": "Conceptual Map: Python Basics"
-          },
-          "children": []
-        },
-        {
           "id": "03-basi-della-programmazione-python-02-variabili-tipi-e-struttur",
           "title": {
             "it": "Variabili, Tipi e Strutture Dati",
@@ -185,14 +152,6 @@
             "en": "Code Organization: Modules and Packages"
           },
           "children": []
-        },
-        {
-          "id": "03-basi-della-programmazione-python-07-riepilogo-basi-di-python-",
-          "title": {
-            "it": "Python Mindmap",
-            "en": "Python Mindmap"
-          },
-          "children": []
         }
       ]
     },
@@ -203,14 +162,6 @@
         "en": "Testing and Code Quality"
       },
       "topics": [
-        {
-          "id": "04-testing-e-qualita-del-codice-01-mappa-concettuale-testing",
-          "title": {
-            "it": "Mappa Concettuale: Testing e Qualità del Codice",
-            "en": "Conceptual Map: Testing"
-          },
-          "children": []
-        },
         {
           "id": "04-testing-e-qualita-del-codice-02-perche-scrivere-test",
           "title": {
@@ -236,14 +187,6 @@
         "en": "Logic and Data Manipulation"
       },
       "topics": [
-        {
-          "id": "05-logica-e-manipolazione-dati-01-mappa-concettuale-logica",
-          "title": {
-            "it": "Mappa Concettuale: Logica di Programmazione e Manipolazione Dati",
-            "en": "Conceptual Map: Programming Logic and Data Manipulation"
-          },
-          "children": []
-        },
         {
           "id": "05-logica-e-manipolazione-dati-02-dall-idea-al-codice-problem-so",
           "title": {

@@ -16,7 +16,13 @@
     "en": {
       "body": "The asynchronous core of Node.js: management of phases (timers, poll, check), microtask queue (Promise.nextTick), and stream backpressure. This architecture allows handling thousands of concurrent connections without blocking the main thread."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Asynchronous JavaScript",
+        "url": "https://www.youtube.com/watch?v=VyIK6SV5f7o",
+        "kind": "video"
+      }
+    ]
   },
   "node-js-event-loop-nestjs-prisma-bullmq-fw": {
     "it": {

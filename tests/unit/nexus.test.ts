@@ -147,7 +147,7 @@ describe('custom-roadmaps share encoder/decoder', () => {
   });
 });
 
-describe('roadmap-flow-layout', () => {
+describe('roadmap-flow-layout (Phased 2D Regions)', () => {
   const sampleTree = RoadmapTreeSchema.parse({
     sections: [
       {
@@ -162,135 +162,76 @@ describe('roadmap-flow-layout', () => {
               { id: 'c-2', title: { it: 'Numeri', en: 'Numbers' } },
             ],
           },
-          {
-            id: 't-2',
-            title: { it: 'Controllo di Flusso', en: 'Control Flow' },
-            optional: true,
-            children: [],
-          },
+          { id: 't-2', title: { it: 'Cicli', en: 'Loops' }, children: [] },
+          { id: 't-3', title: { it: 'Funzioni', en: 'Functions' }, children: [] },
+          { id: 't-4', title: { it: 'Note extra', en: 'Extra' }, optional: true, children: [] },
         ],
       },
       {
         id: 'sec-2',
+        title: { it: 'Strutture Dati', en: 'Data Structures' },
+        topics: [
+          { id: 't-5', title: { it: 'Array', en: 'Arrays' }, children: [] },
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: { it: 'Algoritmi', en: 'Algorithms' },
+        topics: [
+          { id: 't-6', title: { it: 'Sorting', en: 'Sorting' }, children: [] },
+        ],
+      },
+      {
+        id: 'sec-4',
         title: { it: 'Avanzato', en: 'Advanced' },
         topics: [
-          {
-            id: 't-3',
-            title: { it: 'Async & Promises', en: 'Async & Promises' },
-            children: [],
-          },
+          { id: 't-7', title: { it: 'Async & Promises', en: 'Async & Promises' }, children: [] },
         ],
       },
     ],
   });
 
-  it('builds milestones, inline rows, fan stacks, 2xN grids, dashed sub-nodes, and status edge colors', () => {
+  it('defaults to Phase 1 showing 3 horizontal regions with capped Core priority and integrated Nota di Simon', () => {
     const flow = buildRoadmapFlow({
       slug: 'fondamenti-programmazione',
       tree: sampleTree,
       lang: 'it',
-      progress: { 't-1': 'done', 'c-1': 'learning' },
-      collapsedSections: {},
+      progress: { 't-1': 'done', 't-2': 'done', 't-3': 'done', 't-4': 'done' },
+      activePhase: 0,
     });
 
-    const milestones = flow.nodes.filter((n) => n.type === 'milestone');
-    const topics = flow.nodes.filter((n) => n.type === 'topic');
-    const subtopics = flow.nodes.filter((n) => n.type === 'subtopic');
-    const notes = flow.nodes.filter((n) => n.type === 'simonNote');
+    expect(flow.phases).toHaveLength(2);
+    expect(flow.nodes).toHaveLength(3);
+    expect(flow.nodes.every((n) => n.type === 'region')).toBe(true);
 
-    expect(milestones).toHaveLength(2);
-    expect(topics).toHaveLength(3);
-    expect(subtopics).toHaveLength(2);
-    expect(notes.length).toBeGreaterThanOrEqual(1);
+    // Horizontal row layout (same Y, increasing X)
+    expect(flow.nodes[0].position.y).toBe(flow.nodes[1].position.y);
+    expect(flow.nodes[1].position.x).toBeGreaterThan(flow.nodes[0].position.x);
+    expect(flow.nodes[2].position.x).toBeGreaterThan(flow.nodes[1].position.x);
 
-    // Alternating sides inside sec-1 (has children -> fan stack)
-    expect(topics[0].position.x).toBeLessThan(0);
-    expect(topics[1].position.x).toBeGreaterThan(0);
+    // Real priority cap: <=5 topics -> max 2 core nodes in sec-1
+    const sec1Data = flow.nodes[0].data as any;
+    const coreCount = sec1Data.topics.filter((t: any) => t.priority === 'core').length;
+    expect(coreCount).toBe(2);
+    expect(sec1Data.topics[3].priority).toBe('optional');
+    expect(sec1Data.personalNote).toBeTruthy();
 
-    // Subtopics sit further out on the same side as their parent
-    expect(subtopics[0].position.x).toBeLessThan(topics[0].position.x);
-    expect(subtopics[1].position.y).toBeGreaterThan(subtopics[0].position.y);
-
-    // Single continuous vertical spine connects sec-1 -> sec-2
-    const spine = flow.edges.find(
-      (e) => e.id === 'spine-milestone-sec-1-milestone-sec-2',
-    );
-    expect(spine?.type).toBe('straight');
-
-    // Progress-colored edges (dashed Bezier curves)
-    const doneEdge = flow.edges.find(
-      (e) => e.id === 'edge-milestone-sec-1-topic-t-1',
-    );
-    expect(doneEdge?.style.stroke).toBe('#10B981');
-    expect(doneEdge?.type).toBe('default');
-
-    const subLearningEdge = flow.edges.find(
-      (e) => e.id === 'subedge-topic-t-1-sub-c-1',
-    );
-    expect(subLearningEdge?.style.stroke).toBe('#22D3EE');
-    expect(subLearningEdge?.animated).toBe(true);
+    // Smoothstep region-to-region edges (emerald when prev region 100% done)
+    expect(flow.edges).toHaveLength(2);
+    expect(flow.edges[0].type).toBe('smoothstep');
+    expect(flow.edges[0].style.stroke).toBe('#10B981');
   });
 
-  it('uses compact 2xN grids for 8+ simple options and inline rows for 2-3 simple topics', () => {
-    const richTree = RoadmapTreeSchema.parse({
-      sections: [
-        {
-          id: 'inline-sec',
-          title: { it: 'Basi Web', en: 'Web Basics' },
-          topics: [
-            { id: 'html', title: { it: 'HTML', en: 'HTML' }, children: [] },
-            { id: 'css', title: { it: 'CSS', en: 'CSS' }, children: [] },
-            { id: 'js', title: { it: 'JS', en: 'JS' }, children: [] },
-          ],
-        },
-        {
-          id: 'grid-sec',
-          title: { it: 'Linguaggi', en: 'Languages' },
-          topics: Array.from({ length: 8 }, (_, i) => ({
-            id: `lang-${i}`,
-            title: { it: `Lang ${i}`, en: `Lang ${i}` },
-            children: [],
-          })),
-        },
-      ],
-    });
-
-    const flow = buildRoadmapFlow({
-      tree: richTree,
-      lang: 'it',
-      progress: {},
-      collapsedSections: {},
-    });
-
-    // Inline row: all 3 topics share the exact same Y below the milestone
-    const inlineTopics = flow.nodes.filter(
-      (n) => n.type === 'topic' && ['topic-html', 'topic-css', 'topic-js'].includes(n.id),
-    );
-    expect(inlineTopics).toHaveLength(3);
-    expect(inlineTopics[0].position.y).toBe(inlineTopics[1].position.y);
-    expect(inlineTopics[1].position.y).toBe(inlineTopics[2].position.y);
-
-    // 2xN grid: 4 distinct X columns (2 left, 2 right)
-    const gridTopics = flow.nodes.filter(
-      (n) => n.type === 'topic' && n.id.startsWith('topic-lang-'),
-    );
-    expect(gridTopics).toHaveLength(8);
-    const uniqueXs = new Set(gridTopics.map((n) => n.position.x));
-    expect(uniqueXs.size).toBe(4);
-  });
-
-  it('hides topics and subtopics when a section is collapsed', () => {
+  it('renders all phases in horizontal rows when activePhase is all', () => {
     const flow = buildRoadmapFlow({
       tree: sampleTree,
       lang: 'en',
       progress: {},
-      collapsedSections: { 'sec-1': true },
+      activePhase: 'all',
     });
 
-    expect(flow.nodes.filter((n) => n.type === 'milestone')).toHaveLength(2);
-    expect(flow.nodes.filter((n) => n.type === 'topic')).toHaveLength(1);
-    expect(flow.nodes.filter((n) => n.type === 'subtopic')).toHaveLength(0);
-    expect(flow.sectionIndex[0].collapsed).toBe(true);
-    expect(flow.sectionIndex[0].title).toBe('Fundamentals');
+    expect(flow.nodes).toHaveLength(4);
+    expect(flow.nodes[3].position.y).toBeGreaterThan(flow.nodes[0].position.y);
+    expect(flow.nodes[3].data.sectionTitle).toBe('Advanced');
   });
 });

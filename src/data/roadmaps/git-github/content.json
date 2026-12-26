@@ -371,6 +371,11 @@
         "title": "How to get the current branch within GitHub Actions?",
         "url": "https://stackoverflow.com/questions/58033366/how-to-get-the-current-branch-within-github-actions",
         "kind": "forum"
+      },
+      {
+        "title": "Automate with GitHub Actions",
+        "url": "https://www.youtube.com/watch?v=nyKZTKQS_EQ",
+        "kind": "video"
       }
     ]
   },

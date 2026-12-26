@@ -171,6 +171,11 @@
         "title": "Memcached vs. Redis?",
         "url": "https://stackoverflow.com/questions/10558465/memcached-vs-redis",
         "kind": "forum"
+      },
+      {
+        "title": "All about HTTP Caching",
+        "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+        "kind": "video"
       }
     ]
   },
@@ -291,6 +296,11 @@
         "title": "The definitive guide to form-based website authentication",
         "url": "https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication",
         "kind": "forum"
+      },
+      {
+        "title": "Basic Authentication",
+        "url": "https://www.youtube.com/watch?v=mwccHwUn7Gc",
+        "kind": "video"
       }
     ]
   },

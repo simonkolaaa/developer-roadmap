@@ -127,6 +127,16 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      watch: {
+        ignored: [
+          '**/IT_notes/**',
+          '**/temp_it_repo/**',
+          '**/test-results/**',
+          '**/playwright-report/**',
+        ],
+      },
+    },
     ssr: {
       noExternal: ['lucide-react'],
     },

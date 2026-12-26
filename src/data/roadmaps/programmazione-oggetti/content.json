@@ -1,15 +1,4 @@
 {
-  "01-modellazione-e-oggetti-01-mappa-concettuale-modulo-01": {
-    "it": {
-      "body": "Questa mappa riassume il flusso logico del modulo: dall'idea astratta di oggetto fino alla sua concreta implementazione. Utilizza UML come ponte fondamentale tra la fase di design e il codice sorgente."
-    },
-    "en": {
-      "body": "This map summarizes the logical flow of the module, moving from the abstract idea of an object to its concrete implementation. It uses UML as an essential bridge between the design phase and the source code."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Paradigma a Oggetti] --> B{Concetti Chiave};\n    A --> C{Strumenti di Rappresentazione};\n\n    subgraph Concetti\n        B --> B1[Classe: Il Progetto];\n        B --> B2[Oggetto: L'Istanza Concreta];\n        B1 --> B3[Attributi: I Dati];\n        B1 --> B4[Metodi: I Comportamenti];\n    end\n\n    subgraph Strumenti\n        C --> C1[Testo: I Requisiti];\n        C --> C2[Diagramma UML: Il Disegno Tecnico];\n        C --> C3[Codice Python: L'Implementazione];\n    end\n\n    C1 -- Traduzione --> C2;\n    C2 -- Traduzione --> C3;\n\n    B3 -- Rappresentati in --> C2;\n    B4 -- Rappresentati in --> C2;\n\n    style A fill:#345,stroke:#fff,stroke-width:2px,color:#fff",
-    "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
-  },
   "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml": {
     "it": {
       "body": "La Programmazione Orientata agli Oggetti non si concentra sul come risolvere un problema passo dopo passo, ma sul chi è responsabile di fare cosa. Iniziamo a pensare in termini di oggetti, entità autonome dotate di caratteristiche e azioni proprie."
@@ -31,17 +20,6 @@
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
     "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/03_Dal_Progetto_al_Codice_Python.md"
-  },
-  "02-costruzione-delle-classi-01-mappa-concettuale-modulo-02": {
-    "it": {
-      "body": "Questa mappa illustra come trasformare una classe semplice in un componente software robusto. Vengono analizzati il controllo della creazione, la protezione dei dati e l'interazione con il mondo esterno."
-    },
-    "en": {
-      "body": "This map illustrates how to transform a simple class into a robust software component. It covers creation control, data protection, and interaction with the outside world."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Classe Semplice] --> B(Costruzione e Inizializzazione);\n    B --> C(Protezione dei Dati);\n    C --> D(Espressività dell'Oggetto);\n\n    subgraph Costruzione\n        B --> B1[\"Costruttore <code>__init__</code>\"];\n        B1 --> B2[\"Garantisce uno stato iniziale valido\"];\n    end\n\n    subgraph Protezione\n        C --> C1[Incapsulamento];\n        C1 --> C2[\"Attributi Privati <code>__nome</code>\"];\n        C2 --> C3[\"Accesso Controllato con <code>@property</code>\"];\n        C3 --> C4[\"Logica di Validazione nel Setter\"];\n    end\n\n    subgraph Espressività\n        D --> D1[Metodi Speciali];\n        D1 --> D2[\"<code>__str__</code>: Rappresentazione per l'utente\"];\n        D1 --> D3[\"<code>__repr__</code>: Rappresentazione per lo sviluppatore\"];\n    end",
-    "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/01_Mappa_Concettuale_Modulo_02.md"
   },
   "02-costruzione-delle-classi-02-costruttori-e-incapsulamento": {
     "it": {
@@ -73,17 +51,6 @@
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/04_Metodi_Speciali.md"
-  },
-  "03-relazioni-tra-classi-01-mappa-concettuale-modulo-03": {
-    "it": {
-      "body": "Questa mappa evidenzia i due modi principali con cui le classi possono interagire tra loro. Tali interazioni formano la struttura portante di qualsiasi applicazione orientata agli oggetti."
-    },
-    "en": {
-      "body": "This map highlights the two primary ways classes can interact with each other. These interactions form the backbone of any object-oriented application."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A</b><br/>(ha un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[Oggetti contenuti in altri oggetti];\n        C1 --> C1b[Collaborazione tra Classi];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione];",
-    "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/01_Mappa_Concettuale_Modulo_03.md"
   },
   "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo": {
     "it": {
@@ -117,17 +84,6 @@
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/03_L_Eroe_e_il_Mondo.md"
   },
-  "04-progettazione-sistemi-complessi-uml-01-mappa-concettuale-modu": {
-    "it": {
-      "body": "Questa mappa mostra i due modi principali con cui le classi possono interagire, formando la struttura portante di un'applicazione a oggetti."
-    },
-    "en": {
-      "body": "This map illustrates the two main ways classes can interact, forming the backbone of an object-oriented application."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A / USES-A</b><br/>(ha un / usa un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[\"Implementata come <b>Attributo</b><br/>(Legame Forte)\"];\n        C1 --> C1b[\"Implementata come <b>Parametro di Metodo</b><br/>(Legame Debole)\"];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione con Cardinalità];",
-    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/01_Mappa_Concettuale_Modulo_04.md"
-  },
   "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-": {
     "it": {
       "body": "Finora abbiamo modellato e implementato sistemi relativamente semplici, con poche classi. Ma come si affronta un problema complesso, descritto da un lungo testo di requisiti? L'obiettivo di questo modulo è imparare a trasformare quella descrizione in un progetto UML robusto."
@@ -136,7 +92,8 @@
       "body": "So far we have modeled and implemented relatively simple systems with few classes. However, how do you approach a complex problem described by a lengthy requirements text? The goal of this module is to learn how to transform that description into a robust UML design."
     },
     "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/02_Analisi_dei_Requisiti_e_Design.md"
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/02_Analisi_dei_Requisiti_e_Design.md",
+    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A / USES-A</b><br/>(ha un / usa un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[\"Implementata come <b>Attributo</b><br/>(Legame Forte)\"];\n        C1 --> C1b[\"Implementata come <b>Parametro di Metodo</b><br/>(Legame Debole)\"];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione con Cardinalità];"
   },
   "04-progettazione-sistemi-complessi-uml-03-processo-di-modellazio": {
     "it": {
@@ -149,17 +106,6 @@
     "diagram": "flowchart TD\n    A[Parti da un'informazione del requisito] --> B{{\"È un dato semplice e primitivo?<br/>(es. nome, età, prezzo, un numero, una stringa...)\"}};\n    B -->|Sì| C[È un <b>Attributo</b> di una classe];\n\n    B -->|No| D{{\"Ha dati propri e comportamenti?<br/>(È un 'sostantivo' importante con delle sue caratteristiche?)\"}};\n    D -->|Sì| E{{\"È un tipo specializzato di un'altra classe?<br/>(Relazione 'IS-A')\"}};\n    E -->|Sì| F[È una <b>Classe Derivata</b><br/>Usa l'Ereditarietà];\n    E -->|No| G[È una <b>Classe Base</b>];\n\n    D -->|No| H[Probabilmente è una <b>Relazione</b> tra classi<br/>un verbo che le collega];",
     "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/03_Processo_di_Modellazione_Guidato.md"
   },
-  "05-contesto-e-qualita-del-codice-01-mappa-concettuale-modulo-05": {
-    "it": {
-      "body": "Questa mappa mostra come, una volta costruito un sistema a oggetti, ci si assicura che funzioni correttamente (Qualità) e si definisce come può essere usato da altri (Contesto)."
-    },
-    "en": {
-      "body": "This map demonstrates how, once an object system is built, we ensure it works correctly (Quality) and define how it can be used by others (Context)."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Software a Oggetti] --> B[Qualità del Codice];\n    A --> C[Contesto Legale e Collaborativo];\n\n    subgraph Qualità\n        B --> B1[Testing Automatico];\n        B1 --> B2[\"Testing degli Oggetti con <code>pytest</code>\"];\n        B2 --> B3[\"Test del Costruttore (Stato Iniziale)\"];\n        B2 --> B4[\"Test dei Metodi (Modifiche di Stato)\"];\n        B2 --> B5[\"Test delle Properties (Validazione)\"];\n    end\n\n    subgraph Contesto\n        C --> C1[Proprietà Intellettuale];\n        C1 --> C2[Licenze Software];\n        C2 --> C3[\"Open Source vs. Proprietario\"];\n        C3 --> C4[\"Permissive (MIT) vs. Copyleft (GPL)\"];\n    end",
-    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/01_Mappa_Concettuale_Modulo_05.md"
-  },
   "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti": {
     "it": {
       "body": "Abbiamo già visto nel corso precedente come testare le funzioni pure, quelle che dato un input restituiscono semplicemente un output. Ma come si testa una classe, un'entità che ha uno stato interno che cambia nel tempo?"
@@ -168,7 +114,8 @@
       "body": "We have already seen in the previous course how to test pure functions, which simply return an output given an input. But how do you test a class, an entity with internal state that changes over time?"
     },
     "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/02_Testare_gli_Oggetti.md"
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/02_Testare_gli_Oggetti.md",
+    "diagram": "graph TD\n    A[Software a Oggetti] --> B[Qualità del Codice];\n    A --> C[Contesto Legale e Collaborativo];\n\n    subgraph Qualità\n        B --> B1[Testing Automatico];\n        B1 --> B2[\"Testing degli Oggetti con <code>pytest</code>\"];\n        B2 --> B3[\"Test del Costruttore (Stato Iniziale)\"];\n        B2 --> B4[\"Test dei Metodi (Modifiche di Stato)\"];\n        B2 --> B5[\"Test delle Properties (Validazione)\"];\n    end\n\n    subgraph Contesto\n        C --> C1[Proprietà Intellettuale];\n        C1 --> C2[Licenze Software];\n        C2 --> C3[\"Open Source vs. Proprietario\"];\n        C3 --> C4[\"Permissive (MIT) vs. Copyleft (GPL)\"];\n    end"
   },
   "05-contesto-e-qualita-del-codice-03-le-licenze-software": {
     "it": {
@@ -179,17 +126,6 @@
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/03_Le_Licenze_Software.md"
-  },
-  "06-progetto-finale-01-mappa-concettuale-modulo-06": {
-    "it": {
-      "body": "Questa mappa illustra le fasi che trasformeranno i requisiti del progetto in un'applicazione software completa e funzionante, enfatizzando l'approccio Design-First."
-    },
-    "en": {
-      "body": "This map illustrates the phases that will transform project requirements into a complete and functional software application, emphasizing the Design-First approach."
-    },
-    "links": [],
-    "diagram": "graph TD\n    A[Requisiti del Progetto RPG] --> B[Fase 1: Progettazione];\n    B --> C[Fase 2: Implementazione];\n    C --> D[Fase 3: Qualità e Verifica];\n    D --> E[Prodotto Finale];\n\n    subgraph Progettazione\n        B --> B1[Analisi dei Requisiti];\n        B1 --> B2[Creazione del Diagramma Classi UML];\n        B2 --> B3(<strong>Consegna 1: Il Progetto</strong>);\n    end\n\n    subgraph Implementazione\n        C --> C1[Scrittura delle Classi Python];\n        C1 --> C2[Implementazione delle Relazioni];\n        C2 --> C3[Sviluppo della Logica del Gioco];\n    end\n\n    subgraph Qualità\n        D --> D1[Testing del Codice];\n        D1 --> D2[Debug e Correzione Bug];\n    end\n\n    E --> F{Presentazione e Valutazione};",
-    "notePath": "02_Programmazione_a_Oggetti/06_Progetto_Finale/01_Mappa_Concettuale_Modulo_06.md"
   },
   "classi-oggetti-costruttori-e-stato-c": {
     "it": {

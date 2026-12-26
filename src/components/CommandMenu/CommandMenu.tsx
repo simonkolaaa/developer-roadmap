@@ -10,7 +10,6 @@ import { useOutsideClick } from '../../hooks/use-outside-click';
 import { BestPracticesIcon } from '../ReactIcons/BestPracticesIcon.tsx';
 import { RoadmapIcon } from '../ReactIcons/RoadmapIcon.tsx';
 import { HomeIcon } from '../ReactIcons/HomeIcon.tsx';
-import { VideoIcon } from '../ReactIcons/VideoIcon.tsx';
 import { cn } from '../../lib/classname.ts';
 import { localizePath, type Lang } from '../../i18n/ui';
 import { Search, Sparkles, ArrowUpRight, X } from 'lucide-react';
@@ -64,13 +63,6 @@ function buildDefaultPages(lang: Lang): PageType[] {
       icon: (
         <BestPracticesIcon className="mr-2.5 h-4 w-4 stroke-2 text-emerald-400" />
       ),
-    },
-    {
-      id: 'videos',
-      url: localizePath('/videos', lang),
-      title: lang === 'en' ? 'Masterclasses & Tech Videos' : 'Masterclass & Video Tecnici',
-      group: lang === 'en' ? 'Navigation' : 'Navigazione',
-      icon: <VideoIcon className="mr-2.5 h-4 w-4 stroke-2 text-purple-400" />,
     },
     {
       id: 'changelog',

@@ -61,7 +61,8 @@ export function shouldExcludeNote(
   if (
     /piano[_-\s]*di[_-\s]*lavoro/i.test(filename) ||
     /scaletta[_-\s]*primo[_-\s]*giorno/i.test(filename) ||
-    /mappa[_-\s]*generale[_-\s]*del[_-\s]*corso/i.test(filename) ||
+    /mappa[_-\s]*(concettuale|generale)/i.test(filename) ||
+    /mindmap/i.test(filename) ||
     /^readme\.md$/i.test(filename)
   ) {
     return true;
@@ -71,6 +72,8 @@ export function shouldExcludeNote(
   if (
     /^piano\s+di\s+lavoro\b/i.test(normalized) ||
     /scaletta\s+primo\s+giorno/i.test(normalized) ||
+    /^mappa\s+concettuale\b/i.test(normalized) ||
+    /\bmindmap$/i.test(normalized) ||
     /^(argomenti|indice|sommario|todo|bozza)$/i.test(normalized)
   ) {
     return true;

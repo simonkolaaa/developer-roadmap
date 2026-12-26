@@ -1,13 +1,11 @@
 ---
 import { localizePath, t } from '../i18n/ui';
 import { getRoadmapsIndex, listBestPractices } from '../lib/roadmaps';
-import { getAllVideos } from '../lib/video';
 
 const lang = Astro.locals.lang ?? 'it';
 const isEn = lang === 'en';
 const roadmapCount = getRoadmapsIndex().length;
 const bpCount = listBestPractices().length;
-const videoCount = (await getAllVideos()).length;
 ---
 
 <footer class="border-t border-white/[0.08] bg-[#06070F] pb-[env(safe-area-inset-bottom)]">
@@ -112,9 +110,6 @@ const videoCount = (await getAllVideos()).length;
             <a href={localizePath('/best-practices', lang)} class="transition-colors hover:text-cyan-300">
               {t(lang, 'nav.bestPractices')} ({bpCount})
             </a>
-            <a href={localizePath('/videos', lang)} class="transition-colors hover:text-cyan-300">
-              {t(lang, 'nav.videos')} ({videoCount})
-            </a>
             <a href={localizePath('/changelog', lang)} class="transition-colors hover:text-cyan-300">
               {t(lang, 'nav.changelog')}
             </a>
@@ -150,7 +145,7 @@ const videoCount = (await getAllVideos()).length;
     <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-500 sm:flex-row">
       <p>&copy; {new Date().getFullYear()} Dev.Roadmaps — Simon Kola.</p>
       <p class="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
-        {roadmapCount} {isEn ? 'Roadmaps' : 'Roadmap'} · {bpCount} Best Practices · {videoCount} Video
+        {roadmapCount} {isEn ? 'Roadmaps' : 'Roadmap'} · {bpCount} Best Practices
       </p>
     </div>
   </div>

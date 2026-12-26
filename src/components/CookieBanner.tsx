@@ -187,8 +187,8 @@ export function CookieBanner({ lang = 'it' }: { lang?: Lang }) {
                   </div>
                   <p className="mt-0.5 text-[11px] text-slate-400">
                     {isEn
-                      ? 'Allows embedded videos on /videos to load directly from YouTube.'
-                      : 'Consente di caricare i player video integrati direttamente da YouTube.'}
+                      ? 'Optional external media embeds when present in future content.'
+                      : 'Eventuali contenuti multimediali esterni opzionali se presenti.'}
                   </p>
                 </div>
                 <input

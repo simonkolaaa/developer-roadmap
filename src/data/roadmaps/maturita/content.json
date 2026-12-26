@@ -6,7 +6,13 @@
     "en": {
       "body": "Python relies on dynamic typing, inferring variable types at runtime. Type Hints are optional annotations introduced to enable static analysis and improve IDE autocompletion."
     },
-    "links": [],
+    "links": [
+      {
+        "title": "OSI Model Explained",
+        "url": "https://www.youtube.com/watch?v=dV8mjZd1OtU",
+        "kind": "video"
+      }
+    ],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "1-ecosistema-python-py2": {
@@ -44,7 +50,13 @@
     "en": {
       "body": "ACID transactions guarantee consistency and reliability in relational databases. They enforce Atomicity (all-or-nothing), Consistency, Isolation across concurrent queries, and Durability on disk."
     },
-    "links": []
+    "links": [
+      {
+        "title": "ACID Explained",
+        "url": "https://www.youtube.com/watch?v=yaQ5YMWkxq4",
+        "kind": "video"
+      }
+    ]
   },
   "2-progettazione-dati-ar": {
     "it": {
@@ -127,7 +139,13 @@
     "en": {
       "body": "HTTP is inherently stateless, treating subsequent requests without retained context. Stateful behavior is preserved using server-side sessions linked to unique identifiers stored in browser cookies."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Session Based Authentication",
+        "url": "https://www.youtube.com/watch?v=gKkBEOq_shs",
+        "kind": "video"
+      }
+    ]
   },
   "5-sviluppo-flask-aa": {
     "it": {
@@ -201,7 +219,13 @@
     "en": {
       "body": "The OSI model standardizes network communications into seven conceptual abstraction layers. The pragmatic TCP/IP suite condenses these into four functional layers, constituting the foundational architecture of the modern Internet."
     },
-    "links": [],
+    "links": [
+      {
+        "title": "TCP/IP Model Explained",
+        "url": "https://www.youtube.com/watch?v=F5rni9fr1yE",
+        "kind": "video"
+      }
+    ],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "7-sistemi-e-reti-ip": {
@@ -229,7 +253,13 @@
     "en": {
       "body": "Cryptography safeguards transmissions via symmetric ciphers for fast encryption and asymmetric key pairs for handshakes. SSL/TLS uses X.509 certificates to establish encrypted tunnels, forming the foundation of HTTPS."
     },
-    "links": []
+    "links": [
+      {
+        "title": "SSH vs TLS vs SSL",
+        "url": "https://www.youtube.com/watch?v=k3rFFLmQCuY",
+        "kind": "video"
+      }
+    ]
   },
   "progettazione-database-e-r-logica-sql-db": {
     "it": {

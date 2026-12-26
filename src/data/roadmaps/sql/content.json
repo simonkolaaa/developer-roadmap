@@ -230,6 +230,11 @@
         "title": "Wikipedia (IT): ACID",
         "url": "https://it.wikipedia.org/wiki/ACID",
         "kind": "wiki"
+      },
+      {
+        "title": "ACID Explained",
+        "url": "https://www.youtube.com/watch?v=yaQ5YMWkxq4",
+        "kind": "video"
       }
     ]
   },

@@ -1,0 +1,1566 @@
+{
+  "roadmaps": [
+    {
+      "slug": "fondamenti-programmazione",
+      "frontmatter": {
+        "title": {
+          "it": "Fondamenti di Programmazione",
+          "en": "Programming Fundamentals"
+        },
+        "brief": {
+          "it": "Basi della programmazione, algoritmi, strutture dati e complessità computazionale.",
+          "en": "Programming basics, algorithms, data structures, and computational complexity."
+        },
+        "description": {
+          "it": "Basi della programmazione, algoritmi, strutture dati e complessità computazionale.",
+          "en": "Programming basics, algorithms, data structures, and computational complexity."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Computer Science"
+        ],
+        "type": "role",
+        "order": 1,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "programmazione-oggetti",
+          "python",
+          "datastructures-and-algorithms"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Che cos'è un algoritmo?",
+              "en": "What is an algorithm?"
+            },
+            "a": {
+              "it": "Un algoritmo è una sequenza finita di istruzioni chiare e non ambigue progettate per risolvere un problema specifico.",
+              "en": "An algorithm is a finite sequence of clear and unambiguous instructions designed to solve a specific problem."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché si usa Python nello sviluppo?",
+              "en": "Why is Python used in development?"
+            },
+            "a": {
+              "it": "Python è ampiamente utilizzato perché offre una sintassi pulita, una curva di apprendimento accessibile e un immenso ecosistema di librerie.",
+              "en": "Python is widely used because it offers a clean syntax, an accessible learning curve, and an immense ecosystem of libraries."
+            }
+          },
+          {
+            "q": {
+              "it": "A cosa serve il controllo di versione?",
+              "en": "What is version control used for?"
+            },
+            "a": {
+              "it": "Il controllo di versione serve a tracciare la storia del codice, facilitare il lavoro di squadra e ripristinare versioni precedenti in caso di errori.",
+              "en": "Version control is used to track code history, facilitate teamwork, and restore previous versions in case of errors."
+            }
+          }
+        ]
+      },
+      "topicCount": 75
+    },
+    {
+      "slug": "programmazione-oggetti",
+      "frontmatter": {
+        "title": {
+          "it": "Programmazione a Oggetti (OOP)",
+          "en": "Object-Oriented Programming (OOP)"
+        },
+        "brief": {
+          "it": "Principi di OOP, classi, incapsulamento, ereditarietà, polimorfismo e Design Patterns.",
+          "en": "OOP principles, classes, encapsulation, inheritance, polymorphism, and Design Patterns."
+        },
+        "description": {
+          "it": "Principi di OOP, classi, incapsulamento, ereditarietà, polimorfismo e Design Patterns.",
+          "en": "OOP principles, classes, encapsulation, inheritance, polymorphism, and Design Patterns."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Computer Science"
+        ],
+        "type": "role",
+        "order": 2,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "fondamenti-programmazione",
+          "java",
+          "software-design-architecture"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Cos'è l'incapsulamento nella programmazione a oggetti?",
+              "en": "What is encapsulation in object-oriented programming?"
+            },
+            "a": {
+              "it": "L'incapsulamento è il principio che permette di nascondere lo stato interno di un oggetto e di limitare l'accesso diretto ai dati, esponendo solo i metodi autorizzati per la manipolazione.",
+              "en": "Encapsulation is the principle that hides the internal state of an object and restricts direct data access, exposing only authorized methods for manipulation."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza tra ereditarietà e composizione?",
+              "en": "What is the difference between inheritance and composition?"
+            },
+            "a": {
+              "it": "L'ereditarietà modella una relazione di tipo is-a tra una classe base e una derivata, mentre la composizione modella una relazione has-a in cui un oggetto contiene uno o più oggetti per costruire funzionalità complesse.",
+              "en": "Inheritance models an is-a relationship between a base class and a derived class, whereas composition models a has-a relationship where an object contains one or more objects to build complex functionality."
+            }
+          }
+        ]
+      },
+      "topicCount": 47
+    },
+    {
+      "slug": "java",
+      "frontmatter": {
+        "title": {
+          "it": "Java Developer",
+          "en": "Java Developer"
+        },
+        "brief": {
+          "it": "Il percorso completo per padroneggiare l'ecosistema Java, JVM e il backend enterprise.",
+          "en": "Complete path to master the Java ecosystem, JVM, and enterprise backend."
+        },
+        "description": {
+          "it": "Il percorso completo per padroneggiare l'ecosistema Java, JVM e il backend enterprise.",
+          "en": "Complete path to master the Java ecosystem, JVM, and enterprise backend."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Languages / Platforms",
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 3,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "spring-boot",
+          "programmazione-oggetti",
+          "backend"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Che cos'è la Java Virtual Machine (JVM)?",
+              "en": "What is the Java Virtual Machine (JVM)?"
+            },
+            "a": {
+              "it": "La JVM è un motore di esecuzione che interpreta il bytecode Java e lo converte in istruzioni eseguibili dalla macchina ospite, garantendo la portabilità del codice.",
+              "en": "The JVM is an execution engine that interprets Java bytecode and converts it into instructions executable by the host machine, ensuring code portability."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra Maven e Gradle?",
+              "en": "What is the main difference between Maven and Gradle?"
+            },
+            "a": {
+              "it": "Maven utilizza file XML rigidi e convenzionali per la configurazione, mentre Gradle utilizza linguaggi dinamici basati su Groovy o Kotlin DSL, offrendo maggiore flessibilità e velocità nei progetti complessi.",
+              "en": "Maven uses rigid, conventional XML files for configuration, while Gradle uses dynamic languages based on Groovy or Kotlin DSL, offering greater flexibility and speed in complex projects."
+            }
+          }
+        ]
+      },
+      "topicCount": 74
+    },
+    {
+      "slug": "python",
+      "frontmatter": {
+        "title": {
+          "it": "Python Developer",
+          "en": "Python Developer"
+        },
+        "brief": {
+          "it": "Dalle basi avanzate del linguaggio alla Data Science, Automazione e Web Backend.",
+          "en": "From advanced language core to Data Science, Automation, and Flask Web Backend."
+        },
+        "description": {
+          "it": "Dalle basi avanzate del linguaggio alla Data Science, Automazione e Web Backend.",
+          "en": "From advanced language core to Data Science, Automation, and Flask Web Backend."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Languages / Platforms",
+          "Web Development",
+          "DevOps"
+        ],
+        "type": "skill",
+        "order": 4,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "fondamenti-programmazione",
+          "ai-data-scientist",
+          "sviluppo-web-database"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché usare i generatori invece delle normali liste in Python?",
+              "en": "Why use generators instead of regular lists in Python?"
+            },
+            "a": {
+              "it": "I generatori calcolano i valori su richiesta (lazy evaluation), riducendo drasticamente l'uso della memoria rispetto alle liste che caricano tutti i dati in RAM.",
+              "en": "Generators compute values on demand (lazy evaluation), drastically reducing memory usage compared to lists that load all data into RAM."
+            }
+          },
+          {
+            "q": {
+              "it": "Quando è consigliato usare AsyncIO invece del Multiprocessing?",
+              "en": "When is it recommended to use AsyncIO instead of Multiprocessing?"
+            },
+            "a": {
+              "it": "AsyncIO è ideale per compiti legati all'I/O (come richieste di rete o database), mentre il Multiprocessing è necessario per compiti intensivi legati alla CPU.",
+              "en": "AsyncIO is ideal for I/O-bound tasks (like network or database requests), while Multiprocessing is necessary for CPU-bound intensive tasks."
+            }
+          }
+        ]
+      },
+      "topicCount": 45
+    },
+    {
+      "slug": "rust",
+      "frontmatter": {
+        "title": {
+          "it": "Rust Developer",
+          "en": "Rust Developer"
+        },
+        "brief": {
+          "it": "Il linguaggio moderno per systems programming, performance estreme e memory safety.",
+          "en": "Modern language for systems programming, extreme performance, and memory safety."
+        },
+        "description": {
+          "it": "Il linguaggio moderno per systems programming, performance estreme e memory safety.",
+          "en": "Modern language for systems programming, extreme performance, and memory safety."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Languages / Platforms",
+          "DevOps"
+        ],
+        "type": "skill",
+        "order": 5,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "cpp",
+          "go",
+          "linux"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché dovrei imparare Rust rispetto a C++?",
+              "en": "Why should I learn Rust instead of C++?"
+            },
+            "a": {
+              "it": "Rust offre la stessa performance di C++ ma garantisce la memory safety tramite il compilatore, eliminando intere classi di bug come buffer overflow e data race.",
+              "en": "Rust offers the same performance as C++ but guarantees memory safety via the compiler, eliminating entire classes of bugs like buffer overflows and data races."
+            }
+          },
+          {
+            "q": {
+              "it": "Cos'è la 'Ownership' in Rust?",
+              "en": "What is 'Ownership' in Rust?"
+            },
+            "a": {
+              "it": "È il sistema unico di Rust per gestire la memoria: ogni valore ha una variabile chiamata proprietario e può esserci un solo proprietario alla volta.",
+              "en": "It is Rust's unique system for managing memory: every value has a variable that is called its owner, and there can only be one owner at a time."
+            }
+          }
+        ]
+      },
+      "topicCount": 21
+    },
+    {
+      "slug": "go",
+      "frontmatter": {
+        "title": {
+          "it": "Go Developer",
+          "en": "Go Developer"
+        },
+        "brief": {
+          "it": "Semplicità, concorrenza nativa con Goroutines e microservizi cloud-native.",
+          "en": "Simplicity, native concurrency with Goroutines, and cloud-native microservices."
+        },
+        "description": {
+          "it": "Semplicità, concorrenza nativa con Goroutines e microservizi cloud-native.",
+          "en": "Simplicity, native concurrency with Goroutines, and cloud-native microservices."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Languages / Platforms",
+          "Web Development",
+          "DevOps"
+        ],
+        "type": "skill",
+        "order": 6,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "docker",
+          "kubernetes",
+          "backend"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché le interfacce in Go sono implicite?",
+              "en": "Why are interfaces in Go implicit?"
+            },
+            "a": {
+              "it": "Le interfacce implicite evitano dipendenze rigide tra i pacchetti, consentendo a un tipo di soddisfare un'interfaccia senza doverla dichiarare esplicitamente.",
+              "en": "Implicit interfaces prevent rigid package dependencies, allowing a type to satisfy an interface without explicitly declaring it."
+            }
+          },
+          {
+            "q": {
+              "it": "Come funzionano le goroutine rispetto ai thread del sistema operativo?",
+              "en": "How do goroutines compare to operating system threads?"
+            },
+            "a": {
+              "it": "Le goroutine sono molto più leggere dei thread OS, con uno stack iniziale di pochi kilobyte che cresce dinamicamente e un multiplexing gestito direttamente dal runtime di Go.",
+              "en": "Goroutines are much lighter than OS threads, featuring an initial stack of just a few kilobytes that grows dynamically, with multiplexing managed directly by the Go runtime."
+            }
+          }
+        ]
+      },
+      "topicCount": 39
+    },
+    {
+      "slug": "javascript",
+      "frontmatter": {
+        "title": {
+          "it": "JavaScript & React",
+          "en": "JavaScript & React Mastery"
+        },
+        "brief": {
+          "it": "Il linguaggio del web: motore V8, TypeScript, React moderno e gestione dello stato.",
+          "en": "The language of the web: V8 engine, TypeScript, modern React, and state management."
+        },
+        "description": {
+          "it": "Il linguaggio del web: motore V8, TypeScript, React moderno e gestione dello stato.",
+          "en": "The language of the web: V8 engine, TypeScript, modern React, and state management."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Languages / Platforms",
+          "Web Development",
+          "Mobile Development"
+        ],
+        "type": "skill",
+        "order": 7,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "typescript",
+          "react",
+          "frontend"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Cos'è l'Event Loop in JavaScript?",
+              "en": "What is the Event Loop in JavaScript?"
+            },
+            "a": {
+              "it": "L'Event Loop è il meccanismo che consente a JavaScript di eseguire operazioni asincrone non bloccanti gestendo il Call Stack, la Microtask Queue e la Task Queue.",
+              "en": "The Event Loop is the mechanism that allows JavaScript to perform non-blocking asynchronous operations by managing the Call Stack, Microtask Queue, and Task Queue."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché utilizzare TypeScript insieme a React?",
+              "en": "Why use TypeScript with React?"
+            },
+            "a": {
+              "it": "TypeScript fornisce un sistema di tipi statici che aiuta a prevenire errori a runtime, migliora l'esperienza di completamento automatico nel codice e semplifica il refactoring nelle applicazioni React.",
+              "en": "TypeScript provides a static type system that helps prevent runtime errors, improves autocomplete DX, and simplifies refactoring in React applications."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra state management locale e globale in React?",
+              "en": "What is the main difference between local and global state management in React?"
+            },
+            "a": {
+              "it": "Lo stato locale (useState) pertiene a un singolo componente o ai suoi figli diretti, mentre lo stato globale (Zustand, Redux) condivide i dati tra più componenti distanti nella gerarchia dell'applicazione.",
+              "en": "Local state (useState) belongs to a single component or its direct children, while global state (Zustand, Redux) shares data across multiple components distant in the application tree."
+            }
+          }
+        ]
+      },
+      "topicCount": 41
+    },
+    {
+      "slug": "sviluppo-web-database",
+      "frontmatter": {
+        "title": {
+          "it": "Sviluppo Web & Database",
+          "en": "Web & Database Architecture"
+        },
+        "brief": {
+          "it": "Architetture web distribuite, progettazione SQL/NoSQL, API REST/GraphQL e sicurezza.",
+          "en": "Distributed web architectures, SQL/NoSQL design, REST/GraphQL APIs, and security."
+        },
+        "description": {
+          "it": "Architetture web distribuite, progettazione SQL/NoSQL, API REST/GraphQL e sicurezza.",
+          "en": "Distributed web architectures, SQL/NoSQL design, REST/GraphQL APIs, and security."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Databases",
+          "Web Development"
+        ],
+        "type": "role",
+        "order": 8,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "sql",
+          "postgresql-dba",
+          "api-design"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché la normalizzazione è importante?",
+              "en": "Why is normalization important?"
+            },
+            "a": {
+              "it": "La normalizzazione riduce la ridondanza dei dati e previene anomalie, garantendo che ogni informazione sia memorizzata in un unico posto per mantenere alta l'integrità.",
+              "en": "Normalization reduces data redundancy and prevents anomalies, ensuring that each piece of information is stored in one place to maintain high data integrity."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza tra chiave primaria e chiave esterna?",
+              "en": "What is the difference between a primary key and a foreign key?"
+            },
+            "a": {
+              "it": "La chiave primaria identifica univocamente una riga in una tabella, mentre la chiave esterna crea un legame logico tra tabelle diverse riferendosi alla chiave primaria di un'altra.",
+              "en": "The primary key uniquely identifies a row in a table, while the foreign key creates a logical link between different tables by referencing the primary key of another."
+            }
+          }
+        ]
+      },
+      "topicCount": 81
+    },
+    {
+      "slug": "frontend-avanzato",
+      "frontmatter": {
+        "title": {
+          "it": "Frontend Avanzato",
+          "en": "Advanced Frontend & Creative Tech"
+        },
+        "brief": {
+          "it": "Architetture complesse, Microfrontends, Core Web Vitals, Hybrid Rendering e WebGL Shaders.",
+          "en": "Complex architectures, Microfrontends, Core Web Vitals, Hybrid Rendering, and WebGL Shaders."
+        },
+        "description": {
+          "it": "Architetture complesse, Microfrontends, Core Web Vitals, Hybrid Rendering e WebGL Shaders.",
+          "en": "Complex architectures, Microfrontends, Core Web Vitals, Hybrid Rendering, and WebGL Shaders."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Web Development"
+        ],
+        "type": "role",
+        "order": 9,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "frontend",
+          "react",
+          "typescript"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché è importante utilizzare i Microfrontend?",
+              "en": "Why is it important to use Microfrontends?"
+            },
+            "a": {
+              "it": "I microfrontend permettono a team diversi di lavorare in modo indipendente, migliorando la scalabilità e la velocità di rilascio del software in sistemi complessi.",
+              "en": "Microfrontends allow different teams to work independently, improving scalability and software delivery speed in complex systems."
+            }
+          },
+          {
+            "q": {
+              "it": "Cosa influenza maggiormente il punteggio dei Core Web Vitals?",
+              "en": "What most impacts Core Web Vitals scores?"
+            },
+            "a": {
+              "it": "L'esecuzione pesante di JavaScript, l'assenza di dimensioni esplicite per gli elementi multimediali e le risorse render-blocking sono i fattori principali che degradano le metriche.",
+              "en": "Heavy JavaScript execution, lack of explicit dimensions for media elements, and render-blocking resources are the main factors that degrade these metrics."
+            }
+          }
+        ]
+      },
+      "topicCount": 41
+    },
+    {
+      "slug": "backend-nodejs",
+      "frontmatter": {
+        "title": {
+          "it": "Backend Node.js",
+          "en": "Node.js & Distributed Backend"
+        },
+        "brief": {
+          "it": "Sviluppo server-side ad alte prestazioni con Node.js, NestJS, Fastify, ORM e Message Queues.",
+          "en": "High-performance server-side development with Node.js, NestJS, ORMs, and Message Queues."
+        },
+        "description": {
+          "it": "Sviluppo server-side ad alte prestazioni con Node.js, NestJS, Fastify, ORM e Message Queues.",
+          "en": "High-performance server-side development with Node.js, NestJS, ORMs, and Message Queues."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 10,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "nodejs",
+          "backend",
+          "api-design"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Cos'è l'Event Loop di Node.js e perché è importante?",
+              "en": "What is the Node.js Event Loop and why is it important?"
+            },
+            "a": {
+              "it": "L'Event Loop è il meccanismo che permette a Node.js di eseguire operazioni I/O non bloccanti pur essendo single-threaded, delegando le attività al kernel del sistema operativo o a libuv.",
+              "en": "The Event Loop is the mechanism that allows Node.js to perform non-blocking I/O operations despite being single-threaded, by delegating tasks to the OS kernel or libuv."
+            }
+          },
+          {
+            "q": {
+              "it": "Quando bisogna usare i Worker Threads in Node.js?",
+              "en": "When should you use Worker Threads in Node.js?"
+            },
+            "a": {
+              "it": "I Worker Threads vanno usati per compiti CPU-intensive come crittografia, elaborazione di immagini o calcoli complessi, per evitare di bloccare l'Event Loop principale.",
+              "en": "Worker Threads should be used for CPU-intensive tasks such as cryptography, image processing, or complex calculations, to avoid blocking the main Event Loop."
+            }
+          }
+        ]
+      },
+      "topicCount": 50
+    },
+    {
+      "slug": "cybersecurity",
+      "frontmatter": {
+        "title": {
+          "it": "Cybersecurity",
+          "en": "Cybersecurity & Offensive/Defensive Ops"
+        },
+        "brief": {
+          "it": "Sicurezza delle reti, OWASP Top 10, Crittografia applicata, Penetration Testing e Zero Trust.",
+          "en": "Network security, OWASP Top 10, applied cryptography, Pentesting, and Zero Trust."
+        },
+        "description": {
+          "it": "Sicurezza delle reti, OWASP Top 10, Crittografia applicata, Penetration Testing e Zero Trust.",
+          "en": "Network security, OWASP Top 10, applied cryptography, Pentesting, and Zero Trust."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Cyber Security"
+        ],
+        "type": "role",
+        "order": 11,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "linux",
+          "api-design",
+          "computer-science"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché la crittografia AES-GCM è considerata superiore?",
+              "en": "Why is AES-GCM encryption considered superior?"
+            },
+            "a": {
+              "it": "L'AES-GCM è superiore perché fornisce sia la riservatezza che l'autenticazione del messaggio in un'unica operazione, prevenendo attacchi di manipolazione dei dati.",
+              "en": "AES-GCM is superior because it provides both confidentiality and message authentication in a single operation, preventing data tampering attacks."
+            }
+          },
+          {
+            "q": {
+              "it": "Che differenza c'è tra un Web Application Firewall (WAF) e un IPS?",
+              "en": "What is the difference between a WAF and an IPS?"
+            },
+            "a": {
+              "it": "Il WAF opera a livello applicativo (Layer 7) per filtrare traffico HTTP specifico, mentre l'IPS analizza i protocolli di rete (Layer 3/4) per bloccare minacce generalizzate.",
+              "en": "A WAF operates at the application level (Layer 7) to filter specific HTTP traffic, while an IPS analyzes network protocols (Layer 3/4) to block general threats."
+            }
+          }
+        ]
+      },
+      "topicCount": 36
+    },
+    {
+      "slug": "maturita",
+      "frontmatter": {
+        "title": {
+          "it": "Esame di Maturità",
+          "en": "State Exam — Full-Stack Web Lifecycle"
+        },
+        "brief": {
+          "it": "Ripasso completo e interattivo per l'esame: Architetture Rete, Database, SQL, Python, Flask e Sicurezza.",
+          "en": "Complete interactive review: Network architectures, Databases, SQL, Python, Flask, and Security."
+        },
+        "description": {
+          "it": "Ripasso completo e interattivo per l'esame: Architetture Rete, Database, SQL, Python, Flask e Sicurezza.",
+          "en": "Complete interactive review: Network architectures, Databases, SQL, Python, Flask, and Security."
+        },
+        "group": "Percorsi Personali",
+        "otherGroups": [
+          "Web Development",
+          "Databases"
+        ],
+        "type": "role",
+        "order": 12,
+        "source": "personal",
+        "isNew": false,
+        "related": [
+          "sviluppo-web-database",
+          "python",
+          "fondamenti-programmazione"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual e la differenza tra autenticazione basata su Sessioni e quella basata su JWT?",
+              "en": "What is the difference between Session-based authentication and JWT authentication?"
+            },
+            "a": {
+              "it": "Le sessioni salvano lo stato dell'utente sul server (in memoria o database) e usano un cookie con un ID univoco. I JWT sono token stateless contenenti payload firmati crittograficamente, convalidabili direttamente da qualsiasi server senza consultare una sessione condivisa.",
+              "en": "Session authentication keeps user state on the server (in memory or database) linked to a client cookie ID. JWTs are stateless cryptographically signed tokens verified independently by receiving servers without central storage lookup."
+            }
+          },
+          {
+            "q": {
+              "it": "Perche si adotta il Repository Pattern invece di scrivere query SQL direttamente nelle route Flask?",
+              "en": "Why should we adopt the Repository Pattern rather than executing raw SQL in Flask routes?"
+            },
+            "a": {
+              "it": "Il Repository Pattern separa nettamente la gestione della persistenza dati dalla logica web. Questo approccio migliora la leggibilita, evita duplicazioni di query identiche e consente di testare il codice con maggiore facilita.",
+              "en": "The Repository Pattern decouples persistence access routines from web controller logic. This improves code maintainability, avoids query repetition, and makes automated unit testing significantly simpler."
+            }
+          },
+          {
+            "q": {
+              "it": "Perche un database SQLite locale non e adatto per il deploy gratuito su piattaforme come Render o Heroku?",
+              "en": "Why is local SQLite unsuitable for deployment on free cloud platforms such as Render or Heroku?"
+            },
+            "a": {
+              "it": "Molte piattaforme cloud utilizzano dischi effimeri che si ripristinano ad ogni riavvio o ridistribuzione del container, cancellando il file SQLite locale. In produzione e necessario connettere un DBMS esterno persistente come PostgreSQL.",
+              "en": "Free cloud platforms use ephemeral containers whose local disks are reset upon redeploying or sleeping, erasing SQLite files. Production web applications must connect to a remote persistent database service like PostgreSQL."
+            }
+          }
+        ]
+      },
+      "topicCount": 55
+    },
+    {
+      "slug": "frontend",
+      "frontmatter": {
+        "title": {
+          "it": "Frontend Developer",
+          "en": "Frontend Developer"
+        },
+        "brief": {
+          "it": "Guida passo passo per diventare sviluppatore Frontend moderno.",
+          "en": "Step by step guide to becoming a modern frontend developer."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare uno sviluppatore Frontend professionista, coprendo dalle fondamenta del web fino alle architetture complesse e scalabili.",
+          "en": "A comprehensive roadmap to becoming a professional Frontend developer, covering everything from web fundamentals to complex and scalable architectures."
+        },
+        "group": "Web Development",
+        "otherGroups": [],
+        "type": "role",
+        "order": 20,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "html",
+          "css",
+          "javascript",
+          "react",
+          "typescript"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quanto tempo ci vuole per diventare un Frontend Developer?",
+              "en": "How long does it take to become a Frontend Developer?"
+            },
+            "a": {
+              "it": "Dipende dall'intensità dello studio, ma solitamente servono da 6 a 12 mesi di pratica costante per essere pronti per il mondo lavorativo.",
+              "en": "It depends on study intensity, but usually it takes 6 to 12 months of consistent practice to be ready for the job market."
+            }
+          },
+          {
+            "q": {
+              "it": "È obbligatorio imparare tutti i framework?",
+              "en": "Is it mandatory to learn every framework?"
+            },
+            "a": {
+              "it": "No, è meglio concentrarsi profondamente su uno, come React, e capire bene i concetti sottostanti piuttosto che conoscere superficialmente molti strumenti.",
+              "en": "No, it is better to focus deeply on one, like React, and understand the underlying concepts well rather than knowing many tools superficially."
+            }
+          }
+        ]
+      },
+      "topicCount": 12
+    },
+    {
+      "slug": "backend",
+      "frontmatter": {
+        "title": {
+          "it": "Backend Developer",
+          "en": "Backend Developer"
+        },
+        "brief": {
+          "it": "Guida passo passo per diventare sviluppatore Backend moderno.",
+          "en": "Step by step guide to becoming a modern backend developer."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare uno sviluppatore backend, coprendo dai concetti fondamentali di rete fino alle architetture a microservizi e la gestione in produzione.",
+          "en": "Comprehensive roadmap for becoming a backend developer, covering everything from fundamental networking concepts to microservices architecture and production management."
+        },
+        "group": "Web Development",
+        "otherGroups": [],
+        "type": "role",
+        "order": 21,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "api-design",
+          "sql",
+          "docker",
+          "nodejs",
+          "python"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "È meglio imparare prima il frontend?",
+              "en": "Is it better to learn frontend first?"
+            },
+            "a": {
+              "it": "Non è obbligatorio, ma avere una conoscenza di base di HTML e CSS ti aiuterà molto a capire come il client consuma le tue API.",
+              "en": "It is not mandatory, but having a basic knowledge of HTML and CSS will greatly help you understand how the client consumes your APIs."
+            }
+          },
+          {
+            "q": {
+              "it": "Quanto è importante la matematica per un backend dev?",
+              "en": "How important is math for a backend dev?"
+            },
+            "a": {
+              "it": "La matematica di base è utile per la logica, ma non è necessario essere esperti di analisi o statistica avanzata nella maggior parte dei lavori.",
+              "en": "Basic math is useful for logic, but you don't need to be an expert in calculus or advanced statistics for most jobs."
+            }
+          }
+        ]
+      },
+      "topicCount": 12
+    },
+    {
+      "slug": "full-stack",
+      "frontmatter": {
+        "title": {
+          "it": "Sviluppatore Full Stack",
+          "en": "Full Stack Developer"
+        },
+        "brief": {
+          "it": "Percorso completo tra frontend, backend, database e deploy in produzione.",
+          "en": "End-to-end guide covering frontend, backend, databases, and deployment."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare uno Sviluppatore Full Stack, coprendo tutto il ciclo di vita, dal front-end all'infrastruttura cloud.",
+          "en": "A comprehensive roadmap to become a Full Stack Developer, covering the entire lifecycle from front-end to cloud infrastructure."
+        },
+        "group": "Web Development",
+        "otherGroups": [],
+        "type": "role",
+        "order": 22,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "frontend",
+          "backend",
+          "docker",
+          "react"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quanto tempo occorre per diventare uno Sviluppatore Full Stack?",
+              "en": "How long does it take to become a Full Stack Developer?"
+            },
+            "a": {
+              "it": "Dipende dall'impegno, ma generalmente richiede da 6 a 12 mesi di studio costante per acquisire le competenze necessarie per progetti reali.",
+              "en": "It depends on your dedication, but generally it takes 6 to 12 months of consistent study to gain the necessary skills for real-world projects."
+            }
+          },
+          {
+            "q": {
+              "it": "Devo imparare tutto quello che c'è in questa roadmap?",
+              "en": "Do I need to learn everything in this roadmap?"
+            },
+            "a": {
+              "it": "Non subito. Focalizzati sui concetti fondamentali e approfondisci gli strumenti specifici in base alle esigenze dei progetti che affronti.",
+              "en": "Not immediately. Focus on the core concepts and deepen your knowledge of specific tools based on the needs of the projects you work on."
+            }
+          }
+        ]
+      },
+      "topicCount": 11
+    },
+    {
+      "slug": "api-design",
+      "frontmatter": {
+        "title": {
+          "it": "Progettazione API",
+          "en": "API Design"
+        },
+        "brief": {
+          "it": "Come progettare, documentare, mettere in sicurezza e versionare API robuste.",
+          "en": "Learn how to design, document, secure, and version robust APIs."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare un esperto in Progettazione API, coprendo dai protocolli fondamentali fino all'architettura su larga scala.",
+          "en": "Comprehensive roadmap to become an expert in API Design, covering everything from fundamental protocols to large-scale architecture."
+        },
+        "group": "Web Development",
+        "otherGroups": [],
+        "type": "role",
+        "order": 23,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "backend",
+          "graphql",
+          "cybersecurity"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra REST e GraphQL?",
+              "en": "What is the main difference between REST and GraphQL?"
+            },
+            "a": {
+              "it": "REST è orientato alle risorse, dove ogni endpoint rappresenta un'entità specifica. GraphQL è orientato ai dati, consentendo al client di richiedere esattamente ciò di cui ha bisogno.",
+              "en": "REST is resource-oriented, where each endpoint represents a specific entity. GraphQL is data-oriented, allowing the client to request exactly what it needs."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché il versioning è così importante nelle API?",
+              "en": "Why is versioning so important in APIs?"
+            },
+            "a": {
+              "it": "Il versioning permette di introdurre cambiamenti senza rompere le applicazioni degli utenti esistenti, garantendo la retrocompatibilità del sistema.",
+              "en": "Versioning allows you to introduce changes without breaking existing users' applications, ensuring backward compatibility of the system."
+            }
+          }
+        ]
+      },
+      "topicCount": 12
+    },
+    {
+      "slug": "git-github",
+      "frontmatter": {
+        "title": {
+          "it": "Git e GitHub",
+          "en": "Git and GitHub"
+        },
+        "brief": {
+          "it": "Controllo di versione, flussi di branching, pull request e collaborazione.",
+          "en": "Version control, branching workflows, pull requests, and collaboration."
+        },
+        "description": {
+          "it": "Un percorso completo per padroneggiare il sistema di controllo versione Git e la piattaforma collaborativa GitHub, essenziale per ogni sviluppatore professionista.",
+          "en": "A comprehensive path to master the Git version control system and the GitHub collaborative platform, essential for every professional developer."
+        },
+        "group": "Web Development",
+        "otherGroups": [
+          "DevOps"
+        ],
+        "type": "skill",
+        "order": 26,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "devops",
+          "linux",
+          "full-stack"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra Git e GitHub?",
+              "en": "What is the main difference between Git and GitHub?"
+            },
+            "a": {
+              "it": "Git è il software locale per il controllo di versione, mentre GitHub è una piattaforma cloud che ospita repository Git e offre strumenti di collaborazione.",
+              "en": "Git is the local version control software, while GitHub is a cloud platform that hosts Git repositories and provides collaboration tools."
+            }
+          },
+          {
+            "q": {
+              "it": "Posso usare Git senza GitHub?",
+              "en": "Can I use Git without GitHub?"
+            },
+            "a": {
+              "it": "Certamente, Git funziona perfettamente in locale o su server privati (es. GitLab, Bitbucket o server autonomi).",
+              "en": "Certainly, Git works perfectly locally or on private servers (e.g., GitLab, Bitbucket, or self-hosted servers)."
+            }
+          }
+        ]
+      },
+      "topicCount": 14
+    },
+    {
+      "slug": "typescript",
+      "frontmatter": {
+        "title": {
+          "it": "TypeScript",
+          "en": "TypeScript"
+        },
+        "brief": {
+          "it": "Tipizzazione statica, generics, type narrowing, utility types e configurazione.",
+          "en": "Static typing, generics, type narrowing, utility types, and tooling."
+        },
+        "description": {
+          "it": "Roadmap completa per padroneggiare TypeScript, partendo dai concetti fondamentali della tipizzazione statica fino all'architettura di sistemi complessi in produzione.",
+          "en": "Comprehensive roadmap to master TypeScript, starting from fundamental static typing concepts up to complex system architecture in production environments."
+        },
+        "group": "Languages / Platforms",
+        "otherGroups": [
+          "Web Development",
+          "Mobile Development"
+        ],
+        "type": "skill",
+        "order": 44,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "javascript",
+          "react",
+          "nodejs"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "TypeScript sostituisce JavaScript?",
+              "en": "Does TypeScript replace JavaScript?"
+            },
+            "a": {
+              "it": "No, TypeScript è un superset di JavaScript che aggiunge tipizzazione statica, trasformandosi poi in JS puro per l'esecuzione.",
+              "en": "No, TypeScript is a superset of JavaScript that adds static typing, eventually transpiling to pure JS for execution."
+            }
+          },
+          {
+            "q": {
+              "it": "È sempre necessario usare 'any'?",
+              "en": "Is it always necessary to use 'any'?"
+            },
+            "a": {
+              "it": "L'uso di 'any' dovrebbe essere evitato il più possibile perché disabilita i controlli di sicurezza, vanificando i benefici di TypeScript.",
+              "en": "The use of 'any' should be avoided as much as possible because it disables safety checks, negating the benefits of TypeScript."
+            }
+          }
+        ]
+      },
+      "topicCount": 11
+    },
+    {
+      "slug": "sql",
+      "frontmatter": {
+        "title": {
+          "it": "SQL",
+          "en": "SQL"
+        },
+        "brief": {
+          "it": "Query, join, aggregazioni, indici, transazioni e ottimizzazione delle query.",
+          "en": "Queries, joins, aggregations, indexes, transactions, and query optimization."
+        },
+        "description": {
+          "it": "Un percorso strutturato per padroneggiare il linguaggio SQL, dalle query di base alla progettazione avanzata di basi di dati relazionali, ottimizzazione delle prestazioni e gestione in produzione.",
+          "en": "A structured path to master SQL, from basic queries to advanced relational database design, performance optimization, and production-level management."
+        },
+        "group": "Languages / Platforms",
+        "otherGroups": [
+          "Databases",
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 48,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "postgresql-dba",
+          "sviluppo-web-database",
+          "data-analyst"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è la differenza tra SQL e NoSQL?",
+              "en": "What is the difference between SQL and NoSQL?"
+            },
+            "a": {
+              "it": "SQL gestisce dati strutturati con schemi fissi in tabelle relazionali, mentre NoSQL è orientato a modelli di dati flessibili come documenti, grafi o coppie chiave-valore, ideali per scalabilità orizzontale.",
+              "en": "SQL handles structured data with fixed schemas in relational tables, while NoSQL is oriented towards flexible data models like documents, graphs, or key-value pairs, ideal for horizontal scalability."
+            }
+          },
+          {
+            "q": {
+              "it": "È meglio usare ORM o query SQL scritte a mano?",
+              "en": "Is it better to use ORM or raw SQL queries?"
+            },
+            "a": {
+              "it": "Gli ORM velocizzano lo sviluppo, ma le query scritte a mano (raw) sono necessarie per ottimizzare operazioni complesse che l'ORM potrebbe gestire in modo inefficiente.",
+              "en": "ORMs speed up development, but raw SQL queries are necessary to optimize complex operations that the ORM might handle inefficiently."
+            }
+          }
+        ]
+      },
+      "topicCount": 15
+    },
+    {
+      "slug": "devops",
+      "frontmatter": {
+        "title": {
+          "it": "DevOps Engineer",
+          "en": "DevOps Engineer"
+        },
+        "brief": {
+          "it": "Pipeline CI/CD, container, Infrastructure as Code e osservabilità.",
+          "en": "CI/CD pipelines, containers, Infrastructure as Code, and observability."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare un DevOps Engineer, coprendo l'intero ciclo di vita del software dallo sviluppo alla gestione dell'infrastruttura su larga scala.",
+          "en": "A comprehensive roadmap to becoming a DevOps Engineer, covering the entire software lifecycle from development to large-scale infrastructure management."
+        },
+        "group": "DevOps",
+        "otherGroups": [
+          "Web Development"
+        ],
+        "type": "role",
+        "order": 50,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "docker",
+          "kubernetes",
+          "terraform",
+          "linux"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "È necessaria una laurea in informatica per diventare DevOps?",
+              "en": "Do I need a Computer Science degree to become a DevOps Engineer?"
+            },
+            "a": {
+              "it": "Non è obbligatoria, ma una solida comprensione dei fondamenti (reti, sistemi, algoritmi) è fondamentale. La pratica costante e le certificazioni contano spesso più del titolo di studio.",
+              "en": "It is not mandatory, but a solid understanding of the fundamentals (networks, systems, algorithms) is essential. Constant practice and certifications often count more than a degree."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra DevOps e SRE?",
+              "en": "What is the main difference between DevOps and SRE?"
+            },
+            "a": {
+              "it": "DevOps è più una filosofia o una cultura di collaborazione; Site Reliability Engineering (SRE) è un'implementazione pratica che utilizza l'ingegneria software per risolvere problemi operativi.",
+              "en": "DevOps is more of a philosophy or culture of collaboration; Site Reliability Engineering (SRE) is a practical implementation that uses software engineering to solve operational problems."
+            }
+          }
+        ]
+      },
+      "topicCount": 12
+    },
+    {
+      "slug": "linux",
+      "frontmatter": {
+        "title": {
+          "it": "Linux",
+          "en": "Linux"
+        },
+        "brief": {
+          "it": "Basi del kernel, filesystem, systemd, permessi, rete e diagnostica di sistema.",
+          "en": "Kernel basics, filesystem, systemd, permissions, networking, and troubleshooting."
+        },
+        "description": {
+          "it": "Un percorso formativo completo per padroneggiare Linux, dalle basi del sistema operativo fino all'amministrazione avanzata e all'architettura di sistemi in produzione.",
+          "en": "A comprehensive training path to master Linux, from operating system fundamentals to advanced administration and production-grade system architecture."
+        },
+        "group": "DevOps",
+        "otherGroups": [],
+        "type": "skill",
+        "order": 55,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "shell-bash",
+          "docker",
+          "cybersecurity"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché studiare Linux se esistono i container?",
+              "en": "Why study Linux if containers exist?"
+            },
+            "a": {
+              "it": "I container girano comunque su un kernel Linux. Conoscere le basi del sistema ti permette di risolvere problemi di rete, permessi e performance che spesso bloccano i container.",
+              "en": "Containers still run on a Linux kernel. Knowing the OS fundamentals allows you to troubleshoot network, permission, and performance issues that often block containers."
+            }
+          },
+          {
+            "q": {
+              "it": "Qual è la distribuzione migliore per iniziare?",
+              "en": "Which distribution is best to start with?"
+            },
+            "a": {
+              "it": "Ubuntu o Debian sono ottime scelte grazie alla vasta documentazione. L'importante è imparare la riga di comando, poiché i concetti di base sono comuni a tutte.",
+              "en": "Ubuntu or Debian are excellent choices due to their extensive documentation. The important part is learning the command line, as core concepts are common to all."
+            }
+          }
+        ]
+      },
+      "topicCount": 12
+    },
+    {
+      "slug": "system-design",
+      "frontmatter": {
+        "title": {
+          "it": "System Design",
+          "en": "System Design"
+        },
+        "brief": {
+          "it": "Scalabilità, load balancing, caching, sharding, code e consenso distribuito.",
+          "en": "Scalability, load balancing, caching, sharding, queues, and distributed consensus."
+        },
+        "description": {
+          "it": "Roadmap completa per apprendere il System Design, progettata per ingegneri che desiderano costruire architetture scalabili, affidabili e performanti.",
+          "en": "Comprehensive System Design roadmap designed for engineers who want to build scalable, reliable, and high-performance architectures."
+        },
+        "group": "Computer Science",
+        "otherGroups": [
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 82,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "software-architect",
+          "backend",
+          "redis"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché è importante il System Design nei colloqui tecnici?",
+              "en": "Why is System Design important in technical interviews?"
+            },
+            "a": {
+              "it": "Dimostra la capacità di vedere oltre il singolo frammento di codice, valutando come i componenti interagiscono per risolvere problemi su larga scala.",
+              "en": "It demonstrates the ability to see beyond individual code snippets, evaluating how components interact to solve large-scale problems."
+            }
+          },
+          {
+            "q": {
+              "it": "Esiste una soluzione perfetta per un System Design?",
+              "en": "Is there a perfect solution for System Design?"
+            },
+            "a": {
+              "it": "No, ogni architettura è un compromesso (trade-off) basato sui requisiti specifici di business e sui vincoli tecnici del progetto.",
+              "en": "No, every architecture is a set of trade-offs based on specific business requirements and project technical constraints."
+            }
+          }
+        ]
+      },
+      "topicCount": 14
+    },
+    {
+      "slug": "software-architect",
+      "frontmatter": {
+        "title": {
+          "it": "Software Architect",
+          "en": "Software Architect"
+        },
+        "brief": {
+          "it": "Trade-off architetturali, microservizi, sistemi event-driven e leadership tecnica.",
+          "en": "Architectural trade-offs, microservices, event-driven systems, and technical leadership."
+        },
+        "description": {
+          "it": "Roadmap completa per diventare un Software Architect, coprendo dai fondamentali di ingegneria del software fino alla progettazione di sistemi distribuiti scalabili e resilienti.",
+          "en": "A comprehensive roadmap to become a Software Architect, covering everything from software engineering fundamentals to designing scalable and resilient distributed systems."
+        },
+        "group": "Computer Science",
+        "otherGroups": [],
+        "type": "role",
+        "order": 84,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "system-design",
+          "software-design-architecture",
+          "engineering-manager"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è la differenza principale tra un Senior Developer e un Software Architect?",
+              "en": "What is the main difference between a Senior Developer and a Software Architect?"
+            },
+            "a": {
+              "it": "Un Senior Developer si concentra sull'eccellenza del codice e sulla risoluzione di ticket, mentre un Architetto valuta l'impatto a lungo termine, i costi e il compromesso tra diverse soluzioni tecnologiche.",
+              "en": "A Senior Developer focuses on code excellence and ticket resolution, whereas an Architect evaluates long-term impact, costs, and the trade-offs between different technological solutions."
+            }
+          },
+          {
+            "q": {
+              "it": "È obbligatorio conoscere il Cloud per essere un Architetto?",
+              "en": "Is it mandatory to know Cloud to be an Architect?"
+            },
+            "a": {
+              "it": "Nel mercato attuale, sì. Quasi tutti i sistemi moderni sono basati su infrastrutture cloud, quindi la comprensione dei servizi gestiti e della scalabilità è essenziale.",
+              "en": "In the current market, yes. Almost all modern systems are based on cloud infrastructure, so understanding managed services and scalability is essential."
+            }
+          }
+        ]
+      },
+      "topicCount": 11
+    },
+    {
+      "slug": "ai-engineer",
+      "frontmatter": {
+        "title": {
+          "it": "AI Engineer",
+          "en": "AI Engineer"
+        },
+        "brief": {
+          "it": "LLM, embedding, pipeline RAG, output strutturati, eval e applicazioni AI.",
+          "en": "LLMs, embeddings, RAG pipelines, structured outputs, evals, and AI apps."
+        },
+        "description": {
+          "it": "Roadmap completa per intraprendere la carriera di AI Engineer, coprendo dai fondamenti matematici fino alla messa in produzione di sistemi complessi di machine learning.",
+          "en": "A comprehensive roadmap for pursuing an AI Engineer career, covering everything from mathematical foundations to deploying complex machine learning systems."
+        },
+        "group": "Machine Learning",
+        "otherGroups": [],
+        "type": "role",
+        "order": 92,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "ai-agents",
+          "prompt-engineering",
+          "python"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è la differenza tra Data Scientist e AI Engineer?",
+              "en": "What is the difference between a Data Scientist and an AI Engineer?"
+            },
+            "a": {
+              "it": "Il Data Scientist si focalizza sull'analisi statistica e sull'estrazione di insight, mentre l'AI Engineer si concentra sull'ingegnerizzazione e sulla messa in produzione di modelli scalabili.",
+              "en": "A Data Scientist focuses on statistical analysis and insight extraction, whereas an AI Engineer focuses on engineering and deploying scalable machine learning models."
+            }
+          },
+          {
+            "q": {
+              "it": "È necessario un dottorato per iniziare?",
+              "en": "Is a PhD necessary to get started?"
+            },
+            "a": {
+              "it": "Assolutamente no. Sebbene la ricerca richieda titoli accademici, il ruolo di AI Engineer richiede principalmente capacità pratiche di programmazione e comprensione architetturale.",
+              "en": "Absolutely not. While research roles often require advanced degrees, the AI Engineer role primarily demands practical programming skills and architectural understanding."
+            }
+          }
+        ]
+      },
+      "topicCount": 10
+    }
+  ],
+  "bestPractices": [
+    {
+      "slug": "api-security",
+      "frontmatter": {
+        "title": {
+          "it": "Sicurezza API",
+          "en": "API Security"
+        },
+        "brief": {
+          "it": "Checklist essenziale per proteggere endpoint REST/GraphQL, autenticazione e rate limiting.",
+          "en": "Essential checklist to secure REST/GraphQL endpoints, authentication, and rate limiting."
+        },
+        "description": {
+          "it": "Checklist essenziale per proteggere endpoint REST/GraphQL, autenticazione e rate limiting.",
+          "en": "Essential checklist to secure REST/GraphQL endpoints, authentication, and rate limiting."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 1,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "api-design",
+          "cybersecurity"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché dovrei evitare l'autenticazione Basic nelle API moderne?",
+              "en": "Why should I avoid Basic Authentication in modern APIs?"
+            },
+            "a": {
+              "it": "L'autenticazione Basic invia le credenziali in chiaro a ogni richiesta, rendendole vulnerabili se non correttamente protette da TLS. Si raccomanda l'uso di standard come OAuth2 o JWT per una maggiore sicurezza.",
+              "en": "Basic Authentication sends credentials in cleartext with every request, making them vulnerable if not properly secured by TLS. Using standards like OAuth2 or JWT is recommended for better security."
+            }
+          },
+          {
+            "q": {
+              "it": "Come posso prevenire attacchi di tipo injection tramite l'input dell'utente?",
+              "en": "How can I prevent injection attacks through user input?"
+            },
+            "a": {
+              "it": "È fondamentale validare sempre l'input lato server, utilizzare query parametrizzate per i database e implementare una rigorosa validazione del Content-Type per prevenire l'esecuzione di script malevoli.",
+              "en": "It is crucial to always validate input server-side, use parameterized queries for databases, and implement strict Content-Type validation to prevent the execution of malicious scripts."
+            }
+          }
+        ]
+      },
+      "topicCount": 52
+    },
+    {
+      "slug": "aws",
+      "frontmatter": {
+        "title": {
+          "it": "Best Practice AWS",
+          "en": "AWS Best Practices"
+        },
+        "brief": {
+          "it": "Linee guida operative per sicurezza IAM, networking, osservabilità e costi su AWS.",
+          "en": "Operational guidelines for IAM security, networking, observability, and cost control on AWS."
+        },
+        "description": {
+          "it": "Linee guida operative per sicurezza IAM, networking, osservabilità e costi su AWS.",
+          "en": "Operational guidelines for IAM security, networking, observability, and cost control on AWS."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 2,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "aws",
+          "devops",
+          "terraform"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché è importante disabilitare l'accesso SSH diretto sulle istanze EC2?",
+              "en": "Why is it important to disable direct SSH access on EC2 instances?"
+            },
+            "a": {
+              "it": "Disabilitare l'accesso SSH diretto riduce la superficie di attacco delle istanze EC2. Si consiglia di utilizzare sistemi di accesso sicuro come AWS Systems Manager Session Manager per la manutenzione.",
+              "en": "Disabling direct SSH access reduces the attack surface of EC2 instances. It is recommended to use secure access systems like AWS Systems Manager Session Manager for maintenance."
+            }
+          },
+          {
+            "q": {
+              "it": "Come posso prevenire costi imprevisti su AWS?",
+              "en": "How can I prevent unexpected costs on AWS?"
+            },
+            "a": {
+              "it": "È fondamentale impostare avvisi di fatturazione (billing alerts), monitorare i limiti dei servizi AWS e utilizzare tag appropriati su tutte le risorse per una corretta attribuzione dei costi.",
+              "en": "It is essential to set up billing alerts, monitor AWS service limits, and apply proper tags to all resources for accurate cost allocation."
+            }
+          }
+        ]
+      },
+      "topicCount": 50
+    },
+    {
+      "slug": "backend-performance",
+      "frontmatter": {
+        "title": {
+          "it": "Performance Backend",
+          "en": "Backend Performance"
+        },
+        "brief": {
+          "it": "Tecniche pratiche di caching, indicizzazione database, I/O asincrono e scalabilità.",
+          "en": "Practical techniques for caching, database indexing, async I/O, and scalability."
+        },
+        "description": {
+          "it": "Tecniche pratiche di caching, indicizzazione database, I/O asincrono e scalabilità.",
+          "en": "Practical techniques for caching, database indexing, async I/O, and scalability."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 3,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "backend",
+          "postgresql-dba",
+          "redis"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Come posso migliorare le prestazioni di lettura su un database con un alto carico di transazioni?",
+              "en": "How can I improve read performance on a database with a high transaction load?"
+            },
+            "a": {
+              "it": "Per ottimizzare le prestazioni di lettura, è fondamentale implementare un'efficace indicizzazione dei campi più cercati, utilizzare la denormalizzazione per evitare JOIN complessi, sfruttare la replica del database per separare le letture dalle scritture e introdurre meccanismi di caching a livello applicativo.",
+              "en": "To optimize read performance, it is crucial to implement efficient database indexing on frequently queried fields, use denormalization to avoid complex JOINs, leverage database replication to separate reads from writes, and introduce caching mechanisms at the application level."
+            }
+          },
+          {
+            "q": {
+              "it": "Quando è opportuno delegare le operazioni pesanti a code e job asincroni?",
+              "en": "When is it appropriate to offload heavy operations to background queues and async jobs?"
+            },
+            "a": {
+              "it": "È consigliabile delegare l'elaborazione pesante, come l'invio di email, la generazione di report o l'elaborazione di immagini, a job asincroni o message broker ogni volta che l'operazione non richiede una risposta immediata per l'utente, migliorando così i tempi di risposta della API e la scalabilità complessiva del sistema.",
+              "en": "It is advisable to offload heavy processing, such as sending emails, generating reports, or image processing, to background jobs or message brokers whenever the operation does not require an immediate response for the user, thereby improving API response times and overall system scalability."
+            }
+          }
+        ]
+      },
+      "topicCount": 47
+    },
+    {
+      "slug": "code-review",
+      "frontmatter": {
+        "title": {
+          "it": "Code Review",
+          "en": "Code Review"
+        },
+        "brief": {
+          "it": "Come condurre e ricevere code review efficaci, costruttive e orientate alla qualità.",
+          "en": "How to conduct and receive effective, constructive, quality-focused code reviews."
+        },
+        "description": {
+          "it": "Come condurre e ricevere code review efficaci, costruttive e orientate alla qualità.",
+          "en": "How to conduct and receive effective, constructive, quality-focused code reviews."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 4,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "code-review",
+          "git-github",
+          "qa"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Come posso fornire feedback costruttivi senza sembrare aggressivo?",
+              "en": "How can I provide constructive feedback without sounding aggressive?"
+            },
+            "a": {
+              "it": "Usa un tono collaborativo, poni domande invece di dare ordini e focalizzati sul codice anziché sulla persona. Apprezza sempre il lavoro svolto prima di suggerire modifiche.",
+              "en": "Use a collaborative tone, ask questions instead of giving orders, and focus on the code rather than the person. Always appreciate the work done before suggesting changes."
+            }
+          },
+          {
+            "q": {
+              "it": "Cosa devo fare se il revisore e l'autore non sono d'accordo su una modifica?",
+              "en": "What should I do if the reviewer and author disagree on a change?"
+            },
+            "a": {
+              "it": "Cercate prima di discutere razionalmente le opzioni basandovi sugli standard del team. Se lo stallo persiste, coinvolgete un lead tecnico o un esperto di dominio per una decisione definitiva.",
+              "en": "Try to discuss the options rationally based on team standards first. If the impasse persists, involve a technical lead or subject matter expert for a final decision."
+            }
+          }
+        ]
+      },
+      "topicCount": 71
+    },
+    {
+      "slug": "frontend-performance",
+      "frontmatter": {
+        "title": {
+          "it": "Performance Frontend",
+          "en": "Frontend Performance"
+        },
+        "brief": {
+          "it": "Ottimizzazione di Core Web Vitals, bundle JS, immagini, font e rendering critico.",
+          "en": "Optimizing Core Web Vitals, JS bundles, images, fonts, and critical rendering path."
+        },
+        "description": {
+          "it": "Ottimizzazione di Core Web Vitals, bundle JS, immagini, font e rendering critico.",
+          "en": "Optimizing Core Web Vitals, JS bundles, images, fonts, and critical rendering path."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 5,
+        "source": "community",
+        "isNew": false,
+        "related": [
+          "frontend",
+          "frontend-avanzato",
+          "react"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Qual è il modo più efficace per migliorare i Core Web Vitals?",
+              "en": "What is the most effective way to improve Core Web Vitals?"
+            },
+            "a": {
+              "it": "Il metodo migliore è combinare l'ottimizzazione del percorso di rendering critico (inline del CSS critico), il caricamento differito delle immagini (lazy loading) e la garanzia che gli elementi di layout abbiano dimensioni fisse per prevenire il Cumulative Layout Shift.",
+              "en": "The best method is to combine critical rendering path optimization (inlining critical CSS), lazy loading images, and ensuring layout elements have fixed dimensions to prevent Cumulative Layout Shift."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché è importante monitorare la dimensione dei bundle JavaScript?",
+              "en": "Why is it important to monitor JavaScript bundle size?"
+            },
+            "a": {
+              "it": "Bundle JavaScript pesanti aumentano drasticamente il tempo di interattività (TTI) e il tempo di esecuzione, specialmente su dispositivi mobili meno potenti, rallentando l'esperienza utente complessiva.",
+              "en": "Heavy JavaScript bundles drastically increase Time to Interactive (TTI) and execution time, especially on lower-end mobile devices, slowing down the overall user experience."
+            }
+          }
+        ]
+      },
+      "topicCount": 49
+    }
+  ]
+}

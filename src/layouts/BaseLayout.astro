@@ -11,7 +11,7 @@ import { Toaster } from '../components/Toast';
 import { cn } from '../lib/classname';
 import { localizePath } from '../i18n/ui';
 
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 
 export interface Props {
   title?: string;
@@ -59,7 +59,7 @@ const {
 <!doctype html>
 <html lang={lang} class={cn('dark', htmlClassName)}>
   <head>
-    <ViewTransitions />
+    <ClientRouter />
     <meta charset="UTF-8" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -129,8 +129,9 @@ const {
     <script>
       let revealObserver: IntersectionObserver | null = null;
       let revealFallbackTimer: number | null = null;
+      let spotlightHandler: ((e: PointerEvent) => void) | null = null;
 
-      function setupScrollReveals() {
+      function teardownPageEffects() {
         if (revealObserver) {
           revealObserver.disconnect();
           revealObserver = null;
@@ -139,60 +140,87 @@ const {
           window.clearTimeout(revealFallbackTimer);
           revealFallbackTimer = null;
         }
+        if (spotlightHandler) {
+          document.removeEventListener('pointermove', spotlightHandler);
+          spotlightHandler = null;
+        }
+      }
+
+      function setupScrollReveals() {
+        teardownPageEffects();
 
         const els = Array.from(
-          document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-stagger]'),
+          document.querySelectorAll<HTMLElement>(
+            '[data-reveal], [data-reveal-stagger], [data-reveal-title]',
+          ),
         );
-        if (els.length === 0) return;
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced || !('IntersectionObserver' in window)) {
-          els.forEach((el) => {
-            el.classList.remove('reveal-pending');
-            el.classList.add('reveal-visible');
-          });
-          return;
-        }
-
-        els.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.94) {
-            el.classList.remove('reveal-pending');
-            el.classList.add('reveal-visible');
+        if (els.length > 0) {
+          if (reduced || !('IntersectionObserver' in window)) {
+            els.forEach((el) => {
+              el.classList.remove('reveal-pending');
+              el.classList.add('reveal-visible');
+            });
           } else {
-            el.classList.add('reveal-pending');
-          }
-        });
-
-        revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.remove('reveal-pending');
-                entry.target.classList.add('reveal-visible');
-                revealObserver?.unobserve(entry.target);
+            els.forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.9) {
+                el.classList.remove('reveal-pending');
+                el.classList.add('reveal-visible');
+              } else {
+                el.classList.add('reveal-pending');
               }
             });
-          },
-          { threshold: 0.06, rootMargin: '0px 0px -36px 0px' },
-        );
 
-        els.forEach((el) => {
-          if (el.classList.contains('reveal-pending')) {
-            revealObserver?.observe(el);
+            revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.remove('reveal-pending');
+                    entry.target.classList.add('reveal-visible');
+                    revealObserver?.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.04, rootMargin: '0px 0px -12% 0px' },
+            );
+
+            els.forEach((el) => {
+              if (el.classList.contains('reveal-pending')) {
+                revealObserver?.observe(el);
+              }
+            });
+
+            // Safety fallback so no section can ever remain stuck at opacity: 0
+            revealFallbackTimer = window.setTimeout(() => {
+              els.forEach((el) => {
+                el.classList.remove('reveal-pending');
+                el.classList.add('reveal-visible');
+              });
+            }, 4000);
           }
-        });
+        }
 
-        // Safety fallback so no element can ever stay stuck invisible
-        revealFallbackTimer = window.setTimeout(() => {
-          els.forEach((el) => {
-            el.classList.remove('reveal-pending');
-            el.classList.add('reveal-visible');
+        // Delegated spotlight border tracking on .surface-card
+        if (!reduced) {
+          spotlightHandler = (e: PointerEvent) => {
+            const target = (e.target as HTMLElement | null)?.closest?.(
+              '.surface-card',
+            ) as HTMLElement | null;
+            if (!target) return;
+            const rect = target.getBoundingClientRect();
+            target.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            target.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          };
+          document.addEventListener('pointermove', spotlightHandler, {
+            passive: true,
           });
-        }, 3500);
+        }
       }
 
       document.addEventListener('astro:page-load', setupScrollReveals);
+      document.addEventListener('astro:before-swap', teardownPageEffects);
     </script>
   </body>
 </html>

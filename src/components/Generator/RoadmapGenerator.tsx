@@ -120,6 +120,7 @@ export function RoadmapGenerator({
   const [savedNotice, setSavedNotice] = useState(false);
   const [copiedNotice, setCopiedNotice] = useState(false);
   const [ollamaCopied, setOllamaCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const ollamaCorsCmd = 'OLLAMA_ORIGINS=* ollama serve';
@@ -626,20 +627,41 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
 
         <button
           type="button"
-          data-testid="tab-ollama"
+          data-testid="toggle-advanced-options"
+          aria-expanded={showAdvanced || activeTab === 'ollama'}
           onClick={() => {
-            setActiveTab('ollama');
+            const next = !showAdvanced;
+            setShowAdvanced(next);
+            if (!next && activeTab === 'ollama') {
+              setActiveTab('manual');
+            }
             setErrorMsg(null);
           }}
-          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
-            activeTab === 'ollama'
-              ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
-              : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white'
-          }`}
+          className="ml-auto inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-2.5 font-mono text-xs font-medium text-zinc-400 transition-colors hover:border-cyan-400/40 hover:text-cyan-200"
         >
-          <Laptop className="h-3.5 w-3.5" />
-          <span>{t(lang, 'gen.tab.ollama')}</span>
+          <span>
+            {lang === 'en' ? 'Advanced options' : 'Opzioni avanzate'}
+          </span>
         </button>
+
+        {(showAdvanced || activeTab === 'ollama') && (
+          <button
+            type="button"
+            data-testid="tab-ollama"
+            onClick={() => {
+              setActiveTab('ollama');
+              setErrorMsg(null);
+            }}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 font-mono text-xs font-bold uppercase transition-all ${
+              activeTab === 'ollama'
+                ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
+                : 'border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:text-white'
+            }`}
+          >
+            <Laptop className="h-3.5 w-3.5" />
+            <span>{t(lang, 'gen.tab.ollama')}</span>
+          </button>
+        )}
       </div>
 
       {errorMsg && (

@@ -166,6 +166,16 @@
         "title": "Wikipedia (EN): Computer network",
         "url": "https://en.wikipedia.org/wiki/Computer_network",
         "kind": "wiki"
+      },
+      {
+        "title": "OSI Model Explained",
+        "url": "https://www.youtube.com/watch?v=dV8mjZd1OtU",
+        "kind": "video"
+      },
+      {
+        "title": "TCP/IP Model Explained",
+        "url": "https://www.youtube.com/watch?v=F5rni9fr1yE",
+        "kind": "video"
       }
     ]
   },

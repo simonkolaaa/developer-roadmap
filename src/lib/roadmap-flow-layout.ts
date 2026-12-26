@@ -7,55 +7,52 @@ import { getSectionPersonalNote } from '../data/personal-notes';
 import type { Lang } from '../i18n/ui';
 
 export type FlowNodeStatus = 'done' | 'learning' | 'skip' | undefined;
-export type TopicPriority = 'core' | 'alternative' | 'optional';
+export type TopicPriority = 'core' | 'standard' | 'optional';
+export type PhaseAccent = 'violet' | 'cyan' | 'emerald' | 'indigo';
+export type ActivePhaseValue = number | 'all';
 
-export interface MilestoneNodeData extends Record<string, unknown> {
-  sectionId: string;
+export interface PhaseGroup {
   index: number;
-  title: string;
-  done: number;
-  total: number;
-  collapsed: boolean;
+  accent: PhaseAccent;
+  startMod: number;
+  endMod: number;
+  labelIt: string;
+  labelEn: string;
+  sectionIds: string[];
 }
 
-export interface TopicNodeData extends Record<string, unknown> {
+export interface RegionTopicItem {
   topic: RoadmapTopic;
-  sectionTitle: string;
   title: string;
   status: FlowNodeStatus;
   priority: TopicPriority;
-  optional: boolean;
-  childCount: number;
-  width: number;
-  selected: boolean;
+  children: Array<{
+    child: RoadmapChildTopic;
+    title: string;
+    status: FlowNodeStatus;
+  }>;
 }
 
-export interface SubtopicNodeData extends Record<string, unknown> {
-  child: RoadmapChildTopic;
-  parentTopic: RoadmapTopic;
-  sectionTitle: string;
-  title: string;
-  status: FlowNodeStatus;
-  optional: boolean;
-  selected: boolean;
-}
-
-export interface SimonNoteNodeData extends Record<string, unknown> {
+export interface RegionNodeData extends Record<string, unknown> {
   sectionId: string;
-  note: string;
+  sectionIndex: number;
+  sectionTitle: string;
+  phaseIndex: number;
+  accent: PhaseAccent;
+  done: number;
+  total: number;
+  topics: RegionTopicItem[];
+  personalNote?: string;
   projectsCount?: number;
   projectsHref?: string;
+  selectedNodeId?: string | null;
 }
 
 export interface FlowNode {
   id: string;
-  type: 'milestone' | 'topic' | 'subtopic' | 'simonNote';
+  type: 'region';
   position: { x: number; y: number };
-  data:
-    | MilestoneNodeData
-    | TopicNodeData
-    | SubtopicNodeData
-    | SimonNoteNodeData;
+  data: RegionNodeData;
   draggable?: boolean;
 }
 
@@ -65,140 +62,124 @@ export interface FlowEdge {
   target: string;
   sourceHandle?: string;
   targetHandle?: string;
-  type: 'default' | 'smoothstep' | 'straight';
+  type: 'smoothstep';
   animated?: boolean;
   style: {
     stroke: string;
     strokeWidth: number;
-    strokeDasharray?: string;
     opacity?: number;
   };
 }
 
-export interface SectionJumpItem {
-  id: string;
-  index: number;
-  title: string;
-  y: number;
-  done: number;
-  total: number;
-  collapsed: boolean;
-}
-
-export interface BuiltRoadmapFlow {
+export interface BuiltPhasedRoadmap {
+  phases: PhaseGroup[];
   nodes: FlowNode[];
   edges: FlowEdge[];
-  sectionIndex: SectionJumpItem[];
 }
 
-export const FLOW_CONSTANTS = {
-  CENTER_X: 0,
-  MILESTONE_W: 296,
-  MILESTONE_H: 52,
-  INLINE_TOPIC_W: 215,
-  INLINE_GAP_X: 20,
-  FAN_TOPIC_W: 238,
-  GRID_TOPIC_W: 210,
-  GRID_GAP_X: 14,
-  TOPIC_H: 42,
-  TOPIC_GAP_Y: 10,
-  SUBTOPIC_W: 186,
-  SUBTOPIC_H: 34,
-  SUBTOPIC_GAP_Y: 8,
-  SIMON_NOTE_W: 256,
-  SIMON_NOTE_H: 112,
-  SECTION_HEADER_GAP: 34,
-  SECTION_BOTTOM_GAP: 52,
+export const PHASE_ACCENTS: Record<
+  PhaseAccent,
+  { stroke: string; headerBg: string; border: string; badge: string; bar: string }
+> = {
+  violet: {
+    stroke: '#8B5CF6',
+    headerBg: 'from-violet-600/35 to-indigo-600/20',
+    border: 'border-violet-400/40',
+    badge: 'bg-violet-500/25 text-violet-200 border-violet-400/40',
+    bar: 'from-violet-500 to-indigo-400',
+  },
+  cyan: {
+    stroke: '#22D3EE',
+    headerBg: 'from-cyan-600/30 to-sky-600/15',
+    border: 'border-cyan-400/40',
+    badge: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40',
+    bar: 'from-cyan-400 to-sky-400',
+  },
+  emerald: {
+    stroke: '#10B981',
+    headerBg: 'from-emerald-600/30 to-teal-600/15',
+    border: 'border-emerald-400/40',
+    badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+    bar: 'from-emerald-400 to-teal-400',
+  },
+  indigo: {
+    stroke: '#6366F1',
+    headerBg: 'from-indigo-600/35 to-violet-600/20',
+    border: 'border-indigo-400/40',
+    badge: 'bg-indigo-500/25 text-indigo-200 border-indigo-400/40',
+    bar: 'from-indigo-400 to-violet-400',
+  },
+};
+
+const ACCENT_ORDER: PhaseAccent[] = ['violet', 'cyan', 'emerald', 'indigo'];
+
+export const REGION_CONSTANTS = {
+  REGION_W: 368,
+  COL_GAP: 48,
+  ROW_GAP: 64,
+  MODULES_PER_PHASE: 3,
 } as const;
 
-export function estimatePillHeight(title: string, width = 230): number {
-  const charsPerLine = Math.max(18, Math.floor((width - 54) / 6.7));
-  const lines = Math.max(1, Math.min(3, Math.ceil(title.length / charsPerLine)));
-  return lines === 1 ? 40 : lines === 2 ? 54 : 68;
+export function buildPhaseGroups(tree: RoadmapTree): PhaseGroup[] {
+  const phases: PhaseGroup[] = [];
+  const total = tree.sections.length;
+  const perPhase = REGION_CONSTANTS.MODULES_PER_PHASE;
+
+  for (let i = 0; i < total; i += perPhase) {
+    const slice = tree.sections.slice(i, i + perPhase);
+    const pIdx = phases.length;
+    const startMod = i + 1;
+    const endMod = i + slice.length;
+    const modRange =
+      startMod === endMod
+        ? `Mod. ${String(startMod).padStart(2, '0')}`
+        : `Mod. ${String(startMod).padStart(2, '0')}–${String(endMod).padStart(2, '0')}`;
+
+    phases.push({
+      index: pIdx,
+      accent: ACCENT_ORDER[pIdx % ACCENT_ORDER.length],
+      startMod,
+      endMod,
+      labelIt: `Fase ${pIdx + 1} · ${modRange}`,
+      labelEn: `Phase ${pIdx + 1} · ${modRange}`,
+      sectionIds: slice.map((s) => s.id),
+    });
+  }
+
+  return phases;
 }
 
-function getBranchEdgeStyle(
-  status: FlowNodeStatus,
-  priority: TopicPriority,
-): { style: FlowEdge['style']; animated: boolean } {
-  if (status === 'done') {
-    return {
-      style: { stroke: '#10B981', strokeWidth: 2.2, opacity: 0.95 },
-      animated: false,
-    };
-  }
-  if (status === 'learning') {
-    return {
-      style: { stroke: '#22D3EE', strokeWidth: 2.2, opacity: 0.95 },
-      animated: true,
-    };
-  }
-  if (status === 'skip') {
-    return {
-      style: {
-        stroke: '#52525B',
-        strokeWidth: 1.4,
-        strokeDasharray: '4 5',
-        opacity: 0.55,
-      },
-      animated: false,
-    };
-  }
-  if (priority === 'alternative') {
-    return {
-      style: {
-        stroke: '#10B981',
-        strokeWidth: 1.6,
-        strokeDasharray: '4 5',
-        opacity: 0.62,
-      },
-      animated: false,
-    };
-  }
-  if (priority === 'optional') {
-    return {
-      style: {
-        stroke: '#64748B',
-        strokeWidth: 1.5,
-        strokeDasharray: '4 5',
-        opacity: 0.62,
-      },
-      animated: false,
-    };
-  }
-  return {
-    style: {
-      stroke: '#38BDF8',
-      strokeWidth: 1.7,
-      strokeDasharray: '4 5',
-      opacity: 0.65,
-    },
-    animated: false,
-  };
+function estimateRegionHeight(
+  topicCount: number,
+  childCount: number,
+  hasNote: boolean,
+): number {
+  const headerH = 92;
+  const topicsH = topicCount * 48;
+  const childrenH = childCount * 28;
+  const noteH = hasNote ? 92 : 0;
+  return headerH + topicsH + childrenH + noteH + 28;
 }
 
-function getSubtopicEdgeStyle(status: FlowNodeStatus): FlowEdge['style'] {
-  if (status === 'done') {
-    return { stroke: '#10B981', strokeWidth: 1.8, strokeDasharray: '3 4', opacity: 0.9 };
-  }
-  if (status === 'learning') {
-    return { stroke: '#22D3EE', strokeWidth: 1.8, strokeDasharray: '3 4', opacity: 0.9 };
-  }
-  if (status === 'skip') {
-    return { stroke: '#52525B', strokeWidth: 1.3, strokeDasharray: '3 4', opacity: 0.5 };
-  }
-  return { stroke: '#64748B', strokeWidth: 1.4, strokeDasharray: '3 4', opacity: 0.6 };
-}
+function computeTopicPriorities(topics: RoadmapTopic[]): TopicPriority[] {
+  const coreCap = topics.length <= 5 ? 2 : 3;
+  let coreUsed = 0;
 
-function resolvePriority(
-  topic: RoadmapTopic,
-  isGridOption: boolean,
-  indexInSection: number,
-): TopicPriority {
-  if (topic.priority) return topic.priority;
-  if (topic.optional) return 'optional';
-  if (isGridOption && indexInSection >= 2) return 'alternative';
-  return 'core';
+  // Count explicit core priorities first
+  for (const t of topics) {
+    if (t.priority === 'core') coreUsed++;
+  }
+
+  return topics.map((t) => {
+    if (t.optional || t.priority === 'optional') return 'optional';
+    if (t.priority === 'core') return 'core';
+    if (t.priority === 'alternative') return 'standard';
+    if (coreUsed < coreCap) {
+      coreUsed++;
+      return 'core';
+    }
+    return 'standard';
+  });
 }
 
 export interface BuildRoadmapFlowParams {
@@ -206,7 +187,7 @@ export interface BuildRoadmapFlowParams {
   tree: RoadmapTree;
   lang: Lang;
   progress: Record<string, FlowNodeStatus>;
-  collapsedSections: Record<string, boolean>;
+  activePhase?: ActivePhaseValue;
   selectedNodeId?: string | null;
   projectsCount?: number;
   projectsHref?: string;
@@ -217,449 +198,140 @@ export function buildRoadmapFlow({
   tree,
   lang,
   progress,
-  collapsedSections,
+  activePhase = 0,
   selectedNodeId = null,
   projectsCount = 0,
   projectsHref,
-}: BuildRoadmapFlowParams): BuiltRoadmapFlow {
+}: BuildRoadmapFlowParams): BuiltPhasedRoadmap {
+  const phases = buildPhaseGroups(tree);
   const nodes: FlowNode[] = [];
   const edges: FlowEdge[] = [];
-  const sectionIndex: SectionJumpItem[] = [];
 
-  let cursorY = 36;
-  let prevMilestoneId: string | null = null;
-  let noteSideToggle = 0;
+  const targetPhases =
+    activePhase === 'all'
+      ? phases
+      : phases[Math.min(Math.max(0, activePhase), Math.max(0, phases.length - 1))]
+        ? [phases[Math.min(Math.max(0, activePhase), Math.max(0, phases.length - 1))]]
+        : [];
 
-  for (let sIdx = 0; sIdx < tree.sections.length; sIdx++) {
-    const sec = tree.sections[sIdx];
-    const milestoneId = `milestone-${sec.id}`;
-    const secTitle = sec.title[lang] || sec.title.it || sec.title.en;
-    const isCollapsed = Boolean(collapsedSections[sec.id]);
-    const done = sec.topics.reduce(
-      (acc, top) => acc + (progress[top.id] === 'done' ? 1 : 0),
-      0,
-    );
-    const total = sec.topics.length;
-    const secY = cursorY;
+  let rowY = 24;
+  let prevRowLastRegionId: string | null = null;
 
-    nodes.push({
-      id: milestoneId,
-      type: 'milestone',
-      position: {
-        x: FLOW_CONSTANTS.CENTER_X - FLOW_CONSTANTS.MILESTONE_W / 2,
-        y: secY,
-      },
-      data: {
-        sectionId: sec.id,
-        index: sIdx,
-        title: secTitle,
-        done,
-        total,
-        collapsed: isCollapsed,
-      },
-      draggable: false,
-    });
+  for (const phase of targetPhases) {
+    const sectionsInPhase = phase.sectionIds
+      .map((id) => tree.sections.findIndex((s) => s.id === id))
+      .filter((idx) => idx >= 0);
 
-    sectionIndex.push({
-      id: sec.id,
-      index: sIdx,
-      title: secTitle,
-      y: secY,
-      done,
-      total,
-      collapsed: isCollapsed,
-    });
+    let maxRowH = 260;
+    let prevInRowId: string | null = null;
 
-    // Single continuous vertical spine Milestone -> Milestone
-    if (prevMilestoneId) {
-      edges.push({
-        id: `spine-${prevMilestoneId}-${milestoneId}`,
-        source: prevMilestoneId,
-        target: milestoneId,
-        sourceHandle: 'spine-out',
-        targetHandle: 'spine-in',
-        type: 'straight',
-        style: { stroke: '#8B5CF6', strokeWidth: 3, opacity: 0.85 },
+    sectionsInPhase.forEach((secIdx, colIdx) => {
+      const sec = tree.sections[secIdx];
+      const secTitle = sec.title[lang] || sec.title.it || sec.title.en;
+      const priorities = computeTopicPriorities(sec.topics);
+      let done = 0;
+      let totalChildren = 0;
+
+      const topics: RegionTopicItem[] = sec.topics.map((top, tIdx) => {
+        const st = progress[top.id];
+        if (st === 'done') done++;
+        const ch = (top.children ?? []).map((c) => {
+          totalChildren++;
+          return {
+            child: c,
+            title: c.title[lang] || c.title.it || c.title.en,
+            status: progress[c.id],
+          };
+        });
+        return {
+          topic: top,
+          title: top.title[lang] || top.title.it || top.title.en,
+          status: st,
+          priority: priorities[tIdx],
+          children: ch,
+        };
       });
-    }
-    prevMilestoneId = milestoneId;
 
-    // Optional lateral "Nota di Simon" card next to milestone
-    const personalNote = slug
-      ? getSectionPersonalNote(slug, sIdx, sec.personalNote)
-      : sec.personalNote;
-    if (personalNote && !isCollapsed) {
-      const noteSide: 'left' | 'right' = noteSideToggle % 2 === 0 ? 'left' : 'right';
-      noteSideToggle++;
-      const noteId = `note-${sec.id}`;
-      const noteX =
-        noteSide === 'left'
-          ? FLOW_CONSTANTS.CENTER_X -
-            FLOW_CONSTANTS.MILESTONE_W / 2 -
-            44 -
-            FLOW_CONSTANTS.SIMON_NOTE_W
-          : FLOW_CONSTANTS.CENTER_X + FLOW_CONSTANTS.MILESTONE_W / 2 + 44;
-      const noteY = secY - 12;
+      const personalNoteObj = slug
+        ? getSectionPersonalNote(slug, secIdx, sec.personalNote)
+        : sec.personalNote;
+      const personalNote = personalNoteObj
+        ? personalNoteObj[lang] || personalNoteObj.it || personalNoteObj.en
+        : undefined;
 
+      const estH = estimateRegionHeight(
+        topics.length,
+        totalChildren,
+        Boolean(personalNote),
+      );
+      maxRowH = Math.max(maxRowH, estH);
+
+      const nodeId = `region-${sec.id}`;
       nodes.push({
-        id: noteId,
-        type: 'simonNote',
-        position: { x: noteX, y: noteY },
+        id: nodeId,
+        type: 'region',
+        position: {
+          x: colIdx * (REGION_CONSTANTS.REGION_W + REGION_CONSTANTS.COL_GAP),
+          y: rowY,
+        },
         data: {
           sectionId: sec.id,
-          note: personalNote[lang] || personalNote.it || personalNote.en,
-          projectsCount: sIdx === 0 ? projectsCount : 0,
-          projectsHref: sIdx === 0 ? projectsHref : undefined,
+          sectionIndex: secIdx,
+          sectionTitle: secTitle,
+          phaseIndex: phase.index,
+          accent: phase.accent,
+          done,
+          total: topics.length,
+          topics,
+          personalNote,
+          projectsCount: secIdx === 0 ? projectsCount : 0,
+          projectsHref: secIdx === 0 ? projectsHref : undefined,
+          selectedNodeId,
         },
         draggable: false,
       });
 
-      edges.push({
-        id: `note-edge-${sec.id}`,
-        source: milestoneId,
-        target: noteId,
-        sourceHandle: noteSide === 'left' ? 'branch-left' : 'branch-right',
-        targetHandle: noteSide === 'left' ? 'in-right' : 'in-left',
-        type: 'default',
-        style: {
-          stroke: '#A78BFA',
-          strokeWidth: 1.5,
-          strokeDasharray: '3 5',
-          opacity: 0.55,
-        },
-      });
-    }
+      const accentStroke = PHASE_ACCENTS[phase.accent].stroke;
 
-    if (isCollapsed || sec.topics.length === 0) {
-      cursorY += FLOW_CONSTANTS.MILESTONE_H + (isCollapsed ? 44 : 52);
-      continue;
-    }
-
-    const hasAnyChildren = sec.topics.some(
-      (top) => top.children && top.children.length > 0,
-    );
-    const bodyStartY =
-      secY +
-      FLOW_CONSTANTS.MILESTONE_H +
-      FLOW_CONSTANTS.SECTION_HEADER_GAP +
-      (personalNote ? 64 : 0);
-
-    // PATTERN 1: Inline horizontal row beneath milestone (2-3 simple topics, no children)
-    if (sec.topics.length >= 2 && sec.topics.length <= 3 && !hasAnyChildren) {
-      const count = sec.topics.length;
-      const totalRowW =
-        count * FLOW_CONSTANTS.INLINE_TOPIC_W +
-        (count - 1) * FLOW_CONSTANTS.INLINE_GAP_X;
-      const startX = FLOW_CONSTANTS.CENTER_X - totalRowW / 2;
-      let maxH = FLOW_CONSTANTS.TOPIC_H;
-
-      sec.topics.forEach((topic, tIdx) => {
-        const title = topic.title[lang] || topic.title.it || topic.title.en;
-        const h = estimatePillHeight(title, FLOW_CONSTANTS.INLINE_TOPIC_W);
-        maxH = Math.max(maxH, h);
-        const priority = resolvePriority(topic, false, tIdx);
-        const status = progress[topic.id];
-        const topicNodeId = `topic-${topic.id}`;
-
-        nodes.push({
-          id: topicNodeId,
-          type: 'topic',
-          position: {
-            x: startX + tIdx * (FLOW_CONSTANTS.INLINE_TOPIC_W + FLOW_CONSTANTS.INLINE_GAP_X),
-            y: bodyStartY,
-          },
-          data: {
-            topic,
-            sectionTitle: secTitle,
-            title,
-            status,
-            priority,
-            optional: Boolean(topic.optional),
-            childCount: 0,
-            width: FLOW_CONSTANTS.INLINE_TOPIC_W,
-            selected: selectedNodeId === topic.id,
-          },
-          draggable: false,
-        });
-
-        const branchEdge = getBranchEdgeStyle(status, priority);
+      if (prevInRowId) {
+        const prevSec = tree.sections[sectionsInPhase[colIdx - 1]];
+        const prevDone = prevSec.topics.every((t) => progress[t.id] === 'done');
         edges.push({
-          id: `edge-${milestoneId}-${topicNodeId}`,
-          source: milestoneId,
-          target: topicNodeId,
-          sourceHandle: 'spine-out',
+          id: `edge-${prevInRowId}-${nodeId}`,
+          source: prevInRowId,
+          target: nodeId,
+          sourceHandle: 'out-right',
+          targetHandle: 'in-left',
+          type: 'smoothstep',
+          animated: !prevDone,
+          style: {
+            stroke: prevDone ? '#10B981' : accentStroke,
+            strokeWidth: 2.5,
+            opacity: 0.9,
+          },
+        });
+      } else if (prevRowLastRegionId) {
+        edges.push({
+          id: `row-edge-${prevRowLastRegionId}-${nodeId}`,
+          source: prevRowLastRegionId,
+          target: nodeId,
+          sourceHandle: 'out-bottom',
           targetHandle: 'in-top',
-          type: 'default',
-          animated: branchEdge.animated,
-          style: branchEdge.style,
-        });
-      });
-
-      cursorY = bodyStartY + maxH + FLOW_CONSTANTS.SECTION_BOTTOM_GAP;
-      continue;
-    }
-
-    // PATTERN 2: Single topic centered under milestone
-    if (sec.topics.length === 1 && !hasAnyChildren) {
-      const topic = sec.topics[0];
-      const title = topic.title[lang] || topic.title.it || topic.title.en;
-      const h = estimatePillHeight(title, FLOW_CONSTANTS.FAN_TOPIC_W);
-      const priority = resolvePriority(topic, false, 0);
-      const status = progress[topic.id];
-      const topicNodeId = `topic-${topic.id}`;
-
-      nodes.push({
-        id: topicNodeId,
-        type: 'topic',
-        position: {
-          x: FLOW_CONSTANTS.CENTER_X - FLOW_CONSTANTS.FAN_TOPIC_W / 2,
-          y: bodyStartY,
-        },
-        data: {
-          topic,
-          sectionTitle: secTitle,
-          title,
-          status,
-          priority,
-          optional: Boolean(topic.optional),
-          childCount: 0,
-          width: FLOW_CONSTANTS.FAN_TOPIC_W,
-          selected: selectedNodeId === topic.id,
-        },
-        draggable: false,
-      });
-
-      const branchEdge = getBranchEdgeStyle(status, priority);
-      edges.push({
-        id: `edge-${milestoneId}-${topicNodeId}`,
-        source: milestoneId,
-        target: topicNodeId,
-        sourceHandle: 'spine-out',
-        targetHandle: 'in-top',
-        type: 'default',
-        animated: branchEdge.animated,
-        style: branchEdge.style,
-      });
-
-      cursorY = bodyStartY + h + FLOW_CONSTANTS.SECTION_BOTTOM_GAP;
-      continue;
-    }
-
-    // PATTERN 3: Compact 2xN Option Grids on Left & Right (8+ topics without children)
-    if (sec.topics.length >= 8 && !hasAnyChildren) {
-      const leftTopics: Array<{ topic: RoadmapTopic; origIdx: number }> = [];
-      const rightTopics: Array<{ topic: RoadmapTopic; origIdx: number }> = [];
-
-      sec.topics.forEach((topic, idx) => {
-        if (idx % 2 === 0) leftTopics.push({ topic, origIdx: idx });
-        else rightTopics.push({ topic, origIdx: idx });
-      });
-
-      const layoutSideGrid = (
-        items: Array<{ topic: RoadmapTopic; origIdx: number }>,
-        side: 'left' | 'right',
-      ): number => {
-        const colOuterX =
-          side === 'left'
-            ? FLOW_CONSTANTS.CENTER_X -
-              FLOW_CONSTANTS.MILESTONE_W / 2 -
-              42 -
-              FLOW_CONSTANTS.GRID_TOPIC_W * 2 -
-              FLOW_CONSTANTS.GRID_GAP_X
-            : FLOW_CONSTANTS.CENTER_X +
-              FLOW_CONSTANTS.MILESTONE_W / 2 +
-              42 +
-              FLOW_CONSTANTS.GRID_TOPIC_W +
-              FLOW_CONSTANTS.GRID_GAP_X;
-
-        const colInnerX =
-          side === 'left'
-            ? FLOW_CONSTANTS.CENTER_X -
-              FLOW_CONSTANTS.MILESTONE_W / 2 -
-              42 -
-              FLOW_CONSTANTS.GRID_TOPIC_W
-            : FLOW_CONSTANTS.CENTER_X + FLOW_CONSTANTS.MILESTONE_W / 2 + 42;
-
-        let y = bodyStartY;
-        for (let i = 0; i < items.length; i += 2) {
-          const row = items.slice(i, i + 2);
-          let rowH = FLOW_CONSTANTS.TOPIC_H;
-          row.forEach((entry) => {
-            const title =
-              entry.topic.title[lang] ||
-              entry.topic.title.it ||
-              entry.topic.title.en;
-            rowH = Math.max(
-              rowH,
-              estimatePillHeight(title, FLOW_CONSTANTS.GRID_TOPIC_W),
-            );
-          });
-
-          row.forEach((entry, colIdx) => {
-            const { topic, origIdx } = entry;
-            const title =
-              topic.title[lang] || topic.title.it || topic.title.en;
-            const priority = resolvePriority(topic, true, origIdx);
-            const status = progress[topic.id];
-            const topicNodeId = `topic-${topic.id}`;
-            // Place first item of pair in inner column closest to spine
-            const x = colIdx === 0 ? colInnerX : colOuterX;
-
-            nodes.push({
-              id: topicNodeId,
-              type: 'topic',
-              position: { x, y },
-              data: {
-                topic,
-                sectionTitle: secTitle,
-                title,
-                status,
-                priority,
-                optional: Boolean(topic.optional),
-                childCount: 0,
-                width: FLOW_CONSTANTS.GRID_TOPIC_W,
-                selected: selectedNodeId === topic.id,
-              },
-              draggable: false,
-            });
-
-            const branchEdge = getBranchEdgeStyle(status, priority);
-            edges.push({
-              id: `edge-${milestoneId}-${topicNodeId}`,
-              source: milestoneId,
-              target: topicNodeId,
-              sourceHandle: side === 'left' ? 'branch-left' : 'branch-right',
-              targetHandle: side === 'left' ? 'in-right' : 'in-left',
-              type: 'default',
-              animated: branchEdge.animated,
-              style: branchEdge.style,
-            });
-          });
-
-          y += rowH + FLOW_CONSTANTS.TOPIC_GAP_Y;
-        }
-        return y;
-      };
-
-      const leftEnd = layoutSideGrid(leftTopics, 'left');
-      const rightEnd = layoutSideGrid(rightTopics, 'right');
-      cursorY = Math.max(leftEnd, rightEnd) + FLOW_CONSTANTS.SECTION_BOTTOM_GAP;
-      continue;
-    }
-
-    // PATTERN 4: Compact Left/Right Fan-out Stacks (4-7 topics or topics with children)
-    let leftY = bodyStartY;
-    let rightY = bodyStartY;
-    const leftX =
-      FLOW_CONSTANTS.CENTER_X -
-      FLOW_CONSTANTS.MILESTONE_W / 2 -
-      42 -
-      FLOW_CONSTANTS.FAN_TOPIC_W;
-    const rightX =
-      FLOW_CONSTANTS.CENTER_X + FLOW_CONSTANTS.MILESTONE_W / 2 + 42;
-    const leftSubX = leftX - 28 - FLOW_CONSTANTS.SUBTOPIC_W;
-    const rightSubX = rightX + FLOW_CONSTANTS.FAN_TOPIC_W + 28;
-
-    sec.topics.forEach((topic, tIdx) => {
-      const side: 'left' | 'right' = tIdx % 2 === 0 ? 'left' : 'right';
-      const title = topic.title[lang] || topic.title.it || topic.title.en;
-      const children = topic.children ?? [];
-      const topicH = estimatePillHeight(title, FLOW_CONSTANTS.FAN_TOPIC_W);
-      const childrenBlockH =
-        children.length > 0
-          ? children.length * FLOW_CONSTANTS.SUBTOPIC_H +
-            (children.length - 1) * FLOW_CONSTANTS.SUBTOPIC_GAP_Y
-          : 0;
-      const rowH = Math.max(topicH, childrenBlockH);
-
-      const baseY = side === 'left' ? leftY : rightY;
-      const topicY = baseY + (rowH - topicH) / 2;
-      const topicX = side === 'left' ? leftX : rightX;
-      const priority = resolvePriority(topic, false, tIdx);
-      const status = progress[topic.id];
-      const topicNodeId = `topic-${topic.id}`;
-
-      nodes.push({
-        id: topicNodeId,
-        type: 'topic',
-        position: { x: topicX, y: topicY },
-        data: {
-          topic,
-          sectionTitle: secTitle,
-          title,
-          status,
-          priority,
-          optional: Boolean(topic.optional),
-          childCount: children.length,
-          width: FLOW_CONSTANTS.FAN_TOPIC_W,
-          selected: selectedNodeId === topic.id,
-        },
-        draggable: false,
-      });
-
-      const branchEdge = getBranchEdgeStyle(status, priority);
-      edges.push({
-        id: `edge-${milestoneId}-${topicNodeId}`,
-        source: milestoneId,
-        target: topicNodeId,
-        sourceHandle: side === 'left' ? 'branch-left' : 'branch-right',
-        targetHandle: side === 'left' ? 'in-right' : 'in-left',
-        type: 'default',
-        animated: branchEdge.animated,
-        style: branchEdge.style,
-      });
-
-      if (children.length > 0) {
-        const subX = side === 'left' ? leftSubX : rightSubX;
-        let subCursorY = baseY + (rowH - childrenBlockH) / 2;
-
-        children.forEach((child) => {
-          const childTitle =
-            child.title[lang] || child.title.it || child.title.en;
-          const childStatus = progress[child.id];
-          const childNodeId = `sub-${child.id}`;
-
-          nodes.push({
-            id: childNodeId,
-            type: 'subtopic',
-            position: { x: subX, y: subCursorY },
-            data: {
-              child,
-              parentTopic: topic,
-              sectionTitle: secTitle,
-              title: childTitle,
-              status: childStatus,
-              optional: Boolean(child.optional),
-              selected: selectedNodeId === child.id,
-            },
-            draggable: false,
-          });
-
-          edges.push({
-            id: `subedge-${topicNodeId}-${childNodeId}`,
-            source: topicNodeId,
-            target: childNodeId,
-            sourceHandle: side === 'left' ? 'sub-left' : 'sub-right',
-            targetHandle: side === 'left' ? 'in-right' : 'in-left',
-            type: 'default',
-            animated: childStatus === 'learning',
-            style: getSubtopicEdgeStyle(childStatus),
-          });
-
-          subCursorY +=
-            FLOW_CONSTANTS.SUBTOPIC_H + FLOW_CONSTANTS.SUBTOPIC_GAP_Y;
+          type: 'smoothstep',
+          style: {
+            stroke: accentStroke,
+            strokeWidth: 2,
+            opacity: 0.6,
+          },
         });
       }
 
-      if (side === 'left') {
-        leftY += rowH + FLOW_CONSTANTS.TOPIC_GAP_Y;
-      } else {
-        rightY += rowH + FLOW_CONSTANTS.TOPIC_GAP_Y;
-      }
+      prevInRowId = nodeId;
     });
 
-    cursorY = Math.max(leftY, rightY) + FLOW_CONSTANTS.SECTION_BOTTOM_GAP;
+    prevRowLastRegionId = prevInRowId;
+    rowY += maxRowH + REGION_CONSTANTS.ROW_GAP;
   }
 
-  return { nodes, edges, sectionIndex };
+  return { phases, nodes, edges };
 }

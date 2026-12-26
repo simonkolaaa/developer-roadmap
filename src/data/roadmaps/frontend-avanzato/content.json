@@ -34,7 +34,13 @@
     "en": {
       "body": "Combination of Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), and selective hydration (Astro Islands) to reduce unnecessary JS to zero."
     },
-    "links": []
+    "links": [
+      {
+        "title": "DOM, Shadow DOM, Virtual DOM",
+        "url": "https://www.youtube.com/watch?v=7Tok22qxPzQ",
+        "kind": "video"
+      }
+    ]
   },
   "microfrontends-core-web-vitals-ssr-webgl-state": {
     "it": {
@@ -97,7 +103,13 @@
     "en": {
       "body": "Exploration of the React Server Components model to reduce the client-side JavaScript footprint. Integration between server and client code for superior performance."
     },
-    "links": []
+    "links": [
+      {
+        "title": "Practical Introduction to React",
+        "url": "https://www.youtube.com/watch?v=NyG7YJWJd6s",
+        "kind": "video"
+      }
+    ]
   },
   "microfrontends-core-web-vitals-ssr-webgl-r2": {
     "it": {
