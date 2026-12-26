@@ -40,7 +40,7 @@ const staticPages = [
   '/cookie-policy',
 ];
 
-test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL', () => {
+test.describe('Dev.Roadmaps v3 — Streamlined 29+5, Phased 2D Regions, Split-Screen Modal & WebGL', () => {
   test('all core pages return <400 with zero console/page errors in IT and EN', async ({
     page,
   }) => {
@@ -68,11 +68,11 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     expect(errors, `Errors found: ${errors.join('\n')}`).toEqual([]);
   });
 
-  test('all 25 roadmaps + 5 best practices JSON endpoints return 200', async ({
+  test('all 29 roadmaps + 5 best practices JSON endpoints return 200', async ({
     request,
   }) => {
     test.setTimeout(60_000);
-    expect(roadmapSlugs.length).toBe(25);
+    expect(roadmapSlugs.length).toBe(29);
     expect(bpSlugs.length).toBe(5);
 
     for (const slug of roadmapSlugs) {
@@ -90,7 +90,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     }
   });
 
-  test('all 25 roadmaps and 5 best practices render HTML in IT and EN', async ({
+  test('all 29 roadmaps and 5 best practices render HTML in IT and EN', async ({
     request,
   }) => {
     test.setTimeout(240_000);
@@ -147,6 +147,10 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
 
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
     await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('body')).toContainText('80/100');
+    await expect(page.locator('a[href="/sistemi-e-reti"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/tpsit"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/gpoi"]').first()).toBeVisible();
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.react-flow__attribution')).toHaveCount(0);
 
@@ -171,11 +175,10 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await expect(page.getByTestId('map-legend-panel')).toBeVisible();
     await page.getByTestId('map-legend-toggle').click();
 
-    // Click first topic node (py1 has explicit curated tip) -> drawer renders in document.body portal above navbar
+    // Click first topic node (py1 has explicit curated tip) -> centered modal renders in document.body portal above navbar
     await page.locator('[data-testid^="roadmap-node-"]').first().click();
-    const drawerBackdrop = page.getByTestId('roadmap-drawer-backdrop');
-    const drawer = drawerBackdrop.locator('aside');
-    await expect(drawer).toBeVisible();
+    const modal = page.getByTestId('roadmap-node-modal');
+    await expect(modal).toBeVisible();
     const zCheck = await page.evaluate(() => {
       const backdrop = document.querySelector('[data-testid="roadmap-drawer-backdrop"]') as HTMLElement | null;
       const nav = document.getElementById('floating-nav');
@@ -189,7 +192,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     expect(zCheck.drawerZ).toBeGreaterThan(zCheck.navZ);
     await expect(page.getByTestId('drawer-personal-tip')).toBeVisible();
     await expect
-      .poll(async () => (await drawer.innerText()).trim().length, { timeout: 10_000 })
+      .poll(async () => (await modal.innerText()).trim().length, { timeout: 10_000 })
       .toBeGreaterThan(30);
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
     expect(page.url()).toContain('?topic=');
@@ -197,34 +200,59 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     // Close and open a node WITHOUT an explicit personal tip -> Dal mio studio must be hidden
     await page.keyboard.press('Escape');
     await page.getByTestId('roadmap-node-1-ecosistema-python-py2').click();
-    await expect(drawer).toBeVisible();
+    await expect(modal).toBeVisible();
     await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
 
-    // Deep-link ?topic=<id> opens drawer directly on reload
+    // Deep-link ?topic=<id> opens centered modal directly on reload
     const firstTopic = getFirstTopicId('maturita');
     expect(firstTopic).toBeTruthy();
     await page.goto(`/maturita?topic=${firstTopic}`, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('aside')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('roadmap-node-modal')).toBeVisible({ timeout: 15_000 });
 
     // Verify repaired "Perché Scrivere Test?" renders bullet list items and never ends with ":"
     await page.goto(
       '/fondamenti-programmazione?topic=04-testing-e-qualita-del-codice-02-perche-scrivere-test',
       { waitUntil: 'domcontentloaded' },
     );
-    const testDrawer = page.getByTestId('roadmap-drawer-backdrop').locator('aside');
-    await expect(testDrawer).toBeVisible({ timeout: 15_000 });
+    const testModal = page.getByTestId('roadmap-node-modal');
+    await expect(testModal).toBeVisible({ timeout: 15_000 });
     await expect
-      .poll(async () => await testDrawer.locator('.prose li').count(), { timeout: 10_000 })
+      .poll(async () => await testModal.locator('.prose li').count(), { timeout: 10_000 })
       .toBeGreaterThanOrEqual(3);
-    const proseText = (await testDrawer.locator('.prose').innerText()).trim();
+    const proseText = (await testModal.locator('.prose').innerText()).trim();
     expect(proseText.endsWith(':')).toBe(false);
     // Inline code must not render literal backticks via ::before / ::after
-    const codePseudo = await testDrawer.locator('.prose code').first().evaluate((el) => ({
+    const codePseudo = await testModal.locator('.prose code').first().evaluate((el) => ({
       before: getComputedStyle(el, '::before').content,
       after: getComputedStyle(el, '::after').content,
     }));
     expect(codePseudo.before).toBe('none');
     expect(codePseudo.after).toBe('none');
+
+    // Split-Screen Modal on desktop (node WITH concept map diagram) vs Compact Centered Modal (WITHOUT diagram)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/sistemi-e-reti?topic=osi-7-layers', { waitUntil: 'domcontentloaded' });
+    const splitModal = page.getByTestId('roadmap-node-modal');
+    await expect(splitModal).toBeVisible({ timeout: 15_000 });
+    await expect(splitModal).toHaveAttribute('data-layout', 'split');
+    const diagramPane = page.getByTestId('modal-diagram-pane');
+    await expect(diagramPane).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('mermaid-fullscreen-btn')).toBeVisible({ timeout: 15_000 });
+    // Verify side-by-side placement on desktop (diagram pane to the right, aligned at top)
+    const splitBoxes = await page.evaluate(() => {
+      const m = document.querySelector('[data-testid="roadmap-node-modal"]')!;
+      const left = m.firstElementChild!.getBoundingClientRect();
+      const right = document.querySelector('[data-testid="modal-diagram-pane"]')!.getBoundingClientRect();
+      return { leftX: left.x, leftY: left.y, rightX: right.x, rightY: right.y };
+    });
+    expect(splitBoxes.rightX).toBeGreaterThan(splitBoxes.leftX + 200);
+    expect(Math.abs(splitBoxes.rightY - splitBoxes.leftY)).toBeLessThan(80);
+    await page.keyboard.press('Escape');
+
+    // Compact centered modal on node WITHOUT diagram
+    await page.getByTestId('roadmap-node-tcpip-encapsulation').click();
+    await expect(splitModal).toHaveAttribute('data-layout', 'centered');
+    await expect(page.getByTestId('modal-diagram-pane')).toHaveCount(0);
   });
 
   test('HUD shows projects link, active Roadmaps nav, lazy contentOnly endpoint, and subtopic breadcrumb', async ({
@@ -310,13 +338,13 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     });
   });
 
-  test('/search-index.json is ultra-compact under 10 KB', async ({ request }) => {
+  test('/search-index.json is ultra-compact under 12 KB', async ({ request }) => {
     const res = await request.get('/search-index.json');
     expect(res.status()).toBe(200);
     const body = await res.text();
-    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(10 * 1024);
+    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(12 * 1024);
     const json = JSON.parse(body);
-    expect(json.length).toBe(30);
+    expect(json.length).toBe(34);
   });
 
   test('POST /api/generate-roadmap returns 400 on empty topic', async ({
@@ -407,6 +435,19 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
     await expect(page.locator('.react-flow')).toHaveCount(0);
 
+    // Split-Screen Modal stacks vertically cleanly on mobile 390px
+    await page.goto('/sistemi-e-reti?topic=osi-7-layers', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('roadmap-node-modal')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('modal-diagram-pane')).toBeVisible({ timeout: 15_000 });
+    const mobileStack = await page.evaluate(() => {
+      const m = document.querySelector('[data-testid="roadmap-node-modal"]')!;
+      const left = m.firstElementChild!.getBoundingClientRect();
+      const diag = document.querySelector('[data-testid="modal-diagram-pane"]')!.getBoundingClientRect();
+      return { leftTop: left.top, diagTop: diag.top, overflow: document.documentElement.scrollWidth - window.innerWidth };
+    });
+    expect(mobileStack.diagTop).toBeGreaterThan(mobileStack.leftTop + 40);
+    expect(mobileStack.overflow).toBeLessThanOrEqual(1);
+
     expect(errors, `Mobile console/page errors: ${errors.join('\n')}`).toEqual([]);
   });
 
@@ -439,7 +480,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await page.keyboard.press('ArrowRight');
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 5');
     await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Avanti →');
-    await expect(popover.locator('.driver-popover-description')).toContainText('13 percorsi personali');
+    await expect(popover.locator('.driver-popover-description')).toContainText('17 percorsi personali');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
 
@@ -461,7 +502,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await page.waitForTimeout(900);
     await expect(popover).toHaveCount(0);
 
-    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 25 / 13 / 12 / 5
+    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 29 / 17 / 12 / 5
     await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
     await expect(page.locator('#hero-title-heading')).toHaveClass(/hero-title-aurora/);
     await expect(page.locator('.hero-title-sweep')).toHaveCount(1);
@@ -469,7 +510,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
       .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
         timeout: 5_000,
       })
-      .toEqual(['25', '13', '12', '5']);
+      .toEqual(['29', '17', '12', '5']);
 
     // Manual restart from navbar ? button works even when muted
     await page.getByTestId('nav-tour-btn').click();
@@ -493,14 +534,20 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await expect(page.locator('.react-flow__node-region')).toHaveCount(3);
     await expect(page.getByTestId('phase-tab-3')).toBeVisible();
     await page.getByTestId('roadmap-node-definire-mvp').click();
-    const drawer = page.getByTestId('roadmap-drawer-backdrop').locator('aside');
-    await expect(drawer).toBeVisible();
+    const modal = page.getByTestId('roadmap-node-modal');
+    await expect(modal).toBeVisible();
     await expect(page.getByTestId('drawer-personal-tip')).toBeVisible();
     await page.keyboard.press('Escape');
     await page.getByTestId('roadmap-node-problema-reale-vs-idea-vaga').click();
-    await expect(drawer).toBeVisible();
+    await expect(modal).toBeVisible();
     await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
     await page.keyboard.press('Escape');
+
+    // Verify all 4 new personal roadmaps load in /roadmaps under Percorsi Personali
+    await page.goto('/roadmaps', { waitUntil: 'domcontentloaded' });
+    for (const slug of ['ai-e-utilizzo-pratico', 'sistemi-e-reti', 'tpsit', 'gpoi']) {
+      await expect(page.locator(`a[href="/${slug}"]`).first()).toBeVisible();
+    }
 
     // Navigate to /maturita with unseen map tour -> discrete bottom-right pillola appears & dismisses cleanly
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });

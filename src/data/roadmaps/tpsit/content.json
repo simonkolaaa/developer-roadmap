@@ -1,0 +1,425 @@
+{
+  "dist-basics": {
+    "it": {
+      "body": "Un **Sistema Distribuito** è un insieme di nodi autonomi collegati in rete che collaborano scambiandosi messaggi e appaiono all’utente finale come **un unico sistema coerente**.\n\n- **Vantaggi**: scalabilità orizzontale, tolleranza ai guasti (*fault tolerance*), condivisione di risorse e bassa latenza geografica.\n- **Sfide**: latenza di rete non nulla, guasti parziali, sincronizzazione degli orologi e sicurezza delle comunicazioni."
+    },
+    "en": {
+      "body": "A **Distributed System** is a collection of autonomous networked nodes coordinating via message passing that presents itself to users as **a single coherent system**.\n\n- **Benefits**: horizontal scalability, fault tolerance, resource sharing, and geographic locality.\n- **Challenges**: non-zero network latency, partial failures, clock synchronization, and transport security."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Distributed Computing",
+        "url": "https://en.wikipedia.org/wiki/Distributed_computing",
+        "kind": "wiki"
+      }
+    ],
+    "diagram": "flowchart LR\n  U[\"Users / Clients\"] --> LB[\"Load Balancer\"]\n  LB --> N1[\"App Node 1\"]\n  LB --> N2[\"App Node 2\"]\n  N1 --> DB[(\"Shared DB / Cache\")]\n  N2 --> DB"
+  },
+  "flynn-cluster-grid": {
+    "it": {
+      "body": "La **Classificazione di Flynn** raggruppa le architetture hardware per flussi di istruzioni e dati: **SISD** (CPU single-core classica), **SIMD** (GPU e calcoli vettoriali), **MISD** (raro, sistemi fault-tolerant specializzati) e **MIMD** (sistemi multi-core e distribuiti moderni).\n\n- **Cluster**: nodi omogenei vicini (stessa LAN/Data Center) gestiti come un’unica macchina ad alta disponibilità o calcolo.\n- **Grid**: nodi eterogenei distribuiti geograficamente che condividono capacità computazionale su compiti indipendenti."
+    },
+    "en": {
+      "body": "**Flynn’s Taxonomy** classifies hardware by instruction and data streams: **SISD** (classic single-core CPU), **SIMD** (GPUs and vector math), **MISD** (rare fault-tolerant setups), and **MIMD** (modern multi-core and distributed systems).\n\n- **Cluster**: homogeneous nodes on a fast local network acting as one HA or compute unit.\n- **Grid**: heterogeneous, geographically dispersed nodes pooling compute for independent workloads."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Flynn’s Taxonomy",
+        "url": "https://en.wikipedia.org/wiki/Flynn%27s_taxonomy",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "pervasive-edge": {
+    "it": {
+      "body": "I **sistemi pervasivi (IoT)** e l’**Edge Computing** spostano elaborazione e raccolta dati vicino ai sensori e agli utenti invece di inviare ogni dato grezzo al cloud centrale, abbattendo latenza e consumo di banda."
+    },
+    "en": {
+      "body": "**Pervasive (IoT) systems** and **Edge Computing** process data close to sensors and end users instead of shipping every raw payload to a central cloud, cutting latency and bandwidth overhead."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is Edge Computing?",
+        "url": "https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "process-vs-thread": {
+    "it": {
+      "body": "Un **Processo** è un programma in esecuzione dotato di un proprio spazio di memoria isolato; un **Thread** è un flusso leggero di esecuzione dentro un processo che **condivide heap e risorse** con gli altri thread ma mantiene stack e registri propri.\n\n- I processi offrono isolamento forte (un crash non abbatte gli altri).\n- I thread hanno context switch più veloci e comunicazione diretta, ma richiedono sincronizzazione rigorosa."
+    },
+    "en": {
+      "body": "A **Process** is an executing program with its own isolated memory space; a **Thread** is a lightweight execution unit inside a process that **shares heap and resources** while keeping its own stack and registers.\n\n- Processes provide strong fault isolation.\n- Threads switch faster and share memory easily, but require strict synchronization."
+    },
+    "links": [
+      {
+        "title": "Python Docs — Threading & Concurrency",
+        "url": "https://docs.python.org/3/library/concurrency.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "race-mutex-semaphores": {
+    "it": {
+      "body": "Quando due thread leggono e modificano la stessa risorsa condivisa senza coordinamento nasce una **Race Condition**, producendo risultati imprevedibili.\n\n- **Sezione Critica**: porzione di codice che accede alla risorsa condivisa.\n- **Mutex (Mutual Exclusion)**: lucchetto binario che lascia entrare un solo thread alla volta.\n- **Semaforo**: contatore atomico (`wait/P` e `signal/V`) utile sia per mutua esclusione sia per coordinare pool di N risorse (es. Produttore-Consumatore)."
+    },
+    "en": {
+      "body": "When two threads read and write shared state concurrently without coordination, a **Race Condition** occurs and produces nondeterministic bugs.\n\n- **Critical Section**: code block touching shared mutable state.\n- **Mutex**: binary lock granting access to one thread at a time.\n- **Semaphore**: atomic counter (`wait` / `signal`) used for mutual exclusion or bounding access to N pooled resources (e.g. Producer-Consumer)."
+    },
+    "links": [
+      {
+        "title": "Java Docs — Synchronization",
+        "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  T1[\"Thread A\"] --> LOCK[\"Acquire Mutex Lock\"]\n  T2[\"Thread B (Waits)\"] -.-> LOCK\n  LOCK --> CS[\"Critical Section (Shared State)\"]\n  CS --> UNLOCK[\"Release Lock → Wake Thread B\"]"
+  },
+  "deadlock-async": {
+    "it": {
+      "body": "Un **Deadlock** blocca permanentemente due o più thread che aspettano ciascuno una risorsa detenuta dall’altro (4 condizioni di Coffman: mutua esclusione, hold & wait, no preemption, attesa circolare). Nei server web moderni (Node.js, Python `asyncio`) spesso si usa un **Event Loop asincrono single-thread** per gestire migliaia di connessioni I/O senza il peso dei lock."
+    },
+    "en": {
+      "body": "A **Deadlock** permanently freezes threads waiting in a cycle for locks held by one another (Coffman’s 4 conditions: mutual exclusion, hold & wait, no preemption, circular wait). Modern I/O-heavy web servers (Node.js, Python `asyncio`) often use a **single-threaded async Event Loop** to handle thousands of connections without lock contention."
+    },
+    "links": [
+      {
+        "title": "MDN — JavaScript Event Loop",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+        "kind": "doc"
+      }
+    ]
+  },
+  "client-server-tiers": {
+    "it": {
+      "body": "Nel modello **Client-Server** il client richiede un servizio e il server (sempre in ascolto) elabora e risponde. L’architettura si evolve in **Multi-Tier** separando fisicamente o logicamente i livelli:\n\n- **Presentation Tier**: browser, app mobile o frontend SPA.\n- **Logic / Application Tier**: API backend (Flask, Node.js, Spring).\n- **Data Tier**: database relazionale o NoSQL (PostgreSQL, SQLite, Redis)."
+    },
+    "en": {
+      "body": "In the **Client-Server** model, clients initiate requests and always-listening servers respond. Production apps scale via **Multi-Tier** separation:\n\n- **Presentation Tier**: browser, mobile app, or frontend UI.\n- **Application / Logic Tier**: backend APIs (Flask, Node.js, Spring).\n- **Data Tier**: relational or NoSQL databases (PostgreSQL, SQLite, Redis)."
+    },
+    "links": [
+      {
+        "title": "MDN — Client-Server Overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+        "kind": "doc"
+      }
+    ]
+  },
+  "middleware-rpc": {
+    "it": {
+      "body": "Il **Middleware** è lo strato software intermedio che maschera l’eterogeneità di reti e sistemi operativi offrendo servizi comuni (autenticazione, logging, serializzazione, code).\n\n- **RPC / gRPC**: permette di invocare una procedura su un server remoto come se fosse locale.\n- **Message Queue (RabbitMQ, Kafka, Redis Streams)**: disaccoppia produttori e consumatori in modo asincrono."
+    },
+    "en": {
+      "body": "**Middleware** is the software layer bridging heterogeneous networks and OSes with shared services (auth, logging, serialization, queues).\n\n- **RPC / gRPC**: invokes a remote procedure as if it were a local function call.\n- **Message Queues (RabbitMQ, Kafka, Redis Streams)**: decouple producers and consumers asynchronously."
+    },
+    "links": [
+      {
+        "title": "gRPC Official Introduction",
+        "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "p2p-hybrid": {
+    "it": {
+      "body": "Nell’architettura **Peer-to-Peer (P2P)** ogni nodo è contemporaneamente client e server (es. BitTorrent, sincronizzazione decentralizzata). Le architetture **ibride** usano un server centrale solo per discovery/coordinamento lasciando lo scambio dati diretto tra peer."
+    },
+    "en": {
+      "body": "In **Peer-to-Peer (P2P)** architectures each node acts as both client and server (e.g. BitTorrent). **Hybrid** systems use a central directory for discovery while peers exchange bulk data directly."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Peer-to-Peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "socket-tcp-udp": {
+    "it": {
+      "body": "Un **Socket** è l’interfaccia software fornita dal sistema operativo per inviare e ricevere dati sulla rete.\n\n- **Stream Socket (`SOCK_STREAM` / TCP)**: canale affidabile, ordinato e orientato alla connessione.\n- **Datagram Socket (`SOCK_DGRAM` / UDP)**: pacchetti indipendenti senza handshake, ideale quando conta la velocità più della consegna garantita."
+    },
+    "en": {
+      "body": "A **Socket** is the OS abstraction that lets programs send and receive bytes over a network.\n\n- **Stream Socket (`SOCK_STREAM` / TCP)**: reliable, ordered, connection-oriented byte stream.\n- **Datagram Socket (`SOCK_DGRAM` / UDP)**: independent connectionless packets optimized for low overhead."
+    },
+    "links": [
+      {
+        "title": "Python Docs — Socket Programming HOWTO",
+        "url": "https://docs.python.org/3/howto/sockets.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "socket-lifecycle": {
+    "it": {
+      "body": "Il ciclo classico di una connessione **TCP Socket** coordina le chiamate di server e client.\n\n- **Server**: `socket()` → `bind(ip, porta)` → `listen()` → `accept()` (bloccante finché arriva un client) → `recv()/send()` → `close()`.\n- **Client**: `socket()` → `connect(ip, porta)` → `send()/recv()` → `close()`."
+    },
+    "en": {
+      "body": "The classic **TCP Socket** lifecycle coordinates server and client system calls.\n\n- **Server**: `socket()` → `bind(ip, port)` → `listen()` → `accept()` (blocks until a client arrives) → `recv()/send()` → `close()`.\n- **Client**: `socket()` → `connect(ip, port)` → `send()/recv()` → `close()`."
+    },
+    "links": [
+      {
+        "title": "Python Docs — socket module",
+        "url": "https://docs.python.org/3/library/socket.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  S1[\"Server: socket() → bind() → listen()\"] --> S2[\"accept()\"]\n  C1[\"Client: socket() → connect()\"] -->|\"TCP Handshake\"| S2\n  S2 --> IO[\"recv() / send() Loop\"]\n  IO --> CL[\"close() Both Sides\"]"
+  },
+  "socket-multithread": {
+    "it": {
+      "body": "Un server iterativo gestisce un solo client alla volta bloccando tutti gli altri. Un **server concorrente** appena `accept()` restituisce un nuovo socket client lo affida a un **thread worker** dedicato (o a un thread pool / `asyncio`), tornando subito in ascolto per nuove connessioni."
+    },
+    "en": {
+      "body": "An iterative server handles one client at a time, blocking everyone else. A **concurrent server** immediately hands each socket returned by `accept()` to a **worker thread** (or thread pool / `asyncio` task) and returns to listening."
+    },
+    "links": [
+      {
+        "title": "Python Docs — asyncio Streams",
+        "url": "https://docs.python.org/3/library/asyncio-stream.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "xml-wellformed-valid": {
+    "it": {
+      "body": "**XML (eXtensible Markup Language)** descrive dati gerarchici con tag personalizzati ed è tuttora usato in fatturazione elettronica, configurazioni enterprise e SOAP.\n\n- **Ben formato**: prologo opzionale `<?xml version=\"1.0\" encoding=\"UTF-8\"?>`, **un solo elemento radice**, tag case-sensitive chiusi e nidificati correttamente, attributi sempre tra virgolette.\n- **Valido**: supera la validazione contro uno schema **XSD** o DTD."
+    },
+    "en": {
+      "body": "**XML (eXtensible Markup Language)** encodes hierarchical data with custom tags and remains widely used in e-invoicing, enterprise configs, and SOAP.\n\n- **Well-formed**: optional prolog, **single root element**, case-sensitive properly nested closing tags, and quoted attributes.\n- **Valid**: additionally conforms to an **XSD** or DTD schema."
+    },
+    "links": [
+      {
+        "title": "MDN — XML Introduction",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Errore tipico nelle verifiche carta e penna su XML/XSD: dimenticare che i tag sono case-sensitive (`<Nome>` ≠ `<nome>`) o inserire due elementi radice allo stesso livello.",
+      "en": "Classic exam mistake in XML/XSD: forgetting tag case sensitivity (`<Name>` ≠ `<name>`) or placing two root elements at the top level."
+    }
+  },
+  "xsd-types-restrictions": {
+    "it": {
+      "body": "**XSD (XML Schema Definition)** è scritto in XML e definisce esattamente la grammatica di un documento.\n\n- **Tipi semplici**: `xs:string`, `xs:integer`, `xs:decimal`, `xs:boolean`, `xs:date`.\n- **Elementi complessi**: `<xs:complexType><xs:sequence>` con cardinalità `minOccurs` e `maxOccurs=\"unbounded\"`.\n- **Restrizioni**: `<xs:restriction>` con `minInclusive`, `maxInclusive`, `pattern` (regex) ed `enumeration`."
+    },
+    "en": {
+      "body": "**XSD (XML Schema Definition)** is itself XML and strictly defines document grammar.\n\n- **Built-in simple types**: `xs:string`, `xs:integer`, `xs:decimal`, `xs:boolean`, `xs:date`.\n- **Complex types**: `<xs:complexType><xs:sequence>` with `minOccurs` and `maxOccurs=\"unbounded\"`.\n- **Restrictions**: `<xs:restriction>` supporting `minInclusive`, `maxInclusive`, regex `pattern`, and `enumeration`."
+    },
+    "links": [
+      {
+        "title": "W3C — XML Schema Specification",
+        "url": "https://www.w3.org/XML/Schema",
+        "kind": "doc"
+      }
+    ]
+  },
+  "xml-namespaces-cdata": {
+    "it": {
+      "body": "I **Namespace (`xmlns:xs=\"...\"`)** evitano conflitti tra tag con lo stesso nome provenienti da vocabolari diversi. Le sezioni **`<![CDATA[ ... ]]>`** racchiudono testo grezzo contenente `<` o `&` senza costringere a fare escape manuale delle entità."
+    },
+    "en": {
+      "body": "**Namespaces (`xmlns:xs=\"...\"`)** prevent tag name collisions across merged vocabularies. **`<![CDATA[ ... ]]>`** blocks embed raw text containing `<` or `&` without manually escaping entities."
+    },
+    "links": [
+      {
+        "title": "MDN — XML Namespaces",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/Namespaces_crash_course",
+        "kind": "doc"
+      }
+    ]
+  },
+  "json-parsing-security": {
+    "it": {
+      "body": "**JSON (JavaScript Object Notation)** è lo standard de facto per lo scambio dati sul Web: leggero, leggibile e mappato nativamente in oggetti, array, stringhe, numeri, booleani e `null`.\n\n- Usa **`JSON.parse()`** per deserializzare e **`JSON.stringify()`** per serializzare (mai `eval()`!).\n- Ricorda le regole rigide JSON: chiavi sempre tra **doppi apici**, niente commenti e niente virgole finali (*trailing commas*)."
+    },
+    "en": {
+      "body": "**JSON (JavaScript Object Notation)** is the de facto web data interchange format: lightweight, readable, and natively supporting objects, arrays, strings, numbers, booleans, and `null`.\n\n- Always use **`JSON.parse()`** and **`JSON.stringify()`** (never `eval()`!).\n- Strict JSON rules: double-quoted keys, no comments, and no trailing commas."
+    },
+    "links": [
+      {
+        "title": "MDN — Working with JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON",
+        "kind": "doc"
+      }
+    ]
+  },
+  "rest-http-verbs": {
+    "it": {
+      "body": "Un’API **REST (Representational State Transfer)** modella i dati come **risorse** identificate da URI puliti (`/api/roadmaps/42`) e manipolate tramite verbi HTTP standard.\n\n- `GET` legge (sicuro e idempotente), `POST` crea, `PUT` sostituisce, `PATCH` aggiorna parzialmente, `DELETE` rimuove.\n- Ogni richiesta è **stateless**: contiene tutte le informazioni (token, header `Accept`, parametri) per essere elaborata in autonomia."
+    },
+    "en": {
+      "body": "A **REST (Representational State Transfer)** API models domain entities as **resources** addressed by clean URIs (`/api/roadmaps/42`) and manipulated via standard HTTP verbs.\n\n- `GET` reads (safe & idempotent), `POST` creates, `PUT` replaces, `PATCH` updates partially, `DELETE` removes.\n- Every request is **stateless**, carrying all context needed for independent handling."
+    },
+    "links": [
+      {
+        "title": "MDN — HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  CLI[\"Client (Browser / Mobile)\"] -->|\"GET / POST + JSON\"| API[\"REST API Endpoint\"]\n  API --> VAL[\"Auth + Input Validation\"]\n  VAL --> REPO[\"Repository / Service\"]\n  REPO --> DB[(\"Database\")]\n  API -->|\"200 / 201 / 400 / 404 JSON\"| CLI",
+    "personalTip": {
+      "it": "Usa sempre nomi plurali negli endpoint (`/api/posts`, non `/api/getAllPosts`) e restituisci codici HTTP coerenti (`201` alla creazione, `400` su input invalido, `404` se manca).",
+      "en": "Keep endpoints plural nouns (`/api/posts`, never `/api/getAllPosts`) and return accurate HTTP status codes (`201` created, `400` bad input, `404` missing)."
+    }
+  },
+  "soap-vs-rest-openapi": {
+    "it": {
+      "body": "**SOAP** è un protocollo rigido basato su XML e contratti WSDL (diffuso in ambito bancario/PA), mentre **REST** sfrutta direttamente HTTP e JSON risultando più snello per web e mobile. **OpenAPI (Swagger)** documenta in YAML/JSON gli endpoint REST generando test interattivi e SDK."
+    },
+    "en": {
+      "body": "**SOAP** is a strict XML protocol backed by WSDL contracts (common in banking and government), whereas **REST** leverages HTTP and JSON directly for lean web/mobile APIs. **OpenAPI (Swagger)** documents REST contracts in YAML/JSON with interactive docs."
+    },
+    "links": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "flask-routing-jinja": {
+    "it": {
+      "body": "In **Flask** le route associano URL e metodi HTTP (`GET` mostra la pagina o il form, `POST` elabora e fa redirect *Post/Redirect/Get*) a funzioni Python organizzate in **Blueprint**.\n\n- **Jinja2** usa ereditarietà dei template (`base.html` + `{% block content %}`), auto-escaping contro XSS e messaggi `flash()` per dare feedback immediato."
+    },
+    "en": {
+      "body": "In **Flask**, routes map URLs and HTTP methods (`GET` renders views/forms, `POST` mutates state and follows *Post/Redirect/Get*) to Python functions grouped in **Blueprints**.\n\n- **Jinja2** provides template inheritance (`base.html` + `{% block content %}`), automatic XSS escaping, and `flash()` feedback messages."
+    },
+    "links": [
+      {
+        "title": "Flask Official Documentation",
+        "url": "https://flask.palletsprojects.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "flask-sessions-repo": {
+    "it": {
+      "body": "Separare l’accesso ai dati nel **Repository Pattern** (`app/repositories/`) evita di spargere SQL dentro le route e impedisce SQL Injection usando sempre parametri `?`.\n\n- L’autenticazione salva `session[\"user_id\"]` in un cookie firmato con `SECRET_KEY`, popola `g.user` in `@bp.before_app_request` e verifica sempre le password con `generate_password_hash` / `check_password_hash`."
+    },
+    "en": {
+      "body": "Isolating SQL inside the **Repository Pattern** (`app/repositories/`) keeps routes clean and prevents SQL Injection through `?` parameterized queries.\n\n- Authentication stores `session[\"user_id\"]` in a `SECRET_KEY`-signed cookie, loads `g.user` in `@bp.before_app_request`, and hashes passwords with `generate_password_hash` / `check_password_hash`."
+    },
+    "links": [
+      {
+        "title": "Flask Tutorial — Blueprints & Views",
+        "url": "https://flask.palletsprojects.com/en/stable/tutorial/views/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "In ogni route di modifica o cancellazione ricorda i due controlli distinti: Autenticazione (`g.user is None` → login) e Autorizzazione (`post[\"author_id\"] != g.user[\"id\"]` → `abort(403)`).",
+      "en": "On every edit/delete route separate Authentication (`g.user is None` → login) from Authorization (`post[\"author_id\"] != g.user[\"id\"]` → `abort(403)`)."
+    }
+  },
+  "flask-m2m-queries": {
+    "it": {
+      "body": "Le relazioni **Molti-a-Molti (N:N)** (es. Utenti ↔ Post Preferiti) si traducono sempre in una **tabella ponte** con due Foreign Key e vincolo `UNIQUE(user_id, post_id)`. Per statistiche e conteggi usa `LEFT JOIN` abbinato a `GROUP BY` e `COUNT(...)`."
+    },
+    "en": {
+      "body": "**Many-to-Many (N:N)** relationships (e.g. Users ↔ Bookmarked Posts) map to a **join table** holding two Foreign Keys and a `UNIQUE(user_id, post_id)` constraint. For counts and dashboards combine `LEFT JOIN`, `GROUP BY`, and `COUNT(...)`."
+    },
+    "links": [
+      {
+        "title": "SQLite Documentation — SELECT",
+        "url": "https://www.sqlite.org/lang_select.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "vcs-cvcs-dvcs": {
+    "it": {
+      "body": "Un **VCS (Version Control System)** traccia la storia del codice permettendo lavoro di squadra e rollback sicuri.\n\n- **CVCS (Centralizzato, es. SVN)**: un solo server detiene la cronologia completa (*single point of failure*).\n- **DVCS (Distribuito, es. Git)**: ogni sviluppatore possiede una copia completa del repository e può fare commit, branch e diff anche offline."
+    },
+    "en": {
+      "body": "A **VCS (Version Control System)** tracks source history for collaboration and safe rollbacks.\n\n- **CVCS (Centralized, e.g. SVN)**: one central server holds full history (*single point of failure*).\n- **DVCS (Distributed, e.g. Git)**: every developer has a full local repository supporting offline commits, branches, and diffs."
+    },
+    "links": [
+      {
+        "title": "Pro Git Book — About Version Control",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-areas-commits": {
+    "it": {
+      "body": "Git gestisce tre aree locali fondamentali: **Working Directory** (file modificati), **Staging Area / Index** (`git add` seleziona esattamente cosa includere) e **Repository Locale** (`git commit` salva uno snapshot immutabile con hash SHA).\n\n- Scrivi messaggi di commit chiari e atomici (`feat:`, `fix:`, `refactor:`) e proteggi segreti e build con `.gitignore`."
+    },
+    "en": {
+      "body": "Git operates across three core local areas: **Working Directory** (edited files), **Staging Area / Index** (`git add` selects exact hunks), and **Local Repository** (`git commit` records an immutable SHA snapshot).\n\n- Write clear atomic commit messages (`feat:`, `fix:`, `refactor:`) and exclude secrets/builds via `.gitignore`."
+    },
+    "links": [
+      {
+        "title": "Git Reference Manual",
+        "url": "https://git-scm.com/docs",
+        "kind": "doc"
+      }
+    ]
+  },
+  "git-branches-pr": {
+    "it": {
+      "body": "I **Branch** permettono di isolare nuove feature o fix senza sporcare `main`. Al termine, una **Pull Request (PR)** su GitHub consente Code Review, controlli CI automatici e merge pulito."
+    },
+    "en": {
+      "body": "**Branches** isolate new features and bug fixes without destabilizing `main`. When ready, a GitHub **Pull Request (PR)** runs automated CI checks, enables code review, and merges cleanly."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Pull Requests",
+        "url": "https://docs.github.com/en/pull-requests",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "gitGraph\n  commit id: \"init\"\n  branch feature/api\n  checkout feature/api\n  commit id: \"add endpoint\"\n  commit id: \"add tests\"\n  checkout main\n  merge feature/api id: \"PR merged\"\n  commit id: \"release v1.0\""
+  },
+  "devops-culture": {
+    "it": {
+      "body": "**DevOps** supera la separazione tra chi scrive il codice (Dev) e chi gestisce server e rilasci (Ops) puntando su automazione, infrastruttura riproducibile (Docker/IaC), rilasci piccoli e frequenti e feedback continuo."
+    },
+    "en": {
+      "body": "**DevOps** bridges Development and Operations through automation, reproducible infrastructure (Docker/IaC), small frequent releases, and rapid feedback loops."
+    },
+    "links": [
+      {
+        "title": "Atlassian — What is DevOps?",
+        "url": "https://www.atlassian.com/devops",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cicd-pipeline": {
+    "it": {
+      "body": "Una **Pipeline CI/CD** automatizza il percorso dal commit alla produzione.\n\n- **Continuous Integration (CI)**: a ogni push/PR esegue linter, unit test, build e controlli di sicurezza.\n- **Continuous Delivery / Deployment (CD)**: genera artefatti o preview URL e rilascia in produzione in modo ripetibile e reversibile."
+    },
+    "en": {
+      "body": "A **CI/CD Pipeline** automates every step from commit to production.\n\n- **Continuous Integration (CI)**: runs linters, unit tests, builds, and security checks on every push/PR.\n- **Continuous Delivery / Deployment (CD)**: builds artifacts or preview URLs and ships repeatable, reversible releases."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  PUSH[\"Git Push / PR\"] --> CI[\"CI: Lint + Unit Tests + Build\"]\n  CI -->|\"Pass\"| PREV[\"Preview Deploy + E2E\"]\n  PREV -->|\"Approved\"| PROD[\"Production Release\"]\n  PROD --> MON[\"Logs & Metrics\"]"
+  },
+  "sre-sli-slo": {
+    "it": {
+      "body": "Il modello **SRE (Site Reliability Engineering)** di Google quantifica l’affidabilità con tre metriche.\n\n- **SLI (Indicator)**: misura reale (es. % richieste HTTP con latenza < 200ms).\n- **SLO (Objective)**: obiettivo interno concordato (es. 99.9% su 30 giorni).\n- **Error Budget**: margine di errore accettabile (`100% - SLO`) che bilancia velocità di rilascio e stabilità."
+    },
+    "en": {
+      "body": "Google’s **SRE (Site Reliability Engineering)** quantifies reliability with three metrics.\n\n- **SLI (Indicator)**: measured signal (e.g. % of HTTP requests under 200ms).\n- **SLO (Objective)**: internal reliability target (e.g. 99.9% over 30 days).\n- **Error Budget**: allowable unreliability (`100% - SLO`) balancing release velocity with stability."
+    },
+    "links": [
+      {
+        "title": "Google SRE Book (Free Online)",
+        "url": "https://sre.google/sre-book/table-of-contents/",
+        "kind": "doc"
+      }
+    ]
+  }
+}

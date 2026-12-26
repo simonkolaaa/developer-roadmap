@@ -12,8 +12,8 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   lang = 'it',
-  roadmapCount = 25,
-  personalCount = 13,
+  roadmapCount = 29,
+  personalCount = 17,
   coreCount = 12,
   bpCount = 5,
 }) => {

@@ -11,6 +11,8 @@ dist/
 node_modules/
 
 # local scratch / cloned vaults
+IT-notes/
+IT_notes/
 temp_it_repo/
 scripts/developer-roadmap
 

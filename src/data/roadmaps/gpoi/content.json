@@ -1,0 +1,433 @@
+{
+  "azienda-impresa-settori": {
+    "it": {
+      "body": "In economia aziendale si distingue tra **Azienda** (sistema organizzato di persone e beni che soddisfa bisogni, inclusi enti pubblici e no-profit) e **Impresa** (azienda che produce beni/servizi per il mercato con obiettivo di profitto).\n\n- **Settore Primario**: estrazione e agricoltura.\n- **Settore Secondario**: industria e manifattura.\n- **Settore Terziario & Terziario Avanzato (Quaternario)**: servizi, consulenza, software, cloud e ricerca ICT."
+    },
+    "en": {
+      "body": "Business studies distinguish an **Organization** (structured people and resources satisfying needs, including public/non-profit entities) from an **Enterprise** (market-facing business aiming for profit).\n\n- **Primary Sector**: agriculture and raw extraction.\n- **Secondary Sector**: manufacturing and industry.\n- **Tertiary & Quaternary Sector**: services, consulting, software engineering, cloud, and R&D."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Enterprise & Business Organization",
+        "url": "https://en.wikipedia.org/wiki/Business",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "micro-macro-struttura": {
+    "it": {
+      "body": "L’organizzazione interna opera su due scale complementari.\n\n- **Microstruttura**: riguarda compiti, mansioni, competenze e responsabilità della singola posizione lavorativa.\n- **Macrostruttura**: raggruppa le posizioni in unità organizzative (reparti, divisioni, team di progetto) e definisce catene di comando e meccanismi di coordinamento."
+    },
+    "en": {
+      "body": "Internal organization operates at two complementary levels.\n\n- **Microstructure**: defines individual roles, tasks, skills, and responsibilities.\n- **Macrostructure**: groups roles into departments, divisions, or project teams and defines reporting lines and coordination."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Organizational Structure",
+        "url": "https://en.wikipedia.org/wiki/Organizational_structure",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "organigrammi": {
+    "it": {
+      "body": "L’**organigramma** rappresenta graficamente la macrostruttura aziendale.\n\n- **Funzionale**: divisa per competenze (IT, Marketing, Finanza); massima efficienza specialistica ma comunicazione lenta tra reparti.\n- **Divisionale**: divisa per prodotto o area geografica; rapida sul mercato ma duplica alcune funzioni.\n- **A Matrice**: incrocia responsabili funzionali e Project Manager; ideale nelle software house con progetti trasversali."
+    },
+    "en": {
+      "body": "An **org chart** visualizes the enterprise macrostructure.\n\n- **Functional**: grouped by specialty (IT, Marketing, Finance); deep expertise yet slower cross-team handoffs.\n- **Divisional**: grouped by product or region; faster market response with some duplicated roles.\n- **Matrix**: blends functional leads and Project Managers; common in software houses running cross-functional projects."
+    },
+    "links": [
+      {
+        "title": "PMI — Organizational Project Management",
+        "url": "https://www.pmi.org/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  CEO[\"Direzione Generale\"] --> ENG[\"Area Engineering (Funzione)\"]\n  CEO --> OPS[\"Area Operations / QA\"]\n  CEO --> PM[\"Project Manager\"]\n  ENG --> TEAM[\"Team Progetto (Matrice)\"]\n  OPS --> TEAM\n  PM --> TEAM"
+  },
+  "processi-visione": {
+    "it": {
+      "body": "Un **processo aziendale** è una sequenza strutturata di attività che trasforma **Input** in un **Output** di valore per un cliente interno o esterno, attraversando più reparti.\n\n- La **visione per processi** supera i “silos” verticali riducendo tempi morti, errori nei passaggi di mano e duplicazioni.\n- I processi si distinguono in **primari (core)**, **di supporto** (IT, HR, contabilità) e **direzionali/strategici**."
+    },
+    "en": {
+      "body": "A **business process** is a structured chain of activities turning **Inputs** into a valuable **Output** for an internal or external customer across multiple departments.\n\n- Adopting a **process view** breaks departmental silos, cutting handoff delays and rework.\n- Processes fall into **core**, **support** (IT, HR, finance), and **management/strategic** categories."
+    },
+    "links": [
+      {
+        "title": "OMG — BPMN 2.0 Standard",
+        "url": "https://www.omg.org/spec/BPMN/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "bpm-workflow": {
+    "it": {
+      "body": "**BPM (Business Process Management)** è la disciplina che modella, esegue, misura e ottimizza continuamente i processi aziendali (spesso usando la notazione standard **BPMN**) integrando persone, regole decisionali e software."
+    },
+    "en": {
+      "body": "**BPM (Business Process Management)** continuously models, executes, measures, and optimizes business workflows (often using the **BPMN** notation) across people, rules, and software systems."
+    },
+    "links": [
+      {
+        "title": "Camunda — BPMN 2.0 Guide",
+        "url": "https://camunda.com/bpmn/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "erp-sistemi-informativi": {
+    "it": {
+      "body": "Un **ERP (Enterprise Resource Planning)** (es. SAP, Odoo) integra su un **unico database condiviso** tutti i processi chiave aziendali: vendite, magazzino, acquisti, produzione, fatturazione e risorse umane.\n\n- Elimina dati duplicati o disallineati tra fogli Excel separati.\n- Fornisce reportistica direzionale in tempo reale a supporto delle decisioni."
+    },
+    "en": {
+      "body": "An **ERP (Enterprise Resource Planning)** platform (e.g. SAP, Odoo) unifies core company operations — sales, inventory, procurement, billing, and HR — on **one shared database**.\n\n- Eliminates conflicting spreadsheets and manual re-entry.\n- Delivers real-time operational reporting for leadership decisions."
+    },
+    "links": [
+      {
+        "title": "Odoo Documentation",
+        "url": "https://www.odoo.com/documentation/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "costi-fissi-variabili": {
+    "it": {
+      "body": "Per valutare la sostenibilità di un prodotto o servizio IT distingui sempre tre grandezze:\n\n- **Costi Fissi (`CF`)**: non dipendono dalla quantità prodotta (affitto, stipendi base, licenze fisse, server dedicati).\n- **Costi Variabili (`CV = cv · Q`)**: crescono con il volume (consumo API/token, traffico cloud, materie prime).\n- **Costi Totali (`CT = CF + CV`)**, **Ricavi (`R = p · Q`)** e **Profitto (`Π = R - CT`)**."
+    },
+    "en": {
+      "body": "To evaluate sustainability of an IT product or service, track three baseline quantities:\n\n- **Fixed Costs (`FC`)**: independent of output volume (rent, base salaries, fixed licenses).\n- **Variable Costs (`VC = vc · Q`)**: scale with usage/units (API tokens, cloud egress, raw materials).\n- **Total Costs (`TC = FC + VC`)**, **Revenue (`R = p · Q`)**, and **Profit (`Π = R - TC`)**."
+    },
+    "links": [
+      {
+        "title": "Investopedia — Fixed vs Variable Costs",
+        "url": "https://www.investopedia.com/terms/v/variablecost.asp",
+        "kind": "doc"
+      }
+    ]
+  },
+  "break-even-point": {
+    "it": {
+      "body": "Il **Break Even Point (BEP)** è il volume di vendita `Q*` in cui **Ricavi Totali = Costi Totali** (`Profitto = 0`): sotto `Q*` l’impresa è in perdita, sopra `Q*` genera utile.\n\n- **Formula**: `Q* = CF / (p - cv)`, dove `(p - cv)` è il **margine di contribuzione unitario**.\n- **Ex-ante** serve a decidere se lanciare il progetto; **Ex-post** verifica gli scostamenti rispetto alle stime."
+    },
+    "en": {
+      "body": "The **Break-Even Point (BEP)** is the volume `Q*` where **Total Revenue = Total Cost** (`Profit = 0`): below `Q*` the business loses money, above `Q*` it earns profit.\n\n- **Formula**: `Q* = FC / (p - vc)`, where `(p - vc)` is the **unit contribution margin**.\n- Used **ex-ante** for go/no-go planning and **ex-post** to audit actual performance."
+    },
+    "links": [
+      {
+        "title": "Investopedia — Break-Even Analysis",
+        "url": "https://www.investopedia.com/terms/b/breakevenanalysis.asp",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  IN[\"CF, p, cv\"] --> MC[\"Margine = p - cv\"]\n  MC --> BEP[\"Q* = CF / (p - cv)\"]\n  BEP -->|\"Q < Q*\"| LOSS[\"Area di Perdita\"]\n  BEP -->|\"Q = Q*\"| EVEN[\"Punto di Pareggio (Π = 0)\"]\n  BEP -->|\"Q > Q*\"| GAIN[\"Area di Utile\"]",
+    "personalTip": {
+      "it": "Negli esercizi sul BEP controlla sempre che `p > cv`: se il costo variabile supera il prezzo di vendita, ogni unità venduta aumenta la perdita e il pareggio non esiste!",
+      "en": "Always verify `p > vc` first: if unit variable cost exceeds price, every extra sale deepens the loss and no break-even point exists!"
+    }
+  },
+  "mercato-marketing-ict": {
+    "it": {
+      "body": "Sul mercato il **prezzo di equilibrio** nasce dall’incontro tra **Domanda** (rigida per beni primari, elastica per beni di lusso o sostituibili) e **Offerta**. Il **Marketing Mix (4P)** combina **Product, Price, Place, Promotion** (B2B verso aziende vs B2C verso consumatori), oggi potenziato da analytics, e-commerce e CRM."
+    },
+    "en": {
+      "body": "Market **equilibrium price** forms where **Demand** (inelastic for essentials, elastic for discretionary/substitutable goods) meets **Supply**. The **Marketing Mix (4Ps)** balances **Product, Price, Place, and Promotion** (B2B vs B2C), amplified by modern analytics and CRM systems."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Marketing Mix",
+        "url": "https://en.wikipedia.org/wiki/Marketing_mix",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "crisi-software-eng": {
+    "it": {
+      "body": "La **Crisi del Software** evidenziò che scrivere codice senza metodo porta a ritardi cronici, costi fuori budget e software impossibile da mantenere. L’**Ingegneria del Software** introduce processi, architettura, test, controllo versioni e metriche per rendere lo sviluppo prevedibile e scalabile."
+    },
+    "en": {
+      "body": "The **Software Crisis** proved that ad-hoc coding leads to chronic delays, cost overruns, and unmaintainable systems. **Software Engineering** introduces structured processes, architecture, automated testing, version control, and metrics to deliver predictable software."
+    },
+    "links": [
+      {
+        "title": "IEEE — SWEBOK Guide",
+        "url": "https://www.computer.org/education/bodies-of-knowledge/software-engineering",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ruoli-progetto": {
+    "it": {
+      "body": "Un progetto IT professionale bilancia responsabilità chiare.\n\n- **Stakeholder & Committente**: definiscono obiettivi di business e budget.\n- **Project Manager (PM)**: pianifica tempi, costi, rischi e comunicazione.\n- **Analista Funzionale / Product Owner**: traduce i bisogni in requisiti e priorità.\n- **Architetto, Developer & QA**: progettano, implementano, testano e rilasciano il sistema."
+    },
+    "en": {
+      "body": "A healthy IT project assigns clear ownership.\n\n- **Stakeholders & Sponsor**: define business goals and funding.\n- **Project Manager (PM)**: tracks schedule, budget, risks, and alignment.\n- **Business Analyst / Product Owner**: translates needs into prioritized requirements.\n- **Architect, Developers & QA**: design, build, test, and operate the product."
+    },
+    "links": [
+      {
+        "title": "Scrum Guide — Accountabilities",
+        "url": "https://scrumguides.org/scrum-guide.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "gara-appalto-conduzione": {
+    "it": {
+      "body": "Le aziende possono realizzare software **in-house**, in **outsourcing** (affidamento esterno) o in modalità **mista**. Nei progetti pubblici e grandi enterprise la selezione del fornitore avviene tramite **gara d’appalto** con capitolato tecnico, offerte tecniche/economiche e penali contrattuali."
+    },
+    "en": {
+      "body": "Organizations build software **in-house**, via **outsourcing**, or through **hybrid** teams. Public sector and large enterprises typically select vendors through formal **tenders (RFPs)** backed by technical specifications and SLA penalties."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Request for Proposal (RFP)",
+        "url": "https://en.wikipedia.org/wiki/Request_for_proposal",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "studio-fattibilita": {
+    "it": {
+      "body": "Prima di scrivere una riga di codice lo **Studio di Fattibilità** verifica se il progetto ha senso su 4 dimensioni: **Tecnica** (stack, competenze, vincoli), **Economica** (costi vs ROI/BEP), **Operativa** (impatto sui flussi aziendali) e **Temporale/Legale** (scadenze, GDPR, licenze)."
+    },
+    "en": {
+      "body": "Before writing code, a **Feasibility Study** checks viability across 4 dimensions: **Technical** (stack and skills), **Economic** (costs vs ROI/BEP), **Operational** (team workflow fit), and **Schedule/Legal** (deadlines, GDPR, licensing)."
+    },
+    "links": [
+      {
+        "title": "PMI — Project Initiation & Feasibility",
+        "url": "https://www.pmi.org/learning/library",
+        "kind": "doc"
+      }
+    ]
+  },
+  "requisiti-funz-nonfunz": {
+    "it": {
+      "body": "L’analisi dei requisiti distingue ciò che il sistema fa da *come* deve farlo.\n\n- **Requisiti Funzionali**: funzionalità concrete osservabili dall’utente (es. *registrare un ordine, esportare JSON, filtrare per categoria*).\n- **Requisiti Non Funzionali**: vincoli di qualità (performance `< 300ms`, sicurezza HTTPS/hashing, accessibilità WCAG, disponibilità `99.9%`, conformità GDPR)."
+    },
+    "en": {
+      "body": "Requirements analysis separates *what* the system does from *how well* it must behave.\n\n- **Functional Requirements**: concrete user-facing capabilities (e.g. *submit an order, export JSON, filter by category*).\n- **Non-Functional Requirements**: quality constraints (latency `< 300ms`, HTTPS/hashing security, WCAG accessibility, `99.9%` uptime, GDPR compliance)."
+    },
+    "links": [
+      {
+        "title": "ISO/IEC/IEEE 29148 — Requirements Engineering",
+        "url": "https://www.iso.org/standard/72089.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  STK[\"Stakeholders & Interviews\"] --> ELIC[\"Elicitation\"]\n  ELIC --> SPEC[\"Functional & Non-Functional Spec\"]\n  SPEC --> VER[\"Verification (Built Right?)\"]\n  VER --> VAL[\"Validation (Right Product?)\"]",
+    "personalTip": {
+      "it": "Ricorda la coppia d’oro di GPOI: **Verifica** = stiamo costruendo il software nel modo giusto (rispetto alle specifiche)?; **Validazione** = stiamo costruendo il software giusto (rispetto ai bisogni del cliente)?",
+      "en": "Memorize the golden pair: **Verification** = are we building the product right (against specs)?; **Validation** = are we building the right product (for real user needs)?"
+    }
+  },
+  "raccolta-verifica-validazione": {
+    "it": {
+      "body": "La raccolta requisiti usa interviste, questionari, osservazione sul campo, workshop e prototipi rapidi. Ogni requisito deve essere **non ambiguo, verificabile, tracciabile e prioritizzato** (es. metodo **MoSCoW**: Must, Should, Could, Won’t)."
+    },
+    "en": {
+      "body": "Requirements elicitation combines interviews, surveys, shadowing, workshops, and quick prototypes. Every requirement should be **unambiguous, testable, traceable, and prioritized** (e.g. **MoSCoW**: Must, Should, Could, Won’t)."
+    },
+    "links": [
+      {
+        "title": "Atlassian — Requirements & User Stories",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories",
+        "kind": "doc"
+      }
+    ]
+  },
+  "modello-waterfall": {
+    "it": {
+      "body": "Il **Modello a Cascata (Waterfall)** procede per fasi sequenziali rigide: Analisi → Progettazione → Sviluppo → Test → Rilascio → Manutenzione.\n\n- Funziona bene quando i requisiti sono stabili, normati e noti fin dall’inizio.\n- Soffre enormemente se il cliente scopre tardi che il bisogno è cambiato (costi altissimi di modifica)."
+    },
+    "en": {
+      "body": "The **Waterfall Model** runs strictly sequentially: Analysis → Design → Implementation → Testing → Deployment → Maintenance.\n\n- Works well when requirements are fixed, regulated, and clear upfront.\n- Breaks down when needs evolve late in the cycle, making changes expensive."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Waterfall Model",
+        "url": "https://en.wikipedia.org/wiki/Waterfall_model",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "agile-scrum-sprint": {
+    "it": {
+      "body": "I metodi **Agile** consegnano valore in iterazioni brevi e continue adattandosi ai feedback reali. In **Scrum** il lavoro è organizzato in **Sprint** (1–4 settimane) a partire dal **Product Backlog**, con cerimonie chiare: *Sprint Planning*, *Daily Standup*, *Sprint Review* e *Retrospective*."
+    },
+    "en": {
+      "body": "**Agile** methods ship value in short iterations while adapting to real user feedback. **Scrum** structures work into 1–4 week **Sprints** pulled from a prioritized **Product Backlog**, supported by *Sprint Planning*, *Daily Standup*, *Sprint Review*, and *Retrospective*."
+    },
+    "links": [
+      {
+        "title": "The Official Scrum Guide",
+        "url": "https://scrumguides.org/",
+        "kind": "doc"
+      },
+      {
+        "title": "Agile Manifesto",
+        "url": "https://agilemanifesto.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "kanban-github-projects": {
+    "it": {
+      "body": "**Kanban** visualizza il flusso di lavoro in colonne (**Backlog → To Do → In Progress → Review → Done**) limitando il **WIP (Work In Progress)** per evitare colli di bottiglia. Su **GitHub Projects** ogni card si collega direttamente a Issue, Branch e Pull Request."
+    },
+    "en": {
+      "body": "**Kanban** visualizes workflow stages (**Backlog → To Do → In Progress → Review → Done**) while capping **WIP (Work In Progress)** to expose bottlenecks. On **GitHub Projects**, board items link straight to Issues, Branches, and Pull Requests."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Projects Planning",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects",
+        "kind": "doc"
+      }
+    ]
+  },
+  "wbs-struttura": {
+    "it": {
+      "body": "La **WBS (Work Breakdown Structure)** scompone gerarchicamente l’intero progetto in blocchi gestibili fino ai **Work Package** (unità elementari assegnabili, stimabili e verificabili).\n\n- Segue la **Regola del 100%**: la somma dei figli deve coprire esattamente il lavoro del padre, né più né meno.\n- Può seguire una logica per **fasi**, per **deliverable/moduli** o per **funzioni**."
+    },
+    "en": {
+      "body": "A **WBS (Work Breakdown Structure)** decomposes a project hierarchically down to concrete **Work Packages** — leaf tasks that can be assigned, estimated, and verified.\n\n- Follows the **100% Rule**: child nodes must sum to 100% of the parent scope with nothing missing or duplicated.\n- Can decompose by **phases**, **deliverables/modules**, or **functions**."
+    },
+    "links": [
+      {
+        "title": "PMI — Work Breakdown Structures",
+        "url": "https://www.pmi.org/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  P[\"1.0 Progetto Web App\"] --> P1[\"1.1 Analisi & Design\"]\n  P --> P2[\"1.2 Sviluppo Core\"]\n  P --> P3[\"1.3 Test & Deploy\"]\n  P1 --> P1A[\"1.1.1 Requisiti & ER\"]\n  P1 --> P1B[\"1.1.2 UI Wireframe\"]\n  P2 --> P2A[\"1.2.1 Backend & DB\"]\n  P2 --> P2B[\"1.2.2 Frontend\"]\n  P3 --> P3A[\"1.3.1 QA & Playwright\"]\n  P3 --> P3B[\"1.3.2 Release & Docs\"]"
+  },
+  "milestone-deliverable": {
+    "it": {
+      "body": "Non confondere mai questi due termini di Project Management.\n\n- **Deliverable**: risultato concreto e verificabile prodotto da un’attività (es. *schema SQL, prototipo Figma, build testata*).\n- **Milestone**: traguardo temporale a **durata zero** che segna il completamento di una fase chiave (es. *Approvazione Architettura*, *Go-Live v1.0*)."
+    },
+    "en": {
+      "body": "Keep these two core PM concepts distinct.\n\n- **Deliverable**: a concrete, verifiable output produced by a task (e.g. *SQL schema, Figma prototype, tested build*).\n- **Milestone**: a **zero-duration** checkpoint marking completion of a major phase (e.g. *Architecture Sign-Off*, *Go-Live v1.0*)."
+    },
+    "links": [
+      {
+        "title": "Atlassian — Project Milestones Explained",
+        "url": "https://www.atlassian.com/work-management/project-management/project-milestones",
+        "kind": "doc"
+      }
+    ]
+  },
+  "stime-costi-tempi": {
+    "it": {
+      "body": "Stimare tempi e costi richiede di combinare dati storici (**stima analogica**), scomposizione WBS (**bottom-up**) e **stima a 3 punti** (`T_atteso = (O + 4M + P) / 6`), includendo sempre margine per revisioni, test e imprevisti."
+    },
+    "en": {
+      "body": "Reliable time and cost estimation combines historical references (**analogous**), WBS roll-ups (**bottom-up**), and **3-point estimation** (`T_expected = (O + 4M + P) / 6`), always reserving buffer for reviews, testing, and unknowns."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Three-Point Estimation",
+        "url": "https://en.wikipedia.org/wiki/Three-point_estimation",
+        "kind": "wiki"
+      }
+    ]
+  },
+  "diagramma-gantt": {
+    "it": {
+      "body": "Il **Diagramma di Gantt** visualizza le attività della WBS su una linea temporale tramite barre orizzontali che mostrano data di inizio, durata, sovrapposizioni in parallelo, **dipendenze** (Finish-to-Start, Start-to-Start) e milestone."
+    },
+    "en": {
+      "body": "A **Gantt Chart** plots WBS tasks along a timeline using horizontal bars displaying start dates, durations, parallel tracks, **dependencies** (Finish-to-Start, Start-to-Start), and milestones."
+    },
+    "links": [
+      {
+        "title": "Atlassian — Gantt Charts Guide",
+        "url": "https://www.atlassian.com/agile/project-management/gantt-chart",
+        "kind": "doc"
+      }
+    ]
+  },
+  "reticolo-pert": {
+    "it": {
+      "body": "Il **PERT (Program Evaluation and Review Technique)** rappresenta il progetto come un grafo orientato di attività e dipendenze, ideale quando le durate sono incerte.\n\n- Usa la stima ponderata `Te = (Ottimistica + 4·Probabile + Pessimistica) / 6`.\n- Per ogni nodo si calcolano tempo al più presto (**ES/EF**) andando in avanti e tempo al più tardi (**LS/LF**) tornando indietro."
+    },
+    "en": {
+      "body": "**PERT (Program Evaluation and Review Technique)** models a project as a directed dependency graph, especially effective when task durations carry uncertainty.\n\n- Computes weighted duration `Te = (Optimistic + 4·MostLikely + Pessimistic) / 6`.\n- Forward pass computes Earliest Start/Finish (**ES/EF**); backward pass computes Latest Start/Finish (**LS/LF**)."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — PERT",
+        "url": "https://en.wikipedia.org/wiki/PERT",
+        "kind": "wiki"
+      }
+    ],
+    "diagram": "flowchart LR\n  A[\"A: Analisi (3g) · Critico\"] --> B[\"B: Backend (5g) · Critico\"]\n  A --> C[\"C: UI Mockup (3g) · Slack 2g\"]\n  B --> D[\"D: Integrazione & Test (4g) · Critico\"]\n  C --> D\n  D --> E[\"E: Deploy (1g) · Critico (Tot 13g)\"]"
+  },
+  "percorso-critico-cpm": {
+    "it": {
+      "body": "Il **CPM (Critical Path Method)** individua il **Percorso Critico**: la catena più lunga di attività dipendenti dove lo **Slack / Float (`LS - ES`) è uguale a zero**.\n\n- Qualsiasi ritardo su un’attività critica ritarda l’intero progetto.\n- Per recuperare ritardi si usano **Crashing** (aggiungere risorse su attività critiche aumentando i costi) o **Fast Tracking** (parallelizzare attività sequenziali aumentando il rischio)."
+    },
+    "en": {
+      "body": "**CPM (Critical Path Method)** identifies the **Critical Path**: the longest chain of dependent activities with **zero Slack / Float (`LS - ES = 0`)**.\n\n- Any delay on a critical task delays the entire project.\n- Schedule recovery uses **Crashing** (adding resources at higher cost) or **Fast Tracking** (running sequential tasks in parallel at higher risk)."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — Critical Path Method",
+        "url": "https://en.wikipedia.org/wiki/Critical_path_method",
+        "kind": "wiki"
+      }
+    ],
+    "personalTip": {
+      "it": "All’esercizio su PERT/CPM controlla sempre tutti i cammini da Inizio a Fine: il cammino con somma durate **massima** è il Percorso Critico e dà la durata minima possibile del progetto!",
+      "en": "In PERT/CPM problems trace every path from Start to Finish: the path with the **maximum** summed duration is the Critical Path and sets the minimum project duration!"
+    }
+  },
+  "gestione-rischi": {
+    "it": {
+      "body": "Un rischio è un evento incerto che può impattare tempi, budget o qualità. Si valuta moltiplicando **Probabilità × Impatto** in una matrice e definendo una strategia per ogni rischio alto: **Evitare**, **Mitigare**, **Trasferire** o **Accettare** con piano di contingenza."
+    },
+    "en": {
+      "body": "A project risk is an uncertain event threatening schedule, budget, or quality. Score risks via **Probability × Impact** and pick a response for high-priority items: **Avoid**, **Mitigate**, **Transfer**, or **Accept** with a contingency plan."
+    },
+    "links": [
+      {
+        "title": "ISO 31000 — Risk Management",
+        "url": "https://www.iso.org/iso-31000-risk-management.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "qualita-documentazione": {
+    "it": {
+      "body": "La **Qualità del Software** (standard ISO/IEC 25010 e ISO 9001) misura affidabilità, manutenibilità, sicurezza, usabilità e portabilità. Una documentazione viva (`README.md`, ADR in `docs/decisions/`, API spec) riduce drasticamente il costo di onboarding e manutenzione."
+    },
+    "en": {
+      "body": "**Software Quality** (ISO/IEC 25010 and ISO 9001) tracks reliability, maintainability, security, usability, and portability. Living documentation (`README.md`, ADRs in `docs/decisions/`, API specs) slashes onboarding and maintenance costs."
+    },
+    "links": [
+      {
+        "title": "ISO/IEC 25010 Software Quality Model",
+        "url": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
+        "kind": "doc"
+      }
+    ]
+  },
+  "lesson-learned": {
+    "it": {
+      "body": "Chiudere un progetto senza **Lesson Learned** significa ripetere gli stessi errori al progetto successivo. Documenta in modo onesto e oggettivo:\n\n- **Errori di pianificazione** e stime sottovalutate (es. test, configurazioni ambiente, edge case mobile).\n- **Rischi emersi** che non erano stati previsti.\n- **Azioni concrete** da adottare fin dal giorno 1 del progetto futuro."
+    },
+    "en": {
+      "body": "Closing a project without **Lessons Learned** guarantees repeating the same mistakes next time. Capture honestly and concretely:\n\n- **Planning gaps** and underestimated work (testing, environment setup, mobile edge cases).\n- **Unforeseen risks** that materialized.\n- **Concrete process upgrades** to adopt from day one on the next project."
+    },
+    "links": [
+      {
+        "title": "Atlassian — Sprint Retrospectives",
+        "url": "https://www.atlassian.com/team-playbook/plays/retrospective",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Dai miei appunti di GPOI 5M: scrivere 10 righe di Lesson Learned subito dopo ogni consegna mi ha aiutato più di qualsiasi manuale a migliorare stime e architettura.",
+      "en": "From my GPOI 5M notes: jotting down 10 lines of Lessons Learned right after every delivery improved my estimates and architecture more than any textbook."
+    }
+  }
+}

@@ -1,5 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, CheckCircle2, Circle, ExternalLink, Sparkles, X } from 'lucide-react';
+import {
+  BookOpen,
+  CheckCircle2,
+  Circle,
+  ExternalLink,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
+  RotateCcw,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import type { Lang } from '../i18n/ui';
 
 declare global {
   interface Window {
@@ -18,18 +31,34 @@ export interface NodeDef {
 
 interface MermaidRendererProps {
   content: string;
+  title?: string;
+  lang?: Lang;
   definitions?: Record<string, NodeDef>;
   storageScope?: string;
+  fullHeight?: boolean;
+}
+
+function isFlowchartDiagram(diagram: string): boolean {
+  return /^\s*(flowchart|graph)\b/i.test(diagram);
 }
 
 // Extract all node IDs and their human-readable labels from Mermaid flowchart syntax
 function parseMermaidNodes(diagram: string): Record<string, string> {
+  if (!isFlowchartDiagram(diagram)) return {};
   const nodes: Record<string, string> = {};
-  const regex = /\b([A-Za-z0-9_]+)\s*(?:\[\s*"?([^\]"]+)"?\s*\]|\(\s*"?([^)"]+)"?\s*\)|\{\s*"?([^}"]+)"?\s*\})/g;
+  const regex =
+    /\b([A-Za-z0-9_]+)\s*(?:\[\s*"?([^\]"]+)"?\s*\]|\(\s*"?([^)"]+)"?\s*\)|\{\s*"?([^}"]+)"?\s*\})/g;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(diagram)) !== null) {
     const id = match[1];
-    if (id === 'flowchart' || id === 'graph' || id === 'subgraph' || id === 'click' || id === 'style' || id === 'class') {
+    if (
+      id === 'flowchart' ||
+      id === 'graph' ||
+      id === 'subgraph' ||
+      id === 'click' ||
+      id === 'style' ||
+      id === 'class'
+    ) {
       continue;
     }
     const label = (match[2] || match[3] || match[4] || id).trim();
@@ -40,14 +69,23 @@ function parseMermaidNodes(diagram: string): Record<string, string> {
 
 export const MermaidRenderer = ({
   content,
+  title,
+  lang = 'it',
   definitions = {},
   storageScope,
+  fullHeight = false,
 }: MermaidRendererProps) => {
+  const isEn = lang === 'en';
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedNode, setSelectedNode] = useState<(NodeDef & { id: string }) | null>(null);
   const [completedNodes, setCompletedNodes] = useState<string[]>([]);
   const [parsedNodes, setParsedNodes] = useState<Record<string, string>>({});
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
 
   const getStorageKey = () => {
     if (typeof window === 'undefined') return 'simonkola-roadmap-progress-default';
@@ -56,13 +94,19 @@ export const MermaidRenderer = ({
     return `simonkola-roadmap-progress-${scope}`;
   };
 
-  // Load initial progress from localStorage
+  useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [content, isFullscreen]);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
       const saved = JSON.parse(localStorage.getItem(getStorageKey()) || '[]');
       if (Array.isArray(saved)) {
-        setCompletedNodes(saved.filter((x): x is string => typeof x === 'string' && x.length > 0));
+        setCompletedNodes(
+          saved.filter((x): x is string => typeof x === 'string' && x.length > 0),
+        );
       }
     } catch {
       setCompletedNodes([]);
@@ -83,6 +127,18 @@ export const MermaidRenderer = ({
   }, [content]);
 
   useEffect(() => {
+    if (!isFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [isFullscreen]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
 
     window.showNodeDefinition = (nodeId: string) => {
@@ -98,7 +154,9 @@ export const MermaidRenderer = ({
         setSelectedNode({
           id: nodeId,
           title: fallbackTitle,
-          text: `Modulo chiave del percorso: "${fallbackTitle}". Segna questo nodo come completato una volta padroneggiati i concetti teorici e pratici correlati.`,
+          text: isEn
+            ? `Key concept node: "${fallbackTitle}". Mark this node completed once you master its theory and practice.`
+            : `Modulo chiave del percorso: "${fallbackTitle}". Segna questo nodo come completato una volta padroneggiati i concetti teorici e pratici correlati.`,
         });
       }
     };
@@ -113,16 +171,18 @@ export const MermaidRenderer = ({
             theme: 'dark',
             securityLevel: 'loose',
             themeVariables: {
-              primaryColor: '#8B5CF6',
+              primaryColor: '#13162B',
               primaryTextColor: '#F8FAFC',
               primaryBorderColor: '#8B5CF6',
-              lineColor: '#38BDF8',
-              secondaryColor: '#0F172A',
-              tertiaryColor: '#090914',
-              mainBkg: '#0B0B1A',
+              lineColor: '#22D3EE',
+              secondaryColor: '#0F1120',
+              tertiaryColor: '#090A14',
+              mainBkg: '#0D1020',
               nodeBorder: '#8B5CF6',
-              clusterBkg: '#111128',
+              clusterBkg: '#111428',
+              clusterBorder: '#8B5CF6',
               titleColor: '#F8FAFC',
+              edgeLabelBackground: '#090A14',
               fontFamily: 'Space Grotesk, DM Sans, sans-serif',
             },
             flowchart: {
@@ -142,7 +202,7 @@ export const MermaidRenderer = ({
     } else {
       setIsLoaded(true);
     }
-  }, []);
+  }, [isEn]);
 
   useEffect(() => {
     if (!isLoaded || !containerRef.current || !content) return;
@@ -152,40 +212,42 @@ export const MermaidRenderer = ({
         const id = `mermaid-${Math.random().toString(36).substring(2, 9)}`;
         let diagram = content;
 
-        const allNodeIds = Array.from(
-          new Set([...Object.keys(parsedNodes), ...Object.keys(definitions)]),
-        );
+        if (isFlowchartDiagram(content)) {
+          const allNodeIds = Array.from(
+            new Set([...Object.keys(parsedNodes), ...Object.keys(definitions)]),
+          );
 
-        const clickLines: string[] = [];
-        const styleLines: string[] = [];
-        const classLines: string[] = [];
+          const clickLines: string[] = [];
+          const styleLines: string[] = [];
+          const classLines: string[] = [];
 
-        allNodeIds.forEach((nodeId) => {
-          if (!diagram.includes(`click ${nodeId}`)) {
-            clickLines.push(`    click ${nodeId} showNodeDefinition`);
+          allNodeIds.forEach((nodeId) => {
+            if (!diagram.includes(`click ${nodeId}`)) {
+              clickLines.push(`    click ${nodeId} showNodeDefinition`);
+            }
+            if (completedNodes.includes(nodeId)) {
+              styleLines.push(
+                `    style ${nodeId} fill:#052218,stroke:#10B981,stroke-width:2.5px,color:#34D399`,
+              );
+              classLines.push(`    class ${nodeId} completedNode`);
+            } else if (definitions[nodeId]) {
+              styleLines.push(
+                `    style ${nodeId} fill:#1A1328,stroke:#F59E0B,stroke-width:2.5px,color:#FBBF24`,
+              );
+              classLines.push(`    class ${nodeId} definedNode`);
+            } else {
+              styleLines.push(
+                `    style ${nodeId} fill:#0E1124,stroke:#8B5CF6,stroke-width:2px,color:#F1F5F9`,
+              );
+            }
+          });
+
+          if (clickLines.length > 0) {
+            diagram += '\n\n    %% Auto-generated clicks and styles';
+            diagram += '\n' + clickLines.join('\n');
+            diagram += '\n' + styleLines.join('\n');
+            diagram += '\n' + classLines.join('\n');
           }
-          if (completedNodes.includes(nodeId)) {
-            styleLines.push(
-              `    style ${nodeId} fill:#051e16,stroke:#10b981,stroke-width:3px,color:#34d399`,
-            );
-            classLines.push(`    class ${nodeId} completedNode`);
-          } else if (definitions[nodeId]) {
-            styleLines.push(
-              `    style ${nodeId} fill:#130d26,stroke:#fbbf24,stroke-width:3px,color:#fbbf24`,
-            );
-            classLines.push(`    class ${nodeId} definedNode`);
-          } else {
-            styleLines.push(
-              `    style ${nodeId} fill:#0B0B1E,stroke:#8B5CF6,stroke-width:2px,color:#E2E8F0`,
-            );
-          }
-        });
-
-        if (clickLines.length > 0) {
-          diagram += '\n\n    %% Auto-generated clicks and styles';
-          diagram += '\n' + clickLines.join('\n');
-          diagram += '\n' + styleLines.join('\n');
-          diagram += '\n' + classLines.join('\n');
         }
 
         const { svg, bindFunctions } = await window.mermaid.render(id, diagram);
@@ -198,7 +260,6 @@ export const MermaidRenderer = ({
 
           const container = containerRef.current;
 
-          // Apply golden border styles to defined nodes
           Object.keys(definitions).forEach((nodeId) => {
             if (completedNodes.includes(nodeId)) return;
             const byId = container.querySelector(
@@ -208,24 +269,23 @@ export const MermaidRenderer = ({
               byId.classList.add('definedNode');
               byId.querySelectorAll('rect, circle, polygon, path').forEach((shape) => {
                 const el = shape as SVGElement;
-                el.style.stroke = '#fbbf24';
+                el.style.stroke = '#F59E0B';
                 el.style.strokeWidth = '2.5px';
-                el.style.fill = '#120e24';
-                el.style.filter = 'drop-shadow(0 0 10px rgba(251,191,36,0.45))';
+                el.style.fill = '#1A1328';
+                el.style.filter = 'drop-shadow(0 0 10px rgba(245,158,11,0.45))';
                 el.style.cursor = 'pointer';
               });
               byId
                 .querySelectorAll('.label, .nodeLabel, foreignObject p, foreignObject span, text')
                 .forEach((label) => {
                   const el = label as HTMLElement;
-                  el.style.color = '#fbbf24';
-                  el.style.fill = '#fbbf24';
+                  el.style.color = '#FBBF24';
+                  el.style.fill = '#FBBF24';
                   el.style.fontWeight = '700';
                 });
             }
           });
 
-          // Apply emerald glow to completed nodes
           completedNodes.forEach((nodeId) => {
             const byId = container.querySelector(
               `g[id*="flowchart-${nodeId}-"], g[id="${nodeId}"]`,
@@ -235,18 +295,18 @@ export const MermaidRenderer = ({
               byId.classList.remove('definedNode');
               byId.querySelectorAll('rect, circle, polygon, path').forEach((shape) => {
                 const el = shape as SVGElement;
-                el.style.stroke = '#10b981';
+                el.style.stroke = '#10B981';
                 el.style.strokeWidth = '3px';
-                el.style.fill = '#051e16';
-                el.style.filter = 'drop-shadow(0 0 12px rgba(16,185,129,0.6))';
+                el.style.fill = '#052218';
+                el.style.filter = 'drop-shadow(0 0 12px rgba(16,185,129,0.55))';
                 el.style.cursor = 'pointer';
               });
               byId
                 .querySelectorAll('.label, .nodeLabel, foreignObject p, foreignObject span, text')
                 .forEach((label) => {
                   const el = label as HTMLElement;
-                  el.style.color = '#34d399';
-                  el.style.fill = '#34d399';
+                  el.style.color = '#34D399';
+                  el.style.fill = '#34D399';
                   el.style.fontWeight = '700';
                 });
             }
@@ -272,6 +332,40 @@ export const MermaidRenderer = ({
     } catch {}
   };
 
+  const clampZoom = (next: number) => Math.max(0.55, Math.min(2.4, Number(next.toFixed(2))));
+
+  const handleWheel: React.WheelEventHandler<HTMLDivElement> = (e) => {
+    if (!e.ctrlKey && !e.metaKey && !fullHeight && !isFullscreen) return;
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.12 : -0.12;
+    setZoom((z) => clampZoom(z + delta));
+  };
+
+  const handlePointerDown: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    if ((e.target as HTMLElement).closest('g.node, button, a')) return;
+    dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    if (!dragStartRef.current) return;
+    setPan({
+      x: dragStartRef.current.panX + (e.clientX - dragStartRef.current.x),
+      y: dragStartRef.current.panY + (e.clientY - dragStartRef.current.y),
+    });
+  };
+
+  const handlePointerUp: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    if (!dragStartRef.current) return;
+    dragStartRef.current = null;
+    setIsDragging(false);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  const isFlow = isFlowchartDiagram(content);
   const totalNodesCount = Math.max(
     Object.keys(parsedNodes).length,
     Object.keys(definitions).length,
@@ -281,39 +375,151 @@ export const MermaidRenderer = ({
   const progressPercent = Math.min(100, Math.round((completedCount / totalNodesCount) * 100));
 
   return (
-    <div className="mermaid-container relative flex min-h-[360px] w-full flex-col items-center overflow-hidden rounded-2xl border border-violet-500/20 bg-[#070712] p-4 sm:p-6 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
-      {/* Top HUD Progress & Legend Bar */}
-      <div className="mb-6 flex w-full flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 text-xs">
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-amber-400 uppercase">
-            <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
-            Appunti Approfonditi
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-violet-400 uppercase">
-            <span className="h-2 w-2 rounded-full bg-violet-400" />
-            Nodo Interattivo (Clicca per dettagli)
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-emerald-400 uppercase">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
-            Completato ({completedCount}/{totalNodesCount})
+    <div
+      data-testid="mermaid-panel"
+      className={`mermaid-container relative flex w-full flex-col overflow-hidden border border-violet-500/25 bg-[#070712] shadow-[0_0_50px_rgba(0,0,0,0.75)] ${
+        isFullscreen
+          ? 'fixed inset-3 z-[230] rounded-3xl p-4 sm:inset-5 sm:p-5'
+          : fullHeight
+            ? 'h-full min-h-[340px] rounded-2xl p-3.5 sm:p-4'
+            : 'min-h-[340px] rounded-2xl p-4 sm:p-5'
+      }`}
+    >
+      {/* Top Active Map Header */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22D3EE]" />
+          <span className="truncate font-mono text-[10.5px] font-bold tracking-[0.18em] text-cyan-300 uppercase">
+            {isEn ? 'ACTIVE MAP' : 'MAPPA ATTIVA'} // {title || (isEn ? 'Concept Map' : 'Mappa Concettuale')}
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="h-1.5 w-28 overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-500"
-              style={{ width: `${progressPercent}%` }}
-            />
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center overflow-hidden rounded-lg border border-white/[0.1] bg-white/[0.03]">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => clampZoom(z - 0.15))}
+              aria-label={isEn ? 'Zoom out' : 'Riduci zoom'}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-white/[0.08] text-slate-300 transition-colors hover:bg-violet-500/20 hover:text-white"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
+              aria-label={isEn ? 'Reset zoom' : 'Ripristina zoom'}
+              className="inline-flex h-8 cursor-pointer items-center justify-center border-r border-white/[0.08] px-2 font-mono text-[10px] font-semibold text-slate-300 tabular-nums transition-colors hover:bg-white/[0.06] hover:text-white"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => clampZoom(z + 0.15))}
+              aria-label={isEn ? 'Zoom in' : 'Ingrandisci'}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-slate-300 transition-colors hover:bg-violet-500/20 hover:text-white"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
           </div>
-          <span className="font-mono text-[11px] font-bold text-cyan-400 tabular-nums">
-            {progressPercent}%
-          </span>
+
+          {(pan.x !== 0 || pan.y !== 0 || zoom !== 1) && (
+            <button
+              type="button"
+              onClick={() => {
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
+              title={isEn ? 'Reset view' : 'Centra mappa'}
+              aria-label={isEn ? 'Reset view' : 'Centra mappa'}
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          )}
+
+          <button
+            type="button"
+            data-testid="mermaid-fullscreen-btn"
+            onClick={() => setIsFullscreen((v) => !v)}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-violet-400/35 bg-violet-500/15 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-violet-200 uppercase transition-colors hover:border-cyan-400/60 hover:bg-violet-500/25 hover:text-white"
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize2 className="h-3.5 w-3.5 text-cyan-300" />
+                <span className="hidden sm:inline">{isEn ? 'Exit' : 'Esci'}</span>
+              </>
+            ) : (
+              <>
+                <Maximize2 className="h-3.5 w-3.5 text-cyan-300" />
+                <span className="hidden sm:inline">{isEn ? 'Fullscreen' : 'Schermo intero'}</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Mermaid SVG Canvas */}
-      <div ref={containerRef} className="mermaid flex w-full justify-center overflow-x-auto py-2" />
+      {/* Compact Legend & Progress Bar */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3 text-xs">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-amber-300 uppercase">
+            <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#F59E0B]" />
+            {isEn ? 'In-Depth Notes' : 'Appunti Approfonditi'}
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-violet-300 uppercase">
+            <span className="h-2 w-2 rounded-full bg-violet-400" />
+            {isEn ? 'Interactive Node' : 'Nodo Interattivo'}
+          </span>
+          {isFlow && (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-emerald-300 uppercase">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
+              {isEn ? 'Completed' : 'Completato'} ({completedCount}/{totalNodesCount})
+            </span>
+          )}
+        </div>
+
+        {isFlow && (
+          <div className="flex items-center gap-2.5">
+            <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-500"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <span className="font-mono text-[10.5px] font-bold text-cyan-400 tabular-nums">
+              {progressPercent}%
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Interactive Zoom/Pan SVG Viewport */}
+      <div
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-white/[0.06] bg-[radial-gradient(circle_at_50%_0%,rgba(139,92,246,0.08),transparent_60%),#05060D] p-3 ${
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+        } ${fullHeight || isFullscreen ? 'min-h-[280px]' : 'min-h-[260px]'}`}
+      >
+        <div
+          style={{
+            transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+            transformOrigin: 'center center',
+            transition: isDragging ? 'none' : 'transform 140ms ease-out',
+          }}
+          className="flex w-full items-center justify-center"
+        >
+          <div
+            ref={containerRef}
+            className="mermaid flex w-full justify-center py-2"
+          />
+        </div>
+      </div>
 
       {/* Interactive Node Definition & Progress Modal */}
       {selectedNode && (
@@ -328,8 +534,8 @@ export const MermaidRenderer = ({
 
             <button
               onClick={() => setSelectedNode(null)}
-              className="absolute top-4 right-4 rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-400 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
-              aria-label="Chiudi"
+              className="absolute top-4 right-4 cursor-pointer rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-400 transition-colors hover:border-white/25 hover:text-white"
+              aria-label={isEn ? 'Close' : 'Chiudi'}
             >
               <X size={16} />
             </button>
@@ -340,12 +546,12 @@ export const MermaidRenderer = ({
               </span>
               {completedNodes.includes(selectedNode.id) && (
                 <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.2em] text-emerald-300 uppercase">
-                  COMPLETATO
+                  {isEn ? 'COMPLETED' : 'COMPLETATO'}
                 </span>
               )}
             </div>
 
-            <h3 className="mb-3 pr-8 text-xl font-bold tracking-tight text-white uppercase">
+            <h3 className="mb-3 pr-8 text-xl font-bold tracking-tight text-white">
               {selectedNode.title}
             </h3>
 
@@ -354,7 +560,7 @@ export const MermaidRenderer = ({
             </p>
 
             {selectedNode.note && (
-              <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
+              <div className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3">
                 <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-amber-300 uppercase">
                   <BookOpen size={13} />
                   <span>Modulo Appunti: {selectedNode.note}</span>
@@ -369,20 +575,20 @@ export const MermaidRenderer = ({
                     href={selectedNode.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-300 transition-all hover:border-cyan-400 hover:bg-cyan-500/20 cursor-pointer"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-300 transition-all hover:border-cyan-400 hover:bg-cyan-500/20"
                   >
                     <ExternalLink size={13} />
-                    Approfondisci Risorsa
+                    {isEn ? 'Open Resource' : 'Approfondisci Risorsa'}
                   </a>
                 ) : (
                   <a
                     href={`https://developer.mozilla.org/en-US/search?q=${encodeURIComponent(selectedNode.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:border-violet-400/40 hover:text-white cursor-pointer"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:border-violet-400/40 hover:text-white"
                   >
                     <Sparkles size={13} className="text-violet-400" />
-                    Cerca Documentazione
+                    {isEn ? 'Search Docs' : 'Cerca Documentazione'}
                   </a>
                 )}
               </div>
@@ -390,7 +596,7 @@ export const MermaidRenderer = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => toggleNodeCompletion(selectedNode.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all ${
                     completedNodes.includes(selectedNode.id)
                       ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
                       : 'border-white/15 bg-white/5 text-slate-200 hover:border-emerald-500/40 hover:text-emerald-300'
@@ -399,20 +605,20 @@ export const MermaidRenderer = ({
                   {completedNodes.includes(selectedNode.id) ? (
                     <>
                       <CheckCircle2 size={14} />
-                      Completato
+                      {isEn ? 'Completed' : 'Completato'}
                     </>
                   ) : (
                     <>
                       <Circle size={14} />
-                      Segna Completato
+                      {isEn ? 'Mark Done' : 'Segna Completato'}
                     </>
                   )}
                 </button>
                 <button
                   onClick={() => setSelectedNode(null)}
-                  className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-violet-500 cursor-pointer"
+                  className="cursor-pointer rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-violet-500"
                 >
-                  Chiudi
+                  {isEn ? 'Close' : 'Chiudi'}
                 </button>
               </div>
             </div>
@@ -437,11 +643,16 @@ export const MermaidRenderer = ({
         .mermaid .node:hover rect,
         .mermaid .node:hover circle,
         .mermaid .node:hover polygon {
-          filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.7));
+          filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.72));
         }
-        .mermaid .edgePath path {
-          stroke: rgba(56, 189, 248, 0.55) !important;
+        .mermaid .edgePath path,
+        .mermaid .flowchart-link {
+          stroke: rgba(34, 211, 238, 0.7) !important;
           stroke-width: 2px !important;
+        }
+        .mermaid marker path {
+          fill: #22D3EE !important;
+          stroke: #22D3EE !important;
         }
         .mermaid .label {
           color: #f8fafc;

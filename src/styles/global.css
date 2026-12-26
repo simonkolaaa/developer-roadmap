@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @source not '../data';
+@source not '../../IT-notes';
 @source not '../../IT_notes';
 @source not '../../temp_it_repo';
 @source not '../../scripts';

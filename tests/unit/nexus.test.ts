@@ -308,4 +308,54 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
       expect(entry.en.body.trim().endsWith(':')).toBe(false);
     }
   });
+
+  it('validates the 4 new IT-notes personal roadmaps (ai-e-utilizzo-pratico, sistemi-e-reti, tpsit, gpoi) and maturita 80/100 update', () => {
+    const specs = [
+      { slug: 'ai-e-utilizzo-pratico', modules: 12, phaseNotes: 4, minDiagrams: 5, group: 'Machine Learning' },
+      { slug: 'sistemi-e-reti', modules: 12, phaseNotes: 4, minDiagrams: 5, group: 'Sistemi & Reti' },
+      { slug: 'tpsit', modules: 9, phaseNotes: 3, minDiagrams: 4, group: 'Web Development' },
+      { slug: 'gpoi', modules: 9, phaseNotes: 3, minDiagrams: 4, group: 'Management' },
+    ];
+
+    for (const spec of specs) {
+      const baseDir = path.resolve(process.cwd(), 'src/data/roadmaps', spec.slug);
+      const fm = RoadmapFrontmatterV2Schema.parse(
+        matter(fs.readFileSync(path.join(baseDir, `${spec.slug}.md`), 'utf8')).data,
+      );
+      expect(fm.source).toBe('personal');
+      expect(fm.isNew).toBe(true);
+      expect(fm.group).toBe(spec.group);
+      expect(fm.otherGroups).toContain('Percorsi Personali');
+
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, `${spec.slug}.json`), 'utf8')),
+      );
+      expect(tree.sections).toHaveLength(spec.modules);
+      expect(tree.sections.filter((s) => s.personalNote)).toHaveLength(spec.phaseNotes);
+
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+      );
+      const entries = Object.values(content);
+      expect(entries.filter((e) => e.diagram).length).toBeGreaterThanOrEqual(spec.minDiagrams);
+      for (const entry of entries) {
+        expect(entry.it.body.trim().endsWith(':')).toBe(false);
+        expect(entry.en.body.trim().endsWith(':')).toBe(false);
+      }
+    }
+
+    const matFm = RoadmapFrontmatterV2Schema.parse(
+      matter(
+        fs.readFileSync(
+          path.resolve(process.cwd(), 'src/data/roadmaps/maturita/maturita.md'),
+          'utf8',
+        ),
+      ).data,
+    );
+    expect(matFm.brief.it).toContain('80/100');
+    expect(matFm.brief.en).toContain('80/100');
+    expect(matFm.related).toEqual(
+      expect.arrayContaining(['sistemi-e-reti', 'tpsit', 'gpoi']),
+    );
+  });
 });

@@ -1,0 +1,601 @@
+{
+  "llm-tokens-context": {
+    "it": {
+      "body": "Un **Large Language Model (LLM)** non legge parole intere ma **token** (frammenti di 3–4 caratteri in media). La **Context Window** è la memoria di lavoro complessiva che contiene istruzioni di sistema, cronologia, file allegati e risposta generata.\n\n- Più il contesto è pulito e pertinente, più alta è l’accuratezza.\n- Riempire la finestra di log inutili aumenta latenza, costi e rischio di perdere dettagli al centro (*lost in the middle*).\n- Quando un thread diventa lungo, riassumi i punti chiave e apri una sessione pulita."
+    },
+    "en": {
+      "body": "A **Large Language Model (LLM)** processes **tokens** (chunks averaging 3–4 characters) rather than whole words. The **Context Window** is the total working memory holding system instructions, conversation history, attached files, and the generated reply.\n\n- Cleaner, focused context yields higher accuracy.\n- Flooding the window with noisy logs increases latency, token spend, and *lost in the middle* omissions.\n- When a session gets long, summarize key decisions and start fresh."
+    },
+    "links": [
+      {
+        "title": "Google Gemini API — Tokens & Context",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens",
+        "kind": "doc"
+      },
+      {
+        "title": "Anthropic — Prompting & Context Guide",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  SYS[\"System Prompt & Rules\"] --> CTX[\"Context Window (Tokens)\"]\n  USR[\"User Input + Files\"] --> CTX\n  CTX --> INF[\"Transformer Attention\"]\n  INF --> OUT[\"Next-Token Sampling\"]\n  OUT --> RES[\"Structured Response\"]",
+    "personalTip": {
+      "it": "Quando un assistente AI inizia a confondere file vecchi, non insistere nello stesso thread: estrai un riepilogo di 10 righe e riparti con contesto pulito.",
+      "en": "When an AI assistant starts confusing older files, stop fighting the thread: extract a 10-line summary and start a clean session."
+    }
+  },
+  "llm-temperature-sampling": {
+    "it": {
+      "body": "Ad ogni passo il modello calcola una distribuzione di probabilità sul prossimo token. I parametri di sampling controllano quanto l’output resta deterministico o esplorativo.\n\n- **Temperature `0.0 – 0.3`**: ideale per codice, estrazione JSON, classificazione e debug.\n- **Temperature `0.6 – 0.9`**: utile per brainstorming, copywriting e ideazione.\n- **Top-P (Nucleus Sampling)**: limita la scelta ai token più probabili la cui somma raggiunge la soglia `p`."
+    },
+    "en": {
+      "body": "At each generation step the model predicts a probability distribution over the next token. Sampling parameters tune determinism versus creativity.\n\n- **Temperature `0.0 – 0.3`**: best for code, JSON extraction, classification, and debugging.\n- **Temperature `0.6 – 0.9`**: helpful for brainstorming, copywriting, and ideation.\n- **Top-P (Nucleus Sampling)**: restricts selection to the highest-probability tokens whose cumulative mass reaches `p`."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Generation Parameters",
+        "url": "https://ai.google.dev/gemini-api/docs/text-generation",
+        "kind": "doc"
+      }
+    ]
+  },
+  "llm-local-vs-cloud": {
+    "it": {
+      "body": "Scegliere tra modelli **Cloud** (Gemini, Claude, GPT) e **Locali** (Ollama con Llama, Qwen, DeepSeek) dipende da privacy, hardware e complessità del compito.\n\n- **Cloud**: massima qualità di ragionamento, grandi context window e zero GPU locale, ma richiede API key, costi a consumo e attenzione ai dati inviati.\n- **Locale**: privacy totale offline e costo fisso sull’hardware, ideale per sperimentazione e dati sensibili, ma limitato da VRAM e velocità locale."
+    },
+    "en": {
+      "body": "Choosing between **Cloud** models (Gemini, Claude, GPT) and **Local** models (Ollama with Llama, Qwen, DeepSeek) trades off reasoning quality, privacy, and hardware.\n\n- **Cloud**: strongest reasoning, huge context windows, and zero local GPU requirements, at the cost of per-token billing and data governance.\n- **Local**: complete offline privacy and predictable local cost, great for sensitive data, bounded by your GPU VRAM and throughput."
+    },
+    "links": [
+      {
+        "title": "Ollama Official Documentation",
+        "url": "https://github.com/ollama/ollama/tree/main/docs",
+        "kind": "doc"
+      }
+    ]
+  },
+  "prompt-context-constraints": {
+    "it": {
+      "body": "Un prompt efficace elimina le ambiguità in 4 blocchi netti: **Obiettivo**, **Contesto reale** (stack, vincoli, file coinvolti), **Regole/Divieti** e **Formato di uscita**.\n\n- Specifica sempre versione del framework e vincoli (es. *Astro 5, TypeScript strict, nessuna dipendenza esterna*).\n- Indica cosa **non** fare per evitare riscritture fuori perimetro.\n- Definisci un criterio di verifica verificabile (test, build, schema)."
+    },
+    "en": {
+      "body": "An effective prompt removes ambiguity using 4 clear blocks: **Goal**, **Real Context** (stack, constraints, relevant files), **Boundaries**, and **Output Format**.\n\n- State exact framework versions and constraints (e.g., *Astro 5, strict TypeScript, no extra packages*).\n- Specify what **not** to touch to prevent scope creep.\n- Include a concrete verification target (tests, build, schema)."
+    },
+    "links": [
+      {
+        "title": "Google — Prompt Design Strategies",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Prima di inviare un prompt complesso chiediti: se lo dessi a un collega che non conosce il repo, avrebbe tutte le informazioni per non tirare a indovinare?",
+      "en": "Before sending a complex prompt ask yourself: if a teammate unfamiliar with the repo read this, would they have enough context without guessing?"
+    }
+  },
+  "prompt-fewshot-cot": {
+    "it": {
+      "body": "Due tecniche ad alto impatto per alzare la precisione senza cambiare modello.\n\n- **Few-Shot Prompting**: fornisci 2–3 esempi reali di `input → output` atteso per allineare stile, terminologia e casi limite.\n- **Ragionamento strutturato**: chiedi prima l’analisi dei vincoli e del piano, poi la soluzione finale, riducendo gli errori logici su problemi multi-step."
+    },
+    "en": {
+      "body": "Two high-leverage techniques that boost accuracy without switching models.\n\n- **Few-Shot Prompting**: include 2–3 real `input → output` examples to anchor style, terminology, and edge cases.\n- **Structured Reasoning**: ask the model to outline constraints and plan before emitting the final answer, cutting logic errors on multi-step tasks."
+    },
+    "links": [
+      {
+        "title": "Prompt Engineering Guide — Few-Shot",
+        "url": "https://www.promptingguide.ai/techniques/fewshot",
+        "kind": "doc"
+      }
+    ]
+  },
+  "prompt-structured-json": {
+    "it": {
+      "body": "Quando integri un LLM in un’applicazione (come lo Studio AI di Dev.Roadmaps) non fare parsing con regex su testo libero: usa **Structured Outputs** vincolati a uno **JSON Schema** e valida lato server con **Zod**.\n\n- Garantisce campi obbligatori, tipi esatti ed enum coerenti.\n- Isola gli errori di formato prima che raggiungano il database o la UI."
+    },
+    "en": {
+      "body": "When integrating an LLM inside an application (such as Dev.Roadmaps AI Studio), avoid regex parsing on free-form prose: enforce **Structured Outputs** with a **JSON Schema** and validate server-side with **Zod**.\n\n- Guarantees required fields, exact types, and valid enums.\n- Catches malformed payloads before they touch your database or UI."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Structured Output",
+        "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+        "kind": "doc"
+      },
+      {
+        "title": "Zod Schema Validation",
+        "url": "https://zod.dev/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "model-fast-vs-reasoning": {
+    "it": {
+      "body": "Usare sempre il modello più grande spreca tempo e budget. Distingui il carico in due fasce.\n\n- **Modelli veloci/Flash**: ideali per classificazione, estrazione dati, riassunti, autocompletamento e chat a bassa latenza.\n- **Modelli Reasoning/Pro**: riservati ad architettura, debugging complesso, pianificazione multi-file e sintesi critica."
+    },
+    "en": {
+      "body": "Defaulting to the heaviest model wastes time and budget. Split workloads into two tiers.\n\n- **Fast / Flash models**: best for classification, extraction, summaries, autocomplete, and low-latency UX.\n- **Reasoning / Pro models**: best for architecture, hard debugging, multi-file refactors, and deep synthesis."
+    },
+    "links": [
+      {
+        "title": "Gemini Models Overview",
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "kind": "doc"
+      }
+    ]
+  },
+  "model-multimodal": {
+    "it": {
+      "body": "I modelli multimodali nativi accettano testo, screenshot UI, PDF, diagrammi e audio nello stesso contesto.\n\n- Utili per confrontare un mockup grafico con il CSS reale, estrarre tabelle da documenti tecnici o verificare bug visivi da screenshot.\n- Riduci risoluzione e pagine superflue per contenere il consumo di token."
+    },
+    "en": {
+      "body": "Native multimodal models accept text, UI screenshots, PDFs, diagrams, and audio inside one shared context.\n\n- Valuable for auditing UI screenshots against designs, extracting tables from technical docs, or inspecting layout bugs.\n- Trim unnecessary pages and oversized images to keep token usage lean."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Multimodal Input",
+        "url": "https://ai.google.dev/gemini-api/docs/image-understanding",
+        "kind": "doc"
+      }
+    ]
+  },
+  "model-cost-latency": {
+    "it": {
+      "body": "In produzione l’esperienza utente dipende da **TTFT** (*Time To First Token*) e dal costo per milione di token di input/output.\n\n- Abilita lo **streaming** per mostrare la risposta progressivamente invece di bloccare l’interfaccia.\n- Monitora token di input vs output: i token di output costano in genere 3–5× di più."
+    },
+    "en": {
+      "body": "In production, UX hinges on **TTFT** (*Time To First Token*) and per-million input/output token pricing.\n\n- Enable **streaming** so users see progress immediately instead of staring at a frozen spinner.\n- Track input vs output tokens closely: output tokens typically cost 3–5× more."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Pricing & Rate Limits",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "kind": "doc"
+      }
+    ]
+  },
+  "coding-agents-md": {
+    "it": {
+      "body": "Un file **`AGENTS.md`** (o regole nella cartella `.agents/rules/`) nella radice del repository funge da manuale operativo per ogni agente AI che lavora sul progetto.\n\n- Indica la **Source of Truth** (struttura cartelle, convenzioni di naming, stack).\n- Elenca i **comandi sicuri** (`npm test`, `npm run build`) e le azioni vietate.\n- Documenta le regole di design, accessibilità e sicurezza così non devi ripeterle a ogni chat."
+    },
+    "en": {
+      "body": "An **`AGENTS.md`** file (or workspace rule files) at the repository root acts as the operating manual for every AI coding agent working in your codebase.\n\n- Declares the **Source of Truth** (folder layout, naming conventions, stack).\n- Lists **safe verification commands** (`npm test`, `npm run build`) and forbidden operations.\n- Captures design, accessibility, and security rules once instead of repeating them every session."
+    },
+    "links": [
+      {
+        "title": "AGENTS.md Open Specification",
+        "url": "https://agents.md/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  RULES[\"AGENTS.md & Rules\"] --> PLAN[\"1. Inspect & Plan\"]\n  PLAN --> EDIT[\"2. Small Focused Edit\"]\n  EDIT --> VERIFY[\"3. Run Build & Tests\"]\n  VERIFY -->|\"Fail\"| EDIT\n  VERIFY -->|\"Pass\"| DIFF[\"4. Human Diff Review & Commit\"]",
+    "personalTip": {
+      "it": "Questo pattern nasce dai miei stessi appunti su agenti e n8n: tieni AGENTS.md corto, concreto e aggiornato appena cambia l’architettura.",
+      "en": "This pattern comes straight from my own agent and n8n notes: keep AGENTS.md concise, actionable, and updated whenever architecture changes."
+    }
+  },
+  "coding-small-steps": {
+    "it": {
+      "body": "Chiedere all’AI di riscrivere metà applicazione in un solo colpo produce regressioni silenziose. Dividi il lavoro in **interventi atomici**.\n\n- Un obiettivo per iterazione (es. *crea schema → scrivi logica → collega UI → aggiungi test*).\n- Controlla sempre `git diff` prima di passare al passo successivo.\n- Fai commit frequenti così ogni errore è reversibile in un secondo."
+    },
+    "en": {
+      "body": "Asking AI to rewrite half an application in one shot invites silent regressions. Break work into **atomic increments**.\n\n- One goal per pass (e.g. *define schema → implement logic → wire UI → add test*).\n- Always inspect `git diff` before moving to the next step.\n- Commit small verified checkpoints so rollbacks take seconds."
+    },
+    "links": [
+      {
+        "title": "Git Documentation — Diff & Commit",
+        "url": "https://git-scm.com/docs/git-diff",
+        "kind": "doc"
+      }
+    ]
+  },
+  "coding-debug-refactor": {
+    "it": {
+      "body": "Nel debugging l’AI dà il meglio quando riceve **prove concrete**: stack trace completo, file esatto, passi per riprodurre e risultato atteso vs reale.\n\n- Chiedi prima la **causa radice** prima della patch.\n- Durante il refactoring richiedi comportamento invariato verificato dalla suite di test esistente."
+    },
+    "en": {
+      "body": "AI shines at debugging when given **concrete evidence**: full stack trace, exact file paths, reproduction steps, and expected vs actual behavior.\n\n- Ask for the **root cause** before accepting a patch.\n- During refactors, enforce behavior preservation backed by existing automated tests."
+    },
+    "links": [
+      {
+        "title": "MDN — JavaScript Debugging Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+        "kind": "doc"
+      }
+    ]
+  },
+  "quality-no-blind-copy": {
+    "it": {
+      "body": "Il codice generato dall’AI è una **bozza veloce**, non codice verificato. Se non sai spiegare una funzione che stai per committare, non è pronta per la produzione.\n\n- Controlla sempre edge case (`null`, array vuoti, timeout di rete, cleanup di listener).\n- Elimina codice morto, import duplicati e commenti superflui.\n- Verifica che la soluzione rispetti sicurezza e performance del tuo progetto."
+    },
+    "en": {
+      "body": "AI-generated code is a **fast draft**, not verified software. If you cannot explain a function you are about to commit, it is not ready for production.\n\n- Always audit edge cases (`null`, empty arrays, network timeouts, listener cleanup).\n- Strip dead code, duplicate imports, and noisy comments.\n- Verify that the patch meets your security and performance bar."
+    },
+    "links": [
+      {
+        "title": "Google Engineering Practices — Code Review",
+        "url": "https://google.github.io/eng-practices/review/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Regola pratica: leggi il diff come se stessi facendo Code Review a uno sconosciuto. Lì si vedono subito gli errori sottili.",
+      "en": "Rule of thumb: read every AI diff as if you were reviewing a PR from a stranger. Subtle bugs jump out immediately."
+    }
+  },
+  "quality-ai-tests": {
+    "it": {
+      "body": "L’AI accelera enormemente la scrittura di **Unit Test (Vitest/Pytest)** ed **E2E (Playwright)**, ma devi verificare che i test controllino davvero il comportamento reale.\n\n- Evita test che fanno mock di tutto e passano anche quando la feature è rotta.\n- Aggiungi un test di regressione per ogni bug trovato in produzione o in demo."
+    },
+    "en": {
+      "body": "AI speeds up writing **Unit Tests (Vitest/Pytest)** and **E2E Tests (Playwright)**, provided you verify that assertions test real behavior.\n\n- Avoid over-mocked tests that stay green even when the feature breaks.\n- Add one regression test for every bug discovered during review or demo."
+    },
+    "links": [
+      {
+        "title": "Playwright Best Practices",
+        "url": "https://playwright.dev/docs/best-practices",
+        "kind": "doc"
+      },
+      {
+        "title": "Vitest Guide",
+        "url": "https://vitest.dev/guide/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "quality-api-hallucinations": {
+    "it": {
+      "body": "I modelli possono inventare flag CLI, parametri di libreria o versioni inesistenti (*package hallucination*). Prima di installare un pacchetto o usare un’API nuova, verifica sempre la documentazione ufficiale o il file `package.json` locale."
+    },
+    "en": {
+      "body": "Models can invent CLI flags, library options, or nonexistent package names (*package hallucination*). Always verify official documentation or your local `package.json` before installing dependencies or adopting unfamiliar APIs."
+    },
+    "links": [
+      {
+        "title": "OWASP — Supply Chain & AI Risks",
+        "url": "https://genai.owasp.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tools-ide-cli": {
+    "it": {
+      "body": "L’ecosistema di sviluppo AI oggi combina tre livelli complementari: completamento inline nell’editor, chat contestuale sul repository e agenti CLI/IDE capaci di leggere file, eseguire comandi e verificare build.\n\n- Usa l’autocompletamento per boilerplate ripetitivo.\n- Usa gli agenti per task multi-file ben definiti, mantenendo sempre approvazione umana su comandi distruttivi."
+    },
+    "en": {
+      "body": "Modern AI coding spans three complementary layers: inline autocomplete, repo-aware chat, and IDE/CLI agents capable of reading files, running commands, and verifying builds.\n\n- Use inline completions for repetitive boilerplate.\n- Use agents for well-scoped multi-file tasks while keeping human approval over destructive commands."
+    },
+    "links": [
+      {
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://modelcontextprotocol.io/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tools-ollama": {
+    "it": {
+      "body": "**Ollama** consente di eseguire LLM open-weight (Llama, Qwen, Gemma, Mistral) in locale con un’API HTTP compatibile.\n\n- Avvia il server locale (`ollama serve`) e scarica un modello (`ollama pull qwen2.5-coder`).\n- Se chiami Ollama da una web app nel browser, imposta `OLLAMA_ORIGINS` per consentire CORS in sicurezza solo sugli origin locali."
+    },
+    "en": {
+      "body": "**Ollama** runs open-weight LLMs (Llama, Qwen, Gemma, Mistral) locally behind a clean HTTP API.\n\n- Start the local server (`ollama serve`) and pull a model (`ollama pull qwen2.5-coder`).\n- When calling Ollama from a browser app, configure `OLLAMA_ORIGINS` to allow CORS safely for local origins."
+    },
+    "links": [
+      {
+        "title": "Ollama API Reference",
+        "url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tools-keys-privacy": {
+    "it": {
+      "body": "Le chiavi API (es. `GEMINI_API_KEY`) non vanno **mai** committate in Git né esposte nel JavaScript client-side.\n\n- Conservale in `.env` locale (listato in `.gitignore`) e nelle Environment Variables di Vercel/Docker.\n- Chiama sempre i provider AI da una **API route server-side**.\n- Non incollare mai segreti aziendali, credenziali o dati personali di terzi in chat pubbliche."
+    },
+    "en": {
+      "body": "API keys (such as `GEMINI_API_KEY`) must **never** be committed to Git or exposed in client-side JavaScript.\n\n- Store them in local `.env` (listed in `.gitignore`) and platform Environment Variables (Vercel/Docker).\n- Always proxy AI provider calls through a **server-side API route**.\n- Never paste production secrets, credentials, or personal user data into public chats."
+    },
+    "links": [
+      {
+        "title": "Vercel — Environment Variables",
+        "url": "https://vercel.com/docs/environment-variables",
+        "kind": "doc"
+      }
+    ]
+  },
+  "rag-embeddings": {
+    "it": {
+      "body": "Un **Embedding** trasforma un testo in un vettore numerico che rappresenta il suo significato semantico. La **Vector Search** (es. cosine similarity su `pgvector` o Qdrant) trova i passaggi più affini alla domanda dell’utente anche se non contengono le stesse parole esatte."
+    },
+    "en": {
+      "body": "An **Embedding** maps text into a numeric vector capturing semantic meaning. **Vector Search** (e.g. cosine similarity via `pgvector` or Qdrant) retrieves the most relevant passages even when the user uses different phrasing."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Embeddings",
+        "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+        "kind": "doc"
+      },
+      {
+        "title": "pgvector on GitHub",
+        "url": "https://github.com/pgvector/pgvector",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  DOCS[\"Markdown / PDF Docs\"] --> CHUNK[\"Logical Chunking\"]\n  CHUNK --> EMB[\"Embeddings Model\"]\n  EMB --> VDB[(\"Vector Database\")]\n  Q[\"User Question\"] --> QEMB[\"Query Embedding\"]\n  QEMB --> VDB\n  VDB -->|\"Top-K Chunks\"| LLM[\"LLM + Citations\"]\n  Q --> LLM\n  LLM --> ANS[\"Grounded Answer\"]"
+  },
+  "rag-chunking": {
+    "it": {
+      "body": "Il **Chunking** suddivide i documenti in blocchi indicizzabili. Tagliare brutalmente ogni 500 caratteri spezza tabelle e formule.\n\n- Usa chunking **semantico o per intestazioni Markdown** (`##`, `###`) con piccolo overlap (10–15%).\n- Combina ricerca vettoriale e ricerca lessicale **BM25 (Hybrid Search)** per non perdere sigle, codici errore e nomi esatti."
+    },
+    "en": {
+      "body": "**Chunking** splits source documents into indexable passages. Blind fixed-size slicing cuts tables and formulas in half.\n\n- Prefer **heading-aware Markdown/semantic chunking** with a modest 10–15% overlap.\n- Combine vector similarity with keyword **BM25 (Hybrid Search)** so exact error codes and identifiers are never missed."
+    },
+    "links": [
+      {
+        "title": "Pinecone — Chunking Strategies",
+        "url": "https://www.pinecone.io/learn/chunking-strategies/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "rag-grounding": {
+    "it": {
+      "body": "Il **Grounding** vincola il modello a rispondere usando esclusivamente i documenti recuperati, citando fonte e sezione e dichiarando apertamente quando l’informazione manca invece di inventarla."
+    },
+    "en": {
+      "body": "**Grounding** instructs the model to answer strictly from retrieved passages, cite sources, and explicitly state when information is missing rather than fabricating details."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Grounding Overview",
+        "url": "https://ai.google.dev/gemini-api/docs/google-search",
+        "kind": "doc"
+      }
+    ]
+  },
+  "agents-tool-mcp": {
+    "it": {
+      "body": "Il **Function / Tool Calling** permette a un LLM di invocare funzioni tipizzate (ricerca DB, chiamate REST, lettura file) invece di limitarsi a produrre testo. Il **Model Context Protocol (MCP)** standardizza questo collegamento tra client AI e server di strumenti/risorse esterni."
+    },
+    "en": {
+      "body": "**Function / Tool Calling** lets an LLM invoke typed external tools (database queries, REST APIs, file reads) instead of producing text alone. The **Model Context Protocol (MCP)** standardizes how AI clients connect to external tool and resource servers."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Function Calling",
+        "url": "https://ai.google.dev/gemini-api/docs/function-calling",
+        "kind": "doc"
+      },
+      {
+        "title": "MCP Architecture Docs",
+        "url": "https://modelcontextprotocol.io/docs/concepts/architecture",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TD\n  GOAL[\"User Goal\"] --> PLAN[\"Plan Next Step\"]\n  PLAN --> CALL[\"Select Tool / MCP Action\"]\n  CALL --> EXEC[\"Execute Tool Safely\"]\n  EXEC --> OBS[\"Inspect Result & Verify\"]\n  OBS -->|\"Incomplete\"| PLAN\n  OBS -->|\"Verified\"| DONE[\"Final Answer\"]",
+    "personalTip": {
+      "it": "Dai a ogni tool una descrizione chiarissima, parametri minimi e permessi read-only finché non serve davvero scrivere.",
+      "en": "Give every tool a crisp description, minimal arguments, and read-only permissions until writes are genuinely required."
+    }
+  },
+  "agents-multi-agent": {
+    "it": {
+      "body": "Un sistema **multi-agente** divide un lavoro complesso tra ruoli specializzati (es. *ricercatore*, *implementatore*, *revisore*) con contesti separati.\n\n- Usalo solo quando un singolo agente fatica per contesto troppo ampio o compiti parallelizzabili.\n- Mantieni contratti di handoff chiari (cosa riceve e cosa deve restituire ogni agente) per evitare loop infiniti."
+    },
+    "en": {
+      "body": "A **multi-agent** setup splits complex work across specialized roles (e.g. *researcher*, *implementer*, *reviewer*) with isolated contexts.\n\n- Use it only when a single agent hits context bloat or tasks can run in parallel.\n- Define crisp handoff contracts (inputs and exit criteria) to prevent endless loops."
+    },
+    "links": [
+      {
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "kind": "doc"
+      }
+    ]
+  },
+  "agents-plan-act-verify": {
+    "it": {
+      "body": "Gli agenti affidabili non agiscono alla cieca: seguono il ciclo **Plan → Act → Verify**. Prima pianificano il passo minimo, eseguono lo strumento, controllano l’output reale (exit code, test, schema) e correggono solo in caso di errore, con un limite massimo di iterazioni."
+    },
+    "en": {
+      "body": "Reliable agents follow a **Plan → Act → Verify** loop: outline the minimal step, invoke the tool, inspect real feedback (exit codes, tests, schema checks), and retry within a strict step budget."
+    },
+    "links": [
+      {
+        "title": "Anthropic — Agent Workflows",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "kind": "doc"
+      }
+    ]
+  },
+  "auto-webhooks-flows": {
+    "it": {
+      "body": "Le automazioni AI collegano eventi reali (**Webhook, Cron, Email, Telegram, Form**) a pipeline deterministiche in cui l’LLM gestisce solo la parte non strutturata (classificazione, sintesi, estrazione campi).\n\n- Mantieni i flussi **idempotenti** così un retry non invia doppie email o doppi record.\n- Separa sempre le credenziali dal JSON del workflow."
+    },
+    "en": {
+      "body": "AI automations wire real events (**Webhooks, Cron, Email, Telegram, Forms**) into deterministic pipelines where the LLM handles only unstructured steps (classification, summarization, extraction).\n\n- Keep flows **idempotent** so retries never send duplicate messages or rows.\n- Always separate credentials from workflow definitions."
+    },
+    "links": [
+      {
+        "title": "n8n Official Documentation",
+        "url": "https://docs.n8n.io/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  TRG[\"Webhook / Schedule\"] --> VAL[\"Validate Payload\"]\n  VAL --> AI[\"AI Agent / LLM Node\"]\n  AI --> PARSE[\"Strict JSON Parser\"]\n  PARSE -->|\"Valid\"| ACT[\"Send Telegram / Save DB\"]\n  PARSE -->|\"Invalid\"| ERR[\"Error Branch & Alert\"]"
+  },
+  "auto-n8n-ai": {
+    "it": {
+      "body": "Con **n8n** puoi orchestrare nodi **AI Agent, Chat Model, Memory e Tool** (basati su LangChain) accanto a nodi HTTP, SQL e Telegram.\n\n- Adotta l’approccio **Schema-First**: verifica i parametri reali di ogni nodo prima di esportare il JSON del workflow.\n- Testa prima con un trigger manuale e payload mock, poi attiva webhook e schedule."
+    },
+    "en": {
+      "body": "With **n8n** you can connect **AI Agent, Chat Model, Memory, and Tool** nodes alongside HTTP, SQL, and Telegram steps.\n\n- Follow a **Schema-First** discipline: verify exact node schemas before generating workflow JSON.\n- Test with manual triggers and mock payloads first, then switch on production webhooks and schedules."
+    },
+    "links": [
+      {
+        "title": "n8n — Advanced AI & LangChain Nodes",
+        "url": "https://docs.n8n.io/advanced-ai/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Dai miei appunti su n8n Architect: nomina ogni nodo in modo descrittivo e aggiungi sempre un Error Workflow per ricevere subito un avviso se un’esecuzione fallisce.",
+      "en": "From my n8n Architect notes: give every node a descriptive name and attach an Error Workflow so failed runs alert you immediately."
+    }
+  },
+  "auto-hitl": {
+    "it": {
+      "body": "**Human-in-the-Loop (HITL)** inserisce un punto di conferma umana prima di azioni irreversibili (invio email a clienti, pagamenti, cancellazioni DB). Abbina sempre retry con **exponential backoff** per gli errori temporanei HTTP 429/503."
+    },
+    "en": {
+      "body": "**Human-in-the-Loop (HITL)** inserts explicit human approval before irreversible actions (customer emails, payments, database deletions). Pair it with **exponential backoff** retries for transient HTTP 429/503 errors."
+    },
+    "links": [
+      {
+        "title": "n8n — Error Handling",
+        "url": "https://docs.n8n.io/flow-logic/error-handling/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "eval-benchmarks": {
+    "it": {
+      "body": "Valutare un prompt “a occhio” su 2 esempi inganna. Costruisci una piccola suite di **Eval** (15–30 casi reali inclusi edge case) per misurare qualità, aderenza allo schema e regressioni ogni volta che cambi prompt o modello."
+    },
+    "en": {
+      "body": "Eyeballing 2 prompt runs hides regressions. Build a compact **Eval suite** (15–30 real cases including edge cases) to measure accuracy, schema compliance, and regressions whenever you change prompts or models."
+    },
+    "links": [
+      {
+        "title": "OpenAI / Industry Eval Concepts",
+        "url": "https://platform.openai.com/docs/guides/evals",
+        "kind": "doc"
+      }
+    ]
+  },
+  "eval-fallbacks-ratelimit": {
+    "it": {
+      "body": "Ogni endpoint pubblico che chiama un LLM deve proteggere quota e disponibilità.\n\n- Applica **rate limiting** per IP o utente e valida lunghezza massima dell’input.\n- Gestisci esplicitamente HTTP `429` (quota esaurita), timeout e risposte JSON non valide con messaggi chiari all’utente e fallback a modalità manuale."
+    },
+    "en": {
+      "body": "Every public endpoint calling an LLM must guard quota and uptime.\n\n- Enforce per-IP/user **rate limiting** and strict input length caps.\n- Handle HTTP `429` (rate limit), timeouts, and malformed JSON gracefully with clear user messages and manual fallbacks."
+    },
+    "links": [
+      {
+        "title": "MDN — HTTP 429 Too Many Requests",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+        "kind": "doc"
+      }
+    ]
+  },
+  "eval-caching": {
+    "it": {
+      "body": "Quando invii ripetutamente lo stesso system prompt o la stessa documentazione di base, il **Context/Prompt Caching** e il caching delle risposte identiche riducono drasticamente latenza e costi API."
+    },
+    "en": {
+      "body": "When repeatedly sending the same large system prompt or reference docs, **Context/Prompt Caching** and deterministic response caching drastically lower both latency and API spend."
+    },
+    "links": [
+      {
+        "title": "Gemini API — Context Caching",
+        "url": "https://ai.google.dev/gemini-api/docs/caching",
+        "kind": "doc"
+      }
+    ]
+  },
+  "sec-prompt-injection": {
+    "it": {
+      "body": "La **Prompt Injection** avviene quando testo non fidato (input utente, pagine web, email, PDF) contiene istruzioni nascoste che cercano di sovrascrivere il system prompt o far eseguire tool non autorizzati.\n\n- Non mescolare mai istruzioni fidate e dati non fidati senza separazione netta.\n- Applica il **principio del minimo privilegio** sui tool chiamabili dall’agente.\n- Richiedi conferma umana per azioni sensibili."
+    },
+    "en": {
+      "body": "**Prompt Injection** occurs when untrusted data (user text, web pages, emails, PDFs) embeds instructions designed to override system rules or trigger unauthorized tools.\n\n- Strictly separate trusted system instructions from untrusted input.\n- Enforce **least privilege** on every tool available to the agent.\n- Require human confirmation for sensitive actions."
+    },
+    "links": [
+      {
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://genai.owasp.org/llm-top-10/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  IN[\"Untrusted Input\"] --> SAN[\"Input Limits & Sanitization\"]\n  SAN --> LLM[\"LLM (Least-Privilege Tools)\"]\n  LLM --> ZOD[\"Schema & Policy Guardrails\"]\n  ZOD -->|\"Safe\"| OUT[\"App Output\"]\n  ZOD -->|\"Blocked\"| DENY[\"Safe Fallback\"]"
+  },
+  "sec-pii-data": {
+    "it": {
+      "body": "Prima di inviare dati a servizi AI esterni, rimuovi o anonimizza **PII** (nomi completi, codici fiscali, email, indirizzi, segreti).\n\n- Verifica sempre le policy di retention e training del provider scelto (API enterprise vs account consumer).\n- Per dati sanitari, legali o strettamente riservati valuta modelli locali o tenant EU dedicati."
+    },
+    "en": {
+      "body": "Before sending data to external AI APIs, strip or anonymize **PII** (full names, IDs, emails, addresses, secrets).\n\n- Always check data retention and training opt-out policies (paid API vs consumer chat).\n- For sensitive medical, legal, or private records, evaluate local models or dedicated EU tenants."
+    },
+    "links": [
+      {
+        "title": "EDPB — GDPR & AI Guidance",
+        "url": "https://www.edpb.europa.eu/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "sec-guardrails-zod": {
+    "it": {
+      "body": "I **Guardrail** sono controlli deterministici posti in ingresso e in uscita dal modello: validazione lunghezza, filtri su contenuti vietati, controllo schema con **Zod** e sanitizzazione HTML/Markdown prima del rendering nel browser."
+    },
+    "en": {
+      "body": "**Guardrails** are deterministic checks wrapping the model: input size caps, policy filters, strict **Zod** schema validation, and HTML/Markdown sanitization before rendering in the browser."
+    },
+    "links": [
+      {
+        "title": "OWASP — Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "gov-eu-ai-act": {
+    "it": {
+      "body": "L’**EU AI Act** classifica i sistemi AI per livello di rischio (inaccettabile, alto, limitato, minimo) e impone **obblighi di trasparenza**.\n\n- Se un sito o un’app integra un assistente/generatore AI, dichiaralo sempre chiaramente nell’interfaccia.\n- Informare gli utenti quando un contenuto è generato o assistito da AI non è solo un obbligo normativo ma un segnale di serietà professionale."
+    },
+    "en": {
+      "body": "The **EU AI Act** classifies AI systems by risk tier (unacceptable, high, limited, minimal) and mandates **transparency obligations**.\n\n- Whenever a site or app embeds an AI assistant or generator, label it clearly in the UI.\n- Telling users when output is AI-assisted is both a legal requirement and a mark of engineering integrity."
+    },
+    "links": [
+      {
+        "title": "European Commission — AI Act Overview",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "kind": "doc"
+      }
+    ]
+  },
+  "gov-ethics-safety": {
+    "it": {
+      "body": "Il dibattito pubblico recente (come le discussioni tra Anthropic, OpenAI e istituzioni pubbliche su sorveglianza di massa e sistemi autonomi) mostra che la tecnologia non è mai neutra.\n\n- Comprendere le differenze tra approcci **safety-first** e corse commerciali aiuta a scegliere fornitori, licenze e limiti d’uso consapevoli.\n- Ogni sviluppatore deve saper valutare impatto sociale, bias nei dataset e copyright."
+    },
+    "en": {
+      "body": "Recent public debates (including disagreements between AI labs like Anthropic, OpenAI, and government bodies over mass surveillance and autonomous systems) highlight that technology is never neutral.\n\n- Understanding **safety-first** versus purely commercial approaches helps you choose vendors, licenses, and usage boundaries deliberately.\n- Every engineer should assess societal impact, dataset bias, and intellectual property."
+    },
+    "links": [
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Nei miei appunti su Anthropic vs OpenAI mi sono segnato una domanda chiave: \"Chi decide i limiti etici di un modello potente quando entrano in gioco contratti miliardari?\" — è il cuore della governance AI moderna.",
+      "en": "In my notes comparing Anthropic and OpenAI I wrote down one core question: \"Who sets ethical boundaries for frontier models when billion-dollar contracts are on the table?\" — that is the heart of modern AI governance."
+    }
+  },
+  "gov-human-oversight": {
+    "it": {
+      "body": "L’AI è uno straordinario moltiplicatore di produttività, ma la **responsabilità tecnica e legale** di ciò che pubblichi resta sempre umana.\n\n- Usa l’AI per esplorare, prototipare e accelerare, ma mantieni sempre comprensione critica del dominio.\n- Non delegare decisioni ad alto impatto (sicurezza, medicina, valutazioni di persone) senza controllo umano reale."
+    },
+    "en": {
+      "body": "AI is a huge productivity multiplier, yet **technical and legal accountability** for what ships always stays human.\n\n- Use AI to explore, prototype, and accelerate while keeping deep ownership of your domain.\n- Never delegate high-stakes decisions (security, healthcare, people evaluation) without meaningful human oversight."
+    },
+    "links": [
+      {
+        "title": "UNESCO — Ethics of Artificial Intelligence",
+        "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+        "kind": "doc"
+      }
+    ]
+  }
+}

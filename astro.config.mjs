@@ -130,6 +130,7 @@ export default defineConfig({
     server: {
       watch: {
         ignored: [
+          '**/IT-notes/**',
           '**/IT_notes/**',
           '**/temp_it_repo/**',
           '**/test-results/**',

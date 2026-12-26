@@ -1,0 +1,456 @@
+{
+  "sections": [
+    {
+      "id": "sr-mod-01",
+      "title": {
+        "it": "01 · Modello ISO/OSI & TCP/IP",
+        "en": "01 · ISO/OSI & TCP/IP Models"
+      },
+      "personalNote": {
+        "it": "Se visualizzi bene cosa incapsula ogni livello (Frame → Pacchetto → Segmento → Dati), il resto di Sistemi e Reti diventa logico invece che mnemonico.",
+        "en": "Once you picture what each layer encapsulates (Frame → Packet → Segment → Data), networking becomes logical instead of rote memorization."
+      },
+      "topics": [
+        {
+          "id": "osi-7-layers",
+          "title": {
+            "it": "I 7 Livelli ISO/OSI",
+            "en": "The 7 ISO/OSI Layers"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tcpip-encapsulation",
+          "title": {
+            "it": "Stack TCP/IP & Incapsulamento",
+            "en": "TCP/IP Stack & Encapsulation"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "collision-broadcast-domains",
+          "title": {
+            "it": "Domini Collisione & Broadcast",
+            "en": "Collision & Broadcast Domains"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-02",
+      "title": {
+        "it": "02 · IPv4, Subnetting & VLSM",
+        "en": "02 · IPv4, Subnetting & VLSM"
+      },
+      "topics": [
+        {
+          "id": "ipv4-cidr",
+          "title": {
+            "it": "Struttura IPv4, Mask & CIDR",
+            "en": "IPv4 Structure, Mask & CIDR"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "subnetting-steps",
+          "title": {
+            "it": "Calcolo Subnetting Passo-Passo",
+            "en": "Step-by-Step Subnetting"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "vlsm-special-ips",
+          "title": {
+            "it": "VLSM & Indirizzi Speciali",
+            "en": "VLSM & Special Addresses"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-03",
+      "title": {
+        "it": "03 · IPv6 & Transizione",
+        "en": "03 · IPv6 & Transition"
+      },
+      "topics": [
+        {
+          "id": "ipv6-format",
+          "title": {
+            "it": "Formato 128 bit & Abbreviazioni",
+            "en": "128-bit Format & Compression"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ipv6-types-slaac",
+          "title": {
+            "it": "Tipi IPv6 & SLAAC",
+            "en": "IPv6 Address Types & SLAAC"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ipv6-transition",
+          "title": {
+            "it": "IPv4 vs IPv6 & Dual Stack",
+            "en": "IPv4 vs IPv6 & Dual Stack"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-04",
+      "title": {
+        "it": "04 · Switch, VLAN & STP",
+        "en": "04 · Switching, VLANs & STP"
+      },
+      "personalNote": {
+        "it": "In Packet Tracer il 90% degli errori sulle VLAN nasce da una porta lasciata in Access invece che Trunk 802.1Q o dal gateway sbagliato sulla sub-interfaccia.",
+        "en": "In Packet Tracer 90% of VLAN bugs come from leaving a trunk port in Access mode or mismatching the gateway on the router sub-interface."
+      },
+      "topics": [
+        {
+          "id": "switch-mac-table",
+          "title": {
+            "it": "Switch, MAC Table & Loop",
+            "en": "Switches, MAC Table & Loops"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "vlan-8021q",
+          "title": {
+            "it": "VLAN, Trunk & IEEE 802.1Q",
+            "en": "VLANs, Trunks & IEEE 802.1Q"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "stp-rstp",
+          "title": {
+            "it": "STP & RSTP (BPDU)",
+            "en": "STP & RSTP (BPDU)"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-05",
+      "title": {
+        "it": "05 · Routing, NAT & Lab",
+        "en": "05 · Routing, NAT & Labs"
+      },
+      "topics": [
+        {
+          "id": "routing-static-dynamic",
+          "title": {
+            "it": "Routing Statico vs Dinamico",
+            "en": "Static vs Dynamic Routing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "router-on-a-stick",
+          "title": {
+            "it": "Router-on-a-Stick & Inter-VLAN",
+            "en": "Router-on-a-Stick Inter-VLAN"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "nat-pat",
+          "title": {
+            "it": "NAT & PAT (Masquerading)",
+            "en": "NAT & PAT (Port Translation)"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-06",
+      "title": {
+        "it": "06 · Livello Trasporto: TCP & UDP",
+        "en": "06 · Transport Layer: TCP & UDP"
+      },
+      "topics": [
+        {
+          "id": "tcp-vs-udp",
+          "title": {
+            "it": "Porte, Socket & TCP vs UDP",
+            "en": "Ports, Sockets & TCP vs UDP"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tcp-handshake",
+          "title": {
+            "it": "Three-Way Handshake TCP",
+            "en": "TCP Three-Way Handshake"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tcp-flow-congestion",
+          "title": {
+            "it": "Sliding Window & Congestione",
+            "en": "Sliding Window & Congestion"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-07",
+      "title": {
+        "it": "07 · DHCP & DNS",
+        "en": "07 · DHCP & DNS"
+      },
+      "personalNote": {
+        "it": "Ricorda sempre l’acronimo DORA per DHCP (Discover, Offer, Request, Acknowledge) e le porte chiave: DNS 53, DHCP 67/68, HTTP 80, HTTPS 443, SSH 22.",
+        "en": "Memorize DORA for DHCP (Discover, Offer, Request, Acknowledge) and the core ports: DNS 53, DHCP 67/68, HTTP 80, HTTPS 443, SSH 22."
+      },
+      "topics": [
+        {
+          "id": "dhcp-dora",
+          "title": {
+            "it": "DHCP: Fasi DORA & Lease Timer",
+            "en": "DHCP: DORA Phases & Timers"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dns-resolution",
+          "title": {
+            "it": "DNS: Gerarchia & Risoluzione",
+            "en": "DNS: Hierarchy & Resolution"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dns-records",
+          "title": {
+            "it": "Resource Record (A, CNAME, MX)",
+            "en": "Resource Records (A, CNAME, MX)"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-08",
+      "title": {
+        "it": "08 · HTTP/HTTPS, Email & SSH",
+        "en": "08 · HTTP/HTTPS, Email & SSH"
+      },
+      "topics": [
+        {
+          "id": "http-https",
+          "title": {
+            "it": "HTTP/HTTPS, Metodi & Status",
+            "en": "HTTP/HTTPS, Methods & Status"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "email-protocols",
+          "title": {
+            "it": "Posta: SMTP, POP3 & IMAP",
+            "en": "Email: SMTP, POP3 & IMAP"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ssh-sftp",
+          "title": {
+            "it": "SSH, FTP & SFTP",
+            "en": "SSH, FTP & SFTP"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-09",
+      "title": {
+        "it": "09 · Data Center & Virtualizzazione",
+        "en": "09 · Data Centers & Virtualization"
+      },
+      "topics": [
+        {
+          "id": "virtualization-hypervisor",
+          "title": {
+            "it": "Virtualizzazione & Hypervisor",
+            "en": "Virtualization & Hypervisors"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "vm-vs-containers",
+          "title": {
+            "it": "VM vs Container (Docker)",
+            "en": "VMs vs Containers (Docker)"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "raid-backup-dr",
+          "title": {
+            "it": "RAID, Backup & Ridondanza",
+            "en": "RAID, Backup & Redundancy"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-10",
+      "title": {
+        "it": "10 · Crittografia & Firma Digitale",
+        "en": "10 · Cryptography & Signatures"
+      },
+      "personalNote": {
+        "it": "All’orale collega sempre CIA Triad (Confidenzialità, Integrità, Disponibilità) ai meccanismi concreti: AES cifra, Hash verifica integrità, Firma Digitale garantisce autenticità e non ripudio.",
+        "en": "In exams always map the CIA Triad (Confidentiality, Integrity, Availability) to concrete tools: AES encrypts, Hashes verify integrity, Digital Signatures prove authenticity and non-repudiation."
+      },
+      "topics": [
+        {
+          "id": "cia-x800",
+          "title": {
+            "it": "Triade CIA & Standard X.800",
+            "en": "CIA Triad & X.800 Standard"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sym-vs-asym",
+          "title": {
+            "it": "Simmetrica (AES) vs Asimmetrica (RSA)",
+            "en": "Symmetric (AES) vs Asymmetric (RSA)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "hash-signature-pki",
+          "title": {
+            "it": "Hash, Firma Digitale & PKI",
+            "en": "Hashes, Digital Signatures & PKI"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-11",
+      "title": {
+        "it": "11 · Firewall, DMZ & VPN",
+        "en": "11 · Firewalls, DMZ & VPNs"
+      },
+      "topics": [
+        {
+          "id": "firewall-acl",
+          "title": {
+            "it": "Firewall Stateful, ACL & Proxy",
+            "en": "Stateful Firewalls, ACLs & Proxies"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "dmz-architecture",
+          "title": {
+            "it": "Architettura DMZ & Segmentazione",
+            "en": "DMZ Architecture & Segmentation"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "vpn-ipsec-wireguard",
+          "title": {
+            "it": "VPN: IPsec, OpenVPN & WireGuard",
+            "en": "VPNs: IPsec, OpenVPN & WireGuard"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sr-mod-12",
+      "title": {
+        "it": "12 · Attacchi di Rete & Wi-Fi",
+        "en": "12 · Network Attacks & Wi-Fi"
+      },
+      "topics": [
+        {
+          "id": "attacks-passive-active",
+          "title": {
+            "it": "Attacchi Passivi vs Attivi (MITM, DDoS)",
+            "en": "Passive vs Active Attacks (MITM, DDoS)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "spoofing-phishing",
+          "title": {
+            "it": "ARP Spoofing, DNS Poisoning & Phishing",
+            "en": "ARP Spoofing, DNS Poisoning & Phishing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "wifi-security",
+          "title": {
+            "it": "Sicurezza Wi-Fi: WPA2/WPA3 & 802.1X",
+            "en": "Wi-Fi Security: WPA2/WPA3 & 802.1X"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -76,15 +76,40 @@ const HIDDEN_HANDLE_STYLE: React.CSSProperties = {
   pointerEvents: 'none',
 };
 
-function renderRightIndicator(status: FlowNodeStatus, priority: TopicPriority) {
+function renderRightIndicator(
+  status: FlowNodeStatus,
+  priority: TopicPriority,
+  hasDiagram?: boolean,
+) {
+  const diagramDot = hasDiagram ? (
+    <span
+      title="Mappa concettuale inclusa"
+      className="h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]"
+      aria-hidden="true"
+    />
+  ) : null;
+
   if (status === 'done') {
-    return <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />;
+    return (
+      <span className="flex shrink-0 items-center gap-1.5">
+        {diagramDot}
+        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+      </span>
+    );
   }
   if (status === 'learning') {
-    return <Clock className="h-3.5 w-3.5 shrink-0 text-cyan-400" />;
+    return (
+      <span className="flex shrink-0 items-center gap-1.5">
+        {diagramDot}
+        <Clock className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+      </span>
+    );
   }
   if (status === 'skip') {
     return <SkipForward className="h-3.5 w-3.5 shrink-0 text-zinc-500" />;
+  }
+  if (hasDiagram) {
+    return diagramDot;
   }
   if (priority === 'core') {
     return (
@@ -163,11 +188,13 @@ const RegionNode = memo(function RegionNode({ data }: NodeProps) {
                   ? 'border-cyan-400/55 bg-cyan-950/30 hover:border-cyan-300'
                   : item.status === 'skip'
                     ? 'border-zinc-700/60 bg-zinc-900/50 opacity-65'
-                    : item.priority === 'core'
-                      ? 'border-violet-400/45 bg-violet-500/[0.1] hover:border-cyan-400/75'
-                      : item.priority === 'optional'
-                        ? 'border-dashed border-white/[0.16] bg-white/[0.015] opacity-85 hover:opacity-100 hover:border-violet-400/50'
-                        : 'border-white/[0.09] bg-[#12162A] hover:border-cyan-400/60';
+                    : item.hasDiagram
+                      ? 'border-amber-400/45 bg-amber-500/[0.06] shadow-[0_0_16px_rgba(245,158,11,0.12)] hover:border-amber-300/80'
+                      : item.priority === 'core'
+                        ? 'border-violet-400/45 bg-violet-500/[0.1] hover:border-cyan-400/75'
+                        : item.priority === 'optional'
+                          ? 'border-dashed border-white/[0.16] bg-white/[0.015] opacity-85 hover:opacity-100 hover:border-violet-400/50'
+                          : 'border-white/[0.09] bg-[#12162A] hover:border-cyan-400/60';
 
             return (
               <div key={item.topic.id} className="space-y-1.5">
@@ -188,7 +215,7 @@ const RegionNode = memo(function RegionNode({ data }: NodeProps) {
                   >
                     {item.title}
                   </span>
-                  {renderRightIndicator(item.status, item.priority)}
+                  {renderRightIndicator(item.status, item.priority, item.hasDiagram)}
                 </button>
 
                 {item.children.length > 0 && (
@@ -263,6 +290,7 @@ export interface RoadmapFlowCanvasProps {
   lang: Lang;
   progress: Record<string, FlowNodeStatus>;
   selectedNodeId?: string | null;
+  diagramTopicIds?: string[];
   projectsCount?: number;
   projectsHref?: string;
   onSelectTopic: (topic: RoadmapTopic, sectionTitle: string) => void;
@@ -280,6 +308,7 @@ function RoadmapFlowInner({
   lang,
   progress,
   selectedNodeId = null,
+  diagramTopicIds = [],
   projectsCount = 0,
   projectsHref,
   onSelectTopic,
@@ -302,6 +331,7 @@ function RoadmapFlowInner({
         progress,
         activePhase,
         selectedNodeId,
+        diagramTopicIds,
         projectsCount,
         projectsHref,
       }),
@@ -312,6 +342,7 @@ function RoadmapFlowInner({
       progress,
       activePhase,
       selectedNodeId,
+      diagramTopicIds,
       projectsCount,
       projectsHref,
     ],
@@ -535,6 +566,10 @@ function RoadmapFlowInner({
               data-testid="map-legend-panel"
               className="absolute top-3 left-3 z-20 w-64 space-y-2 rounded-2xl border border-white/[0.12] bg-[#090A14]/95 p-3.5 text-[11px] text-zinc-300 shadow-2xl backdrop-blur-xl"
             >
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
+                <span>{t(lang, 'roadmap.hasDiagram')}</span>
+              </div>
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.9)]" />
                 <span>{t(lang, 'roadmap.priorityCore')}</span>

@@ -22,13 +22,16 @@ if (!roadmap) {
   return Astro.rewrite('/404');
 }
 
-const { frontmatter, tree } = roadmap;
+const { frontmatter, tree, content } = roadmap;
 const displayTitle = frontmatter.title[lang];
 const displayDesc = frontmatter.description[lang];
 const allRoadmapsMap = new Map(listRoadmaps().map((r) => [r.slug, r]));
 const projectsCount = listProjectsForRoadmap(roadmap.slug).length;
 const projectsHref = localizePath(`/${roadmap.slug}/projects`, lang);
 const contentUrl = `/${roadmap.slug}.json?contentOnly=1&lang=${lang}`;
+const diagramTopicIds = Object.entries(content)
+  .filter(([, entry]) => Boolean(entry.diagram && entry.diagram.trim().length > 0))
+  .map(([topicId]) => topicId);
 
 export function getStaticPaths() {
   const roadmaps = listRoadmaps();
@@ -113,6 +116,7 @@ export function getStaticPaths() {
         roadmapTitle={displayTitle}
         tree={tree}
         contentUrl={contentUrl}
+        diagramTopicIds={diagramTopicIds}
         projectsCount={projectsCount}
         projectsHref={projectsHref}
         lang={lang}

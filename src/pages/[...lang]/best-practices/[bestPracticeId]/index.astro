@@ -21,10 +21,13 @@ if (!bp) {
   return Astro.rewrite('/404');
 }
 
-const { frontmatter, tree } = bp;
+const { frontmatter, tree, content } = bp;
 const displayTitle = frontmatter.title[lang];
 const displayDesc = frontmatter.description[lang];
 const contentUrl = `/best-practices/${bp.slug}.json?contentOnly=1&lang=${lang}`;
+const diagramTopicIds = Object.entries(content)
+  .filter(([, entry]) => Boolean(entry.diagram && entry.diagram.trim().length > 0))
+  .map(([topicId]) => topicId);
 
 export function getStaticPaths() {
   const bps = listBestPractices();
@@ -77,6 +80,7 @@ export function getStaticPaths() {
         roadmapTitle={displayTitle}
         tree={tree}
         contentUrl={contentUrl}
+        diagramTopicIds={diagramTopicIds}
         lang={lang}
         basePath="/best-practices"
         client:load

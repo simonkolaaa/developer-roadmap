@@ -1,0 +1,561 @@
+{
+  "osi-7-layers": {
+    "it": {
+      "body": "Il modello **ISO/OSI** scompone la comunicazione di rete in 7 livelli indipendenti dal basso verso l’alto: **1 Fisico**, **2 Data Link** (MAC, Switch, Frame), **3 Rete** (IP, Router, Pacchetti), **4 Trasporto** (TCP/UDP, Porte, Segmenti), **5 Sessione**, **6 Presentazione** (codifica/cifratura) e **7 Applicazione** (HTTP, DNS, SMTP).\n\n- Ogni livello offre servizi al livello superiore e nasconde i dettagli implementativi sottostanti.\n- È lo standard teorico di riferimento per fare troubleshooting mirato strato per strato."
+    },
+    "en": {
+      "body": "The **ISO/OSI** reference model splits network communication into 7 decoupled layers from bottom to top: **1 Physical**, **2 Data Link** (MAC, Switches, Frames), **3 Network** (IP, Routers, Packets), **4 Transport** (TCP/UDP, Ports, Segments), **5 Session**, **6 Presentation** (encoding/encryption), and **7 Application** (HTTP, DNS, SMTP).\n\n- Each layer provides services upward while hiding lower-level details.\n- It serves as the primary mental framework for layer-by-layer troubleshooting."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is the OSI Model?",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  L7[\"L7 Application (HTTP, DNS, SSH)\"] --> L4[\"L4 Transport (TCP/UDP Segment)\"]\n  L4 --> L3[\"L3 Network (IP Packet / Router)\"]\n  L3 --> L2[\"L2 Data Link (Ethernet Frame / Switch)\"]\n  L2 --> L1[\"L1 Physical (Bits / Fiber / Wi-Fi)\"]"
+  },
+  "tcpip-encapsulation": {
+    "it": {
+      "body": "Lo stack **TCP/IP** (4 livelli: Accesso Rete, Internet, Trasporto, Applicazione) è il modello reale su cui gira Internet. Durante l’invio ogni livello aggiunge il proprio **header** (**incapsulamento**): Dati → Segmento (porta) → Pacchetto (IP) → Frame (MAC + FCS). Alla ricezione avviene il processo inverso (**decapsulamento**)."
+    },
+    "en": {
+      "body": "The **TCP/IP** stack (4 layers: Network Access, Internet, Transport, Application) powers the real Internet. Outgoing data gains an **header** at each layer (**encapsulation**): Data → Segment (ports) → Packet (IP) → Frame (MAC + FCS), and strips them on arrival (**decapsulation**)."
+    },
+    "links": [
+      {
+        "title": "MDN — Overview of HTTP & TCP/IP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "kind": "doc"
+      }
+    ]
+  },
+  "collision-broadcast-domains": {
+    "it": {
+      "body": "Capire i domini spiega perché gli **Switch** hanno sostituito gli Hub e perché servono Router e VLAN.\n\n- **Hub (L1)**: unico dominio di collisione e unico dominio di broadcast.\n- **Switch (L2)**: ogni porta è un **dominio di collisione separato**, ma tutte le porte nella stessa VLAN condividono lo stesso **dominio di broadcast**.\n- **Router (L3) / VLAN**: segmentano i **domini di broadcast** impedendo tempeste di traffico inutile."
+    },
+    "en": {
+      "body": "Understanding network domains explains why **Switches** replaced Hubs and why Routers and VLANs exist.\n\n- **Hub (L1)**: one shared collision domain and one broadcast domain.\n- **Switch (L2)**: every port is its own **collision domain**, while all ports in the same VLAN share a **broadcast domain**.\n- **Router (L3) / VLAN**: split **broadcast domains** and contain unnecessary broadcast storms."
+    },
+    "links": [
+      {
+        "title": "Cisco — Switching Fundamentals",
+        "url": "https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/network-switch-how.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ipv4-cidr": {
+    "it": {
+      "body": "Un indirizzo **IPv4** è composto da **32 bit** (4 ottetti decimali da `0` a `255`). La **Subnet Mask** (o prefisso **CIDR** `/n`) separa la **parte Rete (Network ID)** dalla **parte Host (Host ID)**.\n\n- Esempio `192.168.10.25/24`: i primi 24 bit (`255.255.255.0`) identificano la rete `192.168.10.0`, gli ultimi 8 bit identificano gli host.\n- Formula host utili per sottorete: `2^h - 2` (si sottraggono indirizzo di rete e broadcast)."
+    },
+    "en": {
+      "body": "An **IPv4** address consists of **32 bits** (4 decimal octets from `0` to `255`). The **Subnet Mask** (or **CIDR** prefix `/n`) divides the **Network ID** from the **Host ID**.\n\n- Example `192.168.10.25/24`: the first 24 bits (`255.255.255.0`) identify network `192.168.10.0`, while the last 8 bits identify hosts.\n- Usable hosts formula: `2^h - 2` (excluding network and broadcast addresses)."
+    },
+    "links": [
+      {
+        "title": "RFC 4632 — CIDR Addressing",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4632",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  NET[\"192.168.10.0/24 (256 IP)\"] --> S1[\"192.168.10.0/26 · 62 Host (Uffici)\"]\n  NET --> S2[\"192.168.10.64/26 · 62 Host (Lab)\"]\n  NET --> S3[\"192.168.10.128/27 · 30 Host (Server)\"]\n  NET --> S4[\"192.168.10.160/30 · 2 Host (Link Router)\"]"
+  },
+  "subnetting-steps": {
+    "it": {
+      "body": "Metodo rapido in 4 passi per dividere una rete senza errori.\n\n1. **Scegli i bit prestati (`s`)** tali che `2^s >= numero sottoreti richieste`.\n2. **Calcola la nuova maschera**: `/nuovo = /originale + s`.\n3. **Trova il salto (block size)**: `256 - valore ultimo ottetto non-255` (es. `/26` → `255.255.255.192` → salto `64`).\n4. **Elenca gli intervalli**: Rete (`0, 64, 128, 192`), primo host (`+1`), ultimo host (`broadcast - 1`), broadcast (`rete successiva - 1`)."
+    },
+    "en": {
+      "body": "A reliable 4-step subnetting workflow.\n\n1. **Pick borrowed bits (`s`)** such that `2^s >= required subnets`.\n2. **Compute the new prefix**: `/new = /original + s`.\n3. **Find the block size**: `256 - last interesting mask octet` (e.g. `/26` → `255.255.255.192` → step `64`).\n4. **List ranges**: Network (`0, 64, 128, 192`), first host (`+1`), last host (`broadcast - 1`), broadcast (`next network - 1`)."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is a Subnet?",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Impara a memoria solo i salti chiave: `/25 = 128`, `/26 = 64`, `/27 = 32`, `/28 = 16`, `/29 = 8`, `/30 = 4`. Con questi 6 numeri risolvi quasi ogni esercizio in 2 minuti.",
+      "en": "Memorize just 6 block sizes: `/25 = 128`, `/26 = 64`, `/27 = 32`, `/28 = 16`, `/29 = 8`, `/30 = 4`. They solve almost every subnetting problem in 2 minutes."
+    }
+  },
+  "vlsm-special-ips": {
+    "it": {
+      "body": "Con **VLSM (Variable Length Subnet Masking)** ordini sempre le sottoreti **dalla più grande alla più piccola** in termini di host richiesti, assegnando a ciascuna la maschera più stretta possibile (es. `/30` per i collegamenti punto-punto tra router).\n\n- **Reti private RFC 1918**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.\n- **Loopback**: `127.0.0.1/8` (`localhost`).\n- **APIPA**: `169.254.0.0/16` (assegnato automaticamente se il DHCP non risponde)."
+    },
+    "en": {
+      "body": "With **VLSM (Variable Length Subnet Masking)** always sort required subnets **from largest to smallest** host count, assigning the tightest mask to each (such as `/30` for point-to-point router links).\n\n- **RFC 1918 private ranges**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.\n- **Loopback**: `127.0.0.1/8` (`localhost`).\n- **APIPA**: `169.254.0.0/16` (auto-assigned when DHCP fails)."
+    },
+    "links": [
+      {
+        "title": "RFC 1918 — Private Internets",
+        "url": "https://datatracker.ietf.org/doc/html/rfc1918",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ipv6-format": {
+    "it": {
+      "body": "**IPv6** nasce per superare l’esaurimento di IPv4 passando a **128 bit**, scritti come 8 gruppi da 4 cifre esadecimali separati da `:`.\n\n- **Regola 1 (zeri iniziali)**: puoi omettere gli zeri in testa a ogni gruppo (`0db8` → `db8`).\n- **Regola 2 (`::`)**: puoi comprimere **una sola volta** per indirizzo una sequenza contigua di gruppi tutti a zero (`2001:db8::1`)."
+    },
+    "en": {
+      "body": "**IPv6** resolves IPv4 exhaustion using **128-bit** addresses written as 8 colon-separated groups of 4 hex digits.\n\n- **Rule 1 (leading zeros)**: drop leading zeros inside any group (`0db8` → `db8`).\n- **Rule 2 (`::`)**: collapse one contiguous run of all-zero groups per address (`2001:db8::1`)."
+    },
+    "links": [
+      {
+        "title": "RFC 4291 — IPv6 Addressing Architecture",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4291",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ipv6-types-slaac": {
+    "it": {
+      "body": "In IPv6 non esiste più il broadcast (sostituito dal **Multicast**). I tipi principali sono **Global Unicast** (`2000::/3`), **Link-Local** (`fe80::/10`, obbligatorio su ogni interfaccia) e **Unique Local** (`fc00::/7`).\n\n- Con **SLAAC (Stateless Address Autoconfiguration)** l’host ascolta i *Router Advertisement* ICMPv6 e si costruisce autonomamente il proprio indirizzo `/64` senza bisogno di un server DHCPv6."
+    },
+    "en": {
+      "body": "IPv6 eliminates broadcast in favor of **Multicast**. Core types include **Global Unicast** (`2000::/3`), **Link-Local** (`fe80::/10`, present on every interface), and **Unique Local** (`fc00::/7`).\n\n- With **SLAAC (Stateless Address Autoconfiguration)** hosts listen for ICMPv6 *Router Advertisements* and auto-configure their `/64` address without requiring DHCPv6."
+    },
+    "links": [
+      {
+        "title": "RFC 4862 — IPv6 SLAAC",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4862",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ipv6-transition": {
+    "it": {
+      "body": "La migrazione da IPv4 a IPv6 avviene gradualmente tramite **Dual Stack** (host e router parlano entrambi i protocolli in parallelo), **Tunneling** (pacchetti IPv6 incapsulati in IPv4) o traduzione **NAT64/DNS64**."
+    },
+    "en": {
+      "body": "Transition from IPv4 to IPv6 relies on **Dual Stack** (running both stacks side by side), **Tunneling** (encapsulating IPv6 inside IPv4), or **NAT64/DNS64** translation."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is IPv6?",
+        "url": "https://www.cloudflare.com/learning/dns/glossary/what-is-ipv6/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "switch-mac-table": {
+    "it": {
+      "body": "Uno **Switch Layer 2** apprende dinamicamente quale **MAC address** si trova dietro ciascuna porta esaminando il MAC sorgente dei frame in ingresso e popolando la **MAC Address Table**.\n\n- Se il MAC destinazione è noto, inoltra il frame solo sulla porta corretta (*forwarding*).\n- Se è sconosciuto o broadcast (`FF:FF:FF:FF:FF:FF`), fa *flooding* su tutte le altre porte della stessa VLAN.\n- Senza protezione dai percorsi ridondanti, i frame broadcast girano all’infinito causando un **Broadcast Storm**."
+    },
+    "en": {
+      "body": "A **Layer 2 Switch** dynamically learns which **MAC address** sits behind each port by inspecting incoming source MACs and filling its **MAC Address Table**.\n\n- Known destinations are forwarded out one specific port.\n- Unknown unicast or broadcast frames (`FF:FF:FF:FF:FF:FF`) are flooded across all other ports in the same VLAN.\n- Unmanaged redundant loops amplify broadcast frames into a **Broadcast Storm**."
+    },
+    "links": [
+      {
+        "title": "IEEE 802.3 Ethernet Overview",
+        "url": "https://standards.ieee.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "vlan-8021q": {
+    "it": {
+      "body": "Una **VLAN (Virtual LAN)** suddivide logicamente uno stesso switch fisico in più reti locali isolate (es. VLAN 10 Amministrazione, VLAN 20 Studenti), migliorando sicurezza ed efficienza.\n\n- **Porta Access**: collega un singolo dispositivo finale (PC/stampante) e appartiene a una sola VLAN senza tag.\n- **Porta Trunk**: collega due switch o uno switch al router e trasporta più VLAN aggiungendo un **tag IEEE 802.1Q di 4 byte** (con VLAN ID a 12 bit) nel frame Ethernet."
+    },
+    "en": {
+      "body": "A **VLAN (Virtual LAN)** logically segments one physical switch into multiple isolated broadcast domains (e.g. VLAN 10 Staff, VLAN 20 Students), improving security and performance.\n\n- **Access Port**: connects an end host to a single untagged VLAN.\n- **Trunk Port**: connects switches or a router, carrying multiple VLANs by inserting a **4-byte IEEE 802.1Q tag** (12-bit VLAN ID) into the Ethernet frame."
+    },
+    "links": [
+      {
+        "title": "Wikipedia — IEEE 802.1Q VLAN Tagging",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q",
+        "kind": "wiki"
+      }
+    ],
+    "diagram": "flowchart LR\n  PC1[\"PC VLAN 10 (Access)\"] --> SW[\"Switch L2\"]\n  PC2[\"PC VLAN 20 (Access)\"] --> SW\n  SW -->|\"Trunk IEEE 802.1Q (Tag 10, 20)\"| RTR[\"Router-on-a-Stick (G0/0.10 & G0/0.20)\"]\n  RTR --> WAN[\"Internet / Firewall\"]"
+  },
+  "stp-rstp": {
+    "it": {
+      "body": "**STP (Spanning Tree Protocol, IEEE 802.1D)** previene i loop Layer 2 scambiando messaggi **BPDU**, eleggendo un **Root Bridge** (Bridge ID più basso) e mettendo in stato **Blocking** i link ridondanti finché un collegamento primario non cade.\n\n- **RSTP (802.1w)** abbatte il tempo di convergenza da 30–50 secondi a pochi secondi introducendo i ruoli Alternate/Backup e gli stati semplificati Discarding, Learning e Forwarding."
+    },
+    "en": {
+      "body": "**STP (Spanning Tree Protocol, IEEE 802.1D)** prevents Layer 2 loops by exchanging **BPDU** frames, electing a **Root Bridge** (lowest Bridge ID), and blocking redundant paths until a primary link fails.\n\n- **RSTP (802.1w)** cuts convergence from 30–50 seconds down to a couple of seconds with Alternate/Backup roles and simplified Discarding, Learning, and Forwarding states."
+    },
+    "links": [
+      {
+        "title": "Cisco — Spanning Tree Protocol Explained",
+        "url": "https://www.cisco.com/c/en/us/tech/lan-switching/spanning-tree-protocol/index.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "routing-static-dynamic": {
+    "it": {
+      "body": "I **Router (Layer 3)** scelgono il percorso migliore verso la rete di destinazione consultando la propria **Routing Table**.\n\n- **Routing Statico**: rotte inserite manualmente (`ip route`), zero overhead e massimo controllo su reti piccole o default gateway (`0.0.0.0/0`).\n- **Routing Dinamico**: protocolli come **OSPF** (link-state, Dijkstra) o **EIGRP** (ibrido Cisco) scambiano automaticamente gli aggiornamenti di topologia e reagiscono ai guasti."
+    },
+    "en": {
+      "body": "**Routers (Layer 3)** forward packets toward destination networks by consulting their **Routing Table**.\n\n- **Static Routing**: manually configured routes (`ip route`) offering zero protocol overhead and deterministic paths on small networks or default routes (`0.0.0.0/0`).\n- **Dynamic Routing**: protocols such as **OSPF** (link-state, Dijkstra) or **EIGRP** exchange topology updates and reroute automatically around failures."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is Routing?",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-routing/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "router-on-a-stick": {
+    "it": {
+      "body": "Per far comunicare due VLAN diverse serve un dispositivo Layer 3. Con **Router-on-a-Stick** si configura una singola porta fisica del router in trunk creando una **sub-interfaccia logica per ogni VLAN** (es. `G0/0.10` con `encapsulation dot1Q 10` e IP gateway della VLAN 10, `G0/0.20` per la VLAN 20)."
+    },
+    "en": {
+      "body": "Inter-VLAN communication requires Layer 3 routing. **Router-on-a-Stick** terminates a single 802.1Q trunk on one physical router port by defining a **logical sub-interface per VLAN** (e.g. `G0/0.10` with `encapsulation dot1Q 10` and the VLAN 10 gateway IP)."
+    },
+    "links": [
+      {
+        "title": "Cisco — Inter-VLAN Routing Configuration",
+        "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "nat-pat": {
+    "it": {
+      "body": "**NAT (Network Address Translation)** traduce gli indirizzi IP privati interni (RFC 1918) in IP pubblici instradabili su Internet.\n\n- **PAT / NAT Overload** è la forma più diffusa: permette a decine o centinaia di host privati di condividere **un solo IP pubblico** distinguendo ogni sessione tramite numeri di porta univoci nella tabella di traduzione.\n- Il **Port Forwarding** (DNAT) espone un servizio interno specifico verso l’esterno."
+    },
+    "en": {
+      "body": "**NAT (Network Address Translation)** translates internal private IP addresses (RFC 1918) into routable public IPs.\n\n- **PAT / NAT Overload** lets hundreds of internal hosts share **a single public IP** by tracking unique transport port numbers in a translation table.\n- **Port Forwarding** (DNAT) maps an incoming public port to a specific internal service."
+    },
+    "links": [
+      {
+        "title": "RFC 3022 — Traditional NAT",
+        "url": "https://datatracker.ietf.org/doc/html/rfc3022",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tcp-vs-udp": {
+    "it": {
+      "body": "Il livello Trasporto indirizza i singoli processi su un host tramite **porte (0–65535)**; la coppia `IP:Porta` definisce un **socket**.\n\n- **TCP**: orientato alla connessione, affidabile, ordinato, con controllo di flusso e congestione (usato da HTTP/HTTPS, SSH, SMTP, SQL).\n- **UDP**: senza connessione, header minimo da 8 byte, nessuna ritrasmissione automatica (usato da DNS, DHCP, VoIP, gaming e HTTP/3 QUIC)."
+    },
+    "en": {
+      "body": "The Transport layer multiplexes applications on a host using **ports (0–65535)**; an `IP:Port` pair identifies a **socket**.\n\n- **TCP**: connection-oriented, reliable, ordered delivery with flow and congestion control (HTTP/HTTPS, SSH, SMTP, SQL).\n- **UDP**: connectionless, minimal 8-byte header, zero automatic retransmission (DNS, DHCP, VoIP, gaming, and HTTP/3 QUIC)."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — TCP vs UDP",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/user-datagram-protocol-udp/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "tcp-handshake": {
+    "it": {
+      "body": "Prima di scambiare dati applicativi, **TCP** sincronizza i numeri di sequenza con il **Three-Way Handshake**:\n\n1. **SYN**: il client invia `SYN=1, Seq=x`.\n2. **SYN-ACK**: il server risponde `SYN=1, ACK=1, Seq=y, Ack=x+1`.\n3. **ACK**: il client conferma `ACK=1, Ack=y+1` e la connessione entra in stato `ESTABLISHED`.\n\nLa chiusura pulita avviene in 4 passi (`FIN → ACK → FIN → ACK`)."
+    },
+    "en": {
+      "body": "Before transmitting application data, **TCP** synchronizes sequence numbers via the **Three-Way Handshake**:\n\n1. **SYN**: client sends `SYN=1, Seq=x`.\n2. **SYN-ACK**: server replies `SYN=1, ACK=1, Seq=y, Ack=x+1`.\n3. **ACK**: client confirms `ACK=1, Ack=y+1`, moving the connection to `ESTABLISHED`.\n\nGraceful termination uses a 4-way close (`FIN → ACK → FIN → ACK`)."
+    },
+    "links": [
+      {
+        "title": "RFC 9293 — Transmission Control Protocol (TCP)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9293",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TD\n  C1[\"1. Client → Server: SYN (Seq=x)\"] --> S1[\"2. Server → Client: SYN-ACK (Seq=y, Ack=x+1)\"]\n  S1 --> C2[\"3. Client → Server: ACK (Ack=y+1)\"]\n  C2 --> EST[\"Connection ESTABLISHED (Full-Duplex Data)\"]",
+    "personalTip": {
+      "it": "Schema classico da saper disegnare a memoria in 15 secondi: SYN, SYN-ACK, ACK — e ricorda che ogni lato conferma `Seq ricevuto + 1`.",
+      "en": "Classic diagram to sketch in 15 seconds: SYN, SYN-ACK, ACK — and remember each side acknowledges `received Seq + 1`."
+    }
+  },
+  "tcp-flow-congestion": {
+    "it": {
+      "body": "TCP protegge sia il ricevitore sia la rete attraverso due meccanismi distinti.\n\n- **Controllo di Flusso (Sliding Window)**: il ricevitore annuncia nel campo `Window Size` quanti byte riesce ancora a bufferizzare per non andare in overflow.\n- **Controllo di Congestione**: il mittente regola la propria finestra `cwnd` (*Slow Start*, *Congestion Avoidance*, *Fast Retransmit*) riducendo la velocità appena rileva perdita di pacchetti."
+    },
+    "en": {
+      "body": "TCP protects both the receiver and the underlying network with two distinct controls.\n\n- **Flow Control (Sliding Window)**: the receiver advertises its remaining buffer space via `Window Size` so it is never overwhelmed.\n- **Congestion Control**: the sender adapts `cwnd` (*Slow Start*, *Congestion Avoidance*, *Fast Retransmit*) and backs off when packet loss signals congestion."
+    },
+    "links": [
+      {
+        "title": "RFC 5681 — TCP Congestion Control",
+        "url": "https://datatracker.ietf.org/doc/html/rfc5681",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dhcp-dora": {
+    "it": {
+      "body": "**DHCP (UDP porte 67 server / 68 client)** assegna automaticamente IP, subnet mask, default gateway e DNS tramite il ciclo **DORA**:\n\n1. **DISCOVER** (broadcast): il client cerca un server DHCP.\n2. **OFFER**: il server propone un indirizzo IP disponibile.\n3. **REQUEST** (broadcast): il client accetta l’offerta scelta.\n4. **ACKNOWLEDGE**: il server conferma e avvia il **Lease Time** (rinnovo T1 al 50%, rebinding T2 all’87.5%)."
+    },
+    "en": {
+      "body": "**DHCP (UDP ports 67 server / 68 client)** automatically configures IP, subnet mask, gateway, and DNS through the **DORA** lifecycle:\n\n1. **DISCOVER** (broadcast): client looks for a DHCP server.\n2. **OFFER**: server proposes an available IP lease.\n3. **REQUEST** (broadcast): client accepts the chosen offer.\n4. **ACKNOWLEDGE**: server commits the lease and starts **Lease Timers** (T1 renew at 50%, T2 rebind at 87.5%)."
+    },
+    "links": [
+      {
+        "title": "RFC 2131 — Dynamic Host Configuration Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc2131",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  D[\"1. DISCOVER (Broadcast)\"] --> O[\"2. OFFER (IP Proposal)\"]\n  O --> R[\"3. REQUEST (Accept Lease)\"]\n  R --> A[\"4. ACK (Bound + T1/T2 Timers)\"]"
+  },
+  "dns-resolution": {
+    "it": {
+      "body": "Il **DNS (porta 53 UDP/TCP)** traduce nomi leggibili (`developer-roadmap-simonkola.vercel.app`) in indirizzi IP tramite una gerarchia distribuita: **Root Server (.) → TLD (.com, .it, .app) → Authoritative Name Server**.\n\n- Il client invia una **query ricorsiva** al proprio **Resolver** (ISP, `1.1.1.1`, `8.8.8.8`), che esegue le **query iterative** lungo l’albero e conserva il risultato in cache fino alla scadenza del **TTL**."
+    },
+    "en": {
+      "body": "**DNS (port 53 UDP/TCP)** resolves human-readable hostnames into IP addresses using a distributed hierarchy: **Root Servers (.) → TLD (.com, .it, .app) → Authoritative Name Servers**.\n\n- Clients send a **recursive query** to their **Resolver** (`1.1.1.1`, `8.8.8.8`), which performs **iterative queries** down the hierarchy and caches answers for the record’s **TTL**."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — How DNS Works",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dns-records": {
+    "it": {
+      "body": "I principali **Resource Record (RR)** che configurerai in ogni progetto web sono `A` (nome → IPv4), `AAAA` (nome → IPv6), `CNAME` (alias verso un altro dominio), `MX` (server di posta con priorità), `NS` (name server autoritativi), `TXT` (verifiche dominio, SPF/DKIM/DMARC) e `PTR` (risoluzione inversa IP → nome)."
+    },
+    "en": {
+      "body": "Core **Resource Records (RR)** used in every real deployment: `A` (hostname → IPv4), `AAAA` (hostname → IPv6), `CNAME` (domain alias), `MX` (mail exchangers with priority), `NS` (authoritative name servers), `TXT` (domain verification, SPF/DKIM/DMARC), and `PTR` (reverse IP → name lookup)."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — DNS Record Types",
+        "url": "https://www.cloudflare.com/learning/dns/dns-records/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "http-https": {
+    "it": {
+      "body": "**HTTP** è il protocollo applicativo client-server **stateless** del Web (metodi `GET`, `POST`, `PUT`, `PATCH`, `DELETE`; codici `2xx` successo, `3xx` redirect, `4xx` errore client, `5xx` errore server).\n\n- **HTTPS (porta 443)** avvolge HTTP in un tunnel **TLS**, garantendo cifratura del traffico, integrità dei dati e autenticazione del server tramite certificato digitale."
+    },
+    "en": {
+      "body": "**HTTP** is the **stateless** client-server protocol of the Web (methods `GET`, `POST`, `PUT`, `PATCH`, `DELETE`; status classes `2xx` success, `3xx` redirect, `4xx` client error, `5xx` server error).\n\n- **HTTPS (port 443)** runs HTTP inside a **TLS** channel, providing encryption, integrity, and server authentication via digital certificates."
+    },
+    "links": [
+      {
+        "title": "MDN — HTTP Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "kind": "doc"
+      }
+    ]
+  },
+  "email-protocols": {
+    "it": {
+      "body": "La posta elettronica usa protocolli separati per invio e ricezione.\n\n- **SMTP (25 / 587 STARTTLS / 465)**: invia i messaggi dal client al mail server e tra server.\n- **POP3 (110 / 995)**: scarica i messaggi sul singolo dispositivo (storicamente rimuovendoli dal server).\n- **IMAP (143 / 993)**: sincronizza cartelle e stato di lettura tra più dispositivi lasciando la posta sul server."
+    },
+    "en": {
+      "body": "Email separates sending from mailbox synchronization.\n\n- **SMTP (25 / 587 STARTTLS / 465)**: submits and relays outgoing messages.\n- **POP3 (110 / 995)**: downloads messages to a single device.\n- **IMAP (143 / 993)**: synchronizes folders and read flags across multiple devices while keeping mail on the server."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — Email Protocols Explained",
+        "url": "https://www.cloudflare.com/learning/email-security/what-is-smtp/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ssh-sftp": {
+    "it": {
+      "body": "**SSH (porta 22)** fornisce accesso shell remoto cifrato e trasferimento file sicuro (**SFTP / SCP**), sostituendo i vecchi protocolli in chiaro come Telnet e FTP (porta 21). In produzione preferisci sempre l’autenticazione con **coppia di chiavi SSH (Ed25519)** disabilitando il login root con password."
+    },
+    "en": {
+      "body": "**SSH (port 22)** provides encrypted remote shell access and secure file transfer (**SFTP / SCP**), replacing cleartext legacy protocols such as Telnet and FTP (port 21). In production prefer **Ed25519 SSH key pairs** and disable password-based root login."
+    },
+    "links": [
+      {
+        "title": "OpenSSH Manual Pages",
+        "url": "https://www.openssh.com/manual.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "virtualization-hypervisor": {
+    "it": {
+      "body": "La **virtualizzazione** esegue più sistemi operativi isolati sullo stesso server fisico mediante un **Hypervisor**.\n\n- **Tipo 1 (Bare-Metal)**: gira direttamente sull’hardware (Proxmox/KVM, VMware ESXi) ed è lo standard nei Data Center.\n- **Tipo 2 (Hosted)**: gira sopra un sistema operativo esistente (VirtualBox, VMware Workstation), ideale per laboratori locali."
+    },
+    "en": {
+      "body": "**Virtualization** runs multiple isolated operating systems on one physical server via a **Hypervisor**.\n\n- **Type 1 (Bare-Metal)**: runs directly on hardware (Proxmox/KVM, VMware ESXi), standard in data centers.\n- **Type 2 (Hosted)**: runs on top of a host OS (VirtualBox, VMware Workstation), great for local labs."
+    },
+    "links": [
+      {
+        "title": "Red Hat — What is Virtualization?",
+        "url": "https://www.redhat.com/en/topics/virtualization/what-is-virtualization",
+        "kind": "doc"
+      }
+    ]
+  },
+  "vm-vs-containers": {
+    "it": {
+      "body": "Una **VM** virtualizza hardware e include un intero sistema operativo guest (avvio in decine di secondi, GB di RAM). Un **Container (Docker)** condivide il kernel Linux dell’host isolando processi, filesystem e rete tramite *namespaces* e *cgroups* (avvio in millisecondi, immagini leggere)."
+    },
+    "en": {
+      "body": "A **VM** virtualizes hardware and boots a full guest OS (tens of seconds, gigabytes of RAM). A **Container (Docker)** shares the host Linux kernel while isolating processes, filesystems, and networking via *namespaces* and *cgroups* (milliseconds startup, lightweight images)."
+    },
+    "links": [
+      {
+        "title": "Docker — What is a Container?",
+        "url": "https://docs.docker.com/get-started/docker-overview/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "raid-backup-dr": {
+    "it": {
+      "body": "Il **RAID** combina più dischi per prestazioni o tolleranza ai guasti (`RAID 0` striping veloce senza ridondanza, `RAID 1` mirroring, `RAID 5/6` parità, `RAID 10` mirroring + striping). Ricorda: **RAID non è un backup** — per il Disaster Recovery applica la regola **3-2-1** (3 copie, 2 supporti diversi, 1 copia offsite)."
+    },
+    "en": {
+      "body": "**RAID** combines multiple drives for throughput or fault tolerance (`RAID 0` striping, `RAID 1` mirroring, `RAID 5/6` parity, `RAID 10` mirrored stripes). Remember: **RAID is not a backup** — Disaster Recovery requires the **3-2-1 rule** (3 copies, 2 media types, 1 offsite)."
+    },
+    "links": [
+      {
+        "title": "NIST — Contingency Planning Guide",
+        "url": "https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final",
+        "kind": "doc"
+      }
+    ]
+  },
+  "cia-x800": {
+    "it": {
+      "body": "La sicurezza informatica si poggia sulla **Triade CIA** e sullo standard **ITU-T X.800**.\n\n- **Confidenzialità**: solo chi è autorizzato legge i dati (crittografia, controllo accessi).\n- **Integrità**: i dati non vengono alterati in transito o a riposo (hash, HMAC, firme).\n- **Disponibilità**: sistemi e servizi restano accessibili agli utenti legittimi (ridondanza, anti-DDoS).\n- X.800 aggiunge **Autenticazione** e **Non ripudio**."
+    },
+    "en": {
+      "body": "Information security builds on the **CIA Triad** and the **ITU-T X.800** architecture.\n\n- **Confidentiality**: only authorized parties can read data (encryption, access control).\n- **Integrity**: data cannot be altered undetected (hashes, HMAC, signatures).\n- **Availability**: systems stay reachable for legitimate users (redundancy, DDoS defense).\n- X.800 adds **Authentication** and **Non-repudiation**."
+    },
+    "links": [
+      {
+        "title": "NIST — Cybersecurity Framework",
+        "url": "https://www.nist.gov/cyberframework",
+        "kind": "doc"
+      }
+    ]
+  },
+  "sym-vs-asym": {
+    "it": {
+      "body": "Le due famiglie fondamentali della crittografia moderna risolvono problemi complementari.\n\n- **Simmetrica (AES-256, ChaCha20)**: una sola chiave segreta condivisa per cifrare e decifrare; velocissima, ma richiede un canale sicuro per scambiare la chiave.\n- **Asimmetrica (RSA, ECC/Ed25519)**: coppia **chiave pubblica + chiave privata**; risolve distribuzione delle chiavi e firma digitale, ma è computazionalmente più lenta.\n- **Crittografia Ibrida (TLS)**: usa l’asimmetrica per negoziare una chiave di sessione simmetrica usa-e-getta."
+    },
+    "en": {
+      "body": "The two pillars of modern cryptography solve complementary problems.\n\n- **Symmetric (AES-256, ChaCha20)**: one shared secret key encrypts and decrypts; ultra-fast, but requires secure key distribution.\n- **Asymmetric (RSA, ECC/Ed25519)**: a **public + private key** pair; solves key exchange and digital signatures, at higher CPU cost.\n- **Hybrid Cryptography (TLS)**: uses asymmetric crypto to negotiate a fast ephemeral symmetric session key."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is TLS?",
+        "url": "https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  MSG[\"Document / Message\"] --> HASH[\"SHA-256 Digest\"]\n  HASH --> SIGN[\"Encrypt Digest w/ Sender Private Key\"]\n  SIGN --> PKT[\"Message + Digital Signature\"]\n  PKT --> VER[\"Verify w/ Sender Public Key (X.509 Cert)\"]\n  VER --> OK[\"Authenticity + Integrity + Non-Repudiation\"]",
+    "personalTip": {
+      "it": "Attenzione a non invertire le chiavi: per **cifrare** a qualcuno usi la **sua chiave pubblica**; per **firmare** usi la **tua chiave privata**!",
+      "en": "Never swap the keys: to **encrypt** for someone use **their public key**; to **sign** use **your own private key**!"
+    }
+  },
+  "hash-signature-pki": {
+    "it": {
+      "body": "Una funzione di **Hash crittografico (SHA-256)** è unidirezionale e resistente alle collisioni: cambiare un solo bit nel file stravolge l’impronta (*digest*).\n\n- La **Firma Digitale** cifra l’hash del documento con la chiave privata del mittente.\n- La **PKI (Public Key Infrastructure)** usa **Certification Authority (CA)** fidate che emettono **certificati X.509** per legare in modo verificabile una chiave pubblica a un dominio o identità."
+    },
+    "en": {
+      "body": "A **cryptographic hash (SHA-256)** is one-way and collision-resistant: flipping a single bit transforms the entire digest.\n\n- A **Digital Signature** signs the document digest with the sender’s private key.\n- **PKI (Public Key Infrastructure)** relies on trusted **Certificate Authorities (CAs)** issuing **X.509 certificates** that bind a public key to a verified domain or identity."
+    },
+    "links": [
+      {
+        "title": "Let’s Encrypt — How Certificates Work",
+        "url": "https://letsencrypt.org/how-it-works/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "firewall-acl": {
+    "it": {
+      "body": "Un **Firewall** filtra il traffico in ingresso e in uscita secondo regole ordinate (**ACL — Access Control List**, valutate dall’alto verso il basso fino al primo match, con *implicit deny* finale).\n\n- **Packet Filter (stateless)**: controlla solo IP, protocollo e porte.\n- **Stateful Firewall**: traccia lo stato delle connessioni TCP/UDP consentendo automaticamente il traffico di ritorno legittimo.\n- **Proxy / WAF (Layer 7)**: ispeziona richieste applicative HTTP per bloccare SQLi, XSS e bot."
+    },
+    "en": {
+      "body": "A **Firewall** filters inbound and outbound traffic using ordered rules (**ACLs — Access Control Lists**, evaluated top-down on first match with a final *implicit deny*).\n\n- **Stateless Packet Filter**: checks IPs, protocols, and ports only.\n- **Stateful Firewall**: tracks active TCP/UDP sessions to allow legitimate return traffic automatically.\n- **Proxy / WAF (Layer 7)**: inspects HTTP payloads to block SQLi, XSS, and automated abuse."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is a Firewall?",
+        "url": "https://www.cloudflare.com/learning/security/what-is-a-firewall/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  EXT[\"Internet (Untrusted)\"] --> FW1[\"Perimeter Firewall\"]\n  FW1 -->|\"443/80 Only\"| DMZ[\"DMZ (Web / Reverse Proxy)\"]\n  FW1 -->|\"Blocked by default\"| FW2[\"Internal Firewall\"]\n  DMZ -->|\"App API Only\"| FW2\n  FW2 --> LAN[\"Internal LAN & Database\"]"
+  },
+  "dmz-architecture": {
+    "it": {
+      "body": "La **DMZ (Demilitarized Zone)** è una sottorete cuscinetto posta tra Internet e la LAN privata.\n\n- Internet può raggiungere solo le porte strettamente necessarie dei server in DMZ (es. HTTPS `443`).\n- I server in DMZ non possono avviare connessioni arbitrarie verso la LAN interna, limitando drasticamente il raggio d’azione di un’eventuale intrusione."
+    },
+    "en": {
+      "body": "A **DMZ (Demilitarized Zone)** is a buffer subnet sitting between the public Internet and the private LAN.\n\n- Internet clients can reach only tightly scoped ports on DMZ hosts (e.g. HTTPS `443`).\n- Compromised DMZ servers cannot initiate arbitrary connections back into the internal LAN, sharply containing blast radius."
+    },
+    "links": [
+      {
+        "title": "Fortinet — DMZ Network Architecture",
+        "url": "https://www.fortinet.com/resources/cyberglossary/what-is-dmz",
+        "kind": "doc"
+      }
+    ]
+  },
+  "vpn-ipsec-wireguard": {
+    "it": {
+      "body": "Una **VPN (Virtual Private Network)** crea un tunnel cifrato attraverso una rete pubblica non fidata (Site-to-Site tra sedi o Remote Access per lavoratori da remoto).\n\n- **IPsec**: opera a livello 3 (modalità Transport o Tunnel con ESP/AH).\n- **OpenVPN / TLS VPN**: flessibile su TCP/UDP, facile da far passare nei firewall.\n- **WireGuard**: protocollo moderno nel kernel Linux, leggerissimo e velocissimo."
+    },
+    "en": {
+      "body": "A **VPN (Virtual Private Network)** builds an encrypted tunnel over an untrusted public network (Site-to-Site between offices or Remote Access for users).\n\n- **IPsec**: Layer 3 tunneling (Transport or Tunnel mode via ESP/AH).\n- **OpenVPN / TLS VPN**: flexible over TCP/UDP and firewall-friendly.\n- **WireGuard**: modern kernel-native VPN with minimal code and high throughput."
+    },
+    "links": [
+      {
+        "title": "WireGuard Official Conceptual Overview",
+        "url": "https://www.wireguard.com/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "attacks-passive-active": {
+    "it": {
+      "body": "Gli attacchi di rete si dividono in **Passivi** (ascolto silenzioso del traffico come *packet sniffing* e analisi del traffico, difficili da rilevare ma prevenibili con cifratura) e **Attivi** (modifica, iniezione o interruzione del servizio).\n\n- **Man-in-the-Middle (MITM)**: l’attaccante si interpone tra client e server intercettando o alterando i pacchetti.\n- **DoS / DDoS**: saturazione di banda o risorse server (SYN Flood, amplificazione DNS/NTP) per colpire la disponibilità."
+    },
+    "en": {
+      "body": "Network attacks fall into **Passive** threats (silent eavesdropping like *packet sniffing*, hard to detect yet defeated by encryption) and **Active** threats (tampering, injection, or disruption).\n\n- **Man-in-the-Middle (MITM)**: an attacker positions themselves between client and server to read or modify traffic.\n- **DoS / DDoS**: saturating bandwidth or server resources (SYN Flood, DNS amplification) to break availability."
+    },
+    "links": [
+      {
+        "title": "Cloudflare — What is a DDoS Attack?",
+        "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "spoofing-phishing": {
+    "it": {
+      "body": "Molti attacchi sfruttano protocolli privi di autenticazione nativa o il fattore umano.\n\n- **ARP Spoofing**: invio di risposte ARP false in LAN per dirottare il traffico verso il PC dell’attaccante (mitigato con *Dynamic ARP Inspection*).\n- **DNS Poisoning**: avvelenamento della cache DNS per reindirizzare un dominio legittimo a un IP malevolo (mitigato con **DNSSEC** e HTTPS).\n- **Phishing / Social Engineering**: inganno psicologico per rubare credenziali (mitigato con MFA/Passkey)."
+    },
+    "en": {
+      "body": "Many attacks exploit unauthenticated protocols or human trust.\n\n- **ARP Spoofing**: forged ARP replies on a LAN redirect traffic through the attacker’s host (mitigated with *Dynamic ARP Inspection*).\n- **DNS Poisoning**: corrupting DNS caches to point a real domain to a malicious IP (mitigated with **DNSSEC** and HTTPS).\n- **Phishing / Social Engineering**: tricking users into handing over credentials (mitigated with MFA/Passkeys)."
+    },
+    "links": [
+      {
+        "title": "OWASP — Attack Categories",
+        "url": "https://owasp.org/www-community/attacks/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "wifi-security": {
+    "it": {
+      "body": "Nelle reti wireless il mezzo radio è condiviso: **WEP** e **WPA/TKIP** sono completamente insicuri.\n\n- Usa **WPA2-AES (CCMP)** o meglio **WPA3-SAE**, che resiste agli attacchi dizionario offline e introduce *Forward Secrecy*.\n- In azienda adotta **WPA2/WPA3-Enterprise (IEEE 802.1X + RADIUS)** così ogni utente ha credenziali individuali e revocabili invece di una singola password condivisa."
+    },
+    "en": {
+      "body": "Wireless radio is a shared medium: legacy **WEP** and **WPA/TKIP** are completely broken.\n\n- Deploy **WPA2-AES (CCMP)** or ideally **WPA3-SAE**, which blocks offline dictionary attacks and adds *Forward Secrecy*.\n- In enterprises use **WPA2/WPA3-Enterprise (IEEE 802.1X + RADIUS)** so each user receives revocable individual credentials instead of one shared passphrase."
+    },
+    "links": [
+      {
+        "title": "Wi-Fi Alliance — WPA3 Security",
+        "url": "https://www.wi-fi.org/discover-wi-fi/security",
+        "kind": "doc"
+      }
+    ]
+  }
+}

@@ -26,6 +26,7 @@ export interface RegionTopicItem {
   title: string;
   status: FlowNodeStatus;
   priority: TopicPriority;
+  hasDiagram?: boolean;
   children: Array<{
     child: RoadmapChildTopic;
     title: string;
@@ -189,6 +190,7 @@ export interface BuildRoadmapFlowParams {
   progress: Record<string, FlowNodeStatus>;
   activePhase?: ActivePhaseValue;
   selectedNodeId?: string | null;
+  diagramTopicIds?: string[];
   projectsCount?: number;
   projectsHref?: string;
 }
@@ -200,9 +202,11 @@ export function buildRoadmapFlow({
   progress,
   activePhase = 0,
   selectedNodeId = null,
+  diagramTopicIds = [],
   projectsCount = 0,
   projectsHref,
 }: BuildRoadmapFlowParams): BuiltPhasedRoadmap {
+  const diagramSet = new Set(diagramTopicIds);
   const phases = buildPhaseGroups(tree);
   const nodes: FlowNode[] = [];
   const edges: FlowEdge[] = [];
@@ -248,6 +252,7 @@ export function buildRoadmapFlow({
           title: top.title[lang] || top.title.it || top.title.en,
           status: st,
           priority: priorities[tIdx],
+          hasDiagram: diagramSet.has(top.id),
           children: ch,
         };
       });

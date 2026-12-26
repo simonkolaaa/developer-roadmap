@@ -1,0 +1,341 @@
+{
+  "sections": [
+    {
+      "id": "gpoi-mod-01",
+      "title": {
+        "it": "01 · Azienda, Impresa & Struttura",
+        "en": "01 · Enterprise & Org Structure"
+      },
+      "personalNote": {
+        "it": "Capire come è strutturata un’azienda (funzionale, divisionale, a matrice) e come si calcola il BEP ti permette di parlare la stessa lingua di PM e clienti fin dal primo colloquio.",
+        "en": "Understanding org structures (functional, divisional, matrix) and Break-Even math lets you speak the same language as PMs and stakeholders from day one."
+      },
+      "topics": [
+        {
+          "id": "azienda-impresa-settori",
+          "title": {
+            "it": "Azienda vs Impresa & Settori",
+            "en": "Organization vs Enterprise & Sectors"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "micro-macro-struttura",
+          "title": {
+            "it": "Microstruttura & Macrostruttura",
+            "en": "Micro & Macro Org Structure"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "organigrammi",
+          "title": {
+            "it": "Organigramma: Funzionale, Matrice",
+            "en": "Org Charts: Functional & Matrix"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-02",
+      "title": {
+        "it": "02 · Processi Aziendali, BPM & ERP",
+        "en": "02 · Business Processes, BPM & ERP"
+      },
+      "topics": [
+        {
+          "id": "processi-visione",
+          "title": {
+            "it": "Visione per Processi & Input/Output",
+            "en": "Process View & Input/Output"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "bpm-workflow",
+          "title": {
+            "it": "BPM (Business Process Management)",
+            "en": "BPM (Business Process Management)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "erp-sistemi-informativi",
+          "title": {
+            "it": "Sistemi Informativi & ERP",
+            "en": "Information Systems & ERP"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-03",
+      "title": {
+        "it": "03 · Costi, Ricavi, Profitto & BEP",
+        "en": "03 · Costs, Revenue, Profit & BEP"
+      },
+      "topics": [
+        {
+          "id": "costi-fissi-variabili",
+          "title": {
+            "it": "Costi Fissi, Variabili & Totali",
+            "en": "Fixed, Variable & Total Costs"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "break-even-point",
+          "title": {
+            "it": "Break Even Point (BEP) & Formule",
+            "en": "Break-Even Point (BEP) & Formulas"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mercato-marketing-ict",
+          "title": {
+            "it": "Domanda, Offerta, 4P & Ruolo ICT",
+            "en": "Supply, Demand, 4Ps & ICT Role"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-04",
+      "title": {
+        "it": "04 · Progetti IT & Ruoli del Team",
+        "en": "04 · IT Projects & Team Roles"
+      },
+      "personalNote": {
+        "it": "Lo studio Standish Group visto in GPOI è chiarissimo: la maggior parte dei progetti IT non fallisce per il codice, ma per requisiti ambigui e stakeholder non coinvolti.",
+        "en": "The Standish Group data from GPOI is blunt: most IT projects fail not from bad code, but from vague requirements and missing stakeholder alignment."
+      },
+      "topics": [
+        {
+          "id": "crisi-software-eng",
+          "title": {
+            "it": "Crisi del Software & Ingegneria",
+            "en": "Software Crisis & Engineering"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ruoli-progetto",
+          "title": {
+            "it": "Ruoli: PM, Analista, Dev, QA",
+            "en": "Roles: PM, Analyst, Dev, QA"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "gara-appalto-conduzione",
+          "title": {
+            "it": "Gara d’Appalto & Conduzione",
+            "en": "Tenders & Delivery Models"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-05",
+      "title": {
+        "it": "05 · Fattibilità & Analisi Requisiti",
+        "en": "05 · Feasibility & Requirements"
+      },
+      "topics": [
+        {
+          "id": "studio-fattibilita",
+          "title": {
+            "it": "Studio di Fattibilità (Tecnica/Econ.)",
+            "en": "Technical & Economic Feasibility"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "requisiti-funz-nonfunz",
+          "title": {
+            "it": "Requisiti Funzionali vs Non Funzionali",
+            "en": "Functional vs Non-Functional Reqs"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "raccolta-verifica-validazione",
+          "title": {
+            "it": "Raccolta, Verifica & Validazione",
+            "en": "Elicitation, Verification & Validation"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-06",
+      "title": {
+        "it": "06 · Modelli: Waterfall vs Agile",
+        "en": "06 · Models: Waterfall vs Agile"
+      },
+      "topics": [
+        {
+          "id": "modello-waterfall",
+          "title": {
+            "it": "Modello a Cascata (Waterfall)",
+            "en": "Waterfall & V-Model"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "agile-scrum-sprint",
+          "title": {
+            "it": "Agile, Scrum, Sprint & Backlog",
+            "en": "Agile, Scrum, Sprints & Backlog"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "kanban-github-projects",
+          "title": {
+            "it": "Kanban & GitHub Projects Board",
+            "en": "Kanban & GitHub Projects Boards"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-07",
+      "title": {
+        "it": "07 · WBS, Milestone & Stime",
+        "en": "07 · WBS, Milestones & Estimates"
+      },
+      "personalNote": {
+        "it": "Nel mio report di progetto ho visto quanto sia facile sottostimare test, deploy e bug imprevisti: aggiungi sempre un buffer del 20% alle stime ottimistiche.",
+        "en": "In my own project report I saw how easy it is to underestimate testing, deployment, and surprise bugs: always add a 20% buffer to optimistic estimates."
+      },
+      "topics": [
+        {
+          "id": "wbs-struttura",
+          "title": {
+            "it": "Work Breakdown Structure (WBS)",
+            "en": "Work Breakdown Structure (WBS)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "milestone-deliverable",
+          "title": {
+            "it": "Milestone & Deliverable",
+            "en": "Milestones & Deliverables"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "stime-costi-tempi",
+          "title": {
+            "it": "Stima Tempi, Costi & Risorse",
+            "en": "Time, Cost & Resource Estimation"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-08",
+      "title": {
+        "it": "08 · Diagramma di Gantt, PERT & CPM",
+        "en": "08 · Gantt, PERT & Critical Path"
+      },
+      "topics": [
+        {
+          "id": "diagramma-gantt",
+          "title": {
+            "it": "Diagramma di Gantt & Dipendenze",
+            "en": "Gantt Charts & Dependencies"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "reticolo-pert",
+          "title": {
+            "it": "Reticolo PERT & Stima a 3 Punti",
+            "en": "PERT Network & 3-Point Estimate"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "percorso-critico-cpm",
+          "title": {
+            "it": "Percorso Critico (CPM) & Slack",
+            "en": "Critical Path (CPM) & Slack Time"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "gpoi-mod-09",
+      "title": {
+        "it": "09 · Qualità, Rischi & Lesson Learned",
+        "en": "09 · Quality, Risks & Lessons Learned"
+      },
+      "topics": [
+        {
+          "id": "gestione-rischi",
+          "title": {
+            "it": "Matrice Rischi & Mitigazione",
+            "en": "Risk Matrix & Mitigation"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "qualita-documentazione",
+          "title": {
+            "it": "Qualità Software & Documentazione",
+            "en": "Software Quality & Documentation"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "lesson-learned",
+          "title": {
+            "it": "Retrospettiva & Lesson Learned",
+            "en": "Retrospectives & Lessons Learned"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

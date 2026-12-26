@@ -1,0 +1,344 @@
+{
+  "sections": [
+    {
+      "id": "tpsit-mod-01",
+      "title": {
+        "it": "01 · Sistemi Distribuiti & Hardware",
+        "en": "01 · Distributed Systems & Hardware"
+      },
+      "personalNote": {
+        "it": "In TPSIT collega sempre il livello hardware (Cluster, Grid, Flynn) a quello software (Multi-tier, Middleware, Socket): sono due facce della stessa architettura.",
+        "en": "In TPSIT always bridge the hardware layer (Clusters, Grids, Flynn) with the software layer (Multi-tier, Middleware, Sockets): they are two sides of one architecture."
+      },
+      "topics": [
+        {
+          "id": "dist-basics",
+          "title": {
+            "it": "Cos’è un Sistema Distribuito",
+            "en": "What is a Distributed System"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "flynn-cluster-grid",
+          "title": {
+            "it": "Flynn, Cluster vs Grid",
+            "en": "Flynn Taxonomy, Cluster vs Grid"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pervasive-edge",
+          "title": {
+            "it": "Sistemi Pervasivi & Edge",
+            "en": "Pervasive & Edge Computing"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-02",
+      "title": {
+        "it": "02 · Processi, Thread & Concorrenza",
+        "en": "02 · Processes, Threads & Concurrency"
+      },
+      "topics": [
+        {
+          "id": "process-vs-thread",
+          "title": {
+            "it": "Processi vs Thread",
+            "en": "Processes vs Threads"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "race-mutex-semaphores",
+          "title": {
+            "it": "Race Condition, Mutex & Semafori",
+            "en": "Race Conditions, Mutex & Semaphores"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "deadlock-async",
+          "title": {
+            "it": "Deadlock & Modelli Async",
+            "en": "Deadlocks & Async Event Loops"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-03",
+      "title": {
+        "it": "03 · Architetture Software & Client-Server",
+        "en": "03 · Software & Client-Server Arch"
+      },
+      "topics": [
+        {
+          "id": "client-server-tiers",
+          "title": {
+            "it": "Client-Server & Multi-Tier",
+            "en": "Client-Server & Multi-Tier"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "middleware-rpc",
+          "title": {
+            "it": "Middleware, RPC & Message Queue",
+            "en": "Middleware, RPC & Queues"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "p2p-hybrid",
+          "title": {
+            "it": "Peer-to-Peer & Ibride",
+            "en": "Peer-to-Peer & Hybrid Models"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-04",
+      "title": {
+        "it": "04 · Programmazione con Socket",
+        "en": "04 · Socket Programming"
+      },
+      "personalNote": {
+        "it": "Per i socket ricorda la sequenza del server TCP: socket → bind → listen → accept (e poi un thread per client per non bloccare le altre connessioni).",
+        "en": "For TCP servers memorize the lifecycle: socket → bind → listen → accept (then hand off each client to a worker thread or async task)."
+      },
+      "topics": [
+        {
+          "id": "socket-tcp-udp",
+          "title": {
+            "it": "Socket Stream (TCP) vs Datagram (UDP)",
+            "en": "Stream (TCP) vs Datagram (UDP) Sockets"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "socket-lifecycle",
+          "title": {
+            "it": "Ciclo Bind, Listen, Accept & Connect",
+            "en": "Bind, Listen, Accept & Connect"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "socket-multithread",
+          "title": {
+            "it": "Server Concorrenti Multi-Thread",
+            "en": "Concurrent Multi-Thread Servers"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-05",
+      "title": {
+        "it": "05 · XML, XSD & Validazione",
+        "en": "05 · XML, XSD & Validation"
+      },
+      "topics": [
+        {
+          "id": "xml-wellformed-valid",
+          "title": {
+            "it": "XML Ben Formato vs Valido",
+            "en": "Well-Formed vs Valid XML"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "xsd-types-restrictions",
+          "title": {
+            "it": "Schema XSD, Tipi & Restrizioni",
+            "en": "XSD Schemas, Types & Restrictions"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "xml-namespaces-cdata",
+          "title": {
+            "it": "Namespace, Attributi & CDATA",
+            "en": "Namespaces, Attributes & CDATA"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-06",
+      "title": {
+        "it": "06 · JSON, REST & Web Services",
+        "en": "06 · JSON, REST & Web Services"
+      },
+      "topics": [
+        {
+          "id": "json-parsing-security",
+          "title": {
+            "it": "JSON, Serializzazione & Sicurezza",
+            "en": "JSON Serialization & Safe Parsing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "rest-http-verbs",
+          "title": {
+            "it": "Principi REST & Verbi HTTP",
+            "en": "REST Principles & HTTP Verbs"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "soap-vs-rest-openapi",
+          "title": {
+            "it": "SOAP vs REST, YAML & OpenAPI",
+            "en": "SOAP vs REST, YAML & OpenAPI"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-07",
+      "title": {
+        "it": "07 · Applicazioni Web & Flask",
+        "en": "07 · Web Applications & Flask"
+      },
+      "personalNote": {
+        "it": "Nelle verifiche e nei progetti reali Flask: route snelle, SQL esclusivamente nei repository con `?`, e `session` + `generate_password_hash` per l’autenticazione.",
+        "en": "In both exams and real Flask apps: keep routes thin, put parameterized `?` SQL strictly in repositories, and use `session` + `generate_password_hash` for auth."
+      },
+      "topics": [
+        {
+          "id": "flask-routing-jinja",
+          "title": {
+            "it": "Routing, Form & Template Jinja2",
+            "en": "Routing, Forms & Jinja2 Templates"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "flask-sessions-repo",
+          "title": {
+            "it": "Sessioni, Cookie & Repository Pattern",
+            "en": "Sessions, Cookies & Repository Pattern"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "flask-m2m-queries",
+          "title": {
+            "it": "Relazioni N:N & Query GROUP BY",
+            "en": "Many-to-Many & GROUP BY Queries"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-08",
+      "title": {
+        "it": "08 · Controllo Versioni & Git",
+        "en": "08 · Version Control & Git"
+      },
+      "topics": [
+        {
+          "id": "vcs-cvcs-dvcs",
+          "title": {
+            "it": "VCS: Centralizzato vs Distribuito",
+            "en": "VCS: Centralized vs Distributed"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-areas-commits",
+          "title": {
+            "it": "Working Tree, Staging & Commit",
+            "en": "Working Tree, Staging & Commits"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "git-branches-pr",
+          "title": {
+            "it": "Branch, Merge & Pull Request",
+            "en": "Branches, Merge & Pull Requests"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "tpsit-mod-09",
+      "title": {
+        "it": "09 · DevOps, SRE & CI/CD",
+        "en": "09 · DevOps, SRE & CI/CD"
+      },
+      "topics": [
+        {
+          "id": "devops-culture",
+          "title": {
+            "it": "Cultura DevOps & Automazione",
+            "en": "DevOps Culture & Automation"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "cicd-pipeline",
+          "title": {
+            "it": "Pipeline CI/CD: Build, Test, Deploy",
+            "en": "CI/CD Pipeline: Build, Test, Deploy"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sre-sli-slo",
+          "title": {
+            "it": "SRE, SLI/SLO & Error Budget",
+            "en": "SRE, SLIs/SLOs & Error Budgets"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

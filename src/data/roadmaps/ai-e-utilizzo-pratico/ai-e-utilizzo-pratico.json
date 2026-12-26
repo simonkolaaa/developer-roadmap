@@ -1,0 +1,456 @@
+{
+  "sections": [
+    {
+      "id": "ai-mod-01",
+      "title": {
+        "it": "01 · Come Funzionano gli LLM",
+        "en": "01 · How LLMs Work"
+      },
+      "personalNote": {
+        "it": "Tratta un LLM come un motore statistico di token, non come un oracolo: appena capisci context window e temperatura smetti di ottenere risposte vaghe.",
+        "en": "Treat an LLM as a probabilistic token engine, not an oracle: once you understand context windows and temperature, vague answers disappear."
+      },
+      "topics": [
+        {
+          "id": "llm-tokens-context",
+          "title": {
+            "it": "Token & Context Window",
+            "en": "Tokens & Context Window"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "llm-temperature-sampling",
+          "title": {
+            "it": "Temperatura & Sampling",
+            "en": "Temperature & Sampling"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "llm-local-vs-cloud",
+          "title": {
+            "it": "Modelli Cloud vs Locali",
+            "en": "Cloud vs Local Models"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-02",
+      "title": {
+        "it": "02 · Prompt Engineering Pratico",
+        "en": "02 · Practical Prompt Engineering"
+      },
+      "topics": [
+        {
+          "id": "prompt-context-constraints",
+          "title": {
+            "it": "Contesto, Ruolo & Vincoli",
+            "en": "Context, Role & Constraints"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "prompt-fewshot-cot",
+          "title": {
+            "it": "Few-Shot & Ragionamento",
+            "en": "Few-Shot & Reasoning"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "prompt-structured-json",
+          "title": {
+            "it": "Output Strutturato JSON",
+            "en": "Structured JSON Output"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-03",
+      "title": {
+        "it": "03 · Scegliere il Modello Giusto",
+        "en": "03 · Choosing the Right Model"
+      },
+      "topics": [
+        {
+          "id": "model-fast-vs-reasoning",
+          "title": {
+            "it": "Modelli Veloci vs Reasoning",
+            "en": "Fast vs Reasoning Models"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "model-multimodal",
+          "title": {
+            "it": "Multimodalità & Vision",
+            "en": "Multimodality & Vision"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "model-cost-latency",
+          "title": {
+            "it": "Costi Token & Latenza",
+            "en": "Token Cost & Latency"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-04",
+      "title": {
+        "it": "04 · Workflow Coding con AI",
+        "en": "04 · AI Coding Workflow"
+      },
+      "personalNote": {
+        "it": "Nei miei progetti un file AGENTS.md con architettura, comandi sicuri e regole di stile fa risparmiare più tempo di qualsiasi prompt lungo.",
+        "en": "In my repositories a concise AGENTS.md documenting architecture, safe commands, and style rules saves more time than any giant prompt."
+      },
+      "topics": [
+        {
+          "id": "coding-agents-md",
+          "title": {
+            "it": "Contesto & File AGENTS.md",
+            "en": "Context & AGENTS.md Rules"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "coding-small-steps",
+          "title": {
+            "it": "Interventi Piccoli & Diff",
+            "en": "Small Steps & Diff Review"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "coding-debug-refactor",
+          "title": {
+            "it": "Debug & Refactoring Guidato",
+            "en": "Guided Debug & Refactor"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-05",
+      "title": {
+        "it": "05 · Qualità, Revisione & Test",
+        "en": "05 · Quality, Review & Tests"
+      },
+      "topics": [
+        {
+          "id": "quality-no-blind-copy",
+          "title": {
+            "it": "Mai Copia-Incolla Cieco",
+            "en": "Never Blindly Copy-Paste"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "quality-ai-tests",
+          "title": {
+            "it": "Unit & E2E Test con AI",
+            "en": "AI-Assisted Unit & E2E Tests"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "quality-api-hallucinations",
+          "title": {
+            "it": "Verificare API & Librerie",
+            "en": "Verify APIs & Packages"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-06",
+      "title": {
+        "it": "06 · Strumenti & Ambienti AI",
+        "en": "06 · AI Tools & Environments"
+      },
+      "topics": [
+        {
+          "id": "tools-ide-cli",
+          "title": {
+            "it": "IDE Agentici & CLI Coding",
+            "en": "Agentic IDEs & Coding CLIs"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tools-ollama",
+          "title": {
+            "it": "Ollama & Modelli Locali",
+            "en": "Ollama & Local Models"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "tools-keys-privacy",
+          "title": {
+            "it": "Chiavi API & Privacy Codice",
+            "en": "API Keys & Code Privacy"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-07",
+      "title": {
+        "it": "07 · RAG & Memoria Esterna",
+        "en": "07 · RAG & External Memory"
+      },
+      "personalNote": {
+        "it": "Un RAG funziona male quasi sempre per colpa del chunking grezzo, non del modello: dividi i documenti per sezioni logiche e conserva i metadati.",
+        "en": "A weak RAG almost always stems from sloppy chunking rather than the LLM: split documents along logical headings and keep metadata."
+      },
+      "topics": [
+        {
+          "id": "rag-embeddings",
+          "title": {
+            "it": "Embeddings & Vector Search",
+            "en": "Embeddings & Vector Search"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "rag-chunking",
+          "title": {
+            "it": "Chunking & Retrieval",
+            "en": "Chunking & Retrieval"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "rag-grounding",
+          "title": {
+            "it": "Grounding & Citazione Fonti",
+            "en": "Grounding & Source Citations"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-08",
+      "title": {
+        "it": "08 · Agenti & Tool Calling",
+        "en": "08 · Agents & Tool Calling"
+      },
+      "topics": [
+        {
+          "id": "agents-tool-mcp",
+          "title": {
+            "it": "Function Calling & MCP",
+            "en": "Function Calling & MCP"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "agents-multi-agent",
+          "title": {
+            "it": "Orchestrazione Multi-Agente",
+            "en": "Multi-Agent Orchestration"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "agents-plan-act-verify",
+          "title": {
+            "it": "Loop Plan-Act-Verify",
+            "en": "Plan-Act-Verify Loop"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-09",
+      "title": {
+        "it": "09 · Automazioni Pratiche & n8n",
+        "en": "09 · Practical Automations & n8n"
+      },
+      "topics": [
+        {
+          "id": "auto-webhooks-flows",
+          "title": {
+            "it": "Trigger, Webhook & Workflow",
+            "en": "Triggers, Webhooks & Flows"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "auto-n8n-ai",
+          "title": {
+            "it": "Nodi AI & LangChain in n8n",
+            "en": "AI & LangChain Nodes in n8n"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "auto-hitl",
+          "title": {
+            "it": "Human-in-the-Loop & Retry",
+            "en": "Human-in-the-Loop & Retries"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-10",
+      "title": {
+        "it": "10 · Limiti, Allucinazioni & Eval",
+        "en": "10 · Limits, Hallucinations & Evals"
+      },
+      "personalNote": {
+        "it": "Non mettere mai in produzione una feature AI senza rate-limit, validazione schema e fallback leggibile: l’utente deve sempre sapere cosa fare se l’API fallisce.",
+        "en": "Never ship an AI feature to production without rate limiting, schema validation, and a clear fallback when the API is unavailable."
+      },
+      "topics": [
+        {
+          "id": "eval-benchmarks",
+          "title": {
+            "it": "Eval, Metriche & Test Case",
+            "en": "Evals, Metrics & Test Cases"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "eval-fallbacks-ratelimit",
+          "title": {
+            "it": "Fallback & Rate Limiting",
+            "en": "Fallbacks & Rate Limiting"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "eval-caching",
+          "title": {
+            "it": "Prompt Caching & Ottimizzazione",
+            "en": "Prompt Caching & Optimization"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-11",
+      "title": {
+        "it": "11 · Sicurezza & Prompt Injection",
+        "en": "11 · Security & Prompt Injection"
+      },
+      "topics": [
+        {
+          "id": "sec-prompt-injection",
+          "title": {
+            "it": "Prompt Injection & Jailbreak",
+            "en": "Prompt Injection & Jailbreaks"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sec-pii-data",
+          "title": {
+            "it": "Protezione Dati & PII",
+            "en": "Data Protection & PII"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "sec-guardrails-zod",
+          "title": {
+            "it": "Guardrail & Validazione Schema",
+            "en": "Guardrails & Schema Validation"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ai-mod-12",
+      "title": {
+        "it": "12 · Governance, Etica & EU AI Act",
+        "en": "12 · Governance, Ethics & EU AI Act"
+      },
+      "topics": [
+        {
+          "id": "gov-eu-ai-act",
+          "title": {
+            "it": "Trasparenza AI & EU AI Act",
+            "en": "AI Transparency & EU AI Act"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "gov-ethics-safety",
+          "title": {
+            "it": "Sicurezza AI & Governance Pubblica",
+            "en": "AI Safety & Public Governance"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "gov-human-oversight",
+          "title": {
+            "it": "Supervisione Umana Critica",
+            "en": "Critical Human Oversight"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

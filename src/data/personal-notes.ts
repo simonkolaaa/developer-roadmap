@@ -37,8 +37,8 @@ const SECTION_PERSONAL_NOTES: Record<string, Record<number, LocalizedText>> = {
   },
   maturita: {
     0: {
-      it: 'Parti sempre da un caso d’uso chiaro: Rete → ER → SQL → API/Flask → Deploy sicuro con .env. Collega ogni risposta orale a un progetto reale.',
-      en: 'Always connect the full chain: Network → ER → SQL → API/Flask → Secure .env Deploy. Tie every oral answer to a real project.',
+      it: 'L’esame è ormai un ricordo: proprio grazie a questi schemi e mappe mi sono diplomato in Informatica con 80/100. Li lascio qui come guida pratica — parti sempre da un caso d’uso reale collegando Rete → ER → SQL → API/Flask → Sicurezza.',
+      en: 'The state exam is now behind me: thanks to these exact maps and summaries I graduated in Computer Science with 80/100. I keep them here as a practical guide — always connect Network → ER → SQL → API/Flask → Security to a real project.',
     },
     2: {
       it: 'Ricorda: su SQL Injection cita sempre le query parametrizzate (?), mai concatenazione di stringhe!',

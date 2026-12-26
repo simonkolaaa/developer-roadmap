@@ -3,18 +3,18 @@ title:
   it: "Esame di Maturità"
   en: "State Exam — Full-Stack Web Lifecycle"
 brief:
-  it: "Ripasso completo e interattivo per l'esame: Architetture Rete, Database, SQL, Python, Flask e Sicurezza."
-  en: "Complete interactive review: Network architectures, Databases, SQL, Python, Flask, and Security."
+  it: "L'esame è ormai un bel ricordo: grazie a questi schemi e mappe mi sono diplomato in Informatica con 80/100. Li lascio online come guida pratica per chi deve affrontarlo."
+  en: "The state exam is now behind me: thanks to these maps and study notes I graduated in Computer Science with 80/100. Leaving them online as a practical guide for anyone preparing for it."
 description:
-  it: "Ripasso completo e interattivo per l'esame: Architetture Rete, Database, SQL, Python, Flask e Sicurezza."
-  en: "Complete interactive review: Network architectures, Databases, SQL, Python, Flask, and Security."
+  it: "L'Esame di Maturità è ormai un ricordo: proprio grazie a questi schemi, mappe concettuali e ripassi pratici mi sono diplomato in Informatica con 80/100. Li tengo online come guida concreta su Reti, Database, SQL, Python, Flask e Sicurezza per chi lo deve affrontare."
+  en: "The State Exam is now a great memory: thanks to these diagrams, concept maps, and hands-on summaries I graduated in Computer Science with 80/100. I keep them online as a practical guide covering Networking, Databases, SQL, Python, Flask, and Security for students preparing for it."
 group: "Percorsi Personali"
 otherGroups: ["Web Development","Databases"]
 type: "role"
 order: 13
 source: "personal"
 isNew: false
-related: ["sviluppo-web-database","python","fondamenti-programmazione"]
+related: ["sistemi-e-reti","tpsit","gpoi","sviluppo-web-database","python"]
 faqs:
   - q:
       it: "Qual e la differenza tra autenticazione basata su Sessioni e quella basata su JWT?"

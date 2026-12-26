@@ -5,6 +5,10 @@ export const GROUP_LABELS: Record<string, { it: string; en: string }> = {
     it: 'Percorsi Personali',
     en: 'Personal Paths',
   },
+  'Sistemi & Reti': {
+    it: 'Sistemi & Reti',
+    en: 'Systems & Networking',
+  },
   'Web Development': {
     it: 'Sviluppo Web',
     en: 'Web Development',
@@ -158,6 +162,7 @@ export const UI_DICT = {
     'roadmap.priorityStandard': 'Standard',
     'roadmap.priorityAlt': 'Alternativa',
     'roadmap.priorityOptional': 'Opzionale',
+    'roadmap.hasDiagram': 'Appunti + Mappa concettuale',
     'roadmap.copyNodeLink': 'Copia link diretto al nodo',
     'roadmap.nodeLinkCopied': 'Link copiato!',
     'roadmap.simonNote': 'Nota di Simon',
@@ -234,7 +239,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Inizia →',
     'tour.home.1.title': 'Esplora le Roadmaps',
     'tour.home.1.desc':
-      'Scegli tra 13 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
+      'Scegli tra 17 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
     'tour.home.2.title': 'Ricerca rapida ⌘K',
     'tour.home.2.desc':
       'Premi ⌘K / Ctrl+K oppure questo pulsante per saltare subito a qualsiasi roadmap o Best Practice.',
@@ -249,7 +254,7 @@ export const UI_DICT = {
       'Studia una fase alla volta (3 moduli leggibili) oppure apri Mappa Intera per vedere il percorso completo con minimappa.',
     'tour.map.2.title': 'Apri un argomento',
     'tour.map.2.desc':
-      'Clicca su qualsiasi nodo per aprire il drawer con spiegazione, note personali, diagrammi e stato di studio.',
+      'Clicca su qualsiasi nodo per aprire la scheda interattiva con spiegazione, note personali, mappa concettuale e stato di studio.',
     'tour.map.3.title': 'Vista Mappa / Vista Lista',
     'tour.map.3.desc':
       'Passa quando vuoi dal grafo interattivo alla lista strutturata, ideale da tastiera e smartphone.',
@@ -340,6 +345,7 @@ export const UI_DICT = {
     'roadmap.priorityStandard': 'Standard',
     'roadmap.priorityAlt': 'Alternative',
     'roadmap.priorityOptional': 'Optional',
+    'roadmap.hasDiagram': 'In-depth Notes + Concept Map',
     'roadmap.copyNodeLink': 'Copy direct node link',
     'roadmap.nodeLinkCopied': 'Link copied!',
     'roadmap.simonNote': 'Simon’s Note',
@@ -416,7 +422,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Start →',
     'tour.home.1.title': 'Explore Roadmaps',
     'tour.home.1.desc':
-      'Browse 13 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
+      'Browse 17 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
     'tour.home.2.title': 'Quick Search ⌘K',
     'tour.home.2.desc':
       'Press ⌘K / Ctrl+K or click here to jump directly to any roadmap or Best Practice.',
@@ -431,7 +437,7 @@ export const UI_DICT = {
       'Focus on one phase at a time (3 clear modules) or switch to Full Map to see the whole track with minimap.',
     'tour.map.2.title': 'Open any topic',
     'tour.map.2.desc':
-      'Click a node to open the side drawer with explanations, curated notes, diagrams, and progress controls.',
+      'Click a node to open the interactive modal with explanations, curated notes, concept map, and progress controls.',
     'tour.map.3.title': 'Map / List Views',
     'tour.map.3.desc':
       'Switch anytime between the interactive graph and the clean structured list — great on mobile too.',
