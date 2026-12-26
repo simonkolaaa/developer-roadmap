@@ -19,6 +19,7 @@ import {
   encodeSharePayload,
 } from '../../src/lib/custom-roadmaps';
 import { buildRoadmapFlow } from '../../src/lib/roadmap-flow-layout';
+import { getTopicPersonalTip } from '../../src/data/personal-notes';
 
 describe('roadmap-schema', () => {
   it('validates frontmatter, tree, and content map', () => {
@@ -118,6 +119,35 @@ describe('personal-parser', () => {
     expect(slugifyId('Ereditarietà & Polimorfismo!')).toBe(
       'ereditarieta-polimorfismo',
     );
+  });
+
+  it('preserves bullet lists after colon and never truncates abruptly on ":"', () => {
+    const sample = `# Perché Scrivere Test?
+
+Il testing manuale va bene per script brevi, ma ha enormi limiti quando i progetti crescono:
+
+- **È noioso e ripetitivo:** Devi rilanciare tutto ogni volta.
+- **È soggetto a errori:** Facile dimenticare un caso limite.
+- **Non è scalabile:** Testare 50 funzioni a mano non regge.`;
+    const parsed = parseNoteMarkdown(sample, '02_Perche_Scrivere_Test.md');
+    expect(parsed.body.trim().endsWith(':')).toBe(false);
+    expect(parsed.body).toContain('\n- **È noioso e ripetitivo:**');
+    expect(parsed.body).toContain('\n- **Non è scalabile:**');
+  });
+
+  it('keeps short non-mermaid code fences like project trees', () => {
+    const sample = `# Primo Test\n\nStruttura standard:\n\n\`\`\`text\napp/\n  src/\n  tests/\n\`\`\`\n`;
+    const parsed = parseNoteMarkdown(sample, '03_pytest.md');
+    expect(parsed.body).toContain('```text');
+    expect(parsed.body).toContain('tests/');
+    expect(parsed.body.trim().endsWith(':')).toBe(false);
+  });
+
+  it('returns personal tip only when explicitly defined (no generic fallback)', () => {
+    expect(getTopicPersonalTip('maturita', '3-interazione-dati-si')).toBeDefined();
+    expect(getTopicPersonalTip('maturita', '1-ecosistema-python-py1')).toBeDefined();
+    expect(getTopicPersonalTip('maturita', 'unmapped-topic-id')).toBeUndefined();
+    expect(getTopicPersonalTip('fondamenti-programmazione', 'some-random-id')).toBeUndefined();
   });
 });
 

@@ -93,10 +93,10 @@
   },
   "02-strumenti-dello-sviluppatore-06-qualita-del-codice-linter-e-f": {
     "it": {
-      "body": "Scrivere codice che funziona è solo metà del lavoro. Scrivere codice **pulito, leggibile e coerente** è fondamentale per poterci lavorare in futuro e per collaborare con altri. Due strumenti essenziali ci aiutano in questo: i linter e i formatter.\n\nUn **linter** è uno strumento che analizza il codice sorgente per trovare errori di programmazione, bug, errori stilistici e costrutti sospetti.\n\n- **Analogia**: Pensa al linter come al correttore ortografico e grammaticale di un editor di testo. Ti sottolinea in rosso gli errori di battitura o le frasi costruite male.\n\nUn linter può segnalare:"
+      "body": "Scrivere codice che funziona è solo metà del lavoro. Scrivere codice **pulito, leggibile e coerente** è fondamentale per poterci lavorare in futuro e per collaborare con altri. Due strumenti essenziali ci aiutano in questo: i linter e i formatter.\n\nUn **linter** è uno strumento che analizza il codice sorgente per trovare errori di programmazione, bug, errori stilistici e costrutti sospetti.\n\n- **Analogia**: Pensa al linter come al correttore ortografico e grammaticale di un editor di testo. Ti sottolinea in rosso gli errori di battitura o le frasi costruite male.\n\nUn linter può segnalare:\n\n- Variabili definite ma mai utilizzate.\n- Errori di sintassi comuni.\n- Violazioni delle convenzioni di stile (es. nomi di variabili non standard).\n- Potenziali bug logici."
     },
     "en": {
-      "body": "Writing code that works is only half the job. Writing **clean, readable, and consistent** code is essential for future maintenance and collaboration. Two essential tools help us achieve this: linters and formatters.\n\nA **linter** is a tool that analyzes source code to find programming errors, bugs, stylistic issues, and suspicious constructs.\n\n- **Analogy**: Think of a linter as a spell and grammar checker in a text editor. It underlines typos or poorly constructed phrases in red.\n\nA linter can flag:"
+      "body": "Writing code that works is only half the job. Writing **clean, readable, and consistent** code is essential for future maintenance and collaboration. Two essential tools help us achieve this: linters and formatters.\n\nA **linter** is a tool that analyzes source code to find programming errors, bugs, stylistic issues, and suspicious constructs.\n\n- **Analogy**: Think of a linter as a spell and grammar checker in a text editor. It underlines typos or poorly constructed phrases in red.\n\nA linter can flag:\n\n- Variables defined but never used.\n- Common syntax errors.\n- Style convention violations (e.g. non-standard variable names).\n- Potential logical bugs."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/06_Qualita_del_Codice_Linter_e_Formatter.md"
@@ -140,10 +140,10 @@
   },
   "03-basi-della-programmazione-python-04-gestione-dei-file": {
     "it": {
-      "body": "I programmi spesso hanno bisogno di leggere dati da file o salvare risultati su disco. Python rende queste operazioni molto semplici.\n\nPer trovare un file, il sistema operativo ha bisogno del suo **percorso** (path).\n\n- **Percorso Assoluto**: È l'indirizzo completo del file, partendo dalla radice del file system. Non dipende dalla posizione del nostro script. - _Esempio Windows_: `C:\\Utenti\\Mario\\Documenti\\note.txt` - _Esempio Linux/macOS_: `/home/mario/documenti/note.txt`"
+      "body": "I programmi spesso hanno bisogno di leggere dati da file o salvare risultati su disco. Python rende queste operazioni molto semplici.\n\nPer trovare un file, il sistema operativo ha bisogno del suo **percorso** (path).\n\n- **Percorso Assoluto**: È l'indirizzo completo del file, partendo dalla radice del file system. Non dipende dalla posizione del nostro script.\n  - _Esempio Windows_: `C:\\Utenti\\Mario\\Documenti\\note.txt`\n  - _Esempio Linux/macOS_: `/home/mario/documenti/note.txt`"
     },
     "en": {
-      "body": "Programs often need to read data from files or save results to disk. Python makes these operations very straightforward.\n\nTo locate a file, the operating system needs its **path**.\n\n- **Absolute Path**: It is the complete address of the file, starting from the root of the file system. It does not depend on the location of our script. - _Windows Example_: `C:\\Users\\Mario\\Documents\\notes.txt` - _Linux/macOS Example_: `/home/mario/documents/notes.txt`"
+      "body": "Programs often need to read data from files or save results to disk. Python makes these operations very straightforward.\n\nTo locate a file, the operating system needs its **path**.\n\n- **Absolute Path**: It is the complete address of the file, starting from the root of the file system. It does not depend on the location of our script.\n  - _Windows Example_: `C:\\Users\\Mario\\Documents\\notes.txt`\n  - _Linux/macOS Example_: `/home/mario/documents/notes.txt`"
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/04_Gestione_dei_File.md"
@@ -170,10 +170,10 @@
   },
   "04-testing-e-qualita-del-codice-02-perche-scrivere-test": {
     "it": {
-      "body": "Fino ad ora, per verificare se il nostro codice funzionava, abbiamo probabilmente usato un metodo molto semplice: aggiungere delle istruzioni `print()` e lanciare lo script per vedere cosa succedeva. Questo si chiama **testing manuale**.\n\nIl testing manuale va bene per script di poche righe, ma ha enormi limiti quando i progetti crescono:"
+      "body": "Fino ad ora, per verificare se il nostro codice funzionava, abbiamo probabilmente usato un metodo molto semplice: aggiungere delle istruzioni `print()` e lanciare lo script per vedere cosa succedeva. Questo si chiama **testing manuale**.\n\nIl testing manuale va bene per script di poche righe, ma ha enormi limiti quando i progetti crescono:\n\n- **È noioso e ripetitivo:** Devi lanciare il programma e inserire gli stessi input ogni volta.\n- **È soggetto a errori:** È facile dimenticarsi di provare un caso specifico o interpretare male un risultato.\n- **Non è scalabile:** Se hai 50 funzioni, testarle tutte a mano dopo ogni modifica diventa un lavoro a tempo pieno."
     },
     "en": {
-      "body": "Until now, to check if our code worked, we probably used a very simple method: adding `print()` statements and running the script to see what happened. This is called **manual testing**.\n\nManual testing is fine for scripts of just a few lines, but it has huge limitations as projects grow:"
+      "body": "Until now, to check if our code worked, we probably used a very simple method: adding `print()` statements and running the script to see what happened. This is called **manual testing**.\n\nManual testing is fine for scripts of just a few lines, but it has huge limitations as projects grow:\n\n- **It is tedious and repetitive:** You have to run the program and enter the same inputs every time.\n- **It is error-prone:** It is easy to forget a specific edge case or misread a result.\n- **It does not scale:** With 50 functions, testing everything by hand after every change becomes a full-time job."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md",
@@ -181,10 +181,10 @@
   },
   "04-testing-e-qualita-del-codice-03-il-tuo-primo-unit-test-con-py": {
     "it": {
-      "body": "Abbiamo visto _perché_ è importante testare. Ora vediamo _come_ farlo. Useremo `pytest`, la libreria di testing più popolare e potente nell'ecosistema Python.\n\n`pytest` è un framework di testing che rende la scrittura di test semplice e leggibile. Richiede pochissima \"cerimonia\" (codice standard ripetitivo) e si basa su convenzioni intelligenti per trovare ed eseguire i test automaticamente.\n\nUn progetto ben organizzato separa il codice dell'applicazione dal codice di test. La struttura standard è la seguente:"
+      "body": "Abbiamo visto _perché_ è importante testare. Ora vediamo _come_ farlo. Useremo `pytest`, la libreria di testing più popolare e potente nell'ecosistema Python.\n\n`pytest` è un framework di testing che rende la scrittura di test semplice e leggibile. Richiede pochissima \"cerimonia\" (codice standard ripetitivo) e si basa su convenzioni intelligenti per trovare ed eseguire i test automaticamente.\n\nUn progetto ben organizzato separa il codice dell'applicazione dal codice di test. La struttura standard è la seguente:\n\n```text\nprogetto_calcolatrice/\n├── src/\n│   └── calcolatrice.py\n└── tests/\n    └── test_calcolatrice.py\n```"
     },
     "en": {
-      "body": "We have seen _why_ testing is important. Now let's look at _how_ to do it. We will use `pytest`, the most popular and powerful testing library in the Python ecosystem.\n\n`pytest` is a testing framework that makes writing tests simple and readable. It requires very little \"boilerplate\" code and relies on smart conventions to automatically discover and run tests.\n\nA well-organized project separates application code from test code. The standard structure is as follows:"
+      "body": "We have seen _why_ testing is important. Now let's look at _how_ to do it. We will use `pytest`, the most popular and powerful testing library in the Python ecosystem.\n\n`pytest` is a testing framework that makes writing tests simple and readable. It requires very little \"boilerplate\" code and relies on smart conventions to automatically discover and run tests.\n\nA well-organized project separates application code from test code. The standard structure is as follows:\n\n```text\nprogetto_calcolatrice/\n├── src/\n│   └── calcolatrice.py\n└── tests/\n    └── test_calcolatrice.py\n```"
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/03_Il_Tuo_Primo_Unit_Test_con_Pytest.md"

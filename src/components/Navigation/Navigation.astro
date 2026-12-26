@@ -56,7 +56,7 @@ const navItems = [
 
 <header
   id="floating-nav"
-  class="fixed top-3 left-1/2 z-[9990] flex w-[calc(100%-1.5rem)] max-w-[1100px] -translate-x-1/2 items-center justify-between gap-2 rounded-full border border-white/[0.12] bg-[#0F1120]/90 py-1.5 pr-2 pl-4 shadow-[0_16px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-colors duration-200 sm:top-4"
+  class="fixed top-3 left-1/2 z-[50] flex w-[calc(100%-1.5rem)] max-w-[1100px] -translate-x-1/2 items-center justify-between gap-2 rounded-full border border-white/[0.12] bg-[#0F1120]/90 py-1.5 pr-2 pl-4 shadow-[0_16px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-colors duration-200 sm:top-4"
 >
   <!-- Left: Logo -->
   <a
@@ -145,7 +145,7 @@ const navItems = [
       id="nav-search-btn"
       aria-label={lang === 'en' ? 'Search (Cmd+K)' : 'Cerca (Cmd+K)'}
       title="Ctrl+K / Cmd+K"
-      class="flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+      class="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 font-mono text-[10px] font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white sm:min-h-[36px] sm:min-w-[36px]"
     >
       <svg
         width="13"
@@ -198,7 +198,7 @@ const navItems = [
       aria-controls="nav-mobile-drawer"
       aria-expanded="false"
       aria-label={lang === 'en' ? 'Toggle menu' : 'Apri menu'}
-      class="flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white lg:hidden"
+      class="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white lg:hidden"
     >
       <svg
         id="nav-icon-open"
@@ -239,14 +239,14 @@ const navItems = [
 <!-- Accessible Mobile / Tablet Drawer -->
 <div
   id="nav-mobile-backdrop"
-  class="fixed inset-0 z-[9985] hidden bg-black/65 backdrop-blur-sm lg:hidden"
+  class="fixed inset-0 z-[60] hidden bg-black/65 backdrop-blur-sm lg:hidden"
   aria-hidden="true"
 ></div>
 
 <nav
   id="nav-mobile-drawer"
   aria-label={lang === 'en' ? 'Mobile Navigation' : 'Menu mobile'}
-  class="fixed inset-x-3 top-20 z-[9988] hidden max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1120] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:hidden"
+  class="fixed inset-x-3 top-20 z-[70] hidden max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1120] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:hidden"
 >
   <div class="flex flex-col gap-1">
     {
@@ -350,4 +350,16 @@ const navItems = [
   }
 
   document.addEventListener('astro:page-load', setupNavigation);
+  document.addEventListener('astro:before-swap', () => {
+    const toggleBtn = document.getElementById('nav-mobile-toggle');
+    const drawer = document.getElementById('nav-mobile-drawer');
+    const backdrop = document.getElementById('nav-mobile-backdrop');
+    const iconOpen = document.getElementById('nav-icon-open');
+    const iconClose = document.getElementById('nav-icon-close');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    drawer?.classList.add('hidden');
+    backdrop?.classList.add('hidden');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+  });
 </script>

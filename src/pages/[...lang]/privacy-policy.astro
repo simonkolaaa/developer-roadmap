@@ -17,8 +17,8 @@ export function getStaticPaths() {
   title={`${t(lang, 'legal.privacy')} — Dev.Roadmaps`}
   description={
     isEn
-      ? 'Privacy notice explaining local technical storage, optional AI requests, and YouTube opt-in embeds.'
-      : 'Informativa privacy su storage tecnico locale, chiamate AI opzionali ed embed YouTube con consenso.'
+      ? 'Privacy notice explaining local-only technical storage, zero profiling cookies, and optional AI usage.'
+      : 'Informativa privacy su storage tecnico locale, zero cookie di profilazione e utilizzo opzionale dell’AI.'
   }
   permalink="/privacy-policy"
 >
@@ -45,11 +45,11 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'Dev.Roadmaps is a personal educational platform curated by Simon Kola. No user registration, profiling, or advertising trackers are used on this website.'
-            : 'Dev.Roadmaps è una piattaforma educativa personale curata da Simon Kola. Il sito non prevede registrazione account, profilazione né tracker pubblicitari.'}
+            ? 'Dev.Roadmaps is a personal educational platform curated by Simon Kola. No user registration, profiling cookies, analytics trackers, or third-party embeds are used on this website.'
+            : 'Dev.Roadmaps è una piattaforma educativa personale curata da Simon Kola. Il sito non prevede registrazione account, cookie di profilazione, tracker analitici né embed di terze parti.'}
         </p>
         <p class="text-slate-400">
-          GitHub:{' '}
+          {isEn ? 'Direct contact (GitHub): ' : 'Contatto diretto (GitHub): '}
           <a
             href="https://github.com/simonkolaaa"
             target="_blank"
@@ -67,24 +67,24 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'Your roadmap completion progress, saved bookmarks, custom maps, and cookie preferences are stored exclusively in your browser localStorage. We do not collect or store them on any server.'
-            : 'I progressi nelle roadmap, i segnalibri salvati, le mappe personalizzate e le preferenze cookie restano esclusivamente nel localStorage del tuo browser e non vengono inviati né archiviati su server esterni.'}
+            ? 'Your roadmap completion progress, saved bookmarks, and custom maps are stored exclusively in your browser localStorage. We do not collect, transmit, or store them on any server. Video references inside roadmap topics are plain outbound links and never load embedded players.'
+            : 'I progressi nelle roadmap, i segnalibri salvati e le mappe personalizzate restano esclusivamente nel localStorage del tuo browser e non vengono inviati né archiviati su server esterni. I riferimenti video nei nodi sono semplici link esterni e non caricano player incorporati.'}
         </p>
       </div>
 
       <div class="surface-card space-y-3 p-6 sm:p-8">
         <h2 class="font-space-grotesk text-xl font-bold text-white">
-          {isEn ? '3. Optional AI & Third-Party Embeds' : '3. AI opzionale ed embed terze parti'}
+          {isEn ? '3. Optional AI Transparency (EU AI Act)' : '3. Trasparenza AI opzionale (EU AI Act)'}
         </h2>
         <p>
           {isEn
-            ? 'When you voluntarily use the Gemini AI roadmap generator, only the topic text and selected difficulty level are transmitted to the server endpoint to generate a structured roadmap. Avoid entering personal or confidential data in prompts. Local Ollama requests remain entirely on your computer.'
-            : 'Quando utilizzi volontariamente il generatore Gemini AI, solo il testo dell’argomento e il livello scelto vengono inviati all’endpoint server per generare la mappa. Non inserire dati personali o riservati nei prompt. Le richieste con Ollama locale restano interamente sul tuo computer.'}
+            ? 'When you voluntarily use the Gemini AI roadmap generator in /ai, the feature is explicitly labeled as AI-generated and transmits only the topic text and selected difficulty level to the server endpoint. Avoid entering personal or confidential data in prompts. Optional local Ollama generation (under Advanced options) runs entirely on your own device.'
+            : 'Quando utilizzi volontariamente il generatore Gemini AI nella pagina /ai, la funzione è esplicitamente etichettata come generata da AI e invia all’endpoint server solo l’argomento inserito e il livello scelto. Evita di inserire dati personali o riservati nei prompt. L’opzione Ollama locale (sotto Opzioni avanzate) gira interamente sul tuo dispositivo.'}
         </p>
         <p>
           {isEn
-            ? 'Self-hosted fonts and local Mermaid rendering prevent unsolicited requests to Google Fonts or jsDelivr. YouTube embeds on video pages are blocked by default until you explicitly consent.'
-            : 'I font self-hosted e il rendering locale di Mermaid evitano richieste automatiche verso Google Fonts o jsDelivr. I player YouTube nelle pagine video restano bloccati di default finché non esprimi il consenso.'}
+            ? 'All fonts (@fontsource) and Mermaid diagram rendering are self-hosted locally, preventing unsolicited connections to Google Fonts or external CDNs.'
+            : 'Tutti i font (@fontsource) e il rendering dei diagrammi Mermaid sono self-hosted in locale, evitando connessioni non richieste verso Google Fonts o CDN esterni.'}
         </p>
       </div>
 
@@ -94,10 +94,41 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'You can delete all locally stored data at any time by clearing your browser site data or revoking third-party embed consent from the Cookie Policy or footer.'
-            : 'Puoi eliminare in qualsiasi momento tutti i dati locali cancellando i dati del sito dal browser e revocare il consenso agli embed terzi dalla Cookie Policy o dal pulsante nel footer.'}
+            ? 'You can delete all locally stored data at any time using the button below or through your browser site settings.'
+            : 'Puoi eliminare in qualsiasi momento tutti i dati salvati in locale utilizzando il pulsante qui sotto oppure dalle impostazioni del browser.'}
         </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            data-clear-local-data
+            class="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-rose-400/40 bg-rose-500/15 px-5 py-2.5 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-500/25 sm:text-sm"
+          >
+            {isEn ? 'Clear all local data' : 'Cancella tutti i dati locali'}
+          </button>
+          <span
+            data-clear-local-feedback
+            class="hidden font-mono text-xs text-emerald-300"
+          >
+            {isEn ? 'Local data cleared.' : 'Dati locali cancellati.'}
+          </span>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function bindClearLocal() {
+    document.querySelectorAll<HTMLButtonElement>('[data-clear-local-data]').forEach((btn) => {
+      btn.onclick = () => {
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+        } catch {}
+        const feedback = btn.parentElement?.querySelector('[data-clear-local-feedback]');
+        feedback?.classList.remove('hidden');
+      };
+    });
+  }
+  document.addEventListener('astro:page-load', bindClearLocal);
+</script>

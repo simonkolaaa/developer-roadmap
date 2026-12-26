@@ -85,6 +85,10 @@ const SECTION_PERSONAL_NOTES: Record<string, Record<number, LocalizedText>> = {
 
 const TOPIC_PERSONAL_TIPS: Record<string, Record<string, LocalizedText>> = {
   maturita: {
+    '1-ecosistema-python-py1': {
+      it: 'All’orale collega subito i type hints alla leggibilità e alla qualità del codice nei progetti Python con FastAPI/Flask e pytest.',
+      en: 'During the oral exam, tie type hints directly to maintainability and code quality in Python projects with FastAPI/Flask and pytest.',
+    },
     '3-interazione-dati-si': {
       it: 'Errore tipico all’esame: confondere XSS e SQL Injection. La prima colpisce il browser (escape output), la seconda il database (query parametrizzate).',
       en: 'Classic exam trap: mixing up XSS and SQL Injection. XSS targets the browser (output escaping); SQLi targets the DB (parameterized queries).',
@@ -95,25 +99,6 @@ const TOPIC_PERSONAL_TIPS: Record<string, Record<string, LocalizedText>> = {
       it: 'Controlla sempre gerarchia H1→H2, `aria-label` sui bottoni solo icona e focus visibile da tastiera.',
       en: 'Always check heading order H1→H2, `aria-label` on icon-only buttons, and visible keyboard focus.',
     },
-  },
-};
-
-const DEFAULT_ROADMAP_TIPS: Record<string, LocalizedText> = {
-  'fondamenti-programmazione': {
-    it: 'Prova a spiegare questo concetto a voce alta in 2 frasi e scrivi subito un piccolo esempio eseguibile.',
-    en: 'Explain this concept aloud in 2 sentences, then write a tiny runnable example right away.',
-  },
-  'programmazione-oggetti': {
-    it: 'Chiediti sempre quale responsabilità appartiene a questa classe e cosa succede se devi estenderla tra 6 mesi.',
-    en: 'Always ask which responsibility belongs in this class and what happens when you extend it in 6 months.',
-  },
-  'sviluppo-web-database': {
-    it: 'Prima di scrivere codice, verifica PK, FK e dove validare l’input lato server.',
-    en: 'Before writing code, verify PK, FK, and where you validate input server-side.',
-  },
-  maturita: {
-    it: 'Prepara un esempio concreto dai tuoi progetti scolastici da citare durante il colloquio.',
-    en: 'Prepare one concrete example from your projects to cite during the exam interview.',
   },
 };
 
@@ -134,8 +119,5 @@ export function getTopicPersonalTip(
 ): LocalizedText | undefined {
   if (explicitTip) return explicitTip;
   const normalizedSlug = slug.replace(/^bp-/, '');
-  return (
-    TOPIC_PERSONAL_TIPS[normalizedSlug]?.[topicId] ??
-    DEFAULT_ROADMAP_TIPS[normalizedSlug]
-  );
+  return TOPIC_PERSONAL_TIPS[normalizedSlug]?.[topicId];
 }

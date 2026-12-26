@@ -174,7 +174,7 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
   if (!isActive) return null;
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-start justify-center overflow-y-auto bg-black/75 p-4 pt-20 backdrop-blur-md sm:pt-28">
+    <div className="fixed inset-0 z-[250] flex items-start justify-center overflow-y-auto bg-black/75 p-4 pt-20 backdrop-blur-md sm:pt-28">
       <div
         ref={modalRef}
         className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#080812]/95 text-white shadow-[0_30px_100px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
@@ -190,8 +190,8 @@ export function CommandMenu({ lang = 'it' }: { lang?: Lang }) {
             className="w-full bg-transparent text-base text-white placeholder-slate-500 focus:outline-none"
             placeholder={
               lang === 'en'
-                ? 'Search roadmaps, best practices or videos...'
-                : 'Cerca tra roadmaps, best practices o video...'
+                ? 'Search roadmaps and best practices...'
+                : 'Cerca tra roadmaps e best practices...'
             }
             autoComplete="off"
             onChange={(e) => setSearchedText(e.target.value)}

@@ -103,7 +103,7 @@ const {
 
     <!-- Fixed top gradient mask behind floating navbar so scrolling content never collides visually -->
     <div
-      class="pointer-events-none fixed inset-x-0 top-0 z-[9980] h-28 bg-gradient-to-b from-[#090A14] via-[#090A14]/95 to-transparent"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[40] h-28 bg-gradient-to-b from-[#090A14] via-[#090A14]/95 to-transparent"
       aria-hidden="true"
     ></div>
 
@@ -132,6 +132,7 @@ const {
       let spotlightHandler: ((e: PointerEvent) => void) | null = null;
 
       function teardownPageEffects() {
+        document.body.style.overflow = '';
         if (revealObserver) {
           revealObserver.disconnect();
           revealObserver = null;

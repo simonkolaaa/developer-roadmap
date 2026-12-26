@@ -17,8 +17,8 @@ export function getStaticPaths() {
   title={`${t(lang, 'legal.cookies')} — Dev.Roadmaps`}
   description={
     isEn
-      ? 'Cookie & local storage breakdown with opt-in control for YouTube video embeds.'
-      : 'Elenco dei dati di storage tecnico e controllo opt-in per gli embed video YouTube.'
+      ? 'Clean default ePrivacy notice: zero profiling cookies, zero third-party embeds, technical localStorage only.'
+      : 'Informativa ePrivacy: zero cookie di profilazione, zero embed terzi, solo localStorage tecnico locale.'
   }
   permalink="/cookie-policy"
 >
@@ -28,8 +28,8 @@ export function getStaticPaths() {
     highlight={isEn ? 'Policy' : 'Policy'}
     description={
       isEn
-        ? 'Version 2026-12 · Zero profiling trackers, opt-in third-party embeds.'
-        : 'Versione 2026-12 · Zero cookie di profilazione, embed terzi solo su consenso.'
+        ? 'Version 2026-12 · Zero profiling cookies, zero third-party embeds, local technical storage only.'
+        : 'Versione 2026-12 · Zero cookie di profilazione, zero embed terzi, solo storage tecnico locale.'
     }
     breadcrumbs={[
       { label: t(lang, 'nav.home'), href: localizePath('/', lang) },
@@ -39,16 +39,27 @@ export function getStaticPaths() {
 
   <section class="min-h-[60vh] bg-[#090A14] py-10 pb-24 text-slate-300">
     <div class="mx-auto max-w-3xl space-y-6 px-4 text-sm leading-relaxed sm:px-8 sm:text-base">
+      <div class="surface-card space-y-3 p-6 sm:p-8">
+        <h2 class="font-space-grotesk text-xl font-bold text-white">
+          {isEn ? 'Clean Default Approach' : 'Approccio Pulito (Zero Tracker)'}
+        </h2>
+        <p>
+          {isEn
+            ? 'Dev.Roadmaps does not set advertising cookies, analytics trackers, or embedded third-party players (no YouTube iframes, no Google Fonts CDN). For this reason, no intrusive consent banner is shown on arrival.'
+            : 'Dev.Roadmaps non imposta cookie pubblicitari, tracker analitici né player incorporati di terze parti (nessun iframe YouTube, nessun CDN Google Fonts). Per questo motivo non viene mostrato alcun banner invasivo all’apertura del sito.'}
+        </p>
+      </div>
+
       <div class="surface-card overflow-hidden p-6 sm:p-8">
         <h2 class="font-space-grotesk mb-4 text-xl font-bold text-white">
-          {isEn ? 'Storage & Cookie Categories' : 'Categorie di cookie e storage'}
+          {isEn ? 'Technical Local Storage Keys' : 'Chiavi di Storage Tecnico Locale'}
         </h2>
         <div class="overflow-x-auto">
           <table class="w-full min-w-[480px] border-collapse text-left text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-white/[0.1] text-slate-400">
                 <th class="py-2.5 pr-4 font-mono text-[11px] uppercase">
-                  {isEn ? 'Key / Service' : 'Chiave / Servizio'}
+                  {isEn ? 'Key' : 'Chiave'}
                 </th>
                 <th class="py-2.5 pr-4 font-mono text-[11px] uppercase">
                   {isEn ? 'Category' : 'Categoria'}
@@ -60,45 +71,38 @@ export function getStaticPaths() {
             </thead>
             <tbody class="divide-y divide-white/[0.06]">
               <tr>
-                <td class="py-3 pr-4 font-mono text-xs text-cyan-300">dev-roadmaps-consent</td>
-                <td class="py-3 pr-4">{isEn ? 'Necessary' : 'Necessario'}</td>
+                <td class="py-3 pr-4 font-mono text-xs text-cyan-300">intro_played</td>
+                <td class="py-3 pr-4">{isEn ? 'Technical (session)' : 'Tecnico (sessione)'}</td>
                 <td class="py-3 text-slate-400">
-                  {isEn ? 'Stores your consent choice (6 months).' : 'Salva la scelta privacy (6 mesi).'}
+                  {isEn ? 'Plays the intro animation once per session.' : 'Mostra l’animazione intro una sola volta per sessione.'}
                 </td>
               </tr>
               <tr>
                 <td class="py-3 pr-4 font-mono text-xs text-cyan-300">dev-roadmaps-progress:*</td>
-                <td class="py-3 pr-4">{isEn ? 'Necessary' : 'Necessario'}</td>
+                <td class="py-3 pr-4">{isEn ? 'Technical (local)' : 'Tecnico (locale)'}</td>
                 <td class="py-3 text-slate-400">
                   {isEn ? 'Local progress tracking inside roadmaps.' : 'Avanzamento locale nelle roadmap.'}
                 </td>
               </tr>
               <tr>
                 <td class="py-3 pr-4 font-mono text-xs text-cyan-300">dev-roadmaps-custom:*</td>
-                <td class="py-3 pr-4">{isEn ? 'Necessary' : 'Necessario'}</td>
+                <td class="py-3 pr-4">{isEn ? 'Technical (local)' : 'Tecnico (locale)'}</td>
                 <td class="py-3 text-slate-400">
                   {isEn ? 'Custom maps created or imported in your browser.' : 'Mappe personalizzate create o importate.'}
                 </td>
               </tr>
               <tr>
                 <td class="py-3 pr-4 font-mono text-xs text-cyan-300">*-favorite</td>
-                <td class="py-3 pr-4">{isEn ? 'Necessary' : 'Necessario'}</td>
+                <td class="py-3 pr-4">{isEn ? 'Technical (local)' : 'Tecnico (locale)'}</td>
                 <td class="py-3 text-slate-400">
                   {isEn ? 'Saved bookmarks shown in My Maps.' : 'Segnalibri mostrati in Le Mie Mappe.'}
-                </td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-4 font-mono text-xs text-violet-300">YouTube Embed</td>
-                <td class="py-3 pr-4">{isEn ? 'Optional (Opt-in)' : 'Opzionale (Opt-in)'}</td>
-                <td class="py-3 text-slate-400">
-                  {isEn ? 'Loads embedded video players only after explicit consent.' : 'Carica i player video integrati solo dopo consenso esplicito.'}
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-6 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onclick="window.dispatchEvent(new CustomEvent('open-cookie-settings'))"
@@ -106,8 +110,37 @@ export function getStaticPaths() {
           >
             {t(lang, 'legal.manageCookies')}
           </button>
+          <button
+            type="button"
+            data-clear-local-data
+            class="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-rose-400/40 bg-rose-500/15 px-5 py-2.5 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-500/25 sm:text-sm"
+          >
+            {isEn ? 'Clear all local data' : 'Cancella tutti i dati locali'}
+          </button>
+          <span
+            data-clear-local-feedback
+            class="hidden font-mono text-xs text-emerald-300"
+          >
+            {isEn ? 'Local data cleared.' : 'Dati locali cancellati.'}
+          </span>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function bindClearLocal() {
+    document.querySelectorAll<HTMLButtonElement>('[data-clear-local-data]').forEach((btn) => {
+      btn.onclick = () => {
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+        } catch {}
+        const feedback = btn.parentElement?.querySelector('[data-clear-local-feedback]');
+        feedback?.classList.remove('hidden');
+      };
+    });
+  }
+  document.addEventListener('astro:page-load', bindClearLocal);
+</script>

@@ -318,7 +318,7 @@ export const MermaidRenderer = ({
       {/* Interactive Node Definition & Progress Modal */}
       {selectedNode && (
         <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[240] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedNode(null);
           }}

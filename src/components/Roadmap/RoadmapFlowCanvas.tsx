@@ -11,7 +11,6 @@ import React, {
 import {
   Background,
   BackgroundVariant,
-  Controls,
   Handle,
   MiniMap,
   Position,
@@ -29,6 +28,8 @@ import {
   Info,
   Maximize2,
   Minimize2,
+  Minus,
+  Plus,
   ScanSearch,
   SkipForward,
 } from 'lucide-react';
@@ -285,11 +286,12 @@ function RoadmapFlowInner({
   onSelectSubtopic,
   onPrefetchContent,
 }: RoadmapFlowCanvasProps) {
-  const { fitView } = useReactFlow();
+  const { fitView, zoomIn, zoomOut } = useReactFlow();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [activePhase, setActivePhase] = useState<ActivePhaseValue>(0);
   const [legendOpen, setLegendOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const targetPadding = activePhase === 'all' ? 0.12 : 0.14;
 
   const { phases, nodes, edges } = useMemo(
     () =>
@@ -315,13 +317,19 @@ function RoadmapFlowInner({
     ],
   );
 
-  // Fit active phase cleanly whenever phase changes or canvas mounts
+  // Fit active phase cleanly after React Flow measures real node heights
   useEffect(() => {
-    const id = window.requestAnimationFrame(() => {
-      fitView({ padding: activePhase === 'all' ? 0.08 : 0.07, duration: 280 });
-    });
-    return () => window.cancelAnimationFrame(id);
-  }, [activePhase, fitView]);
+    let rafId = 0;
+    const timer = window.setTimeout(() => {
+      rafId = window.requestAnimationFrame(() => {
+        fitView({ padding: targetPadding, duration: 280 });
+      });
+    }, 40);
+    return () => {
+      window.clearTimeout(timer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [activePhase, targetPadding, fitView]);
 
   const toggleFullscreen = async () => {
     const el = containerRef.current;
@@ -401,7 +409,7 @@ function RoadmapFlowInner({
             )}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               data-testid="map-legend-toggle"
@@ -413,12 +421,35 @@ function RoadmapFlowInner({
               <span>{t(lang, 'roadmap.legend')}</span>
             </button>
 
+            <div className="flex items-center overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.03]">
+              <button
+                type="button"
+                data-testid="map-zoom-out"
+                onClick={() => zoomOut({ duration: 200 })}
+                title={lang === 'en' ? 'Zoom out' : 'Riduci zoom'}
+                aria-label={lang === 'en' ? 'Zoom out' : 'Riduci zoom'}
+                className="inline-flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center border-r border-white/[0.08] text-zinc-200 transition-colors hover:bg-violet-500/20 hover:text-white"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                data-testid="map-zoom-in"
+                onClick={() => zoomIn({ duration: 200 })}
+                title={lang === 'en' ? 'Zoom in' : 'Ingrandisci'}
+                aria-label={lang === 'en' ? 'Zoom in' : 'Ingrandisci'}
+                className="inline-flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center text-zinc-200 transition-colors hover:bg-violet-500/20 hover:text-white"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
             <button
               type="button"
               data-testid="map-focus-start-btn"
               onClick={() =>
                 fitView({
-                  padding: activePhase === 'all' ? 0.08 : 0.07,
+                  padding: targetPadding,
                   duration: 320,
                 })
               }
@@ -459,7 +490,7 @@ function RoadmapFlowInner({
           ref={containerRef}
           className={`relative w-full overflow-hidden rounded-3xl border border-white/[0.09] bg-[#070812] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ${
             isFullscreen
-              ? 'fixed inset-0 z-[9995] h-screen rounded-none border-none'
+              ? 'fixed inset-0 z-[150] h-screen rounded-none border-none'
               : 'h-[76vh] min-h-[560px] max-h-[860px]'
           }`}
         >
@@ -468,8 +499,8 @@ function RoadmapFlowInner({
             edges={edges}
             nodeTypes={NODE_TYPES}
             fitView
-            fitViewOptions={{ padding: 0.07 }}
-            minZoom={0.28}
+            fitViewOptions={{ padding: targetPadding }}
+            minZoom={0.12}
             maxZoom={1.6}
             nodesDraggable={false}
             nodesConnectable={false}
@@ -483,18 +514,19 @@ function RoadmapFlowInner({
               size={1}
               color="rgba(139, 92, 246, 0.18)"
             />
-            <Controls showInteractive={false} position="bottom-left" />
-            <MiniMap
-              className="hidden sm:block"
-              position="bottom-right"
-              pannable
-              zoomable
-              maskColor="rgba(6, 7, 15, 0.72)"
-              nodeColor={(n) => {
-                const accent = (n.data as RegionNodeData)?.accent;
-                return accent ? PHASE_ACCENTS[accent].stroke : '#8B5CF6';
-              }}
-            />
+            {activePhase === 'all' && (
+              <MiniMap
+                className="hidden sm:block"
+                position="bottom-right"
+                pannable
+                zoomable
+                maskColor="rgba(6, 7, 15, 0.72)"
+                nodeColor={(n) => {
+                  const accent = (n.data as RegionNodeData)?.accent;
+                  return accent ? PHASE_ACCENTS[accent].stroke : '#8B5CF6';
+                }}
+              />
+            )}
           </ReactFlow>
 
           {legendOpen && (

@@ -1,5 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
 
+/**
+ * 20 visually distinct fonts (Windows + macOS + self-hosted @fontsource)
+ * so every rapid tick visibly changes typeface without any external CDN calls.
+ */
 const CYCLING_FONTS = [
   '"Courier New", monospace',
   '"Georgia", serif',
@@ -8,21 +12,18 @@ const CYCLING_FONTS = [
   '"Times New Roman", serif',
   '"Trebuchet MS", sans-serif',
   '"Lucida Console", monospace',
-  '"Palatino", serif',
-  '"Garamond", serif',
-  '"Brush Script MT", cursive',
+  '"Palatino Linotype", "Palatino", serif',
   '"Arial Black", sans-serif',
-  '"Copperplate", serif',
-  '"Papyrus", fantasy',
+  '"Space Grotesk", sans-serif',
   '"Verdana", sans-serif',
-  '"Futura", sans-serif',
-  '"Didot", serif',
-  '"Rockwell", serif',
-  '"Monaco", monospace',
-  '"Gill Sans", sans-serif',
-  '"Baskerville", serif',
-  '"Optima", sans-serif',
-  '"Franklin Gothic", sans-serif',
+  '"Consolas", monospace',
+  '"Cambria", serif',
+  '"Brush Script MT", cursive',
+  '"JetBrains Mono", monospace',
+  '"Segoe Print", cursive',
+  '"Tahoma", sans-serif',
+  '"Papyrus", fantasy',
+  '"DM Sans", sans-serif',
   '"Orbitron", sans-serif',
 ];
 
@@ -38,7 +39,7 @@ export const Preloader = () => {
     } catch {}
     document.body.style.overflow = '';
     setPhase('exit');
-    window.setTimeout(() => setShouldRender(false), 380);
+    window.setTimeout(() => setShouldRender(false), 600);
   }, []);
 
   useEffect(() => {
@@ -58,6 +59,7 @@ export const Preloader = () => {
     setShouldRender(true);
   }, []);
 
+  // Fast cycling: switch font every 90ms through all 20 distinct typefaces
   useEffect(() => {
     if (!shouldRender || cycleComplete) return;
 
@@ -71,17 +73,18 @@ export const Preloader = () => {
         }
         return next;
       });
-    }, 105);
+    }, 90);
 
     return () => window.clearInterval(interval);
   }, [shouldRender, cycleComplete]);
 
+  // After cycling ends: brief hold -> reveal -> blur+scale exit -> unmount
   useEffect(() => {
     if (!cycleComplete) return;
 
     const revealTimer = window.setTimeout(() => {
       setPhase('reveal');
-    }, 450);
+    }, 350);
 
     const exitTimer = window.setTimeout(() => {
       setPhase('exit');
@@ -90,7 +93,7 @@ export const Preloader = () => {
     const removeTimer = window.setTimeout(() => {
       document.body.style.overflow = '';
       setShouldRender(false);
-    }, 1480);
+    }, 1580);
 
     return () => {
       window.clearTimeout(revealTimer);
@@ -127,34 +130,57 @@ export const Preloader = () => {
     <div
       onClick={dismissNow}
       role="presentation"
-      className={`fixed inset-0 z-[100000] flex items-center justify-center bg-[#020617] select-none transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`fixed inset-0 z-[400] flex items-center justify-center bg-[#020617] select-none transition-all duration-[600ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
         isExiting
-          ? 'pointer-events-none scale-105 opacity-0'
-          : 'cursor-pointer scale-100 opacity-100'
+          ? 'pointer-events-none scale-[1.08] opacity-0 blur-[10px]'
+          : 'cursor-pointer scale-100 opacity-100 blur-0'
       }`}
     >
-      <div className="flex flex-col items-center justify-center gap-3 px-4">
-        <span
-          className="block text-5xl font-black leading-none tracking-tighter text-white uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
-          style={{ fontFamily: currentFont }}
-        >
-          SIMON
-        </span>
-        <span
-          className="block text-5xl font-black leading-none tracking-tighter uppercase select-none sm:text-7xl md:text-8xl lg:text-9xl"
-          style={{
-            fontFamily: currentFont,
-            background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
-        >
-          KOLA
-        </span>
+      {/* Subtle flash on every font tick */}
+      <div
+        key={currentFontIndex}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-white/[0.025]"
+        style={{ animation: 'preloader-flash 95ms ease-out forwards' }}
+      />
+
+      {/* Subtle violet/cyan radial atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 30% 25%, rgba(139,92,246,0.12), transparent 45%), radial-gradient(circle at 70% 75%, rgba(34,211,238,0.09), transparent 45%)',
+        }}
+      />
+
+      <div className="relative z-10 flex flex-col items-center justify-center gap-3 px-4">
+        <div className="overflow-hidden">
+          <span
+            className="block text-center text-5xl font-black leading-none tracking-tighter text-white uppercase select-none transition-none sm:text-7xl md:text-8xl lg:text-9xl"
+            style={{ fontFamily: currentFont }}
+          >
+            SIMON
+          </span>
+        </div>
+
+        <div className="overflow-hidden">
+          <span
+            className="block text-center text-5xl font-black leading-none tracking-tighter uppercase select-none transition-none sm:text-7xl md:text-8xl lg:text-9xl"
+            style={{
+              fontFamily: currentFont,
+              background: 'linear-gradient(90deg, #8B5CF6, #22D3EE)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            KOLA
+          </span>
+        </div>
 
         <div
-          className="h-[1px] w-24 origin-center bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="h-[1px] w-24 origin-center bg-gradient-to-r from-transparent via-white/45 to-transparent transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{
             transform: isFinalFont ? 'scaleX(1)' : 'scaleX(0)',
             opacity: isFinalFont ? 1 : 0,
@@ -171,9 +197,12 @@ export const Preloader = () => {
           Developer Roadmaps
         </p>
 
-        <div className="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
+        <div
+          className="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-white/10 transition-opacity duration-300"
+          style={{ opacity: isFinalFont ? 0 : 1 }}
+        >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-100"
+            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-75"
             style={{
               width: `${((currentFontIndex + 1) / CYCLING_FONTS.length) * 100}%`,
             }}
@@ -181,7 +210,7 @@ export const Preloader = () => {
         </div>
 
         <span
-          className="mt-1 font-mono text-[9px] tracking-widest text-white/35 uppercase transition-opacity duration-200"
+          className="mt-1 font-mono text-[9px] tracking-widest text-white/40 uppercase transition-opacity duration-200"
           style={{ opacity: isFinalFont ? 0 : 0.45 }}
         >
           {currentFont.split(',')[0].replace(/"/g, '')}

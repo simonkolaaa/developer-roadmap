@@ -149,25 +149,43 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     await expect(page.locator('.react-flow')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.react-flow__attribution')).toHaveCount(0);
 
-    // Stage Bar defaults to Phase 1 (3 horizontal regions)
+    // Stage Bar defaults to Phase 1 (3 horizontal regions), MiniMap hidden in single-phase view
     await expect(page.getByTestId('phase-tab-0')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('.react-flow__node-region')).toHaveCount(3);
+    await expect(page.locator('.react-flow__minimap')).toHaveCount(0);
+    await expect(page.locator('.react-flow__controls')).toHaveCount(0);
+    await expect(page.getByTestId('map-zoom-in')).toBeVisible();
+    await expect(page.getByTestId('map-zoom-out')).toBeVisible();
 
-    // Toggle Full Map
+    // Toggle Full Map -> MiniMap becomes visible
     await page.getByTestId('phase-tab-all').click();
     const allCount = await page.locator('.react-flow__node-region').count();
     expect(allCount).toBeGreaterThan(3);
+    await expect(page.locator('.react-flow__minimap')).toHaveCount(1);
     await page.getByTestId('phase-tab-0').click();
+    await expect(page.locator('.react-flow__minimap')).toHaveCount(0);
 
     // Legend toggle
     await page.getByTestId('map-legend-toggle').click();
     await expect(page.getByTestId('map-legend-panel')).toBeVisible();
     await page.getByTestId('map-legend-toggle').click();
 
-    // Click first topic node -> drawer opens with lazy content + Dal mio studio + body scroll lock
+    // Click first topic node (py1 has explicit curated tip) -> drawer renders in document.body portal above navbar
     await page.locator('[data-testid^="roadmap-node-"]').first().click();
-    const drawer = page.locator('aside');
+    const drawerBackdrop = page.getByTestId('roadmap-drawer-backdrop');
+    const drawer = drawerBackdrop.locator('aside');
     await expect(drawer).toBeVisible();
+    const zCheck = await page.evaluate(() => {
+      const backdrop = document.querySelector('[data-testid="roadmap-drawer-backdrop"]') as HTMLElement | null;
+      const nav = document.getElementById('floating-nav');
+      return {
+        isBodyChild: backdrop?.parentElement === document.body,
+        drawerZ: Number(backdrop ? getComputedStyle(backdrop).zIndex : 0),
+        navZ: Number(nav ? getComputedStyle(nav).zIndex : 0),
+      };
+    });
+    expect(zCheck.isBodyChild).toBe(true);
+    expect(zCheck.drawerZ).toBeGreaterThan(zCheck.navZ);
     await expect(page.getByTestId('drawer-personal-tip')).toBeVisible();
     await expect
       .poll(async () => (await drawer.innerText()).trim().length, { timeout: 10_000 })
@@ -175,11 +193,37 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
     expect(page.url()).toContain('?topic=');
 
+    // Close and open a node WITHOUT an explicit personal tip -> Dal mio studio must be hidden
+    await page.keyboard.press('Escape');
+    await page.getByTestId('roadmap-node-1-ecosistema-python-py2').click();
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
+
     // Deep-link ?topic=<id> opens drawer directly on reload
     const firstTopic = getFirstTopicId('maturita');
     expect(firstTopic).toBeTruthy();
     await page.goto(`/maturita?topic=${firstTopic}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('aside')).toBeVisible({ timeout: 15_000 });
+
+    // Verify repaired "Perché Scrivere Test?" renders bullet list items and never ends with ":"
+    await page.goto(
+      '/fondamenti-programmazione?topic=04-testing-e-qualita-del-codice-02-perche-scrivere-test',
+      { waitUntil: 'domcontentloaded' },
+    );
+    const testDrawer = page.getByTestId('roadmap-drawer-backdrop').locator('aside');
+    await expect(testDrawer).toBeVisible({ timeout: 15_000 });
+    await expect
+      .poll(async () => await testDrawer.locator('.prose li').count(), { timeout: 10_000 })
+      .toBeGreaterThanOrEqual(3);
+    const proseText = (await testDrawer.locator('.prose').innerText()).trim();
+    expect(proseText.endsWith(':')).toBe(false);
+    // Inline code must not render literal backticks via ::before / ::after
+    const codePseudo = await testDrawer.locator('.prose code').first().evaluate((el) => ({
+      before: getComputedStyle(el, '::before').content,
+      after: getComputedStyle(el, '::after').content,
+    }));
+    expect(codePseudo.before).toBe('none');
+    expect(codePseudo.after).toBe('none');
   });
 
   test('HUD shows projects link, active Roadmaps nav, lazy contentOnly endpoint, and subtopic breadcrumb', async ({
@@ -326,7 +370,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
       sessionStorage.setItem('intro_played', 'true');
     });
 
-    for (const route of ['/', '/roadmaps', '/about', '/maturita']) {
+    for (const route of ['/', '/roadmaps', '/best-practices', '/ai', '/about', '/maturita', '/privacy-policy', '/cookie-policy']) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -339,8 +383,19 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    // Navigate freely through mobile drawer -> drawer closes automatically on swap
+    await page.locator('#nav-mobile-drawer a', { hasText: 'Roadmaps' }).click();
+    await page.waitForURL('**/roadmaps');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    // Also test Escape close
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    // GDPR Level 1 Clean Default: no intrusive banner auto-open on arrival
+    await expect(page.getByTestId('cookie-preferences-dialog')).toHaveCount(0);
 
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
     await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });

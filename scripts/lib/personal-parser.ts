@@ -105,48 +105,125 @@ export function parseNoteMarkdown(raw: string, fallbackName: string): ParsedNote
   const mermaidMatch = raw.match(/```mermaid\s*\n([\s\S]*?)```/i);
   const diagram = mermaidMatch ? mermaidMatch[1].trim() : undefined;
 
-  // Strip code blocks, headings, TOC links, HTML comments, and blockquotes-only noise to extract first meaningful text
-  const stripped = raw
-    .replace(/```[\s\S]*?```/g, '\n')
+  // Preserve short non-mermaid fenced code blocks (<= 10 lines, e.g. directory trees),
+  // remove mermaid and long code blocks, and strip HTML comments.
+  const withoutNoise = raw
+    .replace(/```(\w*)\s*\n([\s\S]*?)```/g, (_match, lang: string, code: string) => {
+      if (String(lang).toLowerCase() === 'mermaid') return '\n';
+      const codeLines = code.replace(/\r\n/g, '\n').trimEnd().split('\n');
+      if (codeLines.length <= 10) {
+        return `\n\`\`\`${lang || ''}\n${codeLines.join('\n')}\n\`\`\`\n`;
+      }
+      return '\n';
+    })
     .replace(/<!--[\s\S]*?-->/g, '')
     .split('\n');
 
-  const paragraphs: string[] = [];
-  let current: string[] = [];
+  const blocks: string[] = [];
+  let proseLines: string[] = [];
+  let listLines: string[] = [];
+  let inFence = false;
+  let fenceLines: string[] = [];
 
-  for (const rawLine of stripped) {
-    const line = rawLine.trim();
-    if (!line) {
-      if (current.length > 0) {
-        paragraphs.push(current.join(' '));
-        current = [];
+  const flushProse = () => {
+    if (proseLines.length > 0) {
+      blocks.push(proseLines.join(' '));
+      proseLines = [];
+    }
+  };
+  const flushList = () => {
+    if (listLines.length > 0) {
+      blocks.push(listLines.join('\n'));
+      listLines = [];
+    }
+  };
+
+  for (const rawLine of withoutNoise) {
+    const trimmed = rawLine.trim();
+
+    if (trimmed.startsWith('```')) {
+      flushProse();
+      flushList();
+      if (!inFence) {
+        inFence = true;
+        fenceLines = [rawLine.trimEnd()];
+      } else {
+        fenceLines.push(rawLine.trimEnd());
+        blocks.push(fenceLines.join('\n'));
+        fenceLines = [];
+        inFence = false;
       }
       continue;
     }
-    // Skip headings and TOC link bullets like "- [Title](#anchor)"
-    if (/^#{1,6}\s/.test(line)) continue;
-    if (/^[-*]\s+\[[^\]]+\]\(#[^)]+\)/.test(line)) continue;
-    if (/^---+$/.test(line)) continue;
 
-    current.push(line);
+    if (inFence) {
+      fenceLines.push(rawLine.trimEnd());
+      continue;
+    }
+
+    if (!trimmed) {
+      flushProse();
+      flushList();
+      continue;
+    }
+
+    // Skip headings, horizontal rules, and TOC anchor links like "- [Title](#anchor)"
+    if (/^#{1,6}\s/.test(trimmed)) {
+      flushProse();
+      flushList();
+      continue;
+    }
+    if (/^[-*]\s+\[[^\]]+\]\(#[^)]+\)/.test(trimmed)) continue;
+    if (/^---+$/.test(trimmed)) {
+      flushProse();
+      flushList();
+      continue;
+    }
+
+    const isListItem = /^([-*+]|\d+\.)\s+/.test(trimmed);
+    if (isListItem) {
+      flushProse();
+      const indent = rawLine.match(/^(\s*)/)?.[1]?.length ?? 0;
+      const prefix = indent >= 2 ? '  ' : '';
+      listLines.push(`${prefix}${trimmed}`);
+    } else if (listLines.length > 0 && rawLine.startsWith('  ')) {
+      listLines[listLines.length - 1] += ` ${trimmed}`;
+    } else {
+      flushList();
+      proseLines.push(trimmed);
+    }
   }
-  if (current.length > 0) {
-    paragraphs.push(current.join(' '));
-  }
+  flushProse();
+  flushList();
 
   let body = '';
-  for (const p of paragraphs) {
+  for (const block of blocks) {
     if (body.length === 0) {
-      body = p;
-    } else if (body.length + p.length + 2 <= 600) {
-      body += '\n\n' + p;
+      body = block;
     } else {
+      const needsListCompletion = body.trimEnd().endsWith(':');
+      const limit = needsListCompletion ? 1250 : 850;
+      if (body.length + block.length + 2 <= limit) {
+        body += '\n\n' + block;
+      } else {
+        break;
+      }
+    }
+  }
+
+  // Final safety guard: never end abruptly on a dangling colon ":"
+  while (body.trimEnd().endsWith(':')) {
+    const lastBreak = body.lastIndexOf('\n\n');
+    if (lastBreak > 0) {
+      body = body.slice(0, lastBreak).trimEnd();
+    } else {
+      body = body.trimEnd().slice(0, -1).trimEnd() + '.';
       break;
     }
   }
 
-  if (body.length > 620) {
-    body = body.slice(0, 597).trimEnd() + '...';
+  if (body.length > 1300) {
+    body = body.slice(0, 1297).trimEnd() + '...';
   }
 
   if (!body) {

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import {
   ArrowLeft,
@@ -539,16 +540,20 @@ export function RoadmapRenderer({
         </div>
       )}
 
-      {/* SIDE DRAWER FOR TOPIC DETAILS */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-[120] flex justify-end bg-black/65 backdrop-blur-sm"
-          onClick={closeDrawer}
-        >
-          <aside
-            onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/[0.1] bg-[#090A14] p-6 text-zinc-100 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] sm:p-8"
+      {/* SIDE DRAWER FOR TOPIC DETAILS (mounted in body portal above floating navbar) */}
+      {selected &&
+        hydrated &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            data-testid="roadmap-drawer-backdrop"
+            className="fixed inset-0 z-[200] flex justify-end bg-black/70 backdrop-blur-sm"
+            onClick={closeDrawer}
           >
+            <aside
+              onClick={(e) => e.stopPropagation()}
+              className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/[0.1] bg-[#090A14] p-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-zinc-100 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] sm:p-8"
+            >
             {selected.parentTopic && (
               <button
                 type="button"
@@ -671,7 +676,7 @@ export function RoadmapRenderer({
                 </p>
               </div>
             ) : (
-              <div className="prose prose-invert prose-sm max-w-none leading-relaxed text-zinc-300">
+              <div className="prose prose-invert prose-sm max-w-none leading-relaxed text-zinc-300 prose-code:rounded prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-cyan-200 prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#0D1020]">
                 <ReactMarkdown>{selectedBody || selected.title}</ReactMarkdown>
               </div>
             )}
@@ -812,8 +817,9 @@ export function RoadmapRenderer({
               </button>
             </div>
           </aside>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 }

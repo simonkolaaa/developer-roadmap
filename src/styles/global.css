@@ -63,6 +63,15 @@
   }
 }
 
+@keyframes preloader-flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -117,7 +126,7 @@
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 100001;
+  z-index: 500;
   background: #8B5CF6;
   color: #ffffff;
   font-size: 13px;

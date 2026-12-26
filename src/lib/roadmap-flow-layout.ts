@@ -116,7 +116,7 @@ const ACCENT_ORDER: PhaseAccent[] = ['violet', 'cyan', 'emerald', 'indigo'];
 export const REGION_CONSTANTS = {
   REGION_W: 368,
   COL_GAP: 48,
-  ROW_GAP: 64,
+  ROW_GAP: 80,
   MODULES_PER_PHASE: 3,
 } as const;
 
@@ -154,10 +154,10 @@ function estimateRegionHeight(
   childCount: number,
   hasNote: boolean,
 ): number {
-  const headerH = 92;
-  const topicsH = topicCount * 48;
+  const headerH = 108;
+  const topicsH = topicCount * 52;
   const childrenH = childCount * 28;
-  const noteH = hasNote ? 92 : 0;
+  const noteH = hasNote ? 116 : 0;
   return headerH + topicsH + childrenH + noteH + 28;
 }
 

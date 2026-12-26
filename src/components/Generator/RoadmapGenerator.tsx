@@ -771,7 +771,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                             },
                           }));
                         }}
-                        className="w-full rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 text-xs font-bold text-white"
+                        className="min-h-[40px] w-full rounded-lg border border-white/10 bg-black/50 px-2.5 py-1.5 text-base font-bold text-white sm:min-h-[34px] sm:py-1 sm:text-xs"
                       />
                       <button
                         type="button"
@@ -866,7 +866,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                           },
                         }));
                       }}
-                      className="w-full rounded-xl border border-white/15 bg-[#090915] px-3 py-2 text-sm text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#090915] px-3 py-2 text-base text-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -892,7 +892,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                           },
                         }));
                       }}
-                      className="w-full rounded-xl border border-white/15 bg-[#090915] px-3 py-2 text-sm text-white"
+                      className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#090915] px-3 py-2 text-base text-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -922,7 +922,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                           },
                         }));
                       }}
-                      className="w-full rounded-xl border border-white/15 bg-[#090915] p-3 text-sm text-white"
+                      className="w-full rounded-xl border border-white/15 bg-[#090915] p-3 text-base text-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -949,7 +949,7 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
                           },
                         }));
                       }}
-                      className="w-full rounded-xl border border-white/15 bg-[#090915] p-3 text-sm text-white"
+                      className="w-full rounded-xl border border-white/15 bg-[#090915] p-3 text-base text-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -972,6 +972,31 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
               <Bot className="h-3 w-3" />
               {t(lang, 'gen.aiNotice')}
             </span>
+            <p className="text-[11px] text-zinc-400">
+              {lang === 'en' ? (
+                <>
+                  AI-generated output (EU AI Act). Do not enter personal data.{' '}
+                  <a href={localizePath('/privacy-policy', lang)} className="text-cyan-300 hover:underline">
+                    Privacy Policy
+                  </a>{' '}
+                  ·{' '}
+                  <a href="https://github.com/simonkolaaa" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
+                    Contact Simon Kola
+                  </a>
+                </>
+              ) : (
+                <>
+                  Contenuto generato da AI (EU AI Act). Non inserire dati personali nel prompt.{' '}
+                  <a href={localizePath('/privacy-policy', lang)} className="text-cyan-300 hover:underline">
+                    Privacy Policy
+                  </a>{' '}
+                  ·{' '}
+                  <a href="https://github.com/simonkolaaa" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
+                    Contatta Simon Kola
+                  </a>
+                </>
+              )}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
@@ -1024,6 +1049,31 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
             <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-cyan-200 uppercase">
               <Laptop className="h-3 w-3" />
               {t(lang, 'gen.aiNotice')}
+            </span>
+            <span className="text-[11px] text-zinc-400">
+              {lang === 'en' ? (
+                <>
+                  Local AI assistant (EU AI Act) · runs on your PC ·{' '}
+                  <a href={localizePath('/privacy-policy', lang)} className="text-cyan-300 hover:underline">
+                    Privacy Policy
+                  </a>{' '}
+                  ·{' '}
+                  <a href="https://github.com/simonkolaaa" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
+                    Contact Simon Kola
+                  </a>
+                </>
+              ) : (
+                <>
+                  Assistente AI locale (EU AI Act) · gira sul tuo PC ·{' '}
+                  <a href={localizePath('/privacy-policy', lang)} className="text-cyan-300 hover:underline">
+                    Privacy Policy
+                  </a>{' '}
+                  ·{' '}
+                  <a href="https://github.com/simonkolaaa" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
+                    Contatta Simon Kola
+                  </a>
+                </>
+              )}
             </span>
 
             <span
