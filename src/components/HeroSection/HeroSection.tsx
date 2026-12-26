@@ -19,17 +19,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const isEn = lang === 'en';
   const targets = [roadmapCount, personalCount, coreCount, bpCount];
-  // SSR renders final values cleanly to avoid hydration mismatch
+  // SSR renders final visible state cleanly to avoid hydration mismatch
   const [counts, setCounts] = useState<number[]>(targets);
+  const [titleWaiting, setTitleWaiting] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setCounts(targets);
+      setTitleWaiting(false);
       return;
     }
 
     let rafId = 0;
+    let fallbackTimer = 0;
+
     const runCountUp = () => {
       const duration = 650;
       const start = performance.now();
@@ -45,16 +49,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       rafId = window.requestAnimationFrame(step);
     };
 
-    if ((window as Window & { __devRoadmapsIntroPlaying?: boolean }).__devRoadmapsIntroPlaying) {
-      window.addEventListener('dev-roadmaps:intro-done', runCountUp, { once: true });
+    const revealHero = () => {
+      window.clearTimeout(fallbackTimer);
+      setTitleWaiting(false);
+      runCountUp();
+    };
+
+    const win = window as Window & { __devRoadmapsIntroPlaying?: boolean };
+    if (win.__devRoadmapsIntroPlaying) {
+      setTitleWaiting(true);
+      window.addEventListener('devroadmaps:intro-done', revealHero, { once: true });
+      // Safety fallback so title is never stuck invisible
+      fallbackTimer = window.setTimeout(revealHero, 4500);
       return () => {
-        window.removeEventListener('dev-roadmaps:intro-done', runCountUp);
+        window.removeEventListener('devroadmaps:intro-done', revealHero);
+        window.clearTimeout(fallbackTimer);
         if (rafId) window.cancelAnimationFrame(rafId);
       };
     }
 
     runCountUp();
     return () => {
+      window.clearTimeout(fallbackTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [roadmapCount, personalCount, coreCount, bpCount]);
@@ -76,19 +92,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </span>
         </div>
 
-        <h1
-          className="font-space-grotesk text-5xl font-bold tracking-tight uppercase sm:text-6xl md:text-7xl lg:text-8xl"
-          style={{
-            background:
-              'linear-gradient(135deg, #FFFFFF 0%, #C4B5FD 48%, #22D3EE 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            letterSpacing: '-0.035em',
-          }}
+        {/* Premium Liquid Aurora + Synchronized Reveal + Interactive Cursor Light-Sweep */}
+        <div
+          id="hero-title-wrap"
+          className={`hero-title-wrap relative inline-block select-none ${
+            titleWaiting ? 'hero-title-waiting' : 'hero-title-revealed'
+          }`}
         >
-          SIMON KOLA
-        </h1>
+          <span
+            aria-hidden="true"
+            className="hero-title-ambient pointer-events-none absolute -inset-x-8 -inset-y-4 rounded-full"
+          />
+          <h1
+            id="hero-title-heading"
+            className="hero-title-aurora font-space-grotesk relative text-5xl font-bold uppercase sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            SIMON KOLA
+          </h1>
+          <span
+            aria-hidden="true"
+            className="hero-title-sweep font-space-grotesk pointer-events-none absolute inset-0 text-5xl font-bold uppercase sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            SIMON KOLA
+          </span>
+        </div>
 
         <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:text-base">
           {isEn

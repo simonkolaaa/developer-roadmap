@@ -227,6 +227,7 @@ export const UI_DICT = {
     'tour.next': 'Avanti →',
     'tour.prev': '← Indietro',
     'tour.done': 'Fine',
+    'tour.dontShowAgain': 'Non mostrare più',
     'tour.welcome.title': 'Benvenuto su Dev.Roadmaps!',
     'tour.welcome.desc':
       'Qui trovi percorsi di studio interattivi costruiti da appunti reali, guide tecniche e uno studio per creare le tue mappe su misura. I tuoi progressi e segnalibri restano salvati in locale nel browser, senza bisogno di account. In 20 secondi ti mostro come orientarti.',
@@ -408,6 +409,7 @@ export const UI_DICT = {
     'tour.next': 'Next →',
     'tour.prev': '← Back',
     'tour.done': 'Done',
+    'tour.dontShowAgain': "Don't show again",
     'tour.welcome.title': 'Welcome to Dev.Roadmaps!',
     'tour.welcome.desc':
       'Explore interactive learning paths built from real engineering notes, technical checklists, and a studio to create custom maps. Your progress and bookmarks stay saved locally in your browser with no account required. Here is a quick 20-second tour.',

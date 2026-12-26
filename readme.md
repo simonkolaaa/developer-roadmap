@@ -30,7 +30,7 @@ Demo / Sito: **[my-dev-roadmap.vercel.app](https://my-dev-roadmap.vercel.app)** 
   - Connessioni `smoothstep` pulite solo tra regioni, zero handle visibili, watermark rimosso (`hideAttribution: true`), legenda, fullscreen e minimappa proporzionata.
 - **WebGL, Scroll Reveal & Micro-interazioni Awwwards**:
   - Shader aurora viola-ciano nativo in `HeroWebGLCanvas.astro` (zero Three.js, cleanup `WEBGL_lose_context`) e **Interactive Dot-Grid** nella Hero (`mask-image: radial-gradient`, solo desktop).
-  - Intro veloce con cycling di **20 font** distinti (`Preloader.tsx`), seguita su prima visita dal **Tour guidato interattivo** bilingue con **`driver.js`** (`GuidedTour.tsx`, 2 percorsi contestuali: **Home 5 step** con benvenuto centrato `1/5` / **Mappa 3 step**, riavviabile dal pulsante `?` in navbar/footer e azzerabile da *Cancella tutti i dati locali*).
+  - Intro veloce con cycling di **20 font** distinti (`Preloader.tsx`, flag in memoria `window.__devRoadmapsIntroPlayed`: parte ad ogni `F5 / Ctrl+F5` in Home, mai nei cambi pagina interni), seguita dal **Tour guidato interattivo** bilingue con **`driver.js`** (`GuidedTour.tsx`, **Home 5 step** con benvenuto centrato `1/5` e opzione *"Non mostrare più"* / **Mappa 3 step**, riavviabile dal pulsante `?` in navbar/footer e azzerabile da *Cancella tutti i dati locali*).
   - **Count-up** sui contatori Hero (`25, 13, 12, 5`), shimmer + leggero effetto magnetico `±3px` sulle CTA principali, micro-animazione di conferma su completamento nodo/segnalibro, scrollbar dark sottile (`6px`) e scroll reveal GPU (`translateY(36px) scale(0.98) blur(6px)`, stagger `90ms`, reveal titoli a tendina, spotlight radiale `--mx/--my`).
 - **Studio `/ai` unificato & GDPR Livello 1**:
   - Rimossa la duplicazione di `HomeQuickGenerator` dalla Home (sostituita da una card vetrina leggera verso `/ai`).
@@ -75,7 +75,3 @@ npm run build                 # aggiorna catalog-index.json e compila build stat
 |  '- pages/[...lang]/         # Route statiche IT + EN pre-compilate (zero /videos)
 '- tests/                      # Vitest (unit) + Playwright (E2E)
 ```
-
----
-
-*Struttura visiva delle mappe ispirata al progetto open-source [roadmap.sh](https://roadmap.sh), ricostruita in totale autonomia senza dipendenze dalle loro API o dai loro contenuti.*

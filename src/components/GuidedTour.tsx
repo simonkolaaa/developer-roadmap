@@ -4,12 +4,16 @@ import 'driver.js/dist/driver.css';
 import { Compass, X } from 'lucide-react';
 import { t, type Lang } from '../i18n/ui';
 
+declare global {
+  interface Window {
+    __devRoadmapsTourPlayed?: boolean;
+  }
+}
+
 type TourKind = 'home' | 'map';
 
-const STORAGE_KEYS: Record<TourKind, string> = {
-  home: 'dev-roadmaps-tour:home',
-  map: 'dev-roadmaps-tour:map',
-};
+const HOME_MUTED_KEY = 'dev-roadmaps-tour:home-muted';
+const MAP_SEEN_KEY = 'dev-roadmaps-tour:map';
 
 function isElementVisible(selector: string): HTMLElement | null {
   if (typeof document === 'undefined') return null;
@@ -164,18 +168,35 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
     }
   }, []);
 
-  const markSeen = useCallback((kind: TourKind) => {
+  const isHomeMuted = useCallback((): boolean => {
     try {
-      localStorage.setItem(STORAGE_KEYS[kind], '1');
-    } catch {}
-  }, []);
-
-  const hasSeen = useCallback((kind: TourKind): boolean => {
-    try {
-      return localStorage.getItem(STORAGE_KEYS[kind]) === '1';
+      return localStorage.getItem(HOME_MUTED_KEY) === '1';
     } catch {
       return false;
     }
+  }, []);
+
+  const muteHomePermanently = useCallback(() => {
+    try {
+      localStorage.setItem(HOME_MUTED_KEY, '1');
+    } catch {}
+    if (typeof window !== 'undefined') {
+      window.__devRoadmapsTourPlayed = true;
+    }
+  }, []);
+
+  const hasSeenMap = useCallback((): boolean => {
+    try {
+      return localStorage.getItem(MAP_SEEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const markMapSeen = useCallback(() => {
+    try {
+      localStorage.setItem(MAP_SEEN_KEY, '1');
+    } catch {}
   }, []);
 
   const startTour = useCallback(
@@ -195,6 +216,10 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
       const steps = buildSteps(kind, activeLang);
       if (steps.length === 0) return;
 
+      if (kind === 'home') {
+        window.__devRoadmapsTourPlayed = true;
+      }
+
       const { driver } = await import('driver.js');
       const instance = driver({
         showProgress: true,
@@ -210,8 +235,30 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
         prevBtnText: t(activeLang, 'tour.prev'),
         doneBtnText: t(activeLang, 'tour.done'),
         progressText: '{{current}} / {{total}}',
+        onPopoverRender: (popover, { state }) => {
+          if (kind !== 'home' || state.activeIndex !== 0) return;
+          if (popover.wrapper.querySelector('[data-testid="tour-dont-show-again"]')) {
+            return;
+          }
+          const muteBtn = document.createElement('button');
+          muteBtn.type = 'button';
+          muteBtn.className = 'dev-tour-mute-btn';
+          muteBtn.setAttribute('data-testid', 'tour-dont-show-again');
+          muteBtn.textContent = t(activeLang, 'tour.dontShowAgain');
+          muteBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            muteHomePermanently();
+            instance.destroy();
+          });
+          popover.wrapper.insertBefore(muteBtn, popover.footer);
+        },
         onDestroyed: () => {
-          markSeen(kind);
+          if (kind === 'map') {
+            markMapSeen();
+          } else {
+            window.__devRoadmapsTourPlayed = true;
+          }
           if (driverRef.current === instance) {
             driverRef.current = null;
           }
@@ -222,57 +269,58 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
       driverRef.current = instance;
       instance.drive();
     },
-    [clearAllTimers, destroyTour, lang, markSeen],
+    [clearAllTimers, destroyTour, lang, markMapSeen, muteHomePermanently],
   );
 
   useEffect(() => {
+    const canAutoLaunchHome = () =>
+      !window.__devRoadmapsTourPlayed && !isHomeMuted() && !driverRef.current;
+
+    const scheduleAutoHome = () => {
+      if (!canAutoLaunchHome()) return;
+      clearAllTimers();
+      setPromptKind(null);
+      autoLaunchTimerRef.current = window.setTimeout(() => {
+        autoLaunchTimerRef.current = null;
+        if (canAutoLaunchHome() && !window.__devRoadmapsIntroPlaying) {
+          void startTour('home');
+        }
+      }, 220);
+    };
+
     const schedulePromptOrAuto = () => {
       clearPromptTimer();
       setPromptKind(null);
       if (autoLaunchTimerRef.current !== null || driverRef.current !== null) {
         return;
       }
-      const { kind, isHome, isMap } = detectContext();
-      if (!isHome && !isMap) return;
-      if (hasSeen(kind)) return;
 
-      // If intro already finished before GuidedTour hydrated, launch immediately
-      if (isHome && window.__devRoadmapsIntroDone) {
-        window.__devRoadmapsIntroDone = false;
-        autoLaunchTimerRef.current = window.setTimeout(() => {
-          autoLaunchTimerRef.current = null;
-          if (!hasSeen('home') && !driverRef.current) {
-            void startTour('home');
-          }
-        }, 250);
-        return;
-      }
-
-      // While intro is actively playing on Home, wait for dev-roadmaps:intro-done
-      if (isHome && window.__devRoadmapsIntroPlaying) {
-        return;
-      }
-
-      promptTimerRef.current = window.setTimeout(() => {
-        promptTimerRef.current = null;
-        if (!hasSeen(kind) && !driverRef.current && !window.__devRoadmapsIntroPlaying) {
-          setPromptKind(kind);
+      const { isHome, isMap } = detectContext();
+      if (isHome) {
+        if (!canAutoLaunchHome()) return;
+        // Never overlap while intro is actively playing
+        if (window.__devRoadmapsIntroPlaying) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.__devRoadmapsIntroDone || reduced) {
+          scheduleAutoHome();
         }
-      }, 1400);
+        return;
+      }
+
+      if (isMap && !hasSeenMap()) {
+        promptTimerRef.current = window.setTimeout(() => {
+          promptTimerRef.current = null;
+          if (!hasSeenMap() && !driverRef.current) {
+            setPromptKind('map');
+          }
+        }, 1400);
+      }
     };
 
     const onIntroDone = () => {
       const { isHome } = detectContext();
-      if (!isHome || hasSeen('home')) return;
-      window.__devRoadmapsIntroDone = false;
-      clearAllTimers();
-      setPromptKind(null);
-      autoLaunchTimerRef.current = window.setTimeout(() => {
-        autoLaunchTimerRef.current = null;
-        if (!hasSeen('home') && !driverRef.current) {
-          void startTour('home');
-        }
-      }, 250);
+      if (!isHome) return;
+      scheduleAutoHome();
     };
 
     const onManualStart = () => {
@@ -288,7 +336,7 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
     schedulePromptOrAuto();
     document.addEventListener('astro:page-load', schedulePromptOrAuto);
     document.addEventListener('astro:before-swap', onBeforeSwap);
-    window.addEventListener('dev-roadmaps:intro-done', onIntroDone);
+    window.addEventListener('devroadmaps:intro-done', onIntroDone);
     window.addEventListener('dev-roadmaps:start-tour', onManualStart);
 
     return () => {
@@ -296,10 +344,10 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
       destroyTour();
       document.removeEventListener('astro:page-load', schedulePromptOrAuto);
       document.removeEventListener('astro:before-swap', onBeforeSwap);
-      window.removeEventListener('dev-roadmaps:intro-done', onIntroDone);
+      window.removeEventListener('devroadmaps:intro-done', onIntroDone);
       window.removeEventListener('dev-roadmaps:start-tour', onManualStart);
     };
-  }, [clearAllTimers, clearPromptTimer, destroyTour, hasSeen, startTour]);
+  }, [clearAllTimers, clearPromptTimer, destroyTour, hasSeenMap, isHomeMuted, startTour]);
 
   if (!promptKind) return null;
 
@@ -318,14 +366,12 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
     >
       <Compass className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
       <span className="truncate font-medium">
-        {promptKind === 'map'
-          ? t(activeLang, 'tour.pillMap')
-          : t(activeLang, 'tour.pillHome')}
+        {t(activeLang, 'tour.pillMap')}
       </span>
       <button
         type="button"
         data-testid="tour-pill-start"
-        onClick={() => void startTour(promptKind)}
+        onClick={() => void startTour('map')}
         className="inline-flex min-h-[34px] shrink-0 cursor-pointer items-center rounded-full bg-violet-600 px-3 text-[11px] font-semibold text-white transition-colors hover:bg-violet-500"
       >
         {t(activeLang, 'tour.start')}
@@ -334,7 +380,7 @@ export function GuidedTour({ lang = 'it' }: { lang?: Lang }) {
         type="button"
         data-testid="tour-pill-dismiss"
         onClick={() => {
-          markSeen(promptKind);
+          markMapSeen();
           setPromptKind(null);
         }}
         aria-label={t(activeLang, 'tour.dismiss')}

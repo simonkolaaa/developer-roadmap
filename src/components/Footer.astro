@@ -62,19 +62,6 @@ const bpCount = listBestPractices().length;
             <span aria-hidden="true">↗</span>
           </a>
         </div>
-
-        <div class="mt-5 flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[9px] tracking-widest text-slate-500 uppercase">
-            {isEn ? 'Built with' : 'Realizzato con'}
-          </span>
-          {
-            ['Astro 5', 'React 19', 'Tailwind v4'].map((tech) => (
-              <span class="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] tracking-wider text-slate-300 uppercase">
-                {tech}
-              </span>
-            ))
-          }
-        </div>
       </div>
 
       <!-- Nav columns -->

@@ -133,6 +133,9 @@ const {
       let revealFallbackTimer: number | null = null;
       let spotlightHandler: ((e: PointerEvent) => void) | null = null;
       let heroGridHandler: ((e: PointerEvent) => void) | null = null;
+      let heroTitleMoveHandler: ((e: PointerEvent) => void) | null = null;
+      let heroTitleLeaveHandler: (() => void) | null = null;
+      let heroTitleWrapEl: HTMLElement | null = null;
       let magneticMoveHandler: ((e: PointerEvent) => void) | null = null;
       let magneticLeaveHandler: ((e: PointerEvent) => void) | null = null;
 
@@ -153,6 +156,18 @@ const {
         if (heroGridHandler) {
           document.removeEventListener('pointermove', heroGridHandler);
           heroGridHandler = null;
+        }
+        if (heroTitleWrapEl) {
+          if (heroTitleMoveHandler) {
+            heroTitleWrapEl.removeEventListener('pointermove', heroTitleMoveHandler);
+          }
+          if (heroTitleLeaveHandler) {
+            heroTitleWrapEl.removeEventListener('pointerleave', heroTitleLeaveHandler);
+          }
+          heroTitleWrapEl.classList.remove('is-lit');
+          heroTitleWrapEl = null;
+          heroTitleMoveHandler = null;
+          heroTitleLeaveHandler = null;
         }
         if (magneticMoveHandler) {
           document.removeEventListener('pointermove', magneticMoveHandler);
@@ -250,6 +265,26 @@ const {
               heroDotGrid.style.setProperty('--gy', `${e.clientY - rect.top}px`);
             };
             document.addEventListener('pointermove', heroGridHandler, {
+              passive: true,
+            });
+          }
+
+          const titleWrap = document.getElementById('hero-title-wrap');
+          if (isFinePointer && titleWrap) {
+            heroTitleWrapEl = titleWrap;
+            heroTitleMoveHandler = (e: PointerEvent) => {
+              const rect = titleWrap.getBoundingClientRect();
+              titleWrap.style.setProperty('--tx', `${e.clientX - rect.left}px`);
+              titleWrap.style.setProperty('--ty', `${e.clientY - rect.top}px`);
+              titleWrap.classList.add('is-lit');
+            };
+            heroTitleLeaveHandler = () => {
+              titleWrap.classList.remove('is-lit');
+            };
+            titleWrap.addEventListener('pointermove', heroTitleMoveHandler, {
+              passive: true,
+            });
+            titleWrap.addEventListener('pointerleave', heroTitleLeaveHandler, {
               passive: true,
             });
           }

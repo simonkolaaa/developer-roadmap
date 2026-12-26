@@ -2,9 +2,15 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 
 declare global {
   interface Window {
+    __devRoadmapsIntroPlayed?: boolean;
     __devRoadmapsIntroPlaying?: boolean;
     __devRoadmapsIntroDone?: boolean;
   }
+}
+
+function isHomePath(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return clean === '/' || clean === '/en';
 }
 
 /**
@@ -48,15 +54,12 @@ export const Preloader = () => {
       window.__devRoadmapsIntroDone = true;
       if (!introDoneSentRef.current) {
         introDoneSentRef.current = true;
-        window.dispatchEvent(new CustomEvent('dev-roadmaps:intro-done'));
+        window.dispatchEvent(new CustomEvent('devroadmaps:intro-done'));
       }
     }
   }, []);
 
   const dismissNow = useCallback(() => {
-    try {
-      sessionStorage.setItem('intro_played', 'true');
-    } catch {}
     document.body.style.overflow = '';
     setPhase('exit');
     window.setTimeout(() => finishIntro(), 600);
@@ -64,20 +67,29 @@ export const Preloader = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        sessionStorage.setItem('intro_played', 'true');
-      } catch {}
+    if (!isHomePath(window.location.pathname)) {
+      window.__devRoadmapsIntroPlaying = false;
       return;
     }
-    try {
-      if (sessionStorage.getItem('intro_played')) {
-        window.__devRoadmapsIntroPlaying = false;
-        return;
+    if (window.__devRoadmapsIntroPlayed) {
+      window.__devRoadmapsIntroPlaying = false;
+      return;
+    }
+
+    window.__devRoadmapsIntroPlayed = true;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.__devRoadmapsIntroPlaying = false;
+      window.__devRoadmapsIntroDone = true;
+      if (!introDoneSentRef.current) {
+        introDoneSentRef.current = true;
+        window.dispatchEvent(new CustomEvent('devroadmaps:intro-done'));
       }
-      sessionStorage.setItem('intro_played', 'true');
-    } catch {}
+      return;
+    }
+
     window.__devRoadmapsIntroPlaying = true;
+    window.__devRoadmapsIntroDone = false;
     setShouldRender(true);
   }, []);
 

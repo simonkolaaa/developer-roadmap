@@ -132,7 +132,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     expect(favRes.status()).toBe(200);
 
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
       localStorage.setItem(
         'dev-roadmaps-consent',
         JSON.stringify({
@@ -239,7 +240,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     expect(sampleEntry.en).toBeUndefined();
 
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
       localStorage.setItem(
         'dev-roadmaps-consent',
         JSON.stringify({
@@ -268,7 +270,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
   }) => {
     test.setTimeout(60_000);
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
     });
     await page.goto('/roadmaps', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toContainText(/Archivio Roadmaps/i);
@@ -283,7 +286,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
   }) => {
     test.setTimeout(60_000);
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
     });
     await page.goto('/ai', { waitUntil: 'domcontentloaded' });
     await page
@@ -329,7 +333,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
   }) => {
     test.setTimeout(60_000);
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
       localStorage.setItem(
         'dev-roadmaps-consent',
         JSON.stringify({
@@ -367,7 +372,8 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(() => {
-      sessionStorage.setItem('intro_played', 'true');
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
     });
 
     for (const route of ['/', '/roadmaps', '/best-practices', '/ai', '/about', '/maturita', '/privacy-policy', '/cookie-policy']) {
@@ -410,24 +416,25 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // Fresh visit (no intro_played, no tour seen) -> click intro to finish -> Home tour auto-launches
+    // 1. Fresh visit on / -> Preloader plays with zero overlap against Tour -> click intro -> Step 1/5 opens
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const preloader = page.locator('[role="presentation"]').first();
     await expect(preloader).toBeVisible({ timeout: 10_000 });
-    await preloader.click();
-
     const popover = page.locator('.driver-popover.dev-roadmaps-tour-popover');
+    await expect(popover).toHaveCount(0);
+    await preloader.click();
     await expect(popover).toBeVisible({ timeout: 10_000 });
 
     const zIndex = await popover.evaluate((el) => Number(getComputedStyle(el).zIndex));
     expect(zIndex).toBeGreaterThan(250);
     expect(zIndex).toBeLessThan(350);
 
-    // Home tour has 5 steps: Step 1/5 centered welcome (no Prev btn, "Inizia →"), advances to 2/5, closes with Escape
+    // Step 1/5 centered welcome (no Prev btn, "Inizia →", discrete "Non mostrare più")
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 5');
     await expect(popover.locator('.driver-popover-title')).toHaveText('Benvenuto su Dev.Roadmaps!');
     await expect(popover.locator('.driver-popover-prev-btn')).toBeHidden();
     await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Inizia →');
+    await expect(page.getByTestId('tour-dont-show-again')).toBeVisible();
     await page.waitForTimeout(400);
     await page.keyboard.press('ArrowRight');
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 5');
@@ -436,20 +443,49 @@ test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL',
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
 
-    // Hero dot-grid present and count-up stats settle on exact totals 25 / 13 / 12 / 5
+    // 2. Hard reload (F5 / Ctrl+F5): Intro MUST replay (no overlap), then Tour 1/5 opens again!
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(preloader).toBeVisible({ timeout: 10_000 });
+    await expect(popover).toHaveCount(0);
+    await preloader.click();
+    await expect(popover).toBeVisible({ timeout: 10_000 });
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 5');
+
+    // 3. Click "Non mostrare più" -> reload -> Tour stays muted, manual ? still opens 1/5
+    await page.getByTestId('tour-dont-show-again').click();
+    await expect(popover).toHaveCount(0);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(preloader).toBeVisible({ timeout: 10_000 });
+    await preloader.click();
+    await expect(preloader).toHaveCount(0, { timeout: 5_000 });
+    await page.waitForTimeout(900);
+    await expect(popover).toHaveCount(0);
+
+    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 25 / 13 / 12 / 5
     await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
+    await expect(page.locator('#hero-title-heading')).toHaveClass(/hero-title-aurora/);
+    await expect(page.locator('.hero-title-sweep')).toHaveCount(1);
     await expect
       .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
         timeout: 5_000,
       })
       .toEqual(['25', '13', '12', '5']);
 
-    // Manual restart from navbar ? button works on Home
+    // Manual restart from navbar ? button works even when muted
     await page.getByTestId('nav-tour-btn').click();
     await expect(popover).toBeVisible({ timeout: 5_000 });
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 5');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
+
+    // 4. Verify removed public credits do not exist in IT/EN Home or About pages
+    for (const route of ['/', '/en', '/about', '/en/about']) {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      const bodyText = await page.evaluate(() => document.body.innerText);
+      expect(bodyText, `Found roadmap.sh on ${route}`).not.toMatch(/roadmap\.sh/i);
+      expect(bodyText, `Found Realizzato con on ${route}`).not.toMatch(/Realizzato con|Built with/i);
+      expect(bodyText, `Found Astro 5 pill on ${route}`).not.toMatch(/Astro 5|Tailwind v4/i);
+    }
 
     // Navigate to /come-iniziare-un-progetto (new #1 personal roadmap: 4 phases, 3 Phase-1 regions, explicit tip + diagram)
     await page.goto('/come-iniziare-un-progetto', { waitUntil: 'domcontentloaded' });
