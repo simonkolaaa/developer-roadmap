@@ -99,7 +99,7 @@ async function lookupWikipedia(
         `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`,
         {
           headers: {
-            'User-Agent': 'nexus-roadmaps/1.0 (https://my-dev-roadmap.vercel.app)',
+            'User-Agent': 'nexus-roadmaps/1.0 (https://roadmaps.simonkola.com)',
             Accept: 'application/json',
           },
         },

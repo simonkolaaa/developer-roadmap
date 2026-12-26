@@ -2,7 +2,7 @@
 
 Piattaforma bilingue (Italiano / Inglese) focalizzata su **19 roadmap personali curate + 12 percorsi Core selezionati + 9 Best Practices**, progettata con estetica OLED `#090A14` (`#8B5CF6` Viola / `#22D3EE` Ciano), **Mappe 2D a Fasi e Regioni (`@xyflow/react`)**, **Modale Centrato Split-Screen con Mappe Concettuali Mermaid Auto-Fit**, **WebGL nativo leggero nella Hero**, **mobile/tablet-first** e conformità **GDPR / EU AI Act**.
 
-Demo / Sito: **[developer-roadmap-simonkola.vercel.app](https://developer-roadmap-simonkola.vercel.app)** · Licenza: [MIT](license)
+Sito: **[roadmaps.simonkola.com](https://roadmaps.simonkola.com)** · Portfolio: **[simonkola.com](https://simonkola.com)** · Licenza: [MIT](license)
 
 ## Com'è fatto
 

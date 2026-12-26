@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://developer-roadmap-simonkola.vercel.app/',
+  site: 'https://roadmaps.simonkola.com/',
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'hover',
@@ -104,7 +104,7 @@ export default defineConfig({
               '/',
               '#',
               'mailto:',
-              'https://developer-roadmap-simonkola.vercel.app',
+              'https://roadmaps.simonkola.com',
             ];
             if (whiteListedStarts.some((start) => href.startsWith(start))) {
               return [];

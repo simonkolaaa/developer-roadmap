@@ -299,7 +299,7 @@
   },
   "dns-resolution": {
     "it": {
-      "body": "Il **DNS (porta 53 UDP/TCP)** traduce nomi leggibili (`developer-roadmap-simonkola.vercel.app`) in indirizzi IP tramite una gerarchia distribuita: **Root Server (.) → TLD (.com, .it, .app) → Authoritative Name Server**.\n\n- Il client invia una **query ricorsiva** al proprio **Resolver** (ISP, `1.1.1.1`, `8.8.8.8`), che esegue le **query iterative** lungo l’albero e conserva il risultato in cache fino alla scadenza del **TTL**."
+      "body": "Il **DNS (porta 53 UDP/TCP)** traduce nomi leggibili (`roadmaps.simonkola.com`) in indirizzi IP tramite una gerarchia distribuita: **Root Server (.) → TLD (.com, .it, .app) → Authoritative Name Server**.\n\n- Il client invia una **query ricorsiva** al proprio **Resolver** (ISP, `1.1.1.1`, `8.8.8.8`), che esegue le **query iterative** lungo l’albero e conserva il risultato in cache fino alla scadenza del **TTL**."
     },
     "en": {
       "body": "**DNS (port 53 UDP/TCP)** resolves human-readable hostnames into IP addresses using a distributed hierarchy: **Root Servers (.) → TLD (.com, .it, .app) → Authoritative Name Servers**.\n\n- Clients send a **recursive query** to their **Resolver** (`1.1.1.1`, `8.8.8.8`), which performs **iterative queries** down the hierarchy and caches answers for the record’s **TTL**."
