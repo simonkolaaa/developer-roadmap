@@ -31,7 +31,7 @@ export interface Props {
 
 const lang = Astro.locals.lang ?? 'it';
 const rawPath = Astro.locals.originalPathname ?? Astro.url.pathname;
-const siteOrigin = (Astro.site?.toString() || 'https://my-dev-roadmap.vercel.app').replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://developer-roadmap-simonkola.vercel.app').replace(/\/$/, '');
 const itUrl = `${siteOrigin}${localizePath(rawPath, 'it')}`;
 const enUrl = `${siteOrigin}${localizePath(rawPath, 'en')}`;
 const canonicalUrl = lang === 'en' ? enUrl : itUrl;
