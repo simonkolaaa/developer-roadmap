@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Databases","Web Development"]
 type: "role"
-order: 8
+order: 9
 source: "personal"
 isNew: false
 related: ["sql","postgresql-dba","api-design"]

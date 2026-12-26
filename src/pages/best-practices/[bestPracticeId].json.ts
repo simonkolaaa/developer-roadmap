@@ -24,6 +24,7 @@ export const GET: APIRoute = async function ({ params, url }) {
         links: entry.links,
         ...(entry.diagram ? { diagram: entry.diagram } : {}),
         ...(entry.notePath ? { notePath: entry.notePath } : {}),
+        ...(entry.personalTip ? { personalTip: entry.personalTip } : {}),
       };
     }
 

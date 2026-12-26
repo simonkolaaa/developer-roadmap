@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Languages / Platforms","Web Development","DevOps"]
 type: "skill"
-order: 6
+order: 7
 source: "personal"
 isNew: false
 related: ["docker","kubernetes","backend"]

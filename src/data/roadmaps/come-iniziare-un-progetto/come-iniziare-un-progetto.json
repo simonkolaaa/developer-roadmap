@@ -1,0 +1,560 @@
+{
+  "sections": [
+    {
+      "id": "idea-e-obiettivo",
+      "title": {
+        "it": "Idea & Obiettivo",
+        "en": "Idea & Goal"
+      },
+      "personalNote": {
+        "it": "L'errore più comune è aprire l'editor il primo giorno. Dedica almeno 1 ora su carta a definire problema reale, MVP minimo e schermate prima di scrivere una sola riga di codice.",
+        "en": "The biggest trap is opening your editor on day one. Spend one focused hour on paper defining the real problem, minimal MVP, and screens before coding."
+      },
+      "topics": [
+        {
+          "id": "problema-reale-vs-idea-vaga",
+          "title": {
+            "it": "Problema reale vs idea vaga",
+            "en": "Real problem vs vague idea"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "definire-mvp",
+          "title": {
+            "it": "Definire l'MVP",
+            "en": "Defining the MVP"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "evitare-feature-creep",
+          "title": {
+            "it": "Evitare il Feature Creep",
+            "en": "Avoiding Feature Creep"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "percorso-utente",
+          "title": {
+            "it": "Percorso utente",
+            "en": "User Journey"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "progettazione-e-architettura",
+      "title": {
+        "it": "Progettazione & Architettura",
+        "en": "Design & Architecture"
+      },
+      "topics": [
+        {
+          "id": "schizzo-schermate-user-flow",
+          "title": {
+            "it": "Schizzo schermate & User Flow",
+            "en": "Screen sketches & User Flow"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "modellare-dati-er",
+          "title": {
+            "it": "Modellare i dati / Schema ER",
+            "en": "Data modeling / ER Schema"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "scegliere-stack-giusto",
+          "title": {
+            "it": "Scegliere lo stack giusto",
+            "en": "Picking the right stack"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "prototipo-rapido",
+          "title": {
+            "it": "Prototipo rapido",
+            "en": "Quick prototype"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "specifiche-e-piano",
+      "title": {
+        "it": "Specifiche & Piano",
+        "en": "Specs & Plan"
+      },
+      "topics": [
+        {
+          "id": "mini-specifica-prd",
+          "title": {
+            "it": "Mini-Specifica / PRD in 10 righe",
+            "en": "10-line Mini-Spec / PRD"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "milestone-e-task",
+          "title": {
+            "it": "Spezzare in Milestone e Task",
+            "en": "Break down into Milestones & Tasks"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "tracciare-decisioni-adr",
+          "title": {
+            "it": "Tracciare decisioni tecniche / ADR",
+            "en": "Track technical decisions / ADR"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ambiente-database-docker",
+      "title": {
+        "it": "Ambiente, Database & Docker",
+        "en": "Environment, Database & Docker"
+      },
+      "personalNote": {
+        "it": "Un progetto parte bene quando chiunque può clonarlo e avviarlo in 3 comandi. Documenta subito .env.example e usa SQLite in locale finché non ti servono più container.",
+        "en": "A strong project starts when anyone can clone and run it in 3 commands. Write .env.example early and stick to local SQLite until you actually need multiple containers."
+      },
+      "topics": [
+        {
+          "id": "workspace-locale-ordinato",
+          "title": {
+            "it": "Workspace locale ordinato",
+            "en": "Clean local workspace"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "ide-ed-estensioni",
+          "title": {
+            "it": "IDE & estensioni",
+            "en": "IDE & extensions"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "dipendenze-runtime-npm-venv",
+          "title": {
+            "it": "Dipendenze e runtime npm/venv",
+            "en": "Dependencies & runtime (npm/venv)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "variabili-ambiente-env",
+          "title": {
+            "it": "Variabili d'ambiente .env",
+            "en": "Environment variables (.env)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "database-docker-compose",
+          "title": {
+            "it": "Database locale & Docker Compose",
+            "en": "Local Database & Docker Compose"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "git-e-github-workflow",
+      "title": {
+        "it": "Git & GitHub Workflow",
+        "en": "Git & GitHub Workflow"
+      },
+      "topics": [
+        {
+          "id": "repo-gitignore-primo-commit",
+          "title": {
+            "it": "Repository, .gitignore e primo commit",
+            "en": "Repository, .gitignore & first commit"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "branching-main-feature",
+          "title": {
+            "it": "Branching pratico main/feature",
+            "en": "Practical main/feature branching"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "commit-atomici-rollback",
+          "title": {
+            "it": "Commit atomici e rollback",
+            "en": "Atomic commits & rollback"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "readme-chiaro",
+          "title": {
+            "it": "README chiaro",
+            "en": "Clear README"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "struttura-progetto",
+      "title": {
+        "it": "Come Strutturare un Progetto",
+        "en": "How to Structure a Project"
+      },
+      "topics": [
+        {
+          "id": "anatomia-cartelle",
+          "title": {
+            "it": "Anatomia cartelle src/, public/, tests/, docs/",
+            "en": "Folder anatomy: src/, public/, tests/, docs/"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "separare-ui-logica-dati",
+          "title": {
+            "it": "Separare UI / Logica / Dati",
+            "en": "Separate UI / Logic / Data"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "naming-configurazioni-condivise",
+          "title": {
+            "it": "Naming e configurazioni condivise",
+            "en": "Naming & shared configuration"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "dividere-moduli-servizi",
+          "title": {
+            "it": "Quando dividere in moduli o servizi",
+            "en": "When to split into modules or services"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sviluppo-iterativo-mvp",
+      "title": {
+        "it": "Sviluppo Iterativo (MVP)",
+        "en": "Iterative Development (MVP)"
+      },
+      "personalNote": {
+        "it": "Completa sempre una 'vertical slice' funzionante prima di aggiungere dettagli grafici. Un flusso reale UI → logica → dati ti svela i problemi veri in metà tempo.",
+        "en": "Finish one working vertical slice before polishing visuals. A real end-to-end UI → logic → data flow uncovers real problems in half the time."
+      },
+      "topics": [
+        {
+          "id": "vertical-slice",
+          "title": {
+            "it": "Vertical Slice: un flusso completo",
+            "en": "Vertical Slice: one complete flow"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "stato-e-casi-errore",
+          "title": {
+            "it": "Gestione stato e casi d'errore",
+            "en": "State management & error cases"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "componenti-riutilizzabili",
+          "title": {
+            "it": "Componenti riutilizzabili",
+            "en": "Reusable components"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "da-mock-a-dati-reali",
+          "title": {
+            "it": "Dai dati mock ai dati reali",
+            "en": "From mock data to real data"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "sviluppo-ai-assisted",
+      "title": {
+        "it": "Sviluppo AI-Assisted con Metodo",
+        "en": "Methodical AI-Assisted Coding"
+      },
+      "topics": [
+        {
+          "id": "contesto-e-vincoli-ai",
+          "title": {
+            "it": "Dare contesto e vincoli all'AI",
+            "en": "Give context & constraints to AI"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "revisionare-codice-generato",
+          "title": {
+            "it": "Revisionare e capire il codice generato",
+            "en": "Review & understand generated code"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "interventi-piccoli",
+          "title": {
+            "it": "Lavorare per interventi piccoli",
+            "en": "Work in small scoped steps"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "evitare-copia-incolla-cieco",
+          "title": {
+            "it": "Evitare il copia-incolla cieco",
+            "en": "Avoid blind copy-paste"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "debug-test-sicurezza",
+      "title": {
+        "it": "Debug, Test & Sicurezza Base",
+        "en": "Debug, Tests & Baseline Security"
+      },
+      "topics": [
+        {
+          "id": "devtools-debug",
+          "title": {
+            "it": "DevTools: Console, Network ed errori",
+            "en": "DevTools: Console, Network & errors"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "test-unit-e-smoke-e2e",
+          "title": {
+            "it": "Test essenziali Unit + Smoke E2E",
+            "en": "Essential Unit + Smoke E2E tests"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "validazione-input-chiavi-api",
+          "title": {
+            "it": "Validazione input e protezione chiavi API",
+            "en": "Input validation & API key protection"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "linter-e-formatter",
+          "title": {
+            "it": "Linter e Formatter",
+            "en": "Linter & Formatter"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "rifinitura-e-ux",
+      "title": {
+        "it": "Rifinitura & Esperienza Utente",
+        "en": "Polish & User Experience"
+      },
+      "personalNote": {
+        "it": "Un progetto finito e online batte dieci progetti 'quasi finiti' sul disco. Pubblica la v1 con Free Tier a 0 €/mese, testala dal telefono reale e migliora sui feedback veri.",
+        "en": "A shipped project beats ten 'almost finished' folders on disk. Launch v1 on a €0/month Free Tier, test it on a real phone, and iterate from real feedback."
+      },
+      "topics": [
+        {
+          "id": "test-reale-mobile-touch",
+          "title": {
+            "it": "Test reale su mobile e touch",
+            "en": "Real mobile & touch testing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "performance-asset-leggeri",
+          "title": {
+            "it": "Performance e asset leggeri",
+            "en": "Performance & lightweight assets"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "accessibilita-base-contrasti",
+          "title": {
+            "it": "Accessibilità base e contrasti",
+            "en": "Baseline accessibility & contrast"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "favicon-meta-seo",
+          "title": {
+            "it": "Favicon, Meta tag e SEO",
+            "en": "Favicon, Meta tags & SEO"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "build-deploy-domini-costi",
+      "title": {
+        "it": "Build, Deploy, Domini & Costi Reali",
+        "en": "Build, Deploy, Domains & Real Costs"
+      },
+      "topics": [
+        {
+          "id": "dev-locale-vs-build-prod",
+          "title": {
+            "it": "Dev locale vs build produzione",
+            "en": "Local dev vs production build"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "scegliere-hosting",
+          "title": {
+            "it": "Hosting: GitHub Pages vs Vercel vs VPS",
+            "en": "Hosting: GitHub Pages vs Vercel vs VPS"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "env-vars-produzione",
+          "title": {
+            "it": "Env Vars in produzione",
+            "en": "Production Env Vars"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "dominio-dns-https",
+          "title": {
+            "it": "Dominio custom, DNS A/CNAME e HTTPS",
+            "en": "Custom domain, DNS A/CNAME & HTTPS"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "costi-reali-free-tier",
+          "title": {
+            "it": "Costi reali: Free Tier (0 €) vs a pagamento",
+            "en": "Real costs: Free Tier (€0) vs paid"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lancio-ed-evoluzione",
+      "title": {
+        "it": "Lancio & Evoluzione",
+        "en": "Launch & Evolution"
+      },
+      "topics": [
+        {
+          "id": "presentare-progetto-case-study",
+          "title": {
+            "it": "README, screenshot e Case Study",
+            "en": "README, screenshots & Case Study"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "feedback-monitoraggio-errori",
+          "title": {
+            "it": "Feedback e monitoraggio errori",
+            "en": "Feedback & error monitoring"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "iterazione-v1-1-pulizia",
+          "title": {
+            "it": "Iterazione v1.1 e pulizia codice morto",
+            "en": "v1.1 iteration & dead-code cleanup"
+          },
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

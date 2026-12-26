@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Languages / Platforms","Web Development","DevOps"]
 type: "skill"
-order: 4
+order: 5
 source: "personal"
 isNew: false
 related: ["fondamenti-programmazione","ai-data-scientist","sviluppo-web-database"]

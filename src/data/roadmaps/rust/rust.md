@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Languages / Platforms","DevOps"]
 type: "skill"
-order: 5
+order: 6
 source: "personal"
 isNew: false
 related: ["cpp","go","linux"]

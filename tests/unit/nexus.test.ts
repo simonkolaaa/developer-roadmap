@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
 import {
   CustomRoadmapPayloadSchema,
@@ -263,5 +266,46 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
     expect(flow.nodes).toHaveLength(4);
     expect(flow.nodes[3].position.y).toBeGreaterThan(flow.nodes[0].position.y);
     expect(flow.nodes[3].data.sectionTitle).toBe('Advanced');
+  });
+
+  it('validates come-iniziare-un-progetto V2 personal roadmap (12 modules, 48 topics, 4 phase notes, 7 diagrams, 0 colons)', () => {
+    const baseDir = path.resolve(
+      process.cwd(),
+      'src/data/roadmaps/come-iniziare-un-progetto',
+    );
+    const mdRaw = fs.readFileSync(
+      path.join(baseDir, 'come-iniziare-un-progetto.md'),
+      'utf8',
+    );
+    const fm = RoadmapFrontmatterV2Schema.parse(matter(mdRaw).data);
+    expect(fm.source).toBe('personal');
+    expect(fm.type).toBe('role');
+    expect(fm.order).toBe(1);
+    expect(fm.isNew).toBe(true);
+
+    const tree = RoadmapTreeSchema.parse(
+      JSON.parse(
+        fs.readFileSync(
+          path.join(baseDir, 'come-iniziare-un-progetto.json'),
+          'utf8',
+        ),
+      ),
+    );
+    expect(tree.sections).toHaveLength(12);
+    const topics = tree.sections.flatMap((s) => s.topics);
+    expect(topics).toHaveLength(48);
+    expect(tree.sections.filter((s) => s.personalNote)).toHaveLength(4);
+
+    const content = RoadmapContentMapSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+    );
+    const entries = Object.values(content);
+    expect(entries).toHaveLength(48);
+    expect(entries.filter((e) => e.diagram).length).toBeGreaterThanOrEqual(7);
+    expect(entries.filter((e) => e.personalTip).length).toBe(8);
+    for (const entry of entries) {
+      expect(entry.it.body.trim().endsWith(':')).toBe(false);
+      expect(entry.en.body.trim().endsWith(':')).toBe(false);
+    }
   });
 });

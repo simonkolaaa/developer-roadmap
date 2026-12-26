@@ -1,0 +1,572 @@
+{
+  "problema-reale-vs-idea-vaga": {
+    "it": {
+      "body": "Prima di scegliere framework o colori, scrivi in due frasi **chi ha il problema**, **che cosa succede oggi** e **quale risultato concreto ottiene** usando il tuo software.\n\n- **Idea vaga**: \"Voglio fare un social network per programmatori.\"\n- **Problema reale**: \"Gli studenti perdono tempo a cercare appunti sparsi prima dell’orale: una mappa interattiva unica raccoglie percorsi, diagrammi e progressi locali.\""
+    },
+    "en": {
+      "body": "Before picking frameworks or colors, write in two sentences **who has the problem**, **what hurts today**, and **what concrete outcome** your software delivers.\n\n- **Vague idea**: \"I want to build a social network for developers.\"\n- **Real problem**: \"Students waste time chasing scattered notes before exams: one interactive map unifies tracks, diagrams, and local progress.\""
+    },
+    "links": [
+      {
+        "title": "MDN — Getting started with the web",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
+        "kind": "doc"
+      }
+    ]
+  },
+  "definire-mvp": {
+    "it": {
+      "body": "L’**MVP (Minimum Viable Product)** è la versione più piccola del progetto che risolve davvero il problema principale end-to-end. Tutto il resto va in una lista \"v1.1\".\n\nScegli **3–5 funzionalità non negoziabili** e taglia login, dashboard admin o notifiche se non servono al primo test reale."
+    },
+    "en": {
+      "body": "The **MVP (Minimum Viable Product)** is the smallest version that solves the core problem end-to-end. Everything else goes into a \"v1.1\" backlog.\n\nPick **3–5 non-negotiable features** and defer login, admin dashboards, or notifications until real users ask for them."
+    },
+    "links": [],
+    "diagram": "flowchart LR\n  A[\"Idea\"] --> B[\"MVP (3-5 feature)\"]\n  B --> C[\"Architettura & ER\"]\n  C --> D[\"Git & Struttura\"]\n  D --> E[\"Sviluppo Iterativo\"]\n  E --> F[\"Test & Sicurezza\"]\n  F --> G[\"Deploy Online\"]",
+    "personalTip": {
+      "it": "Se non riesci a descrivere il tuo MVP in 3 bullet point e costruirlo in 1–2 settimane, è troppo grande: taglia ancora finché non resta solo il flusso essenziale.",
+      "en": "If you cannot describe your MVP in 3 bullets and ship it in 1–2 weeks, it is still too big — keep trimming until only the core flow remains."
+    }
+  },
+  "evitare-feature-creep": {
+    "it": {
+      "body": "Il **Feature Creep** nasce quando aggiungi nuove idee mentre la versione iniziale non funziona ancora. Ogni funzione extra raddoppia bug, test e UI da mantenere.\n\nUsa una regola pratica: ogni volta che ti viene un’idea nuova, **scrivila in `docs/roadmap.md`** e continua sul task corrente senza aprire un nuovo ramo."
+    },
+    "en": {
+      "body": "**Feature creep** happens when you keep piling on new ideas before the core version works. Every extra feature multiplies bugs, tests, and UI maintenance.\n\nApply one simple rule: whenever a new idea strikes, **log it in `docs/roadmap.md`** and stay focused on your current task."
+    },
+    "links": []
+  },
+  "percorso-utente": {
+    "it": {
+      "body": "Descrivi il viaggio tipico di chi apre il sito per la prima volta in **4–6 passi ordinati**, dalla schermata iniziale fino al risultato finale.\n\n- Arrivo in Homepage e comprensione dello scopo in 5 secondi.\n- Selezione di un elemento o compilazione di un form.\n- Feedback immediato (salvataggio, filtro, risultato).\n- Ritorno successivo senza perdere il lavoro già fatto."
+    },
+    "en": {
+      "body": "Map the typical first-time visitor journey in **4–6 ordered steps**, from landing screen to final outcome.\n\n- Land on Home and understand the value in 5 seconds.\n- Select an item or submit a form.\n- Receive instant feedback (save, filter, result).\n- Return later without losing prior progress."
+    },
+    "links": []
+  },
+  "schizzo-schermate-user-flow": {
+    "it": {
+      "body": "Prima di scrivere HTML o CSS, disegna su carta (o Excalidraw/Figma) le **3–4 schermate essenziali** sia su desktop sia su telefono.\n\nIndica chiaramente dove si trova la CTA principale, gli stati **vuoto**, **caricamento** ed **errore**. Risolve metà dei rifacimenti UX prima ancora di iniziare."
+    },
+    "en": {
+      "body": "Before writing HTML or CSS, sketch the **3–4 essential screens** on paper (or Excalidraw/Figma) for both desktop and mobile.\n\nMark the primary CTA plus **empty**, **loading**, and **error** states. This prevents half of your UX rework before coding begins."
+    },
+    "links": [
+      {
+        "title": "MDN — Responsive design basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+        "kind": "doc"
+      }
+    ]
+  },
+  "modellare-dati-er": {
+    "it": {
+      "body": "Estrai **sostantivi** (tabelle/entità), **caratteristiche** (colonne) e **relazioni** (`1:N`, `N:N`). Per ogni relazione `1:N` la Foreign Key va sul lato **N**; per `N:N` crea una tabella intermedia.\n\nUn diagramma ER pulito ti evita di riscrivere API e query a metà sviluppo."
+    },
+    "en": {
+      "body": "Extract **nouns** (entities/tables), **attributes** (columns), and **relationships** (`1:N`, `N:N`). In a `1:N` relation, place the Foreign Key on the **N** side; for `N:N`, introduce a join table.\n\nA clean ER diagram saves you from rewriting APIs and queries mid-project."
+    },
+    "links": [
+      {
+        "title": "SQLite Official Documentation",
+        "url": "https://www.sqlite.org/docs.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "erDiagram\n  UTENTE ||--o{ PROGETTO : crea\n  PROGETTO ||--|{ TASK : contiene\n  TASK }o--o{ TAG : etichettato\n  UTENTE {\n    int id PK\n    text email UK\n  }\n  PROGETTO {\n    int id PK\n    text titolo\n    int utente_id FK\n  }\n  TASK {\n    int id PK\n    text stato\n    int progetto_id FK\n  }",
+    "personalTip": {
+      "it": "Prima di creare una tabella SQL o un file JSON, scrivi a mano 2 righe di esempio per entità: scopri subito campi mancanti, nullabili e chiavi univoche.",
+      "en": "Before creating a SQL table or JSON file, hand-write 2 sample records per entity — you will immediately spot missing fields, nullables, and unique keys."
+    }
+  },
+  "scegliere-stack-giusto": {
+    "it": {
+      "body": "Scegli la tecnologia più semplice che sai già usare bene e che risponde ai requisiti reali.\n\n- **Sito vetrina / docs**: HTML/CSS/JS o Astro statico.\n- **Web app interattiva locale**: React + TypeScript + Vite.\n- **API / automazioni / DB**: Python (Flask/FastAPI) + SQLite o Node.js + Postgres.\n\nEvita di cambiare 4 tecnologie nuove nello stesso progetto."
+    },
+    "en": {
+      "body": "Pick the simplest technology you already know well that satisfies the real requirements.\n\n- **Showcase / docs**: static HTML/CSS/JS or Astro.\n- **Interactive local-first app**: React + TypeScript + Vite.\n- **APIs / automation / DB**: Python (Flask/FastAPI) + SQLite or Node.js + Postgres.\n\nAvoid learning four brand-new tools inside the same project."
+    },
+    "links": []
+  },
+  "prototipo-rapido": {
+    "it": {
+      "body": "Se una parte del progetto è incerta (es. shader WebGL, parser o chiamata API esterna), costruisci prima un **mini-prototipo usa e getta** isolato in 30 minuti.\n\nQuando funziona, portalo nella struttura principale; se non convince, cambi strada senza aver sporcato l’architettura."
+    },
+    "en": {
+      "body": "When one piece feels risky (e.g. a WebGL shader, parser, or external API), build a **30-minute throwaway prototype** in isolation first.\n\nOnce proven, integrate it cleanly; if it falls short, pivot without polluting your main codebase."
+    },
+    "links": []
+  },
+  "mini-specifica-prd": {
+    "it": {
+      "body": "Scrivi un file `docs/spec.md` di **massimo 10 righe** prima del primo commit. Contiene obiettivo, pubblico, 3–5 funzionalità dell’MVP, cosa **non** entra in v1 e criterio di successo misurabile.\n\nQuesta nota diventa anche il contesto migliore da passare agli assistenti AI."
+    },
+    "en": {
+      "body": "Write a **10-line `docs/spec.md`** before your first commit covering goal, audience, 3–5 MVP features, explicit non-goals for v1, and measurable success criteria.\n\nThis document also becomes the sharpest possible context to feed AI coding assistants."
+    },
+    "links": []
+  },
+  "milestone-e-task": {
+    "it": {
+      "body": "Trasforma la specifica in **3–4 milestone** ordinate e compiti atomici completabili in **30–90 minuti**.\n\n- **M1**: setup repo, struttura cartelle e dati di esempio.\n- **M2**: primo flusso end-to-end funzionante.\n- **M3**: gestione errori, test essenziali e rifinitura mobile.\n- **M4**: build di produzione, deploy e README finale."
+    },
+    "en": {
+      "body": "Break your spec into **3–4 ordered milestones** made of atomic **30–90 minute** tasks.\n\n- **M1**: repo setup, folder layout, and seed data.\n- **M2**: first working end-to-end flow.\n- **M3**: error states, essential tests, and mobile polish.\n- **M4**: production build, deployment, and final README."
+    },
+    "links": []
+  },
+  "tracciare-decisioni-adr": {
+    "it": {
+      "body": "Un **ADR (Architecture Decision Record)** è un breve file Markdown numerato in `docs/decisions/` (es. `0001-sqlite-locale.md`) con **Contesto**, **Decisione** e **Conseguenze**.\n\nDopo 3 mesi non ti chiederai più perché avevi scelto SQLite invece di MongoDB o Astro invece di una SPA pura."
+    },
+    "en": {
+      "body": "An **ADR (Architecture Decision Record)** is a short numbered Markdown note under `docs/decisions/` (e.g. `0001-local-sqlite.md`) capturing **Context**, **Decision**, and **Consequences**.\n\nThree months later you will still remember why you chose SQLite over MongoDB or Astro over a pure SPA."
+    },
+    "links": []
+  },
+  "workspace-locale-ordinato": {
+    "it": {
+      "body": "Tieni tutti i progetti in una cartella corta senza spazi né accenti (es. `C:/dev/mio-progetto` o `~/dev/mio-progetto`). Evita Desktop e cartelle sincronizzate su OneDrive/iCloud perché `node_modules` e `.venv` rallentano la sincronizzazione e generano errori di file lock."
+    },
+    "en": {
+      "body": "Store every repository under a short path without spaces or accents (e.g. `C:/dev/my-project` or `~/dev/my-project`). Avoid Desktop or cloud-synced folders like OneDrive/iCloud, where `node_modules` and `.venv` trigger sync stalls and file-lock errors."
+    },
+    "links": []
+  },
+  "ide-ed-estensioni": {
+    "it": {
+      "body": "Installa solo le estensioni davvero utili al tuo stack (formatter automatico, linter, supporto TypeScript/Python, anteprima Markdown). Meno estensioni significa editor più reattivo e formattazione identica ad ogni salvataggio tramite configurazione `.vscode/extensions.json`."
+    },
+    "en": {
+      "body": "Install only extensions that actively serve your stack (formatter, linter, TypeScript/Python tooling, Markdown preview). Fewer extensions mean a snappier editor and consistent format-on-save across machines via `.vscode/extensions.json`."
+    },
+    "links": []
+  },
+  "dipendenze-runtime-npm-venv": {
+    "it": {
+      "body": "Isola sempre le dipendenze per singolo progetto così gli aggiornamenti globali non rompono vecchi lavori.\n\n- **Node.js**: usa `package.json` + `package-lock.json` (`npm ci` in CI).\n- **Python**: crea `.venv` e fissa le versioni in `requirements.txt` (o `pyproject.toml`)."
+    },
+    "en": {
+      "body": "Always isolate dependencies per project so global updates never break older repositories.\n\n- **Node.js**: commit `package.json` + `package-lock.json` (use `npm ci` in CI).\n- **Python**: create `.venv` and pin versions in `requirements.txt` (or `pyproject.toml`)."
+    },
+    "links": []
+  },
+  "variabili-ambiente-env": {
+    "it": {
+      "body": "Segreti, chiavi API e URL del database **non vanno mai scritti nel codice né committati su Git**. Usa un file `.env` locale (inserito in `.gitignore`) e committa solo `.env.example` con nomi e valori segnaposto.\n\n```env\n# .env.example (sicuro da committare)\nDATABASE_URL=sqlite:///instance/app.sqlite\nGEMINI_API_KEY=your_api_key_here\nPUBLIC_SITE_URL=http://localhost:3000\n```"
+    },
+    "en": {
+      "body": "Secrets, API keys, and database URLs **must never be hardcoded or committed to Git**. Store real values in a local `.env` (listed in `.gitignore`) and commit only `.env.example` with placeholders.\n\n```env\n# .env.example (safe to commit)\nDATABASE_URL=sqlite:///instance/app.sqlite\nGEMINI_API_KEY=your_api_key_here\nPUBLIC_SITE_URL=http://localhost:3000\n```"
+    },
+    "links": [],
+    "personalTip": {
+      "it": "Se per sbaglio committi una chiave API su GitHub, non basta cancellarla nel commit successivo: revocala e rigenerala subito dal pannello del provider.",
+      "en": "If you ever commit an API key to GitHub, deleting it in the next commit is not enough — revoke and rotate it immediately in your provider dashboard."
+    }
+  },
+  "database-docker-compose": {
+    "it": {
+      "body": "Non complicare lo sviluppo locale prima del necessario.\n\n- **SQLite** basta per MVP, tool personali, app read-heavy e test veloci (zero installazione, un solo file).\n- **Docker Compose** conviene quando devi avviare **più servizi identici** per tutto il team o replicare PostgreSQL, Redis e worker in locale con un solo `docker compose up`."
+    },
+    "en": {
+      "body": "Do not over-complicate local development before you need to.\n\n- **SQLite** is plenty for MVPs, personal tools, read-heavy apps, and fast tests (zero setup, single file).\n- **Docker Compose** pays off when you must run **multiple identical services** across machines or replicate PostgreSQL, Redis, and workers with one `docker compose up`."
+    },
+    "links": [
+      {
+        "title": "Docker Compose Documentation",
+        "url": "https://docs.docker.com/compose/",
+        "kind": "doc"
+      },
+      {
+        "title": "SQLite — Appropriate Uses",
+        "url": "https://www.sqlite.org/whentouse.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  App[\"App Locale (Flask / Node)\"] --> Choice{\"Quanti servizi?\"}\n  Choice -->|\"1 app + dati semplici\"| SQLite[(\"SQLite file locale\")]\n  Choice -->|\"App + DB + Cache/Worker\"| Compose[\"Docker Compose\"]\n  Compose --> PG[(\"PostgreSQL container\")]\n  Compose --> Redis[(\"Redis container\")]",
+    "personalTip": {
+      "it": "In Docker Compose monta sempre volumi nominati per i dati Postgres e crea eventuali file JSON singoli prima di `docker compose up`, altrimenti Docker li crea come cartelle.",
+      "en": "In Docker Compose, use named volumes for Postgres data and create any bind-mounted single JSON files before `docker compose up` so Docker does not turn them into directories."
+    }
+  },
+  "repo-gitignore-primo-commit": {
+    "it": {
+      "body": "Inizializza Git **il giorno 1** con `git init`, aggiungi subito un `.gitignore` adeguato (`node_modules/`, `.venv/`, `.env`, `dist/`, `instance/*.sqlite`) e fai un primo commit pulito che fotografa la struttura di partenza."
+    },
+    "en": {
+      "body": "Initialize Git on **day 1** with `git init`, immediately add a clean `.gitignore` (`node_modules/`, `.venv/`, `.env`, `dist/`, `instance/*.sqlite`), and create an initial commit capturing your baseline structure."
+    },
+    "links": [
+      {
+        "title": "Git Official Documentation",
+        "url": "https://git-scm.com/doc",
+        "kind": "doc"
+      },
+      {
+        "title": "GitHub Docs — Ignoring files",
+        "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files",
+        "kind": "doc"
+      }
+    ]
+  },
+  "branching-main-feature": {
+    "it": {
+      "body": "Mantieni **`main` sempre funzionante e pronta al deploy**. Sviluppa ogni nuova funzionalità o bugfix in un branch dedicato (`feat/login`, `fix/mobile-nav`), verifica build e test, poi fai il merge su `main`."
+    },
+    "en": {
+      "body": "Keep **`main` always working and deployable**. Build every new feature or bugfix on a dedicated branch (`feat/login`, `fix/mobile-nav`), verify build and tests, then merge back into `main`."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — GitHub Flow",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "gitGraph\n  commit id: \"init\"\n  commit id: \"setup\"\n  branch feat/mvp\n  checkout feat/mvp\n  commit id: \"ui-base\"\n  commit id: \"api-crud\"\n  checkout main\n  merge feat/mvp id: \"v0.1\"\n  branch fix/mobile\n  checkout fix/mobile\n  commit id: \"overflow-fix\"\n  checkout main\n  merge fix/mobile id: \"v0.2\""
+  },
+  "commit-atomici-rollback": {
+    "it": {
+      "body": "Fai **commit piccoli che rappresentano una sola modifica logica** con messaggi chiari (`feat:`, `fix:`, `refactor:`, `docs:`). Quando qualcosa si rompe puoi usare `git diff`, `git restore` o `git revert <hash>` per tornare indietro in sicurezza senza perdere ore di lavoro."
+    },
+    "en": {
+      "body": "Make **small commits representing one logical change** with clear prefixes (`feat:`, `fix:`, `refactor:`, `docs:`). When something breaks, `git diff`, `git restore`, or `git revert <hash>` rolls back safely without wiping hours of progress."
+    },
+    "links": []
+  },
+  "readme-chiaro": {
+    "it": {
+      "body": "Un buon `README.md` risponde in 30 secondi a tre domande **cosa fa il progetto**, **come si avvia in locale** e **come è organizzato**. Aggiornalo ad ogni modifica rilevante: è la prima pagina che leggono recruiter, collaboratori e tu stesso tra sei mesi."
+    },
+    "en": {
+      "body": "A strong `README.md` answers three questions in 30 seconds **what the project does**, **how to run it locally**, and **how it is organized**. Keep it updated with every meaningful change — it is the first thing recruiters, collaborators, and future-you read."
+    },
+    "links": []
+  },
+  "anatomia-cartelle": {
+    "it": {
+      "body": "Una struttura pulita rende qualsiasi file trovabile a colpo d’occhio fin dal primo giorno.\n\n```text\nmio-progetto/\n├── src/           # Codice sorgente (UI, logica, dati)\n├── public/        # Asset statici (favicon, immagini, manifest)\n├── tests/         # Unit test ed E2E\n├── docs/          # Specifica, schemi ER/UML e ADR\n├── .env.example   # Template variabili senza segreti\n├── .gitignore     # File esclusi dal repo\n└── README.md      # Guida rapida e architettura\n```"
+    },
+    "en": {
+      "body": "A clean folder layout makes every file obvious at a glance from day one.\n\n```text\nmy-project/\n├── src/           # Source code (UI, logic, data)\n├── public/        # Static assets (favicon, images, manifest)\n├── tests/         # Unit and E2E tests\n├── docs/          # Specs, ER/UML diagrams, and ADRs\n├── .env.example   # Environment template without secrets\n├── .gitignore     # Files excluded from Git\n└── README.md      # Quickstart and architecture notes\n```"
+    },
+    "links": [],
+    "personalTip": {
+      "it": "Evita cartelle generiche infinite come `utils/` o `misc/` piene di tutto. Appena superano 4–5 file, raggruppa per dominio (es. `auth/`, `billing/`, `roadmaps/`).",
+      "en": "Avoid dumping everything into giant `utils/` or `misc/` folders. Once they pass 4–5 files, organize by feature domain (e.g. `auth/`, `billing/`, `roadmaps/`)."
+    }
+  },
+  "separare-ui-logica-dati": {
+    "it": {
+      "body": "Non mischiare query SQL, chiamate `fetch` e markup HTML nello stesso file. Dividere in **3 strati netti** ti permette di testare la logica pura senza browser e sostituire il database senza riscrivere la UI."
+    },
+    "en": {
+      "body": "Never mix SQL queries, `fetch` calls, and UI markup inside the same file. Splitting into **3 clear layers** lets you unit-test pure logic without a browser and swap databases without rewriting your interface."
+    },
+    "links": [],
+    "diagram": "flowchart TB\n  subgraph Root[\"mio-progetto/\"]\n    UI[\"UI / Template / Componenti<br/>(src/components, pages)\"]\n    Logic[\"Logica di Dominio Pura<br/>(src/lib, core)\"]\n    Data[\"Accesso Dati / Repository<br/>(SQL, JSON, API)\"]\n  end\n  UI --> Logic\n  Logic --> Data"
+  },
+  "naming-configurazioni-condivise": {
+    "it": {
+      "body": "Scegli una convenzione coerente e rispettala ovunque (`kebab-case` per file web e URL, `PascalCase` per componenti/classi, `camelCase` o `snake_case` per variabili e funzioni). Centralizza costanti e configurazioni (`config.ts` / `config.py`) invece di ripetere stringhe sparse."
+    },
+    "en": {
+      "body": "Pick one consistent naming convention and stick to it (`kebab-case` for web files and URLs, `PascalCase` for components/classes, `camelCase` or `snake_case` for variables and functions). Centralize shared constants (`config.ts` / `config.py`) instead of scattering magic strings."
+    },
+    "links": []
+  },
+  "dividere-moduli-servizi": {
+    "it": {
+      "body": "Parti sempre da un **monolite modulare ordinato** (un solo repository, cartelle pulite). Spezza in microservizi separati solo quando hai team diversi, carichi molto asimmetrici o un worker davvero indipendente (es. bot Telegram o scraper in Docker)."
+    },
+    "en": {
+      "body": "Always start with a **clean modular monolith** (one repo, clear folder boundaries). Split into separate services only when you have independent teams, drastically different scaling profiles, or an isolated background worker (e.g. Telegram bot or Docker scraper)."
+    },
+    "links": []
+  },
+  "vertical-slice": {
+    "it": {
+      "body": "Costruisci **un solo flusso completo** da cima a fondo (es. form → validazione → salvataggio → lista aggiornata) prima di passare alla schermata successiva.\n\nCon una vertical slice dimostri subito che architettura, tipi e database comunicano davvero senza sorprese finali."
+    },
+    "en": {
+      "body": "Build **one complete end-to-end flow** (e.g. form → validation → persistence → updated list) before starting the next screen.\n\nA vertical slice immediately proves your architecture, types, and database work together with zero late surprises."
+    },
+    "links": []
+  },
+  "stato-e-casi-errore": {
+    "it": {
+      "body": "Ogni schermata che carica dati deve gestire sempre **4 stati espliciti** oltre al successo.\n\n- **Loading**: skeleton o indicatore chiaro.\n- **Empty**: messaggio utile + CTA primaria.\n- **Error**: testo leggibile (mai stack trace grezzo) + pulsante Riprova.\n- **Success**: conferma visiva discreta."
+    },
+    "en": {
+      "body": "Every data-driven screen should explicitly handle **4 states** alongside happy-path success.\n\n- **Loading**: clear skeleton or spinner.\n- **Empty**: helpful guidance + single primary CTA.\n- **Error**: readable message (never a raw stack trace) + Retry action.\n- **Success**: crisp subtle confirmation."
+    },
+    "links": []
+  },
+  "componenti-riutilizzabili": {
+    "it": {
+      "body": "Estrai un componente condiviso (es. `Button`, `Card`, `PageHeader`) **la seconda o terza volta** che copi lo stesso blocco UI, non in anticipo per ipotesi future. Mantiene il design coerente senza sovra-ingegneria."
+    },
+    "en": {
+      "body": "Extract a shared component (e.g. `Button`, `Card`, `PageHeader`) the **second or third time** you repeat the same UI block — not speculatively on day one. That keeps your design consistent without over-engineering."
+    },
+    "links": []
+  },
+  "da-mock-a-dati-reali": {
+    "it": {
+      "body": "Puoi prototipare la UI con un piccolo array tipizzato che rispecchia lo schema reale, poi sostituire il repository con chiamate SQL o API **senza toccare i componenti**.\n\nTesta sempre anche testi lunghi, caratteri accentati e liste vuote."
+    },
+    "en": {
+      "body": "Prototype UI quickly against a tiny typed array matching your real schema, then swap the repository to SQL or an API **without rewriting components**.\n\nAlways test long strings, accented characters, and empty collections too."
+    },
+    "links": []
+  },
+  "contesto-e-vincoli-ai": {
+    "it": {
+      "body": "Un prompt vago produce codice generico. Passa sempre **4 elementi** all’AI **file coinvolti**, **obiettivo preciso**, **vincoli** (stack, no librerie extra, GDPR, mobile) e **criterio di verifica**.\n\nMeno indovina l’AI, più pulito e integrato sarà il risultato."
+    },
+    "en": {
+      "body": "Vague prompts generate generic code. Always provide **4 items** **target files**, **exact goal**, **constraints** (stack, no extra libs, GDPR, mobile), and **verification criteria**.\n\nThe less the AI has to guess, the cleaner the diff."
+    },
+    "links": []
+  },
+  "revisionare-codice-generato": {
+    "it": {
+      "body": "Tratta ogni risposta AI come una **Pull Request di un collega junior**. Controlla `git diff`, verifica che non introduca dipendenze inutili, chiavi hardcodate, `innerHTML` pericolosi o loop non protetti e assicurati di saper spiegare ogni riga."
+    },
+    "en": {
+      "body": "Treat every AI output like a **Pull Request from a junior teammate**. Inspect `git diff`, check for unneeded packages, hardcoded secrets, unsafe HTML injection, or unbounded loops, and make sure you can explain every line."
+    },
+    "links": [],
+    "personalTip": {
+      "it": "Se non capisci una funzione scritta dall'AI, fermati e chiedi di semplificarla o spiegarla riga per riga prima di fare il commit.",
+      "en": "If you cannot explain a function written by AI, pause and ask it to simplify or walk through it line by line before committing."
+    }
+  },
+  "interventi-piccoli": {
+    "it": {
+      "body": "Chiedi **un solo cambiamento alla volta** (es. prima lo schema dati, poi il repository, poi la UI) e lancia test/build tra un passo e l’altro. Se qualcosa va storto capisci subito quale modifica l’ha causato."
+    },
+    "en": {
+      "body": "Ask for **one scoped change at a time** (schema first, then repository, then UI) and run tests/build between steps. If anything breaks, you immediately know which edit caused it."
+    },
+    "links": []
+  },
+  "evitare-copia-incolla-cieco": {
+    "it": {
+      "body": "Incollare codice che non comprendi crea **debito tecnico invisibile**: al primo bug in produzione non saprai dove guardare. Verifica sempre i casi limite, la gestione degli errori e il comportamento reale nel browser."
+    },
+    "en": {
+      "body": "Pasting code you do not understand creates **invisible technical debt**: when the first production bug hits, you will not know where to look. Always verify edge cases, error paths, and live browser behavior."
+    },
+    "links": []
+  },
+  "devtools-debug": {
+    "it": {
+      "body": "Quando qualcosa non funziona, non tirare a indovinare. Apri i **DevTools del browser (`F12`)** e segui in ordine **Console** (errori JS/idratazione), **Network** (status 4xx/5xx, payload e tempi), **Elements** (CSS, overflow, `z-index`)."
+    },
+    "en": {
+      "body": "When something breaks, stop guessing. Open **browser DevTools (`F12`)** and inspect in order **Console** (JS/hydration errors), **Network** (4xx/5xx status, payloads, latency), and **Elements** (CSS, overflow, `z-index`)."
+    },
+    "links": [
+      {
+        "title": "MDN — Browser Developer Tools",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  Bug[\"Riproduci il bug\"] --> Read[\"Leggi Console / Log\"]\n  Read --> Net[\"Controlla Network / Stato\"]\n  Net --> Hyp[\"Ipotesi minima\"]\n  Hyp --> Fix[\"Fix mirato + Test\"]\n  Fix --> Verify{\"Risolto?\"}\n  Verify -->|\"No\"| Read\n  Verify -->|\"Sì\"| Commit[\"Commit pulito\"]"
+  },
+  "test-unit-e-smoke-e2e": {
+    "it": {
+      "body": "Non serve arrivare subito al 100% di coverage. Scrivi **unit test** (`Vitest` / `pytest`) sulla logica pura che calcola o valida dati e **smoke test E2E** (`Playwright`) sui 3–5 flussi critici (apertura pagine, form, errori Console zero)."
+    },
+    "en": {
+      "body": "You do not need 100% coverage on day one. Write **unit tests** (`Vitest` / `pytest`) for pure calculation/validation logic and **smoke E2E tests** (`Playwright`) for the 3–5 critical flows (pages load, forms work, zero console errors)."
+    },
+    "links": [
+      {
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "doc"
+      }
+    ]
+  },
+  "validazione-input-chiavi-api": {
+    "it": {
+      "body": "Valida **sempre lato server** ogni dato in ingresso (Zod, Pydantic o controlli espliciti), usa **query SQL parametrizzate (`?`)**, limita i tentativi sugli endpoint pubblici (rate-limit) e tieni ogni chiave AI/DB solo sul server."
+    },
+    "en": {
+      "body": "Validate **every input server-side** (Zod, Pydantic, or explicit guards), use **parameterized SQL queries (`?`)**, add rate limits on public endpoints, and keep AI/database keys strictly server-side."
+    },
+    "links": [
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "linter-e-formatter": {
+    "it": {
+      "body": "Configura un formatter automatico (`Prettier`, `Ruff`) e un linter (`ESLint`, `Ruff`). Eliminano errori banali di sintassi, import inutilizzati e discussioni sullo stile lasciandoti concentrato sulla logica."
+    },
+    "en": {
+      "body": "Enable an automated formatter (`Prettier`, `Ruff`) and linter (`ESLint`, `Ruff`). They catch typos, unused imports, and formatting drift automatically so you stay focused on logic."
+    },
+    "links": []
+  },
+  "test-reale-mobile-touch": {
+    "it": {
+      "body": "Controlla il sito almeno a **390×844px** (e su un telefono vero se puoi). Verifica **zero overflow orizzontale**, aree cliccabili comode (`>= 44×44px`), input con `font-size >= 16px` (evita auto-zoom iOS) e navigazione menu hamburger fluida."
+    },
+    "en": {
+      "body": "Check every key route at **390×844px** (and on a real phone when possible). Confirm **zero horizontal overflow**, comfortable touch targets (`>= 44×44px`), `>= 16px` input text (prevents iOS auto-zoom), and smooth mobile drawer navigation."
+    },
+    "links": []
+  },
+  "performance-asset-leggeri": {
+    "it": {
+      "body": "Comprimi immagini in `.webp`, imposta sempre `width`/`height` per evitare salti di layout (CLS), usa `loading=\"lazy\"` sotto la piega, carica librerie pesanti (grafici, diagrammi, PDF) solo **on-demand** e rispetta `prefers-reduced-motion`."
+    },
+    "en": {
+      "body": "Serve images in `.webp`, declare explicit `width`/`height` to prevent layout shift (CLS), lazy-load media below the fold, dynamically import heavy libraries (charts, diagrams, PDFs) **on demand**, and respect `prefers-reduced-motion`."
+    },
+    "links": [
+      {
+        "title": "web.dev — Core Web Vitals",
+        "url": "https://web.dev/articles/vitals",
+        "kind": "doc"
+      }
+    ]
+  },
+  "accessibilita-base-contrasti": {
+    "it": {
+      "body": "Garantisci contrasto leggibile, gerarchia titoli ordinata (`h1 → h2 → h3`), `aria-label` sui bottoni solo icona, navigazione da tastiera completa (`Tab`, `Esc`) e stati `:focus-visible` ben evidenti."
+    },
+    "en": {
+      "body": "Ensure readable color contrast, logical heading order (`h1 → h2 → h3`), `aria-label` on icon-only buttons, full keyboard support (`Tab`, `Esc`), and unmistakable `:focus-visible` outlines."
+    },
+    "links": [
+      {
+        "title": "MDN — Accessibility Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+        "kind": "doc"
+      }
+    ]
+  },
+  "favicon-meta-seo": {
+    "it": {
+      "body": "Prima di condividere il link aggiungi **favicon custom**, `<title>` e `<meta name=\"description\">` unici per pagina, `og:image`, `canonical`, `robots.txt`, `sitemap.xml` e una pagina `404` curata."
+    },
+    "en": {
+      "body": "Before sharing your URL, ship a **custom favicon**, unique `<title>` and `<meta name=\"description\">` per page, `og:image`, `canonical`, `robots.txt`, `sitemap.xml`, and a polished `404` page."
+    },
+    "links": []
+  },
+  "dev-locale-vs-build-prod": {
+    "it": {
+      "body": "Il server `dev` compila al volo, mostra errori estesi e usa percorsi locali; la **build di produzione** (`npm run build`) minifica CSS/JS, rimuove codice morto, genera HTML statico/bundle serverless e verifica errori TypeScript/SSR nascosti.\n\n**Regola d’oro**: lancia sempre `npm run build` prima di aprire un deploy."
+    },
+    "en": {
+      "body": "Your `dev` server compiles on demand with verbose errors; the **production build** (`npm run build`) minifies CSS/JS, tree-shakes dead code, generates static HTML/serverless bundles, and catches hidden TypeScript/SSR issues.\n\n**Golden rule**: always run `npm run build` before deploying."
+    },
+    "links": []
+  },
+  "scegliere-hosting": {
+    "it": {
+      "body": "Scegli l’hosting in base a cosa deve girare davvero in produzione, non per moda.\n\n- **GitHub Pages**: siti statici HTML/CSS/JS, Astro o SPA React.\n- **Vercel / Netlify**: frontend moderni + piccole API serverless e preview automatiche su PR.\n- **VPS (Docker)**: bot Telegram always-on, scraper, backend stateful o database persistenti."
+    },
+    "en": {
+      "body": "Match your host to what actually runs in production — not hype.\n\n- **GitHub Pages**: static HTML/CSS/JS, Astro, or React SPAs.\n- **Vercel / Netlify**: modern frontends + lightweight serverless APIs and PR previews.\n- **VPS (Docker)**: always-on Telegram bots, scrapers, stateful backends, or persistent databases."
+    },
+    "links": [
+      {
+        "title": "GitHub Pages Documentation",
+        "url": "https://docs.github.com/en/pages",
+        "kind": "doc"
+      },
+      {
+        "title": "Vercel Documentation",
+        "url": "https://vercel.com/docs",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TD\n  Start[\"Che progetto pubblichi?\"] --> Static{\"Solo HTML/CSS/JS statico?\"}\n  Static -->|\"Sì\"| GHP[\"GitHub Pages (0 €/mese)\"]\n  Static -->|\"No\"| API{\"Solo frontend + API brevi?\"}\n  API -->|\"Sì\"| Vercel[\"Vercel / Netlify (0 €/mese hobby)\"]\n  API -->|\"No (bot/worker/DB 24/7)\"| VPS[\"VPS + Docker (~5 €/mese)\"]",
+    "personalTip": {
+      "it": "Su piattaforme serverless come Vercel il filesystem è effimero: se salvi dati utenti, collega subito un DB gestito (Postgres/Supabase/Turso) invece di un file SQLite locale.",
+      "en": "On serverless hosts like Vercel, the filesystem is ephemeral: if you store user data, plug in a managed database (Postgres/Supabase/Turso) instead of a local SQLite file."
+    }
+  },
+  "env-vars-produzione": {
+    "it": {
+      "body": "Configura le chiavi reali (`GEMINI_API_KEY`, `DATABASE_URL`, `SECRET_KEY`) direttamente nella dashboard del provider separando **Preview** e **Production**.\n\nAttenzione ai prefissi client (`PUBLIC_*` o `VITE_*`): tutto ciò che porta quei prefissi finisce nel browser pubblico ed è leggibile da chiunque."
+    },
+    "en": {
+      "body": "Set real secrets (`GEMINI_API_KEY`, `DATABASE_URL`, `SECRET_KEY`) directly in your hosting provider dashboard, separating **Preview** and **Production**.\n\nWatch out for client prefixes (`PUBLIC_*` or `VITE_*`): any variable with those prefixes is bundled publicly in the browser."
+    },
+    "links": [
+      {
+        "title": "Vercel — Environment Variables",
+        "url": "https://vercel.com/docs/environment-variables",
+        "kind": "doc"
+      }
+    ]
+  },
+  "dominio-dns-https": {
+    "it": {
+      "body": "Per collegare un dominio personalizzato imposta i record DNS dal tuo registrar o su Cloudflare.\n\n- **Record `A`**: punta il dominio principale (`@`, es. `tuosito.it`) all’IP del server o dell’hosting.\n- **Record `CNAME`**: collega sottodomini (`www`, `app`) al dominio target del provider.\n- **HTTPS / TLS**: attivo automaticamente su GitHub Pages, Vercel e Cloudflare (forza sempre redirect da HTTP a HTTPS)."
+    },
+    "en": {
+      "body": "Connect a custom domain by configuring DNS records at your registrar or Cloudflare.\n\n- **`A` record**: points the root domain (`@`, e.g. `yoursite.com`) to a server or host IP.\n- **`CNAME` record**: maps subdomains (`www`, `app`) to your provider target hostname.\n- **HTTPS / TLS**: provisioned automatically on GitHub Pages, Vercel, and Cloudflare (always enforce HTTPS redirects)."
+    },
+    "links": [
+      {
+        "title": "Cloudflare DNS — Record types",
+        "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "costi-reali-free-tier": {
+    "it": {
+      "body": "Ecco una stima realistica per progetti personali e portfolio.\n\n| Voce | Piano Free (0 €) | Quando paghi |\n| :--- | :--- | :--- |\n| Hosting statico | GitHub Pages / Cloudflare Pages | Quasi mai |\n| Frontend + API | Vercel Hobby (limiti non-commerciali) | ~20 $/mese (Pro team/commerciale) |\n| Database SQL | SQLite locale / free tier Postgres | ~5–25 $/mese con traffico costante |\n| VPS always-on | Oracle Always Free (limitato) | ~4–7 €/mese (server Linux dedicato) |\n| Dominio custom | Sottodominio gratuito `.vercel.app` / `.github.io` | ~10–15 €/anno (`.it` / `.com`) |\n\nImposta **sempre alert di spesa** sulle API AI a consumo per evitare sorprese."
+    },
+    "en": {
+      "body": "Realistic cost breakdown for personal projects and portfolios.\n\n| Item | Free Tier (€0) | When You Pay |\n| :--- | :--- | :--- |\n| Static hosting | GitHub Pages / Cloudflare Pages | Almost never |\n| Frontend + API | Vercel Hobby (non-commercial limits) | ~$20/mo (Pro/commercial) |\n| SQL database | Local SQLite / free Postgres tier | ~$5–25/mo under steady traffic |\n| Always-on VPS | Oracle Always Free (limited) | ~€4–7/mo (dedicated Linux box) |\n| Custom domain | Free `.vercel.app` / `.github.io` subdomain | ~€10–15/yr (`.com` / `.dev`) |\n\nAlways set **billing alerts** on usage-based AI APIs to avoid surprises."
+    },
+    "links": [],
+    "personalTip": {
+      "it": "Per iniziare non serve la carta di credito: pubblica gratis su Vercel o GitHub Pages, valida che la gente usi davvero il progetto e compra dominio o VPS solo dopo.",
+      "en": "You do not need a credit card to launch: deploy free on Vercel or GitHub Pages, confirm real people use your app, and upgrade to a domain or VPS only afterward."
+    }
+  },
+  "presentare-progetto-case-study": {
+    "it": {
+      "body": "Un progetto diventa un vero pezzo da portfolio quando spieghi **problema**, **scelte tecniche**, **difficoltà risolte** e **risultato live**. Aggiungi 2–3 screenshot reali (desktop + mobile), il link alla demo online e una breve lista \"Cosa farei diversamente\"."
+    },
+    "en": {
+      "body": "A project becomes a standout portfolio piece when you document **problem**, **technical tradeoffs**, **challenges solved**, and **live result**. Add 2–3 real screenshots (desktop + mobile), the live URL, and a short \"What I would do differently\" note."
+    },
+    "links": []
+  },
+  "feedback-monitoraggio-errori": {
+    "it": {
+      "body": "Fai provare il link a 3–5 persone esterne guardando **dove esitano o si confondono** senza suggerire risposte. Controlla i log server/deploy nei primi giorni per correggere errori 404, 500 o timeout reali che in locale non apparivano."
+    },
+    "en": {
+      "body": "Share the live URL with 3–5 external testers and watch **where they hesitate** without coaching them. Check server and deployment logs during the first days to squash real 404, 500, or timeout errors that never showed up locally."
+    },
+    "links": []
+  },
+  "iterazione-v1-1-pulizia": {
+    "it": {
+      "body": "Solo dopo aver stabilizzato la v1, scegli le **2–3 richieste più frequenti** per la `v1.1`. Elimina file orfani, dipendenze inutilizzate, log temporanei e `console.log` di debug così il progetto resta snello e facile da aggiornare nel tempo."
+    },
+    "en": {
+      "body": "Only after v1 is stable, pick the **top 2–3 requests** for `v1.1`. Delete orphan files, unused dependencies, temporary logs, and debug `console.log` calls so the codebase stays lean and easy to evolve."
+    },
+    "links": []
+  }
+}

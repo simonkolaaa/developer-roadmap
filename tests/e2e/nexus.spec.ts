@@ -40,7 +40,7 @@ const staticPages = [
   '/cookie-policy',
 ];
 
-test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL', () => {
+test.describe('Dev.Roadmaps v3 — Streamlined 25+5, Phased 2D Regions & WebGL', () => {
   test('all core pages return <400 with zero console/page errors in IT and EN', async ({
     page,
   }) => {
@@ -68,11 +68,11 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     expect(errors, `Errors found: ${errors.join('\n')}`).toEqual([]);
   });
 
-  test('all 24 roadmaps + 5 best practices JSON endpoints return 200', async ({
+  test('all 25 roadmaps + 5 best practices JSON endpoints return 200', async ({
     request,
   }) => {
     test.setTimeout(60_000);
-    expect(roadmapSlugs.length).toBe(24);
+    expect(roadmapSlugs.length).toBe(25);
     expect(bpSlugs.length).toBe(5);
 
     for (const slug of roadmapSlugs) {
@@ -90,10 +90,10 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     }
   });
 
-  test('all 24 roadmaps and 5 best practices render HTML in IT and EN', async ({
+  test('all 25 roadmaps and 5 best practices render HTML in IT and EN', async ({
     request,
   }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(240_000);
     const getWithResetRetry = async (url: string) => {
       try {
         return await request.get(url, { headers: { Connection: 'close' } });
@@ -312,7 +312,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     const body = await res.text();
     expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(10 * 1024);
     const json = JSON.parse(body);
-    expect(json.length).toBe(29);
+    expect(json.length).toBe(30);
   });
 
   test('POST /api/generate-roadmap returns 400 on empty topic', async ({
@@ -423,28 +423,48 @@ test.describe('Dev.Roadmaps v3 — Streamlined 24+5, Phased 2D Regions & WebGL',
     expect(zIndex).toBeGreaterThan(250);
     expect(zIndex).toBeLessThan(350);
 
-    // Home tour has 4 steps, advances with ArrowRight after entrance transition, closes with Escape
-    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 4');
+    // Home tour has 5 steps: Step 1/5 centered welcome (no Prev btn, "Inizia →"), advances to 2/5, closes with Escape
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 5');
+    await expect(popover.locator('.driver-popover-title')).toHaveText('Benvenuto su Dev.Roadmaps!');
+    await expect(popover.locator('.driver-popover-prev-btn')).toBeHidden();
+    await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Inizia →');
     await page.waitForTimeout(400);
     await page.keyboard.press('ArrowRight');
-    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 4');
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 5');
+    await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Avanti →');
+    await expect(popover.locator('.driver-popover-description')).toContainText('13 percorsi personali');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
 
-    // Hero dot-grid present and count-up stats settle on exact totals 24 / 12 / 12 / 5
+    // Hero dot-grid present and count-up stats settle on exact totals 25 / 13 / 12 / 5
     await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
     await expect
       .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
         timeout: 5_000,
       })
-      .toEqual(['24', '12', '12', '5']);
+      .toEqual(['25', '13', '12', '5']);
 
     // Manual restart from navbar ? button works on Home
     await page.getByTestId('nav-tour-btn').click();
     await expect(popover).toBeVisible({ timeout: 5_000 });
-    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 4');
+    await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 5');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
+
+    // Navigate to /come-iniziare-un-progetto (new #1 personal roadmap: 4 phases, 3 Phase-1 regions, explicit tip + diagram)
+    await page.goto('/come-iniziare-un-progetto', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('.react-flow__node-region')).toHaveCount(3);
+    await expect(page.getByTestId('phase-tab-3')).toBeVisible();
+    await page.getByTestId('roadmap-node-definire-mvp').click();
+    const drawer = page.getByTestId('roadmap-drawer-backdrop').locator('aside');
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId('drawer-personal-tip')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.getByTestId('roadmap-node-problema-reale-vs-idea-vaga').click();
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
+    await page.keyboard.press('Escape');
 
     // Navigate to /maturita with unseen map tour -> discrete bottom-right pillola appears & dismisses cleanly
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });

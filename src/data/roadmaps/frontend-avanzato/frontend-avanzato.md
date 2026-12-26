@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Web Development"]
 type: "role"
-order: 9
+order: 10
 source: "personal"
 isNew: false
 related: ["frontend","react","typescript"]

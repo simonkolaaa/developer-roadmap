@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Languages / Platforms","Web Development"]
 type: "skill"
-order: 3
+order: 4
 source: "personal"
 isNew: false
 related: ["spring-boot","programmazione-oggetti","backend"]

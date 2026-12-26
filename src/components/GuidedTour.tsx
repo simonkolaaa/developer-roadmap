@@ -44,7 +44,14 @@ function detectContext(): { kind: TourKind; isHome: boolean; isMap: boolean } {
 }
 
 function buildSteps(kind: TourKind, lang: Lang): DriveStep[] {
-  const rawSteps: Array<{ selectors: string[]; title: string; description: string; side?: 'top' | 'bottom' | 'left' | 'right' }> =
+  const steps: DriveStep[] = [];
+  const rawSteps: Array<{
+    selectors: string[];
+    title: string;
+    description: string;
+    side?: 'top' | 'bottom' | 'left' | 'right';
+    topForSelectors?: string[];
+  }> =
     kind === 'map'
       ? [
           {
@@ -72,6 +79,7 @@ function buildSteps(kind: TourKind, lang: Lang): DriveStep[] {
             title: t(lang, 'tour.home.1.title'),
             description: t(lang, 'tour.home.1.desc'),
             side: 'bottom',
+            topForSelectors: ['#hero-explore-btn'],
           },
           {
             selectors: ['#nav-search-btn'],
@@ -84,6 +92,7 @@ function buildSteps(kind: TourKind, lang: Lang): DriveStep[] {
             title: t(lang, 'tour.home.3.title'),
             description: t(lang, 'tour.home.3.desc'),
             side: 'bottom',
+            topForSelectors: ['#hero-ai-btn'],
           },
           {
             selectors: ['#nav-link-my-roadmap', '#nav-mobile-toggle'],
@@ -93,18 +102,31 @@ function buildSteps(kind: TourKind, lang: Lang): DriveStep[] {
           },
         ];
 
+  if (kind === 'home') {
+    steps.push({
+      popover: {
+        title: t(lang, 'tour.welcome.title'),
+        description: t(lang, 'tour.welcome.desc'),
+        showButtons: ['next', 'close'],
+        nextBtnText: t(lang, 'tour.welcome.start'),
+      },
+    });
+  }
+
   const seen = new Set<HTMLElement>();
-  const steps: DriveStep[] = [];
   for (const s of rawSteps) {
     const el = firstVisible(s.selectors);
     if (!el || seen.has(el)) continue;
     seen.add(el);
+    const shouldPlaceTop = Boolean(
+      s.topForSelectors?.some((sel) => el.matches(sel)),
+    );
     steps.push({
       element: el,
       popover: {
         title: s.title,
         description: s.description,
-        side: s.side ?? 'bottom',
+        side: shouldPlaceTop ? 'top' : (s.side ?? 'bottom'),
         align: 'center',
       },
     });

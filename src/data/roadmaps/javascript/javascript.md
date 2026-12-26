@@ -11,7 +11,7 @@ description:
 group: "Percorsi Personali"
 otherGroups: ["Languages / Platforms","Web Development","Mobile Development"]
 type: "skill"
-order: 7
+order: 8
 source: "personal"
 isNew: false
 related: ["typescript","react","frontend"]
