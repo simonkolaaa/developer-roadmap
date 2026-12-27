@@ -189,6 +189,11 @@ export const UI_DICT = {
     'gen.generating': 'Sintesi in corso...',
     'gen.save': 'Salva in Le Mie Mappe',
     'gen.saved': 'Salvata!',
+    'gen.saveCloud': 'Salva in Cloud',
+    'gen.savedCloud': 'Salvata in Cloud!',
+    'gen.savingCloud': 'Salvataggio...',
+    'gen.cloudLoginReason':
+      'Accedi o crea un account gratuito per salvare questa mappa in Cloud e ritrovarla su tutti i tuoi dispositivi.',
     'gen.exportJson': 'Esporta JSON',
     'gen.importJson': 'Importa JSON',
     'gen.addSection': 'Aggiungi Sezione',
@@ -231,7 +236,7 @@ export const UI_DICT = {
     'tour.dontShowAgain': 'Non mostrare più',
     'tour.welcome.title': 'Benvenuto su Dev.Roadmaps!',
     'tour.welcome.desc':
-      'Qui trovi percorsi di studio interattivi costruiti da appunti reali, guide tecniche e uno studio per creare le tue mappe su misura. I tuoi progressi e segnalibri restano salvati in locale nel browser, senza bisogno di account. In 20 secondi ti mostro come orientarti.',
+      'Qui trovi percorsi di studio interattivi costruiti da appunti reali, guide tecniche e uno studio per creare le tue mappe su misura. Tutto funziona in locale senza account, oppure puoi creare un account gratuito opzionale per sincronizzare progressi e mappe AI tra dispositivi.',
     'tour.welcome.start': 'Inizia →',
     'tour.home.1.title': 'Esplora le Roadmaps',
     'tour.home.1.desc':
@@ -254,6 +259,31 @@ export const UI_DICT = {
     'tour.map.3.title': 'Vista Mappa / Vista Lista',
     'tour.map.3.desc':
       'Passa quando vuoi dal grafo interattivo alla lista strutturata, ideale da tastiera e smartphone.',
+
+    // Auth & Cloud Sync
+    'auth.signIn': 'Accedi',
+    'auth.signUp': 'Registrati',
+    'auth.orWithEmail': 'oppure con email',
+    'auth.signInTitle': 'Accedi a Dev.Roadmaps',
+    'auth.createAccountTitle': 'Crea account gratuito',
+    'auth.createAccountBtn': 'Crea account',
+    'auth.profileTitle': 'Il tuo Profilo & Cloud Sync',
+    'auth.displayName': 'Nome visualizzato',
+    'auth.email': 'Email',
+    'auth.password': 'Password',
+    'auth.optionalHint':
+      'Account opzionale: tutte le roadmap restano libere in locale; accedi per il Cloud Sync tra dispositivi.',
+    'auth.localModeNotice':
+      'Modalità Local-First: Supabase non configurato qui, i dati restano salvati nel browser.',
+    'auth.syncedEu': 'Sincronizzato in Cloud (UE · Francoforte)',
+    'auth.syncing': 'Sincronizzazione Cloud in corso...',
+    'auth.syncError': 'Sync temporaneamente non disponibile (dati salvati in locale)',
+    'auth.syncNow': 'Sincronizza',
+    'auth.signOut': 'Esci',
+    'auth.deleteAccount': 'Elimina account e tutti i dati cloud',
+    'auth.deleteConfirmText':
+      'Confermi l’eliminazione definitiva del tuo account, di tutti i dati sincronizzati su Supabase (progressi, segnalibri, mappe AI) e dei dati locali di questo browser? L’operazione non è reversibile.',
+    'auth.deleteConfirmBtn': 'Elimina definitivamente',
 
     // Footer & misc
     'footer.tagline':
@@ -368,6 +398,11 @@ export const UI_DICT = {
     'gen.generating': 'Synthesizing...',
     'gen.save': 'Save to My Maps',
     'gen.saved': 'Saved!',
+    'gen.saveCloud': 'Save to Cloud',
+    'gen.savedCloud': 'Saved to Cloud!',
+    'gen.savingCloud': 'Saving...',
+    'gen.cloudLoginReason':
+      'Sign in or create a free account to save this map to the Cloud and sync it across all your devices.',
     'gen.exportJson': 'Export JSON',
     'gen.importJson': 'Import JSON',
     'gen.addSection': 'Add Section',
@@ -410,7 +445,7 @@ export const UI_DICT = {
     'tour.dontShowAgain': "Don't show again",
     'tour.welcome.title': 'Welcome to Dev.Roadmaps!',
     'tour.welcome.desc':
-      'Explore interactive learning paths built from real engineering notes, technical checklists, and a studio to create custom maps. Your progress and bookmarks stay saved locally in your browser with no account required. Here is a quick 20-second tour.',
+      'Explore interactive learning paths built from real engineering notes, technical checklists, and a studio to create custom maps. Everything works locally with no account required, or you can sign in with a free optional account to sync progress and AI maps across devices.',
     'tour.welcome.start': 'Start →',
     'tour.home.1.title': 'Explore Roadmaps',
     'tour.home.1.desc':
@@ -433,6 +468,31 @@ export const UI_DICT = {
     'tour.map.3.title': 'Map / List Views',
     'tour.map.3.desc':
       'Switch anytime between the interactive graph and the clean structured list — great on mobile too.',
+
+    // Auth & Cloud Sync
+    'auth.signIn': 'Sign in',
+    'auth.signUp': 'Sign up',
+    'auth.orWithEmail': 'or with email',
+    'auth.signInTitle': 'Sign in to Dev.Roadmaps',
+    'auth.createAccountTitle': 'Create free account',
+    'auth.createAccountBtn': 'Create account',
+    'auth.profileTitle': 'Your Profile & Cloud Sync',
+    'auth.displayName': 'Display name',
+    'auth.email': 'Email',
+    'auth.password': 'Password',
+    'auth.optionalHint':
+      'Optional account: all roadmaps work locally; sign in only for cross-device Cloud Sync.',
+    'auth.localModeNotice':
+      'Local-First mode: Supabase is not configured here, data stays saved in your browser.',
+    'auth.syncedEu': 'Cloud Synced (EU · Frankfurt)',
+    'auth.syncing': 'Syncing with Cloud...',
+    'auth.syncError': 'Sync temporarily unavailable (saved locally)',
+    'auth.syncNow': 'Sync now',
+    'auth.signOut': 'Sign out',
+    'auth.deleteAccount': 'Delete account and all cloud data',
+    'auth.deleteConfirmText':
+      'Permanently delete your account, all synced Supabase data (progress, bookmarks, AI maps), and local browser data? This action cannot be undone.',
+    'auth.deleteConfirmBtn': 'Delete permanently',
 
     // Footer & misc
     'footer.tagline':

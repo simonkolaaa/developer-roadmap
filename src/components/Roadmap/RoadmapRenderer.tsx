@@ -158,17 +158,25 @@ export function RoadmapRenderer({
   }, [initialContent, contentUrl, ensureContentLoaded]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          setProgress(parsed);
+    const readProgress = () => {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            setProgress(parsed);
+            return;
+          }
         }
+        setProgress({});
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
+    };
+    readProgress();
+    window.addEventListener('dev-roadmaps-progress-updated', readProgress);
+    return () =>
+      window.removeEventListener('dev-roadmaps-progress-updated', readProgress);
   }, [storageKey]);
 
   // Lock background scroll while side drawer is open
@@ -199,6 +207,7 @@ export function RoadmapRenderer({
         }
         try {
           localStorage.setItem(storageKey, JSON.stringify(next));
+          window.dispatchEvent(new CustomEvent('dev-roadmaps-progress-updated'));
         } catch {
           // ignore
         }

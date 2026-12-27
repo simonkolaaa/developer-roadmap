@@ -22,6 +22,7 @@ import {
   encodeSharePayload,
 } from '../../src/lib/custom-roadmaps';
 import { buildRoadmapFlow } from '../../src/lib/roadmap-flow-layout';
+import { mergeCloudAndLocalState } from '../../src/lib/cloud-sync';
 import { getTopicPersonalTip } from '../../src/data/personal-notes';
 
 describe('roadmap-schema', () => {
@@ -417,5 +418,64 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
         expect(entry.en.body.trim().endsWith(':')).toBe(false);
       }
     }
+  });
+
+  it('merges local and Supabase cloud state non-destructively (progress, bookmarks, custom maps)', () => {
+    const olderLocalMap = {
+      ...createBlankCustomRoadmap('Mappa Vecchia', 'Old Map', 'map-1'),
+      createdAt: '2026-12-01T10:00:00.000Z',
+      updatedAt: '2026-12-01T10:00:00.000Z',
+    };
+    const newerRemoteMap = {
+      ...createBlankCustomRoadmap('Mappa Aggiornata', 'Updated Map', 'map-1'),
+      createdAt: '2026-12-01T10:00:00.000Z',
+      updatedAt: '2026-12-27T12:00:00.000Z',
+    };
+    const localOnlyMap = {
+      ...createBlankCustomRoadmap('Solo Locale', 'Local Only', 'map-2'),
+      createdAt: '2026-12-27T11:00:00.000Z',
+      updatedAt: '2026-12-27T11:00:00.000Z',
+    };
+
+    const merged = mergeCloudAndLocalState(
+      {
+        progress: {
+          maturita: { py1: 'done', py2: 'learning' },
+          tpsit: { t1: 'skip' },
+        },
+        bookmarks: ['roadmap:maturita'],
+        custom_maps: [olderLocalMap, localOnlyMap],
+      },
+      {
+        progress: {
+          maturita: { py1: 'learning', py2: 'done', py3: 'done' },
+          gpoi: { g1: 'done' },
+        },
+        bookmarks: ['best-practice:git-workflow', 'roadmap:maturita'],
+        custom_maps: [newerRemoteMap],
+      },
+    );
+
+    // Higher mastery preserved (done > learning > skip) and union of all roadmaps
+    expect(merged.progress.maturita).toEqual({
+      py1: 'done',
+      py2: 'done',
+      py3: 'done',
+    });
+    expect(merged.progress.tpsit).toEqual({ t1: 'skip' });
+    expect(merged.progress.gpoi).toEqual({ g1: 'done' });
+
+    // Deduplicated union of bookmarks
+    expect(merged.bookmarks).toEqual([
+      'best-practice:git-workflow',
+      'roadmap:maturita',
+    ]);
+
+    // Union of custom maps keeping newer version of map-1 + preserving map-2
+    expect(merged.custom_maps).toHaveLength(2);
+    const map1 = merged.custom_maps.find((m) => m.id === 'map-1');
+    const map2 = merged.custom_maps.find((m) => m.id === 'map-2');
+    expect(map1?.frontmatter.title.it).toBe('Mappa Aggiornata');
+    expect(map2?.frontmatter.title.it).toBe('Solo Locale');
   });
 });

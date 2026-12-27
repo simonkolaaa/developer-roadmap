@@ -360,6 +360,15 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await titleInput.fill('Playwright Custom Track');
     await page.getByTestId('gen-save-btn').click();
 
+    // Guest clicking "Salva in Cloud" opens AuthModal cleanly
+    await page.getByTestId('gen-cloud-save-btn').click();
+    const authModal = page.getByTestId('auth-modal');
+    await expect(authModal).toBeVisible({ timeout: 10_000 });
+    await page.getByTestId('auth-tab-signup').click();
+    await expect(page.locator('#auth-display-name')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(authModal).toHaveCount(0);
+
     await page.goto('/my-roadmap', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('body')).toContainText('Playwright Custom Track', {
       timeout: 15_000,
@@ -450,7 +459,30 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await page.waitForURL('**/roadmaps');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 
-    // Also test Escape close
+    // Also test mobile Auth modal via drawer button at 390x844 (both Sign In and Sign Up fit inside viewport)
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.getByTestId('nav-mobile-auth-btn').click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+    for (const tabId of ['auth-tab-signin', 'auth-tab-signup']) {
+      await page.getByTestId(tabId).click();
+      const mobileFit = await page.evaluate(() => {
+        const modal = document.querySelector('[data-testid="auth-modal"]')?.getBoundingClientRect();
+        const btn = document.querySelector('[data-testid="auth-submit-btn"]')?.getBoundingClientRect();
+        return {
+          overflowX: document.documentElement.scrollWidth - window.innerWidth,
+          modalFits: Boolean(modal && modal.top >= 0 && modal.bottom <= window.innerHeight + 1),
+          submitVisible: Boolean(btn && btn.top >= 0 && btn.bottom <= window.innerHeight + 1),
+        };
+      });
+      expect(mobileFit.overflowX).toBeLessThanOrEqual(1);
+      expect(mobileFit.modalFits).toBe(true);
+      expect(mobileFit.submitVisible).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('auth-modal')).toHaveCount(0);
+
+    // Also test Escape close on mobile drawer
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
@@ -609,5 +641,88 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 3');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
+  });
+
+  test('AuthModal fits desktop 1366x768 and mobile 390x844 cleanly with Eye/EyeOff toggle and EU Privacy Policy', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.addInitScript(() => {
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
+    });
+
+    // Desktop 1366x768: Sign In & Sign Up fit completely with zero inner scroll & clipped rounded top bar
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.getByTestId('nav-auth-btn').click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('auth-modal')).not.toContainText(/Account Unificato|Unified Account/i);
+    await expect(page.getByTestId('auth-oauth-google')).toBeVisible();
+    await expect(page.getByTestId('auth-oauth-github')).toBeVisible();
+
+    await expect(page.locator('#auth-password')).toHaveAttribute('type', 'password');
+    await page.getByTestId('auth-toggle-password').click();
+    await expect(page.locator('#auth-password')).toHaveAttribute('type', 'text');
+    await page.getByTestId('auth-toggle-password').click();
+    await expect(page.locator('#auth-password')).toHaveAttribute('type', 'password');
+
+    for (const tabId of ['auth-tab-signin', 'auth-tab-signup']) {
+      await page.getByTestId(tabId).click();
+      const desktopFit = await page.evaluate(() => {
+        const modal = document.querySelector('[data-testid="auth-modal"]') as HTMLElement | null;
+        const inner = modal?.lastElementChild as HTMLElement | null;
+        const mRect = modal?.getBoundingClientRect();
+        const btn = document.querySelector('[data-testid="auth-submit-btn"]')?.getBoundingClientRect();
+        return {
+          overflowHidden: modal ? getComputedStyle(modal).overflow === 'hidden' : false,
+          noInnerScroll: inner ? inner.scrollHeight <= inner.clientHeight + 2 : false,
+          modalFits: Boolean(mRect && mRect.top >= 0 && mRect.bottom <= window.innerHeight + 1),
+          submitVisible: Boolean(btn && btn.top >= 0 && btn.bottom <= window.innerHeight + 1),
+        };
+      });
+      expect(desktopFit).toEqual({
+        overflowHidden: true,
+        noInnerScroll: true,
+        modalFits: true,
+        submitVisible: true,
+      });
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('auth-modal')).toHaveCount(0);
+
+    // Mobile 390x844: drawer button opens AuthModal cleanly and both Sign In & Sign Up submit buttons stay in viewport
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#nav-mobile-toggle').click();
+    await page.getByTestId('nav-mobile-auth-btn').click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+
+    for (const tabId of ['auth-tab-signin', 'auth-tab-signup']) {
+      await page.getByTestId(tabId).click();
+      const mobileFit = await page.evaluate(() => {
+        const modal = document.querySelector('[data-testid="auth-modal"]')?.getBoundingClientRect();
+        const btn = document.querySelector('[data-testid="auth-submit-btn"]')?.getBoundingClientRect();
+        return {
+          overflowX: document.documentElement.scrollWidth - window.innerWidth,
+          modalFits: Boolean(modal && modal.top >= 0 && modal.bottom <= window.innerHeight + 1),
+          submitVisible: Boolean(btn && btn.top >= 0 && btn.bottom <= window.innerHeight + 1),
+        };
+      });
+      expect(mobileFit.overflowX).toBeLessThanOrEqual(1);
+      expect(mobileFit.modalFits).toBe(true);
+      expect(mobileFit.submitVisible).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('auth-modal')).toHaveCount(0);
+
+    // Privacy Policy mentions Supabase EU Frankfurt (eu-central-1) and Google/GitHub OAuth in IT & EN
+    for (const route of ['/privacy-policy', '/en/privacy-policy']) {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('body')).toContainText(/Supabase/i);
+      await expect(page.locator('body')).toContainText(/eu-central-1/i);
+      await expect(page.locator('body')).toContainText(/OAuth/i);
+      await expect(page.locator('body')).toContainText(/Google (or|o) GitHub/i);
+    }
   });
 });

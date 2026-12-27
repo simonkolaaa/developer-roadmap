@@ -184,6 +184,38 @@ const navItems = [
       ?
     </button>
 
+    <!-- Desktop Auth / Profile Trigger -->
+    <button
+      type="button"
+      id="nav-auth-btn"
+      data-testid="nav-auth-btn"
+      data-guest-label={t(lang, 'auth.signIn')}
+      aria-label={t(lang, 'auth.signIn')}
+      class="hidden min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-xs font-semibold whitespace-nowrap text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-white/[0.08] hover:text-white md:inline-flex"
+    >
+      <span
+        id="nav-auth-avatar"
+        class="hidden h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 font-mono text-[10px] font-bold text-white"
+      ></span>
+      <svg
+        id="nav-auth-icon"
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="text-cyan-400"
+        aria-hidden="true"
+      >
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span id="nav-auth-label" class="max-w-[100px] truncate">{t(lang, 'auth.signIn')}</span>
+    </button>
+
     <!-- Desktop Studio AI CTA -->
     <a
       href={localizePath('/ai', lang)}
@@ -286,7 +318,21 @@ const navItems = [
     }
   </div>
 
-  <div class="mt-3 border-t border-white/[0.08] pt-3">
+  <div class="mt-3 flex flex-col gap-2 border-t border-white/[0.08] pt-3">
+    <button
+      type="button"
+      id="nav-mobile-auth-btn"
+      data-testid="nav-mobile-auth-btn"
+      data-guest-label={t(lang, 'auth.signIn')}
+      class="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/50 hover:bg-white/[0.08]"
+    >
+      <span
+        id="nav-mobile-auth-avatar"
+        class="hidden h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 font-mono text-[11px] font-bold text-white"
+      ></span>
+      <span id="nav-mobile-auth-label">{t(lang, 'auth.signIn')}</span>
+    </button>
+
     <a
       href={localizePath('/ai', lang)}
       class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
@@ -322,11 +368,58 @@ const navItems = [
 
     const searchBtn = document.getElementById('nav-search-btn');
     const tourBtn = document.getElementById('nav-tour-btn');
+    const authBtn = document.getElementById('nav-auth-btn');
+    const authLabel = document.getElementById('nav-auth-label');
+    const authAvatar = document.getElementById('nav-auth-avatar');
+    const authIcon = document.getElementById('nav-auth-icon');
+    const mobileAuthBtn = document.getElementById('nav-mobile-auth-btn');
+    const mobileAuthLabel = document.getElementById('nav-mobile-auth-label');
+    const mobileAuthAvatar = document.getElementById('nav-mobile-auth-avatar');
     const toggleBtn = document.getElementById('nav-mobile-toggle');
     const drawer = document.getElementById('nav-mobile-drawer');
     const backdrop = document.getElementById('nav-mobile-backdrop');
     const iconOpen = document.getElementById('nav-icon-open');
     const iconClose = document.getElementById('nav-icon-close');
+
+    const updateAuthButtons = () => {
+      const user = (window as Window & {
+        __devRoadmapsAuthUser?: { displayName: string; email: string } | null;
+      }).__devRoadmapsAuthUser;
+      const guestLabel = authBtn?.getAttribute('data-guest-label') || 'Accedi';
+
+      if (user) {
+        const initial = (user.displayName || user.email || 'U').charAt(0).toUpperCase();
+        if (authLabel) authLabel.textContent = user.displayName;
+        if (authAvatar) {
+          authAvatar.textContent = initial;
+          authAvatar.classList.remove('hidden');
+          authAvatar.classList.add('inline-flex');
+        }
+        authIcon?.classList.add('hidden');
+        if (mobileAuthLabel) mobileAuthLabel.textContent = user.displayName;
+        if (mobileAuthAvatar) {
+          mobileAuthAvatar.textContent = initial;
+          mobileAuthAvatar.classList.remove('hidden');
+          mobileAuthAvatar.classList.add('inline-flex');
+        }
+      } else {
+        if (authLabel) authLabel.textContent = guestLabel;
+        if (authAvatar) {
+          authAvatar.classList.add('hidden');
+          authAvatar.classList.remove('inline-flex');
+        }
+        authIcon?.classList.remove('hidden');
+        if (mobileAuthLabel) mobileAuthLabel.textContent = guestLabel;
+        if (mobileAuthAvatar) {
+          mobileAuthAvatar.classList.add('hidden');
+          mobileAuthAvatar.classList.remove('inline-flex');
+        }
+      }
+    };
+
+    updateAuthButtons();
+    const onAuthChanged = () => updateAuthButtons();
+    window.addEventListener('dev-roadmaps:auth-changed', onAuthChanged);
 
     if (searchBtn) {
       searchBtn.onclick = () => {
@@ -339,6 +432,14 @@ const navItems = [
         window.dispatchEvent(new CustomEvent('dev-roadmaps:start-tour'));
       };
     }
+
+    const openAuthModal = () => {
+      setDrawer(false);
+      (window as Window & { __devRoadmapsPendingAuthOpen?: Record<string, unknown> }).__devRoadmapsPendingAuthOpen = {};
+      window.dispatchEvent(new CustomEvent('dev-roadmaps:open-auth'));
+    };
+    if (authBtn) authBtn.onclick = openAuthModal;
+    if (mobileAuthBtn) mobileAuthBtn.onclick = openAuthModal;
 
     const setDrawer = (open: boolean) => {
       if (!toggleBtn || !drawer || !backdrop) return;
@@ -373,6 +474,7 @@ const navItems = [
       toggleBtn?.removeEventListener('click', onToggle);
       backdrop?.removeEventListener('click', onBackdrop);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('dev-roadmaps:auth-changed', onAuthChanged);
     };
   }
 

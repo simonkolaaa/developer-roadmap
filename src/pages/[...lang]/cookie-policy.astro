@@ -45,8 +45,8 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'Dev.Roadmaps does not set advertising cookies, analytics trackers, or embedded third-party players (no YouTube iframes, no Google Fonts CDN). For this reason, no intrusive consent banner is shown on arrival.'
-            : 'Dev.Roadmaps non imposta cookie pubblicitari, tracker analitici né player incorporati di terze parti (nessun iframe YouTube, nessun CDN Google Fonts). Per questo motivo non viene mostrato alcun banner invasivo all’apertura del sito.'}
+            ? 'Dev.Roadmaps does not set advertising cookies, analytics trackers, or embedded third-party players (no YouTube iframes, no Google Fonts CDN). For this reason, no intrusive consent banner is shown on arrival. If you optionally sign in for EU Cloud Sync (Supabase Frankfurt, eu-central-1), only a strictly necessary technical session token is stored in localStorage to keep you signed in.'
+            : 'Dev.Roadmaps non imposta cookie pubblicitari, tracker analitici né player incorporati di terze parti (nessun iframe YouTube, nessun CDN Google Fonts). Per questo motivo non viene mostrato alcun banner invasivo all’apertura del sito. Se scegli volontariamente di accedere per il Cloud Sync UE (Supabase Francoforte, eu-central-1), viene salvato nel localStorage solo il token tecnico strettamente necessario a mantenere attiva la sessione.'}
         </p>
       </div>
 
@@ -96,6 +96,13 @@ export function getStaticPaths() {
                 <td class="py-3 pr-4">{isEn ? 'Technical (local)' : 'Tecnico (locale)'}</td>
                 <td class="py-3 text-slate-400">
                   {isEn ? 'Remembers if the optional guided tour was seen or dismissed.' : 'Ricorda se il tour guidato opzionale è stato visto o chiuso.'}
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-mono text-xs text-cyan-300">sb-*-auth-token</td>
+                <td class="py-3 pr-4">{isEn ? 'Technical (optional auth)' : 'Tecnico (solo se accedi)'}</td>
+                <td class="py-3 text-slate-400">
+                  {isEn ? 'Supabase session token (EU eu-central-1) created only if you sign in for Cloud Sync.' : 'Token di sessione Supabase (UE eu-central-1) creato solo se effettui l’accesso per il Cloud Sync.'}
                 </td>
               </tr>
             </tbody>

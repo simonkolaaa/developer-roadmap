@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 
+import { AuthModal } from '../components/Auth/AuthModal';
 import { CommandMenu } from '../components/CommandMenu/CommandMenu';
 import { CookieBanner } from '../components/CookieBanner';
 import { GuidedTour } from '../components/GuidedTour';
@@ -121,6 +122,7 @@ const {
     </slot>
 
     <Toaster client:only="react" />
+    <AuthModal lang={lang} client:load />
     <CommandMenu lang={lang} client:idle />
     <GuidedTour lang={lang} client:load />
     <CookieBanner lang={lang} client:idle />

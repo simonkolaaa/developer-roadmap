@@ -4,11 +4,14 @@ import {
   ArrowUp,
   Bot,
   Check,
+  Cloud,
   Copy,
   Download,
   ExternalLink,
   Laptop,
   Layers,
+  Loader2,
+  Lock,
   Plus,
   RefreshCw,
   Save,
@@ -27,6 +30,7 @@ import {
   slugifyCustom,
 } from '../../lib/custom-roadmaps';
 import { localizePath, t, type Lang } from '../../i18n/ui';
+import { pushLocalStateToCloud } from '../../lib/cloud-sync';
 import { RoadmapRenderer } from '../Roadmap/RoadmapRenderer';
 
 export interface TemplateOption {
@@ -116,14 +120,38 @@ export function RoadmapGenerator({
 
   // Persistence feedback
   const [savedNotice, setSavedNotice] = useState(false);
+  const [cloudNotice, setCloudNotice] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [authUser, setAuthUser] = useState<{
+    id: string;
+    email: string;
+    displayName: string;
+  } | null>(null);
   const [ollamaCopied, setOllamaCopied] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const draftRef = useRef(draft);
   const ollamaCorsCmd = 'OLLAMA_ORIGINS=* ollama serve';
 
   useEffect(() => {
+    draftRef.current = draft;
+  }, [draft]);
+
+  useEffect(() => {
     setHydrated(true);
+    const readAuth = () => {
+      const w = window as Window & {
+        __devRoadmapsAuthUser?: {
+          id: string;
+          email: string;
+          displayName: string;
+        } | null;
+      };
+      setAuthUser(w.__devRoadmapsAuthUser ?? null);
+    };
+    readAuth();
+    window.addEventListener('dev-roadmaps:auth-changed', readAuth);
+    return () => window.removeEventListener('dev-roadmaps:auth-changed', readAuth);
   }, []);
 
   const checkOllama = async () => {
@@ -447,6 +475,49 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
     setTimeout(() => setSavedNotice(false), 2200);
   };
 
+  const persistDraftToCloud = async (userId: string) => {
+    setCloudNotice('saving');
+    const current = draftRef.current;
+    const toSave =
+      current.id === 'draft-roadmap'
+        ? { ...current, id: makeCustomId() }
+        : current;
+    const saved = saveCustomRoadmap(toSave);
+    setDraft(saved);
+    const res = await pushLocalStateToCloud(userId);
+    if (res.ok) {
+      setCloudNotice('saved');
+      setTimeout(() => setCloudNotice('idle'), 2600);
+    } else {
+      setCloudNotice('idle');
+      setErrorMsg(
+        res.error ||
+          (lang === 'en'
+            ? 'Could not sync to cloud. Map was saved locally.'
+            : 'Impossibile salvare in Cloud ora. La mappa è comunque salvata in locale.'),
+      );
+    }
+  };
+
+  const handleSaveCloud = async () => {
+    setErrorMsg(null);
+    if (authUser?.id) {
+      await persistDraftToCloud(authUser.id);
+      return;
+    }
+    window.dispatchEvent(
+      new CustomEvent('dev-roadmaps:open-auth', {
+        detail: {
+          mode: 'signin',
+          reason: t(lang, 'gen.cloudLoginReason'),
+          onAuthenticated: async (signedInUser: { id: string }) => {
+            await persistDraftToCloud(signedInUser.id);
+          },
+        },
+      }),
+    );
+  };
+
   const handleExportJson = () => {
     const json = exportRoadmapAsJson(draft);
     const blob = new Blob([json], { type: 'application/json' });
@@ -529,6 +600,31 @@ Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, con
           >
             {savedNotice ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
             <span>{savedNotice ? t(lang, 'gen.saved') : t(lang, 'gen.save')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSaveCloud}
+            disabled={cloudNotice === 'saving'}
+            data-testid="gen-cloud-save-btn"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-cyan-200 uppercase transition-colors hover:border-cyan-300 hover:bg-cyan-500/25 hover:text-white disabled:opacity-60"
+          >
+            {cloudNotice === 'saving' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : cloudNotice === 'saved' ? (
+              <Check className="h-3.5 w-3.5 text-emerald-400" />
+            ) : authUser ? (
+              <Cloud className="h-3.5 w-3.5 text-cyan-300" />
+            ) : (
+              <Lock className="h-3.5 w-3.5 text-cyan-300" />
+            )}
+            <span>
+              {cloudNotice === 'saving'
+                ? t(lang, 'gen.savingCloud')
+                : cloudNotice === 'saved'
+                  ? t(lang, 'gen.savedCloud')
+                  : t(lang, 'gen.saveCloud')}
+            </span>
           </button>
 
           <button

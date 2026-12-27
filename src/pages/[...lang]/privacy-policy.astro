@@ -17,8 +17,8 @@ export function getStaticPaths() {
   title={`${t(lang, 'legal.privacy')} — Dev.Roadmaps`}
   description={
     isEn
-      ? 'Privacy notice explaining local-only technical storage, zero profiling cookies, and optional AI usage.'
-      : 'Informativa privacy su storage tecnico locale, zero cookie di profilazione e utilizzo opzionale dell’AI.'
+      ? 'Privacy notice explaining Local-First storage, optional EU Supabase Cloud Sync (Frankfurt), zero profiling cookies, and AI transparency.'
+      : 'Informativa privacy su storage Local-First, Cloud Sync opzionale con Supabase UE (Francoforte), zero cookie di profilazione e trasparenza AI.'
   }
   permalink="/privacy-policy"
 >
@@ -45,8 +45,8 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'Dev.Roadmaps is a personal educational platform curated by Simon Kola. No user registration, profiling cookies, analytics trackers, or third-party embeds are used on this website.'
-            : 'Dev.Roadmaps è una piattaforma educativa personale curata da Simon Kola. Il sito non prevede registrazione account, cookie di profilazione, tracker analitici né embed di terze parti.'}
+            ? 'Dev.Roadmaps is a personal educational platform curated by Simon Kola. The entire catalog works 100% Local-First without creating an account. No profiling cookies, analytics trackers, or third-party embeds are used on this website.'
+            : 'Dev.Roadmaps è una piattaforma educativa personale curata da Simon Kola. L’intero catalogo funziona al 100% in modalità Local-First senza necessità di registrazione. Il sito non utilizza cookie di profilazione, tracker analitici né embed di terze parti.'}
         </p>
         <p class="text-slate-400">
           {isEn ? 'Direct contact (GitHub): ' : 'Contatto diretto (GitHub): '}
@@ -63,12 +63,22 @@ export function getStaticPaths() {
 
       <div class="surface-card space-y-3 p-6 sm:p-8">
         <h2 class="font-space-grotesk text-xl font-bold text-white">
-          {isEn ? '2. Local Storage Only' : '2. Dati salvati solo in locale'}
+          {isEn ? '2. Local Storage & Optional EU Cloud Sync (Supabase)' : '2. Storage Locale e Cloud Sync UE Opzionale (Supabase)'}
         </h2>
         <p>
           {isEn
-            ? 'Your roadmap completion progress, saved bookmarks, and custom maps are stored exclusively in your browser localStorage. We do not collect, transmit, or store them on any server. Video references inside roadmap topics are plain outbound links and never load embedded players.'
-            : 'I progressi nelle roadmap, i segnalibri salvati e le mappe personalizzate restano esclusivamente nel localStorage del tuo browser e non vengono inviati né archiviati su server esterni. I riferimenti video nei nodi sono semplici link esterni e non caricano player incorporati.'}
+            ? 'As a guest, your roadmap completion progress, saved bookmarks, and custom maps stay exclusively in your browser localStorage. We do not collect or transmit them to any server. Video references inside roadmap topics are plain outbound links and never load embedded players.'
+            : 'Da ospite, i progressi nelle roadmap, i segnalibri salvati e le mappe personalizzate restano esclusivamente nel localStorage del tuo browser e non vengono inviati ad alcun server. I riferimenti video nei nodi sono semplici link esterni e non caricano player incorporati.'}
+        </p>
+        <p>
+          {isEn
+            ? 'If you voluntarily choose to create an account or sign in for Cloud Sync, authentication and encrypted state storage (email, optional display name, roadmap progress, bookmarks, and saved AI/custom maps) are processed via Supabase hosted in the European Union (region eu-central-1, Frankfurt, Germany). Legal basis: Art. 6(1)(b) GDPR (performance of the cloud synchronization service requested by the user).'
+            : 'Se scegli volontariamente di registrarti o accedere per attivare il Cloud Sync, autenticazione e salvataggio dello stato (email, nome visualizzato opzionale, progressi, segnalibri e mappe AI/personalizzate) sono gestiti tramite Supabase in regione Unione Europea (eu-central-1, Francoforte, Germania). Base giuridica: art. 6, par. 1, lett. b) del GDPR (esecuzione del servizio di sincronizzazione richiesto dall’utente).'}
+        </p>
+        <p>
+          {isEn
+            ? 'Optional OAuth sign-in via Google or GitHub requests exclusively your public display name and email address to create or link your Dev.Roadmaps account.'
+            : 'L’accesso opzionale tramite Google o GitHub OAuth richiede esclusivamente il tuo nome pubblico e l’indirizzo email per creare o collegare il tuo account Dev.Roadmaps.'}
         </p>
       </div>
 
@@ -94,8 +104,8 @@ export function getStaticPaths() {
         </h2>
         <p>
           {isEn
-            ? 'You can delete all locally stored data at any time using the button below or through your browser site settings.'
-            : 'Puoi eliminare in qualsiasi momento tutti i dati salvati in locale utilizzando il pulsante qui sotto oppure dalle impostazioni del browser.'}
+            ? 'You can delete all locally stored data at any time using the button below. If you created an optional Cloud Sync account, you also have the right to immediate, permanent self-service deletion directly from your Profile modal (“Delete account and all cloud data”), which erases your Supabase account, all synced cloud records, and local browser data.'
+            : 'Puoi eliminare in qualsiasi momento tutti i dati salvati in locale con il pulsante qui sotto. Se hai creato un account Cloud Sync opzionale, puoi inoltre esercitare il diritto alla cancellazione immediata e definitiva in autonomia dalla modale Profilo (“Elimina account e tutti i dati cloud”), che rimuove l’account Supabase, tutti i dati sincronizzati e lo storage locale.'}
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button
