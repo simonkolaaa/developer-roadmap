@@ -62,10 +62,10 @@
   },
   "bpm-workflow": {
     "it": {
-      "body": "**BPM (Business Process Management)** è la disciplina che modella, esegue, misura e ottimizza continuamente i processi aziendali (spesso usando la notazione standard **BPMN**) integrando persone, regole decisionali e software."
+      "body": "BPM (Business Process Management) è la disciplina manageriale che modella, esegue, misura e ottimizza costantemente i processi operativi di un'organizzazione. Si usa per allineare le attività aziendali agli obiettivi strategici, eliminando inefficienze e colli di bottiglia nei flussi di lavoro.\n\nNella pratica, il BPM integra persone, regole decisionali e sistemi software attraverso la notazione standard `BPMN` per rappresentare graficamente i flussi. I professionisti utilizzano strumenti di modellazione per automatizzare le sequenze operative, garantendo che ogni fase del processo sia tracciabile, misurabile e facilmente adattabile ai cambiamenti del mercato."
     },
     "en": {
-      "body": "**BPM (Business Process Management)** continuously models, executes, measures, and optimizes business workflows (often using the **BPMN** notation) across people, rules, and software systems."
+      "body": "BPM (Business Process Management) is the management discipline that models, executes, measures, and continuously optimizes an organization's operational processes. It is used to align business activities with strategic goals, effectively eliminating inefficiencies and bottlenecks within complex workflows.\n\nIn practice, BPM integrates people, decision rules, and software systems by utilizing the `BPMN` standard notation to visually map operational flows. Professionals leverage specialized modeling tools to automate sequences, ensuring that every stage of the process remains fully traceable, measurable, and adaptable to evolving market requirements."
     },
     "links": [
       {
@@ -127,10 +127,10 @@
   },
   "mercato-marketing-ict": {
     "it": {
-      "body": "Sul mercato il **prezzo di equilibrio** nasce dall’incontro tra **Domanda** (rigida per beni primari, elastica per beni di lusso o sostituibili) e **Offerta**. Il **Marketing Mix (4P)** combina **Product, Price, Place, Promotion** (B2B verso aziende vs B2C verso consumatori), oggi potenziato da analytics, e-commerce e CRM."
+      "body": "Il Marketing Mix (4P) è il modello strategico che combina Product, Price, Place e Promotion per definire il posizionamento competitivo di un'offerta sul mercato. Si usa per strutturare un piano commerciale efficace, bilanciando le esigenze dei consumatori con le dinamiche di domanda e offerta.\n\nNel settore ICT, questo approccio è potenziato da analytics avanzate, e-commerce e strategie digitali che permettono di segmentare il pubblico B2B e B2C con precisione. L'integrazione di strumenti di data analysis consente di monitorare il prezzo di equilibrio e ottimizzare la distribuzione del prodotto, trasformando i dati in decisioni tattiche per massimizzare il valore percepito."
     },
     "en": {
-      "body": "Market **equilibrium price** forms where **Demand** (inelastic for essentials, elastic for discretionary/substitutable goods) meets **Supply**. The **Marketing Mix (4Ps)** balances **Product, Price, Place, and Promotion** (B2B vs B2C), amplified by modern analytics and CRM systems."
+      "body": "The Marketing Mix (4Ps) is the strategic model that combines Product, Price, Place, and Promotion to define the competitive positioning of an offering within the market. It is used to structure an effective commercial plan, carefully balancing consumer needs with the underlying dynamics of supply and demand.\n\nIn the ICT sector, this approach is enhanced by advanced analytics, e-commerce, and digital strategies that allow for precise segmentation of B2B and B2C audiences. The integration of data analysis tools enables firms to monitor equilibrium pricing and optimize product distribution, turning raw data into tactical decisions that maximize perceived value."
     },
     "links": [
       {
@@ -142,10 +142,10 @@
   },
   "crisi-software-eng": {
     "it": {
-      "body": "La **Crisi del Software** evidenziò che scrivere codice senza metodo porta a ritardi cronici, costi fuori budget e software impossibile da mantenere. L’**Ingegneria del Software** introduce processi, architettura, test, controllo versioni e metriche per rendere lo sviluppo prevedibile e scalabile."
+      "body": "La Crisi del Software è un fenomeno storico che ha evidenziato come lo sviluppo di sistemi complessi senza un metodo rigoroso porti a ritardi cronici, sforamenti di budget e software ingestibile. Si usa per giustificare l'adozione dell'Ingegneria del Software come disciplina fondamentale per garantire qualità e affidabilità.\n\nL'Ingegneria del Software introduce processi strutturati, architetture modulari, test automatizzati e sistemi di controllo versioni come `Git`. Questi concetti rendono lo sviluppo prevedibile e scalabile, permettendo ai team di gestire il debito tecnico e mantenere il codice nel tempo attraverso metriche oggettive e standard di programmazione condivisi."
     },
     "en": {
-      "body": "The **Software Crisis** proved that ad-hoc coding leads to chronic delays, cost overruns, and unmaintainable systems. **Software Engineering** introduces structured processes, architecture, automated testing, version control, and metrics to deliver predictable software."
+      "body": "The Software Crisis is a historical phenomenon that highlighted how developing complex systems without a rigorous methodology leads to chronic delays, budget overruns, and unmaintainable software. It is used to justify the adoption of Software Engineering as a fundamental discipline to ensure long-term quality and reliability.\n\nSoftware Engineering introduces structured processes, modular architectures, automated testing, and version control systems like `Git`. These concepts make development predictable and scalable, allowing teams to manage technical debt and maintain codebases over time through objective metrics and shared programming standards."
     },
     "links": [
       {
@@ -172,10 +172,10 @@
   },
   "gara-appalto-conduzione": {
     "it": {
-      "body": "Le aziende possono realizzare software **in-house**, in **outsourcing** (affidamento esterno) o in modalità **mista**. Nei progetti pubblici e grandi enterprise la selezione del fornitore avviene tramite **gara d’appalto** con capitolato tecnico, offerte tecniche/economiche e penali contrattuali."
+      "body": "La Gara d'Appalto è la procedura formale utilizzata dalle organizzazioni per selezionare fornitori esterni in grado di realizzare progetti IT complessi. Si usa per garantire trasparenza, equità e competitività economica, definendo chiaramente le responsabilità tra committente e fornitore tramite un capitolato tecnico.\n\nNella conduzione dei progetti, le aziende scelgono tra modelli in-house, outsourcing o soluzioni miste in base alle proprie competenze interne. Il contratto finale include solitamente offerte tecniche ed economiche dettagliate, oltre a clausole specifiche come le penali contrattuali per tutelare il committente in caso di ritardi o mancato rispetto dei requisiti qualitativi stabiliti."
     },
     "en": {
-      "body": "Organizations build software **in-house**, via **outsourcing**, or through **hybrid** teams. Public sector and large enterprises typically select vendors through formal **tenders (RFPs)** backed by technical specifications and SLA penalties."
+      "body": "A Tendering process is the formal procedure used by organizations to select external vendors capable of delivering complex IT projects. It is used to ensure transparency, fairness, and economic competitiveness, clearly defining the responsibilities between the client and the vendor through a technical specification document.\n\nWhen managing project delivery, companies choose between in-house, outsourcing, or hybrid models based on their internal capabilities. The final contract typically includes detailed technical and financial bids, alongside specific clauses such as contractual penalties to protect the client against potential delays or failure to meet established quality requirements."
     },
     "links": [
       {
@@ -187,10 +187,10 @@
   },
   "studio-fattibilita": {
     "it": {
-      "body": "Prima di scrivere una riga di codice lo **Studio di Fattibilità** verifica se il progetto ha senso su 4 dimensioni: **Tecnica** (stack, competenze, vincoli), **Economica** (costi vs ROI/BEP), **Operativa** (impatto sui flussi aziendali) e **Temporale/Legale** (scadenze, GDPR, licenze)."
+      "body": "Lo Studio di Fattibilità è l'analisi preliminare condotta prima di avviare lo sviluppo per valutare se un progetto IT è realizzabile e conveniente. Si usa per minimizzare i rischi, verificando la sostenibilità tecnica, economica, operativa e legale dell'iniziativa prima di allocare risorse significative.\n\nL'analisi copre quattro dimensioni chiave: la fattibilità tecnica legata allo stack tecnologico, quella economica basata su ROI e BEP, quella operativa sull'impatto aziendale e quella legale su GDPR e licenze. Questo processo decisionale permette di scartare idee non sostenibili e focalizzare gli sforzi su progetti con una solida base di successo garantito."
     },
     "en": {
-      "body": "Before writing code, a **Feasibility Study** checks viability across 4 dimensions: **Technical** (stack and skills), **Economic** (costs vs ROI/BEP), **Operational** (team workflow fit), and **Schedule/Legal** (deadlines, GDPR, licensing)."
+      "body": "A Feasibility Study is the preliminary analysis conducted before starting development to evaluate whether an IT project is viable and worthwhile. It is used to minimize risks by verifying the technical, economic, operational, and legal sustainability of the initiative before allocating significant resources.\n\nThe analysis covers four key dimensions: technical feasibility regarding the tech stack, economic feasibility based on ROI and BEP, operational impact on business workflows, and legal compliance with GDPR and software licenses. This decision-making process allows teams to discard unsustainable ideas and focus efforts on projects with a solid foundation for success."
     },
     "links": [
       {
@@ -222,10 +222,10 @@
   },
   "raccolta-verifica-validazione": {
     "it": {
-      "body": "La raccolta requisiti usa interviste, questionari, osservazione sul campo, workshop e prototipi rapidi. Ogni requisito deve essere **non ambiguo, verificabile, tracciabile e prioritizzato** (es. metodo **MoSCoW**: Must, Should, Could, Won’t)."
+      "body": "La Raccolta, Verifica e Validazione dei requisiti è il processo sistematico per identificare e confermare le necessità degli stakeholder in un progetto IT. Si usa per garantire che il prodotto finale risponda esattamente alle aspettative del cliente, evitando costose correzioni in fasi avanzate dello sviluppo.\n\nDurante la raccolta si utilizzano interviste, workshop e prototipi rapidi per definire specifiche chiare. Ogni requisito deve essere verificabile e prioritizzato, spesso tramite il metodo `MoSCoW` (Must, Should, Could, Won’t), assicurando che il team di sviluppo lavori sempre sulle funzionalità che portano il massimo valore al business nel minor tempo possibile."
     },
     "en": {
-      "body": "Requirements elicitation combines interviews, surveys, shadowing, workshops, and quick prototypes. Every requirement should be **unambiguous, testable, traceable, and prioritized** (e.g. **MoSCoW**: Must, Should, Could, Won’t)."
+      "body": "Requirements Elicitation, Verification, and Validation is the systematic process of identifying and confirming stakeholder needs in an IT project. It is used to ensure that the final product exactly meets client expectations, thereby avoiding costly corrections during the later stages of the development lifecycle.\n\nDuring elicitation, teams use interviews, workshops, and rapid prototyping to define clear specifications. Each requirement must be verifiable and prioritized, often using the `MoSCoW` method (Must, Should, Could, Won’t), ensuring that the development team always focuses on features that deliver maximum business value within the shortest possible timeframe."
     },
     "links": [
       {
@@ -252,10 +252,10 @@
   },
   "agile-scrum-sprint": {
     "it": {
-      "body": "I metodi **Agile** consegnano valore in iterazioni brevi e continue adattandosi ai feedback reali. In **Scrum** il lavoro è organizzato in **Sprint** (1–4 settimane) a partire dal **Product Backlog**, con cerimonie chiare: *Sprint Planning*, *Daily Standup*, *Sprint Review* e *Retrospective*."
+      "body": "Agile è un approccio iterativo allo sviluppo software che punta a consegnare valore in modo incrementale, adattandosi rapidamente ai cambiamenti. Si usa per gestire progetti complessi dove i requisiti non sono definiti a priori, favorendo la collaborazione costante tra team e stakeholder.\n\nIl framework Scrum organizza il lavoro in cicli temporali chiamati `Sprint`, solitamente della durata di 1-4 settimane, partendo da un Product Backlog. Attraverso cerimonie come il `Daily Standup`, la `Sprint Review` e la `Retrospective`, il team monitora i progressi e migliora continuamente i processi, garantendo trasparenza e un rilascio costante di funzionalità testate e funzionanti."
     },
     "en": {
-      "body": "**Agile** methods ship value in short iterations while adapting to real user feedback. **Scrum** structures work into 1–4 week **Sprints** pulled from a prioritized **Product Backlog**, supported by *Sprint Planning*, *Daily Standup*, *Sprint Review*, and *Retrospective*."
+      "body": "Agile is an iterative approach to software development that focuses on delivering value incrementally while adapting rapidly to changing requirements. It is used to manage complex projects where requirements are not fully defined upfront, fostering constant collaboration between the development team and key stakeholders.\n\nThe Scrum framework organizes work into time-boxed cycles called `Sprints`, typically lasting 1-4 weeks, derived from a prioritized Product Backlog. Through ceremonies such as the `Daily Standup`, `Sprint Review`, and `Retrospective`, the team monitors progress and continuously improves processes, ensuring transparency and a steady release of tested, functional features."
     },
     "links": [
       {
@@ -272,10 +272,10 @@
   },
   "kanban-github-projects": {
     "it": {
-      "body": "**Kanban** visualizza il flusso di lavoro in colonne (**Backlog → To Do → In Progress → Review → Done**) limitando il **WIP (Work In Progress)** per evitare colli di bottiglia. Su **GitHub Projects** ogni card si collega direttamente a Issue, Branch e Pull Request."
+      "body": "Kanban è una metodologia visuale di gestione del lavoro che ottimizza il flusso di attività attraverso una bacheca dedicata. Si usa per limitare il WIP (Work In Progress), identificare colli di bottiglia e mantenere un ritmo di produzione costante ed equilibrato tra le diverse fasi del processo.\n\nSu `GitHub Projects`, la bacheca Kanban organizza le attività in colonne come Backlog, To Do, In Progress e Done. Ogni card è collegata direttamente a Issue, Branch e Pull Request, permettendo una tracciabilità totale tra la pianificazione strategica e l'effettiva implementazione del codice nel repository, migliorando la visibilità del team."
     },
     "en": {
-      "body": "**Kanban** visualizes workflow stages (**Backlog → To Do → In Progress → Review → Done**) while capping **WIP (Work In Progress)** to expose bottlenecks. On **GitHub Projects**, board items link straight to Issues, Branches, and Pull Requests."
+      "body": "Kanban is a visual work management methodology that optimizes the flow of tasks through a dedicated board. It is used to limit WIP (Work In Progress), identify bottlenecks, and maintain a steady, balanced production pace across the various stages of the development process.\n\nOn `GitHub Projects`, the Kanban board organizes tasks into columns such as Backlog, To Do, In Progress, and Done. Each card is directly linked to Issues, Branches, and Pull Requests, allowing for total traceability between strategic planning and the actual implementation of code in the repository, significantly improving team visibility."
     },
     "links": [
       {
@@ -318,10 +318,10 @@
   },
   "stime-costi-tempi": {
     "it": {
-      "body": "Stimare tempi e costi richiede di combinare dati storici (**stima analogica**), scomposizione WBS (**bottom-up**) e **stima a 3 punti** (`T_atteso = (O + 4M + P) / 6`), includendo sempre margine per revisioni, test e imprevisti."
+      "body": "La stima di tempi, costi e risorse è l'attività di pianificazione che definisce l'impegno necessario per completare un progetto IT. Si usa per stabilire budget realistici e scadenze affidabili, riducendo l'incertezza e proteggendo il team da sovraccarichi di lavoro imprevisti.\n\nPer ottenere precisione, si combinano dati storici, stime analogiche e il metodo `bottom-up` basato sulla scomposizione WBS. La formula della stima a 3 punti `T_atteso = (O + 4M + P) / 6` è fondamentale per integrare scenari ottimistici, pessimistici e più probabili, includendo sempre un margine di sicurezza per test, revisioni e imprevisti tecnici."
     },
     "en": {
-      "body": "Reliable time and cost estimation combines historical references (**analogous**), WBS roll-ups (**bottom-up**), and **3-point estimation** (`T_expected = (O + 4M + P) / 6`), always reserving buffer for reviews, testing, and unknowns."
+      "body": "Time, cost, and resource estimation is the planning activity that defines the effort required to complete an IT project. It is used to establish realistic budgets and reliable deadlines, effectively reducing uncertainty and protecting the team from unexpected workloads and schedule slippage.\n\nTo achieve accuracy, teams combine historical data, analogous estimates, and the `bottom-up` method based on WBS decomposition. The 3-point estimation formula `T_expected = (O + 4M + P) / 6` is essential for integrating optimistic, pessimistic, and most likely scenarios, always including a safety buffer for testing, reviews, and technical contingencies."
     },
     "links": [
       {
@@ -333,10 +333,10 @@
   },
   "diagramma-gantt": {
     "it": {
-      "body": "Il **Diagramma di Gantt** visualizza le attività della WBS su una linea temporale tramite barre orizzontali che mostrano data di inizio, durata, sovrapposizioni in parallelo, **dipendenze** (Finish-to-Start, Start-to-Start) e milestone."
+      "body": "Il Diagramma di Gantt è uno strumento di pianificazione che visualizza le attività di un progetto su una linea temporale orizzontale. Si usa per monitorare la durata delle fasi, le sovrapposizioni tra compiti e il rispetto delle scadenze fondamentali, offrendo una visione d'insieme chiara dell'avanzamento.\n\nIl diagramma evidenzia le dipendenze tra i task, come i vincoli `Finish-to-Start` o `Start-to-Start`, permettendo di identificare il percorso critico del progetto. Attraverso l'uso di milestone, il team può tracciare i momenti chiave del rilascio, coordinando le risorse in modo efficiente per garantire che ogni attività sia completata nei tempi previsti."
     },
     "en": {
-      "body": "A **Gantt Chart** plots WBS tasks along a timeline using horizontal bars displaying start dates, durations, parallel tracks, **dependencies** (Finish-to-Start, Start-to-Start), and milestones."
+      "body": "A Gantt chart is a project planning tool that visualizes project tasks on a horizontal timeline. It is used to monitor task durations, overlaps between activities, and adherence to critical deadlines, providing a clear, high-level overview of the overall project progress.\n\nThe chart highlights dependencies between tasks, such as `Finish-to-Start` or `Start-to-Start` constraints, allowing managers to identify the project's critical path. Through the use of milestones, the team can track key delivery moments, efficiently coordinating resources to ensure that every task is completed according to the established schedule."
     },
     "links": [
       {
@@ -383,10 +383,10 @@
   },
   "gestione-rischi": {
     "it": {
-      "body": "Un rischio è un evento incerto che può impattare tempi, budget o qualità. Si valuta moltiplicando **Probabilità × Impatto** in una matrice e definendo una strategia per ogni rischio alto: **Evitare**, **Mitigare**, **Trasferire** o **Accettare** con piano di contingenza."
+      "body": "La Matrice Rischi e Mitigazione è uno strumento analitico fondamentale utilizzato dai project manager per identificare, valutare e gestire proattivamente le incertezze che potrebbero compromettere il successo di un progetto. Si usa per quantificare il livello di esposizione al pericolo, permettendo al team di stabilire priorità chiare e allocare le risorse necessarie per proteggere i tempi, il budget e la qualità finale del prodotto.\n\nNella pratica operativa, il rischio viene calcolato moltiplicando la probabilità di accadimento per l'impatto potenziale, posizionando l'evento all'interno di una matrice di rischio. Per i valori critici, si definisce una strategia specifica tra evitare, mitigare, trasferire o accettare il rischio, implementando sempre un piano di contingenza solido per garantire la continuità operativa in caso di crisi."
     },
     "en": {
-      "body": "A project risk is an uncertain event threatening schedule, budget, or quality. Score risks via **Probability × Impact** and pick a response for high-priority items: **Avoid**, **Mitigate**, **Transfer**, or **Accept** with a contingency plan."
+      "body": "The Risk Matrix & Mitigation is a critical analytical tool used by project managers to identify, assess, and proactively manage uncertainties that could jeopardize project success. It is used to quantify the level of exposure to threats, allowing the team to establish clear priorities and allocate necessary resources to protect the project timeline, budget, and the final quality of the delivered software product.\n\nIn real-world operations, risk is calculated by multiplying the probability of occurrence by the potential impact, mapping the event within a risk matrix. For critical values, the team defines a specific strategy—such as avoid, mitigate, transfer, or accept—while simultaneously implementing a robust contingency plan to ensure operational continuity and resilience during unexpected project disruptions."
     },
     "links": [
       {
@@ -398,10 +398,10 @@
   },
   "qualita-documentazione": {
     "it": {
-      "body": "La **Qualità del Software** (standard ISO/IEC 25010 e ISO 9001) misura affidabilità, manutenibilità, sicurezza, usabilità e portabilità. Una documentazione viva (`README.md`, ADR in `docs/decisions/`, API spec) riduce drasticamente il costo di onboarding e manutenzione."
+      "body": "La Qualità del Software è un insieme di metriche basate su standard internazionali come ISO/IEC 25010 e ISO 9001 che misurano attributi critici quali affidabilità, manutenibilità, sicurezza, usabilità e portabilità. Si usa per garantire che il codice prodotto sia robusto, scalabile e conforme ai requisiti tecnici, riducendo drasticamente il debito tecnico e facilitando la collaborazione tra i membri del team di sviluppo.\n\nNella pratica, una documentazione viva è essenziale per mantenere alta la qualità, integrando file `README.md` aggiornati, documenti ADR in `docs/decisions/` e specifiche API dettagliate. Questi artefatti riducono i costi di onboarding per i nuovi sviluppatori e semplificano le attività di manutenzione a lungo termine, trasformando la conoscenza tacita in un asset aziendale strutturato e facilmente consultabile."
     },
     "en": {
-      "body": "**Software Quality** (ISO/IEC 25010 and ISO 9001) tracks reliability, maintainability, security, usability, and portability. Living documentation (`README.md`, ADRs in `docs/decisions/`, API specs) slashes onboarding and maintenance costs."
+      "body": "Software Quality is a set of metrics based on international standards such as ISO/IEC 25010 and ISO 9001 that measure critical attributes including reliability, maintainability, security, usability, and portability. It is used to ensure that the produced code is robust, scalable, and compliant with technical requirements, drastically reducing technical debt and facilitating seamless collaboration among members of the development team.\n\nIn practice, living documentation is essential to maintain high quality, incorporating updated `README.md` files, ADR documents in `docs/decisions/`, and detailed API specifications. These artifacts reduce onboarding costs for new developers and simplify long-term maintenance activities, effectively transforming tacit knowledge into a structured and easily accessible corporate asset for the entire engineering organization."
     },
     "links": [
       {

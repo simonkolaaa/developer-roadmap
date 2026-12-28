@@ -17,10 +17,10 @@
   },
   "tcpip-encapsulation": {
     "it": {
-      "body": "Lo stack **TCP/IP** (4 livelli: Accesso Rete, Internet, Trasporto, Applicazione) è il modello reale su cui gira Internet. Durante l’invio ogni livello aggiunge il proprio **header** (**incapsulamento**): Dati → Segmento (porta) → Pacchetto (IP) → Frame (MAC + FCS). Alla ricezione avviene il processo inverso (**decapsulamento**)."
+      "body": "Lo stack TCP/IP (Transmission Control Protocol/Internet Protocol) è il modello architetturale standard a quattro livelli che definisce le regole fondamentali per la comunicazione dati su Internet. Si usa per garantire che i pacchetti siano correttamente indirizzati, trasmessi e riassemblati tra dispositivi eterogenei in una rete globale.\n\nDurante la trasmissione, ogni livello aggiunge informazioni di controllo tramite l'incapsulamento, trasformando i dati in segmenti, pacchetti IP e infine frame Ethernet con indirizzi MAC. Alla ricezione, il dispositivo esegue la decapsulazione inversa, rimuovendo gli header per estrarre il payload originale e consegnarlo all'applicazione di destinazione."
     },
     "en": {
-      "body": "The **TCP/IP** stack (4 layers: Network Access, Internet, Transport, Application) powers the real Internet. Outgoing data gains an **header** at each layer (**encapsulation**): Data → Segment (ports) → Packet (IP) → Frame (MAC + FCS), and strips them on arrival (**decapsulation**)."
+      "body": "The TCP/IP (Transmission Control Protocol/Internet Protocol) stack is the standard four-layer architectural model that defines the fundamental rules for data communication over the Internet. It is used to ensure that data packets are correctly addressed, transmitted, and reassembled between heterogeneous devices across a global network.\n\nDuring transmission, each layer adds control information through encapsulation, transforming data into segments, IP packets, and finally Ethernet frames with MAC addresses. Upon reception, the device performs the reverse decapsulation process, stripping headers to extract the original payload for the target application."
     },
     "links": [
       {
@@ -127,10 +127,10 @@
   },
   "ipv6-transition": {
     "it": {
-      "body": "La migrazione da IPv4 a IPv6 avviene gradualmente tramite **Dual Stack** (host e router parlano entrambi i protocolli in parallelo), **Tunneling** (pacchetti IPv6 incapsulati in IPv4) o traduzione **NAT64/DNS64**."
+      "body": "IPv4 vs IPv6 & Dual Stack rappresenta la strategia di coesistenza necessaria per superare l'esaurimento degli indirizzi IPv4 e migrare verso il protocollo IPv6 più moderno. Si usa per garantire la continuità operativa dei servizi di rete mentre le infrastrutture globali passano gradualmente al nuovo standard di indirizzamento a 128 bit.\n\nLa transizione avviene tramite il Dual Stack, dove host e router gestiscono entrambi i protocolli in parallelo, oppure tramite tecniche di tunneling che incapsulano pacchetti IPv6 all'interno di flussi IPv4. Strumenti come NAT64 e DNS64 facilitano ulteriormente l'interoperabilità tra i due mondi, permettendo ai client IPv6 di accedere a risorse legacy ancora confinate in IPv4."
     },
     "en": {
-      "body": "Transition from IPv4 to IPv6 relies on **Dual Stack** (running both stacks side by side), **Tunneling** (encapsulating IPv6 inside IPv4), or **NAT64/DNS64** translation."
+      "body": "IPv4 vs IPv6 & Dual Stack represents the coexistence strategy necessary to overcome IPv4 address exhaustion and migrate to the modern IPv6 protocol. It is used to ensure operational continuity of network services while global infrastructures gradually transition to the new 128-bit addressing standard.\n\nThe transition occurs via Dual Stack, where hosts and routers handle both protocols in parallel, or through tunneling techniques that encapsulate IPv6 packets within IPv4 streams. Tools like NAT64 and DNS64 further facilitate interoperability between the two worlds, allowing IPv6 clients to access legacy resources still confined to IPv4."
     },
     "links": [
       {
@@ -203,10 +203,10 @@
   },
   "router-on-a-stick": {
     "it": {
-      "body": "Per far comunicare due VLAN diverse serve un dispositivo Layer 3. Con **Router-on-a-Stick** si configura una singola porta fisica del router in trunk creando una **sub-interfaccia logica per ogni VLAN** (es. `G0/0.10` con `encapsulation dot1Q 10` e IP gateway della VLAN 10, `G0/0.20` per la VLAN 20)."
+      "body": "Router-on-a-Stick è una tecnica di routing inter-VLAN che permette di collegare più reti locali virtuali utilizzando una singola interfaccia fisica su un router. Si usa per ridurre la complessità del cablaggio fisico, consentendo a dispositivi su VLAN differenti di comunicare tra loro attraverso un unico trunk link configurato sul dispositivo di rete.\n\nIn pratica, si definiscono sub-interfacce logiche come `G0/0.10` e `G0/0.20` sul router, ciascuna associata a una specifica VLAN tramite il protocollo `encapsulation dot1Q`. Il router agisce come gateway predefinito per ogni VLAN, instradando il traffico tra le reti virtuali in base alle tabelle di routing configurate, garantendo isolamento e controllo del traffico inter-VLAN."
     },
     "en": {
-      "body": "Inter-VLAN communication requires Layer 3 routing. **Router-on-a-Stick** terminates a single 802.1Q trunk on one physical router port by defining a **logical sub-interface per VLAN** (e.g. `G0/0.10` with `encapsulation dot1Q 10` and the VLAN 10 gateway IP)."
+      "body": "Router-on-a-Stick is an inter-VLAN routing technique that allows connecting multiple virtual local area networks using a single physical interface on a router. It is used to reduce physical cabling complexity, enabling devices on different VLANs to communicate with each other through a single trunk link configured on the networking device.\n\nIn practice, logical sub-interfaces like `G0/0.10` and `G0/0.20` are defined on the router, each associated with a specific VLAN via the `encapsulation dot1Q` protocol. The router acts as the default gateway for each VLAN, routing traffic between virtual networks based on configured routing tables, ensuring traffic isolation and control."
     },
     "links": [
       {
@@ -314,10 +314,10 @@
   },
   "dns-records": {
     "it": {
-      "body": "I principali **Resource Record (RR)** che configurerai in ogni progetto web sono `A` (nome → IPv4), `AAAA` (nome → IPv6), `CNAME` (alias verso un altro dominio), `MX` (server di posta con priorità), `NS` (name server autoritativi), `TXT` (verifiche dominio, SPF/DKIM/DMARC) e `PTR` (risoluzione inversa IP → nome)."
+      "body": "I Resource Record (RR) sono le voci fondamentali del Domain Name System (DNS) che mappano nomi di dominio verso indirizzi IP o altre risorse di rete. Si usano per gestire la risoluzione dei nomi, permettendo agli utenti di accedere a servizi web, email e server tramite nomi mnemonici anziché indirizzi numerici complessi.\n\nConfigurerai regolarmente record `A` per IPv4, `AAAA` per IPv6 e `CNAME` per creare alias di dominio. Altri record critici includono `MX` per la gestione della posta elettronica, `TXT` per la verifica della proprietà del dominio e protocolli di sicurezza come SPF o DKIM, oltre ai record `PTR` essenziali per la risoluzione inversa da IP a nome host."
     },
     "en": {
-      "body": "Core **Resource Records (RR)** used in every real deployment: `A` (hostname → IPv4), `AAAA` (hostname → IPv6), `CNAME` (domain alias), `MX` (mail exchangers with priority), `NS` (authoritative name servers), `TXT` (domain verification, SPF/DKIM/DMARC), and `PTR` (reverse IP → name lookup)."
+      "body": "Resource Records (RR) are the fundamental entries of the Domain Name System (DNS) that map domain names to IP addresses or other network resources. They are used to manage name resolution, allowing users to access web services, emails, and servers using mnemonic names instead of complex numerical addresses.\n\nYou will regularly configure `A` records for IPv4, `AAAA` for IPv6, and `CNAME` to create domain aliases. Other critical records include `MX` for email management, `TXT` for domain ownership verification and security protocols like SPF or DKIM, as well as `PTR` records essential for reverse resolution from IP to hostname."
     },
     "links": [
       {
@@ -359,10 +359,10 @@
   },
   "ssh-sftp": {
     "it": {
-      "body": "**SSH (porta 22)** fornisce accesso shell remoto cifrato e trasferimento file sicuro (**SFTP / SCP**), sostituendo i vecchi protocolli in chiaro come Telnet e FTP (porta 21). In produzione preferisci sempre l’autenticazione con **coppia di chiavi SSH (Ed25519)** disabilitando il login root con password."
+      "body": "SSH (Secure Shell) è un protocollo di rete crittografico che fornisce un accesso sicuro e cifrato a sistemi remoti, sostituendo i vecchi protocolli insicuri come Telnet. Si usa per l'amministrazione remota di server e per il trasferimento sicuro di file tramite SFTP (SSH File Transfer Protocol), garantendo l'integrità e la riservatezza dei dati.\n\nIn produzione, è fondamentale utilizzare l'autenticazione tramite coppia di chiavi crittografiche come `Ed25519`, disabilitando l'accesso root tramite password. Il comando `ssh` permette di gestire la shell remota, mentre `sftp` o `scp` offrono interfacce sicure per spostare file, eliminando i rischi associati alla trasmissione in chiaro sulla porta 21."
     },
     "en": {
-      "body": "**SSH (port 22)** provides encrypted remote shell access and secure file transfer (**SFTP / SCP**), replacing cleartext legacy protocols such as Telnet and FTP (port 21). In production prefer **Ed25519 SSH key pairs** and disable password-based root login."
+      "body": "SSH (Secure Shell) is a cryptographic network protocol that provides secure, encrypted access to remote systems, replacing older insecure protocols like Telnet. It is used for remote server administration and secure file transfer via SFTP (SSH File Transfer Protocol), ensuring data integrity and confidentiality.\n\nIn production, it is essential to use authentication via cryptographic key pairs like `Ed25519`, while disabling root login via password. The `ssh` command allows managing the remote shell, while `sftp` or `scp` provide secure interfaces for moving files, eliminating the risks associated with clear-text transmission on port 21."
     },
     "links": [
       {
@@ -389,10 +389,10 @@
   },
   "vm-vs-containers": {
     "it": {
-      "body": "Una **VM** virtualizza hardware e include un intero sistema operativo guest (avvio in decine di secondi, GB di RAM). Un **Container (Docker)** condivide il kernel Linux dell’host isolando processi, filesystem e rete tramite *namespaces* e *cgroups* (avvio in millisecondi, immagini leggere)."
+      "body": "Le Virtual Machine (VM) e i Container (Docker) sono tecnologie di virtualizzazione utilizzate per isolare applicazioni e servizi, sebbene con approcci architetturali profondamente diversi. Si usano per ottimizzare l'utilizzo delle risorse hardware e garantire ambienti di esecuzione coerenti tra sviluppo, test e produzione.\n\nUna VM virtualizza l'intero hardware e richiede un sistema operativo guest completo, risultando pesante ma isolata. Al contrario, un container Docker condivide il kernel Linux dell'host utilizzando `namespaces` e `cgroups` per isolare i processi, offrendo un avvio in millisecondi e una gestione estremamente leggera delle risorse applicative."
     },
     "en": {
-      "body": "A **VM** virtualizes hardware and boots a full guest OS (tens of seconds, gigabytes of RAM). A **Container (Docker)** shares the host Linux kernel while isolating processes, filesystems, and networking via *namespaces* and *cgroups* (milliseconds startup, lightweight images)."
+      "body": "Virtual Machines (VMs) and Containers (Docker) are virtualization technologies used to isolate applications and services, albeit with deeply different architectural approaches. They are used to optimize hardware resource utilization and ensure consistent execution environments across development, testing, and production.\n\nA VM virtualizes the entire hardware and requires a full guest operating system, resulting in a heavy but isolated environment. Conversely, a Docker container shares the host's Linux kernel using `namespaces` and `cgroups` to isolate processes, offering millisecond startup times and extremely lightweight management of application resources."
     },
     "links": [
       {
@@ -404,10 +404,10 @@
   },
   "raid-backup-dr": {
     "it": {
-      "body": "Il **RAID** combina più dischi per prestazioni o tolleranza ai guasti (`RAID 0` striping veloce senza ridondanza, `RAID 1` mirroring, `RAID 5/6` parità, `RAID 10` mirroring + striping). Ricorda: **RAID non è un backup** — per il Disaster Recovery applica la regola **3-2-1** (3 copie, 2 supporti diversi, 1 copia offsite)."
+      "body": "RAID (Redundant Array of Independent Disks) è una tecnologia di storage che combina più dischi rigidi per migliorare le prestazioni o garantire la tolleranza ai guasti. Si usa per proteggere i dati da guasti hardware immediati, sebbene non debba mai essere considerato un sostituto di una strategia di backup completa.\n\nConfigurazioni come `RAID 1` offrono mirroring, mentre `RAID 5` o `RAID 10` bilanciano velocità e ridondanza. Per il Disaster Recovery, applica sempre la regola 3-2-1: mantieni 3 copie dei dati su 2 supporti diversi, di cui 1 copia deve essere conservata offsite per proteggersi da eventi catastrofici che potrebbero distruggere l'intero sito primario."
     },
     "en": {
-      "body": "**RAID** combines multiple drives for throughput or fault tolerance (`RAID 0` striping, `RAID 1` mirroring, `RAID 5/6` parity, `RAID 10` mirrored stripes). Remember: **RAID is not a backup** — Disaster Recovery requires the **3-2-1 rule** (3 copies, 2 media types, 1 offsite)."
+      "body": "RAID (Redundant Array of Independent Disks) is a storage technology that combines multiple hard drives to improve performance or ensure fault tolerance. It is used to protect data from immediate hardware failures, although it should never be considered a substitute for a comprehensive backup strategy.\n\nConfigurations like `RAID 1` offer mirroring, while `RAID 5` or `RAID 10` balance speed and redundancy. For Disaster Recovery, always apply the 3-2-1 rule: keep 3 copies of data on 2 different media, of which 1 copy must be stored offsite to protect against catastrophic events that could destroy the entire primary site."
     },
     "links": [
       {

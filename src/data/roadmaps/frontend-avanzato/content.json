@@ -1,38 +1,38 @@
 {
   "microfrontends-core-web-vitals-ssr-webgl-fa": {
     "it": {
-      "body": "Analisi delle strategie per progettare sistemi frontend scalabili e manutenibili. Si esplorano i pattern architetturali per gestire la complessità in progetti enterprise."
+      "body": "Frontend Architecture è l'insieme di decisioni strategiche e pattern strutturali utilizzati per progettare sistemi web scalabili, manutenibili e performanti. Si usa per gestire la complessità crescente nelle applicazioni enterprise, garantendo una separazione chiara delle responsabilità tra i vari moduli.\n\nNella pratica, questo approccio richiede l'analisi di pattern come il Domain-Driven Design e la scelta oculata di tool di build. Si lavora definendo standard di comunicazione tra componenti, ottimizzando la struttura dei file e garantendo che l'architettura supporti l'evoluzione del prodotto senza introdurre debito tecnico critico."
     },
     "en": {
-      "body": "Analysis of strategies to design scalable and maintainable frontend systems. We explore architectural patterns to manage complexity in enterprise projects."
+      "body": "Frontend Architecture is the set of strategic decisions and structural patterns used to design scalable, maintainable, and high-performance web systems. It is used to manage increasing complexity in enterprise applications, ensuring a clear separation of concerns between various modules.\n\nIn practice, this approach requires analyzing patterns like Domain-Driven Design and making careful choices regarding build tools. Developers define communication standards between components, optimize file structures, and ensure the architecture supports product evolution without introducing critical technical debt."
     },
     "links": [],
     "diagram": "flowchart TD\n    FA[Frontend Architecture] --> MF[Microfrontends & Module Federation]\n    FA --> PERF[Core Web Vitals & Performance]\n    FA --> RENDER[SSR / ISR / Streaming Islands]\n    FA --> STATE[State Machines & Reactive Stores]\n    FA --> GFX[WebGL / Shaders / Creative Coding]\n    MF --> MF1[Webpack / Vite Federation]\n    MF --> MF2[Single-SPA & Astro Islands]\n    PERF --> P1[LCP / INP / CLS Optimization]\n    PERF --> P2[Bundle Splitting & Tree Shaking]\n    RENDER --> R1[React Server Components]\n    RENDER --> R2[Edge Middleware & Caching]\n    GFX --> G1[Three.js / Custom GLSL Shaders]\n    GFX --> G2[Framer Motion & Physics Springs]"
   },
   "microfrontends-core-web-vitals-ssr-webgl-mf": {
     "it": {
-      "body": "Architettura che scompone un frontend monolitico in applicazioni indipendenti gestite da team autonomi, orchestrate a runtime o build-time."
+      "body": "Microfrontends & Module Federation è un'architettura che scompone un'applicazione frontend monolitica in unità indipendenti, sviluppate e distribuite da team autonomi. Si usa per permettere a più team di lavorare in parallelo sullo stesso prodotto, orchestrando le diverse parti a runtime o durante la fase di build.\n\nIl funzionamento si basa sulla condivisione dinamica di codice tramite `Module Federation`, che permette di caricare moduli remoti come se fossero locali. Questo approccio riduce i conflitti tra i team e abilita il deployment indipendente, garantendo una maggiore flessibilità operativa e una scalabilità organizzativa superiore."
     },
     "en": {
-      "body": "An architecture that breaks down a monolithic frontend into independent applications managed by autonomous teams, orchestrated at runtime or build-time."
+      "body": "Microfrontends & Module Federation is an architecture that breaks down a monolithic frontend application into independent units, developed and deployed by autonomous teams. It is used to allow multiple teams to work in parallel on the same product, orchestrating different parts at runtime or during the build phase.\n\nIt functions by dynamically sharing code via `Module Federation`, which allows loading remote modules as if they were local. This approach reduces team conflicts and enables independent deployment, ensuring greater operational flexibility and superior organizational scalability."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-perf": {
     "it": {
-      "body": "Metriche fondamentali per misurare la velocità di caricamento percepita (Largest Contentful Paint), la reattività agli input (Interaction to Next Paint) e la stabilità visiva."
+      "body": "Core Web Vitals (LCP, INP, CLS) sono metriche fondamentali definite da Google per misurare oggettivamente l'esperienza utente reale su una pagina web. Si usano per valutare la velocità di caricamento, la reattività agli input dell'utente e la stabilità visiva durante il rendering iniziale.\n\nQuesti indicatori includono il `Largest Contentful Paint` per il caricamento, l'`Interaction to Next Paint` per la reattività e il `Cumulative Layout Shift` per la stabilità. Monitorare questi valori permette di identificare colli di bottiglia nel rendering e migliorare drasticamente il posizionamento SEO e la soddisfazione degli utenti finali."
     },
     "en": {
-      "body": "Fundamental metrics for measuring perceived loading speed (Largest Contentful Paint), responsiveness to input (Interaction to Next Paint), and visual stability."
+      "body": "Core Web Vitals (LCP, INP, CLS) are fundamental metrics defined by Google to objectively measure real user experience on a web page. They are used to evaluate loading speed, responsiveness to user input, and visual stability during the initial rendering process.\n\nThese indicators include `Largest Contentful Paint` for loading, `Interaction to Next Paint` for responsiveness, and `Cumulative Layout Shift` for stability. Monitoring these values allows developers to identify rendering bottlenecks and drastically improve both SEO rankings and overall end-user satisfaction."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-render": {
     "it": {
-      "body": "Combinazione di Server-Side Rendering (SSR), Incremental Static Regeneration (ISR) e idratazione selettiva (Astro Islands) per ridurre a zero il JS non necessario."
+      "body": "Hybrid Rendering & Islands Architecture è una strategia che combina Server-Side Rendering (SSR), Incremental Static Regeneration (ISR) e idratazione selettiva per ottimizzare le prestazioni. Si usa per eliminare il JavaScript non necessario, inviando al browser solo le parti interattive della pagina.\n\nL'implementazione sfrutta il concetto di `Astro Islands`, dove solo componenti specifici vengono resi interattivi tramite idratazione parziale. Questo riduce drasticamente il tempo di caricamento iniziale, poiché il resto della pagina rimane HTML statico, garantendo un'esperienza utente estremamente fluida e veloce su ogni dispositivo."
     },
     "en": {
-      "body": "Combination of Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), and selective hydration (Astro Islands) to reduce unnecessary JS to zero."
+      "body": "Hybrid Rendering & Islands Architecture is a strategy that combines Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), and selective hydration to optimize performance. It is used to eliminate unnecessary JavaScript, sending only the interactive parts of the page to the browser.\n\nImplementation leverages the concept of `Astro Islands`, where only specific components are made interactive through partial hydration. This drastically reduces initial load time, as the rest of the page remains static HTML, ensuring an extremely fluid and fast user experience across all devices."
     },
     "links": [
       {
@@ -44,64 +44,64 @@
   },
   "microfrontends-core-web-vitals-ssr-webgl-state": {
     "it": {
-      "body": "Gestione deterministica dello stato con XState, Zustand o Nanostores per prevenire stati impossibili e race condition nelle UI complesse."
+      "body": "State Machines & Atomic State è un approccio alla gestione dello stato che utilizza modelli deterministici per prevenire errori logici e race condition nelle interfacce. Si usa per garantire che l'applicazione si trovi sempre in uno stato valido, rendendo il comportamento della UI prevedibile e facile da testare.\n\nStrumenti come `XState` permettono di definire macchine a stati finite, mentre `Zustand` o `Nanostores` gestiscono lo stato atomico in modo reattivo. Questo metodo elimina gli stati impossibili, semplificando la manutenzione del codice e migliorando la robustezza complessiva delle applicazioni web complesse e dinamiche."
     },
     "en": {
-      "body": "Deterministic state management using XState, Zustand, or Nanostores to prevent impossible states and race conditions in complex UIs."
+      "body": "State Machines & Atomic State is a state management approach that uses deterministic models to prevent logical errors and race conditions in interfaces. It is used to ensure the application is always in a valid state, making UI behavior predictable and easy to test.\n\nTools like `XState` allow defining finite state machines, while `Zustand` or `Nanostores` handle atomic state reactively. This method eliminates impossible states, simplifying code maintenance and improving the overall robustness of complex and dynamic web applications."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-gfx": {
     "it": {
-      "body": "Programmazione GPU tramite Vertex e Fragment Shader GLSL per distorsioni ottiche, fluid dynamics e tipografia cinetica a 60fps."
+      "body": "WebGL, GLSL Shaders & Motion Physics è una tecnologia che abilita il rendering grafico 3D e 2D ad alte prestazioni direttamente nel browser tramite la GPU. Si usa per creare esperienze visive avanzate, come distorsioni ottiche, simulazioni di fluidi e tipografia cinetica fluida a 60fps.\n\nIl lavoro avviene scrivendo `Vertex` e `Fragment Shader` in linguaggio `GLSL`, che vengono compilati ed eseguiti direttamente dalla scheda video. Questo permette di manipolare pixel e vertici in tempo reale, superando i limiti del DOM tradizionale per ottenere effetti grafici complessi e altamente performanti."
     },
     "en": {
-      "body": "GPU programming via GLSL Vertex and Fragment Shaders for optical distortions, fluid dynamics, and kinetic typography at 60fps."
+      "body": "WebGL, GLSL Shaders & Motion Physics is a technology that enables high-performance 3D and 2D graphics rendering directly in the browser via the GPU. It is used to create advanced visual experiences, such as optical distortions, fluid simulations, and fluid kinetic typography at 60fps.\n\nWork involves writing `Vertex` and `Fragment Shader` code in `GLSL`, which are compiled and executed directly by the graphics card. This allows for real-time manipulation of pixels and vertices, bypassing traditional DOM limitations to achieve complex and highly performant visual effects."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-mf1": {
     "it": {
-      "body": "Configurazione avanzata di Module Federation utilizzando Webpack o Vite. Permette la condivisione dinamica di dipendenze tra build indipendenti."
+      "body": "Webpack / Vite Federation è una configurazione avanzata che permette di condividere codice e dipendenze tra build indipendenti in modo dinamico. Si usa per abilitare l'architettura a micro-frontend, consentendo a diverse applicazioni di consumare moduli remoti senza dover ricompilare l'intero sistema.\n\nAttraverso il plugin `Module Federation`, è possibile esporre e consumare componenti o librerie tramite un file `remoteEntry.js`. Questa tecnologia gestisce automaticamente il caricamento asincrono delle dipendenze condivise, garantendo che le versioni siano compatibili e riducendo drasticamente i tempi di build e deployment nel ciclo di vita del software."
     },
     "en": {
-      "body": "Advanced Module Federation configuration using Webpack or Vite. It allows for dynamic sharing of dependencies between independent builds."
+      "body": "Webpack / Vite Federation is an advanced configuration that allows sharing code and dependencies between independent builds dynamically. It is used to enable micro-frontend architecture, allowing different applications to consume remote modules without needing to recompile the entire system.\n\nThrough the `Module Federation` plugin, it is possible to expose and consume components or libraries via a `remoteEntry.js` file. This technology automatically manages the asynchronous loading of shared dependencies, ensuring version compatibility and drastically reducing build and deployment times in the software lifecycle."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-mf2": {
     "it": {
-      "body": "Implementazione di framework agnostici per il micro-frontend e architetture a isole per il rendering ibrido. Ottimizza il caricamento delle risorse in base al contesto."
+      "body": "Single-SPA & Astro Islands sono framework e pattern utilizzati per implementare architetture frontend agnostiche e rendering ibrido ottimizzato. Si usano per integrare diverse tecnologie in un'unica pagina o per ottimizzare il caricamento delle risorse in base al contesto di utilizzo dell'utente.\n\n`Single-SPA` permette di orchestrare più framework come React, Vue o Angular nello stesso micro-frontend, mentre le isole di `Astro` isolano l'interattività per minimizzare il JavaScript inviato al client. Queste soluzioni sono essenziali per mantenere le performance elevate in sistemi complessi che richiedono modularità e scalabilità nel lungo periodo."
     },
     "en": {
-      "body": "Implementation of framework-agnostic micro-frontend solutions and island architectures for hybrid rendering. It optimizes resource loading based on context."
+      "body": "Single-SPA & Astro Islands are frameworks and patterns used to implement agnostic frontend architectures and optimized hybrid rendering. They are used to integrate different technologies into a single page or to optimize resource loading based on the user's specific context.\n\n`Single-SPA` allows orchestrating multiple frameworks like React, Vue, or Angular within the same micro-frontend, while `Astro` islands isolate interactivity to minimize JavaScript sent to the client. These solutions are essential for maintaining high performance in complex systems that require long-term modularity and scalability."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-p1": {
     "it": {
-      "body": "Tecniche pratiche per migliorare il punteggio dei Core Web Vitals. Analizziamo come ottimizzare il rendering critico e ridurre il blocco del main thread."
+      "body": "LCP / INP / CLS Optimization è l'insieme di tecniche ingegneristiche mirate a migliorare le metriche di performance percepite dagli utenti. Si usa per ridurre il blocco del main thread, ottimizzare il caricamento delle risorse critiche e garantire un'esperienza di navigazione fluida e reattiva.\n\nLe strategie includono il pre-caricamento delle risorse, l'ottimizzazione delle immagini e l'uso di `code splitting` per evitare il blocco del rendering. Analizzando i report di performance, si interviene sul codice per minimizzare i task lunghi e stabilizzare il layout, garantendo punteggi elevati nei Core Web Vitals e una migliore fidelizzazione degli utenti."
     },
     "en": {
-      "body": "Practical techniques to improve Core Web Vitals scores. We analyze how to optimize critical rendering and reduce main thread blocking."
+      "body": "LCP / INP / CLS Optimization is the set of engineering techniques aimed at improving performance metrics perceived by users. It is used to reduce main thread blocking, optimize critical resource loading, and ensure a smooth and responsive browsing experience.\n\nStrategies include resource preloading, image optimization, and the use of `code splitting` to avoid rendering blocks. By analyzing performance reports, developers intervene on the code to minimize long tasks and stabilize the layout, ensuring high scores in Core Web Vitals and better user retention."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-p2": {
     "it": {
-      "body": "Strategie avanzate per ridurre la dimensione del bundle JS. Analisi del dead code e ottimizzazione della consegna degli asset per una performance ottimale."
+      "body": "Bundle Splitting & Tree Shaking sono tecniche di ottimizzazione del build process per ridurre la dimensione dei file JavaScript inviati al browser. Si usano per eliminare il codice morto e suddividere il bundle in pezzi più piccoli, migliorando drasticamente il tempo di caricamento iniziale.\n\nIl `Tree Shaking` rimuove automaticamente le esportazioni inutilizzate durante la fase di build, mentre il `Bundle Splitting` divide il codice in chunk caricati solo quando necessario. Queste pratiche, supportate da tool come Webpack o Vite, sono fondamentali per garantire che le applicazioni web moderne siano leggere, veloci e performanti anche su connessioni limitate."
     },
     "en": {
-      "body": "Advanced strategies to reduce JS bundle size. Dead code analysis and asset delivery optimization for maximum performance."
+      "body": "Bundle Splitting & Tree Shaking are build process optimization techniques used to reduce the size of JavaScript files sent to the browser. They are used to eliminate dead code and split the bundle into smaller chunks, drastically improving initial load time.\n\n`Tree Shaking` automatically removes unused exports during the build phase, while `Bundle Splitting` divides code into chunks loaded only when necessary. These practices, supported by tools like Webpack or Vite, are essential to ensure that modern web applications remain lightweight, fast, and performant even on limited connections."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-r1": {
     "it": {
-      "body": "Esplorazione del modello React Server Components per ridurre il footprint di JavaScript sul client. Integrazione tra codice server e client per prestazioni superiori."
+      "body": "React Server Components è un modello architetturale avanzato che permette di eseguire componenti direttamente sul server, riducendo drasticamente il footprint di JavaScript inviato al client. Si usa per ottimizzare le prestazioni delle applicazioni complesse, eliminando la necessità di inviare bundle pesanti per parti dell'interfaccia che non richiedono interattività.\n\nNella pratica, questo approccio integra il codice server e client, consentendo di accedere direttamente a database o file system senza API intermedie. Utilizzando estensioni come `.server.js`, gli sviluppatori possono mantenere la logica pesante lato server, migliorando il caricamento iniziale e la scalabilità complessiva dell'applicazione."
     },
     "en": {
-      "body": "Exploration of the React Server Components model to reduce the client-side JavaScript footprint. Integration between server and client code for superior performance."
+      "body": "React Server Components is an advanced architectural model that allows components to run directly on the server, significantly reducing the JavaScript footprint sent to the client. It is used to optimize the performance of complex applications by eliminating the need to send heavy bundles for UI parts that do not require client-side interactivity.\n\nIn practice, this approach integrates server and client code, enabling direct access to databases or file systems without intermediate APIs. By using extensions like `.server.js`, developers can keep heavy logic on the server side, improving initial page loads and the overall scalability of the application."
     },
     "links": [
       {
@@ -113,274 +113,274 @@
   },
   "microfrontends-core-web-vitals-ssr-webgl-r2": {
     "it": {
-      "body": "Utilizzo delle funzioni Edge e strategie di caching distribuito per accelerare il tempo di risposta. Fondamentale per la scalabilità globale delle applicazioni."
+      "body": "Edge Middleware & Caching è un insieme di tecniche che sfrutta le funzioni distribuite sulla rete Edge e strategie di caching intelligente per accelerare drasticamente i tempi di risposta. Si usa per ridurre la latenza geografica, servendo contenuti statici o dinamici il più vicino possibile all'utente finale.\n\nQueste soluzioni permettono di intercettare le richieste HTTP prima che raggiungano l'origine, manipolando header o eseguendo logiche di autenticazione in millisecondi. Implementare strategie di `stale-while-revalidate` o gestire il caching distribuito è fondamentale per garantire una scalabilità globale robusta e reattiva."
     },
     "en": {
-      "body": "Use of Edge functions and distributed caching strategies to accelerate response time. Essential for global application scalability."
+      "body": "Edge Middleware & Caching is a set of techniques that leverages functions distributed across the Edge network and intelligent caching strategies to drastically accelerate response times. It is used to reduce geographic latency by serving static or dynamic content as close as possible to the end user.\n\nThese solutions allow developers to intercept HTTP requests before they reach the origin, manipulating headers or executing authentication logic in milliseconds. Implementing `stale-while-revalidate` strategies or managing distributed caching is essential to ensure robust and responsive global scalability."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-g1": {
     "it": {
-      "body": "Creazione di esperienze 3D immersive tramite Three.js e scrittura di shader custom in GLSL. Manipolazione avanzata della geometria e degli effetti visivi."
+      "body": "Three.js / Custom GLSL Shaders è un ecosistema per la creazione di esperienze 3D immersive nel browser, basato sulle API WebGL per il rendering grafico accelerato via hardware. Si usa per sviluppare visualizzazioni complesse, interfacce creative e mondi tridimensionali che superano i limiti del DOM tradizionale.\n\nIl lavoro reale prevede la manipolazione avanzata della geometria e la scrittura di shader custom in GLSL per definire il comportamento di luci, ombre e texture. Attraverso l'uso di `BufferGeometry` e `ShaderMaterial`, è possibile ottenere effetti visivi unici e performanti che trasformano radicalmente l'estetica di un progetto web."
     },
     "en": {
-      "body": "Creation of immersive 3D experiences using Three.js and writing custom GLSL shaders. Advanced manipulation of geometry and visual effects."
+      "body": "Three.js / Custom GLSL Shaders is an ecosystem for creating immersive 3D experiences in the browser, based on WebGL APIs for hardware-accelerated graphic rendering. It is used to develop complex visualizations, creative interfaces, and three-dimensional worlds that go beyond the limitations of the traditional DOM.\n\nReal-world work involves advanced geometry manipulation and writing custom shaders in GLSL to define the behavior of lights, shadows, and textures. Through the use of `BufferGeometry` and `ShaderMaterial`, it is possible to achieve unique and performant visual effects that radically transform the aesthetics of a web project."
     },
     "links": []
   },
   "microfrontends-core-web-vitals-ssr-webgl-g2": {
     "it": {
-      "body": "Animazioni basate sulla fisica per interfacce utente fluide. Gestione delle transizioni utilizzando molle e dinamiche di movimento naturali."
+      "body": "Framer Motion & Physics Springs è una libreria di animazione avanzata che integra dinamiche basate sulla fisica per creare interfacce utente fluide e naturali. Si usa per gestire transizioni complesse, garantendo che ogni movimento rispetti le leggi del moto e offra un feedback tattile superiore all'utente.\n\nIl cuore di questa tecnologia risiede nell'uso di molle fisiche, che permettono di definire parametri come `stiffness`, `damping` e `mass` per controllare il comportamento delle animazioni. Sostituendo le classiche interpolazioni lineari con queste dinamiche, si ottengono interazioni molto più organiche e piacevoli in ogni componente dell'applicazione."
     },
     "en": {
-      "body": "Physics-based animations for fluid user interfaces. Handling transitions using springs and natural motion dynamics."
+      "body": "Framer Motion & Physics Springs is an advanced animation library that integrates physics-based dynamics to create fluid and natural user interfaces. It is used to manage complex transitions, ensuring that every movement respects the laws of motion and provides superior tactile feedback to the user.\n\n the core of this technology lies in the use of physics springs, which allow developers to define parameters like `stiffness`, `damping`, and `mass` to control animation behavior. By replacing classic linear interpolations with these dynamics, one can achieve much more organic and pleasant interactions across every component of the application."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-re": {
     "it": {
-      "body": "Analisi profonda dell'architettura di React, del motore Fiber e del concurrent rendering. Comprendere come React gestisce il rendering e gli aggiornamenti dello stato."
+      "body": "React.js Internals è lo studio approfondito dell'architettura interna di React, focalizzato sul motore Fiber e sul paradigma del concurrent rendering. Si usa per comprendere come la libreria gestisce internamente il ciclo di vita dei componenti e l'aggiornamento dello stato in scenari ad alta complessità.\n\nAnalizzare il funzionamento di Fiber permette di capire come React frammenta il lavoro di rendering in unità gestibili, evitando il blocco del thread principale. Conoscere questi meccanismi è essenziale per ottimizzare le performance, risolvere colli di bottiglia e sfruttare appieno le funzionalità avanzate introdotte nelle versioni più recenti."
     },
     "en": {
-      "body": "Deep dive into React's architecture, the Fiber engine, and concurrent rendering. Understanding how React manages rendering and state updates."
+      "body": "React.js Internals is the in-depth study of React's internal architecture, focusing on the Fiber engine and the concurrent rendering paradigm. It is used to understand how the library internally manages component lifecycles and state updates in high-complexity scenarios.\n\nAnalyzing the inner workings of Fiber allows developers to understand how React breaks down rendering work into manageable units, avoiding main thread blocking. Knowing these mechanisms is essential for optimizing performance, resolving bottlenecks, and fully leveraging the advanced features introduced in the most recent versions."
     },
     "links": [],
     "diagram": "graph TD\n    RE[React.js] --> HOK[Hooks]\n    RE --> VDOM[Virtual DOM]\n    RE --> REND[Rendering]\n    \n    HOK --> H1[useState]\n    HOK --> H2[useEffect]\n    HOK --> H3[useContext]"
   },
   "react-internals-fiber-concurrent-rendering-hok": {
     "it": {
-      "body": "Analisi approfondita del funzionamento interno degli Hooks all'interno del motore di React Fiber. Esploriamo come il Concurrent Rendering gestisce lo stato e il ciclo di vita dei componenti in modo asincrono."
+      "body": "Advanced React Hooks Architecture è l'analisi tecnica del funzionamento interno degli Hooks all'interno del motore di React Fiber. Si usa per comprendere come React mantenga lo stato tra i vari render e come il concurrent rendering gestisca l'esecuzione asincrona dei componenti.\n\nApprofondire questo tema significa esplorare come la libreria utilizza liste collegate per memorizzare i valori degli hook e come le dipendenze influenzano il ciclo di vita. Comprendere la gestione interna di `useMemo` o `useCallback` permette di scrivere codice più efficiente, evitando re-render inutili e migliorando la stabilità dell'applicazione."
     },
     "en": {
-      "body": "Deep dive into the internal mechanics of Hooks within the React Fiber engine. We explore how Concurrent Rendering manages component state and lifecycles asynchronously."
+      "body": "Advanced React Hooks Architecture is the technical analysis of how Hooks function internally within the React Fiber engine. It is used to understand how React maintains state across various renders and how concurrent rendering manages the asynchronous execution of components.\n\nDelving into this topic means exploring how the library uses linked lists to store hook values and how dependencies influence the component lifecycle. Understanding the internal management of `useMemo` or `useCallback` allows developers to write more efficient code, avoiding unnecessary re-renders and improving application stability."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-vdom": {
     "it": {
-      "body": "Una copia leggera del DOM reale utilizzata da React per calcolare le modifiche minime necessarie, ottimizzando significativamente le prestazioni di rendering attraverso l'algoritmo di differenziazione."
+      "body": "Virtual DOM è una rappresentazione leggera e in memoria del DOM reale, utilizzata da React per ottimizzare le operazioni di aggiornamento dell'interfaccia utente. Si usa per minimizzare le manipolazioni dirette del DOM, che sono costose in termini di performance, calcolando solo le differenze necessarie tramite l'algoritmo di riconciliazione.\n\nQuando lo stato cambia, React crea un nuovo Virtual DOM tree e lo confronta con quello precedente, identificando i cambiamenti minimi da applicare. Questo processo di diffing permette di aggiornare solo i nodi necessari, garantendo un'interfaccia fluida anche in applicazioni con una struttura di componenti estremamente complessa e dinamica."
     },
     "en": {
-      "body": "A lightweight representation of the real DOM that React uses to compute the minimal changes needed, significantly optimizing rendering performance through the reconciliation algorithm."
+      "body": "Virtual DOM is a lightweight, in-memory representation of the real DOM, used by React to optimize user interface update operations. It is used to minimize direct DOM manipulations, which are performance-intensive, by calculating only the necessary changes through the reconciliation algorithm.\n\nWhen state changes, React creates a new Virtual DOM tree and compares it with the previous one, identifying the minimal changes to apply. This diffing process allows for updating only the necessary nodes, ensuring a fluid interface even in applications with an extremely complex and dynamic component structure."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-rend": {
     "it": {
-      "body": "Esplorazione del meccanismo di Fiber che permette di interrompere e riprendere il processo di rendering. Questa tecnica migliora drasticamente l'esperienza utente in applicazioni complesse."
+      "body": "Concurrent Rendering Strategies è l'esplorazione del meccanismo di Fiber che permette a React di interrompere, riprendere o abbandonare il processo di rendering. Si usa per mantenere l'interfaccia reattiva anche durante operazioni pesanti, dando priorità agli aggiornamenti critici rispetto a quelli secondari.\n\nQuesta architettura trasforma il rendering in un processo asincrono e non bloccante, migliorando drasticamente la percezione di velocità dell'utente. Utilizzando strumenti come `useTransition` o `useDeferredValue`, gli sviluppatori possono gestire il rendering in modo intelligente, garantendo che le interazioni dell'utente rimangano fluide e immediate."
     },
     "en": {
-      "body": "Exploration of the Fiber mechanism that allows the rendering process to be interrupted and resumed. This technique drastically improves user experience in complex applications."
+      "body": "Concurrent Rendering Strategies is the exploration of the Fiber mechanism that allows React to interrupt, resume, or abandon the rendering process. It is used to keep the interface responsive even during heavy operations, prioritizing critical updates over secondary ones.\n\nThis architecture transforms rendering into an asynchronous and non-blocking process, drastically improving the user's perception of speed. By using tools like `useTransition` or `useDeferredValue`, developers can manage rendering intelligently, ensuring that user interactions remain fluid and immediate."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-h1": {
     "it": {
-      "body": "Analisi di basso livello su come React memorizza e aggiorna lo stato tramite le liste collegate all'interno di un componente Fiber. Vediamo come la reattività viene orchestrata durante i cicli di aggiornamento."
+      "body": "Advanced useState Internals è lo studio di basso livello su come React gestisce e memorizza lo stato all'interno di un componente Fiber. Si usa per comprendere la reattività del framework e come le liste collegate permettano di mantenere i dati tra i vari cicli di aggiornamento.\n\nAnalizzare come `useState` viene implementato internamente rivela come React identifichi ogni hook tramite la sua posizione nell'ordine di esecuzione. Comprendere questo meccanismo è fondamentale per evitare errori comuni e per ottimizzare la gestione di stati complessi, garantendo che la sincronizzazione tra dati e interfaccia sia sempre coerente e performante."
     },
     "en": {
-      "body": "Low-level analysis of how React stores and updates state using linked lists within a Fiber component. We examine how reactivity is orchestrated during update cycles."
+      "body": "Advanced useState Internals is the low-level study of how React manages and stores state within a Fiber component. It is used to understand the framework's reactivity and how linked lists allow data to be maintained across various update cycles.\n\nAnalyzing how `useState` is implemented internally reveals how React identifies each hook by its position in the execution order. Understanding this mechanism is fundamental to avoiding common errors and optimizing the management of complex states, ensuring that the synchronization between data and interface is always consistent and performant."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-h2": {
     "it": {
-      "body": "Studio approfondito del ciclo di vita degli effetti e di come React ne programma l'esecuzione in modo differito per non bloccare il thread principale. Gestione corretta delle sottoscrizioni e delle chiamate API."
+      "body": "useEffect and Effect Scheduling è l'analisi approfondita del ciclo di vita degli effetti in React e di come il framework ne pianifica l'esecuzione. Si usa per gestire correttamente le operazioni asincrone, le sottoscrizioni e le chiamate API, evitando di bloccare il thread principale durante il rendering.\n\nReact posticipa l'esecuzione degli effetti dopo che il browser ha completato il paint, garantendo un'interfaccia fluida. Comprendere come funzionano le dipendenze e la fase di clean-up è essenziale per evitare memory leak e garantire che ogni effetto sia eseguito esattamente quando necessario, mantenendo l'applicazione sincronizzata con le sorgenti dati esterne."
     },
     "en": {
-      "body": "In-depth study of the effect lifecycle and how React schedules their execution deferredly to avoid blocking the main thread. Proper handling of subscriptions and API calls."
+      "body": "useEffect and Effect Scheduling is the in-depth analysis of the effect lifecycle in React and how the framework schedules their execution. It is used to correctly manage asynchronous operations, subscriptions, and API calls, avoiding blocking the main thread during rendering.\n\nReact defers the execution of effects until after the browser has completed the paint, ensuring a fluid interface. Understanding how dependencies and the clean-up phase work is essential to avoid memory leaks and ensure that every effect is executed exactly when needed, keeping the application synchronized with external data sources."
     },
     "links": []
   },
   "react-internals-fiber-concurrent-rendering-h3": {
     "it": {
-      "body": "Comprensione delle prestazioni legate al sistema di Context, analizzando come le propagazioni degli aggiornamenti influenzano il rendering dei componenti figli all'interno del modello Fiber."
+      "body": "useContext è un hook di React che permette di consumare valori forniti da un Context senza passare esplicitamente le proprietà attraverso ogni livello dell'albero dei componenti. Si usa per condividere dati globali come temi, autenticazione o impostazioni di localizzazione in modo efficiente.\n\nNella pratica, l'uso di useContext richiede attenzione alle prestazioni poiché ogni aggiornamento del valore del contesto causa il re-rendering di tutti i componenti che lo consumano. Analizzando il modello Fiber, è fondamentale ottimizzare le propagazioni degli aggiornamenti per evitare colli di bottiglia nel rendering dei figli."
     },
     "en": {
-      "body": "Understanding performance implications of the Context system, analyzing how update propagations influence the rendering of child components within the Fiber model."
+      "body": "useContext is a React hook that allows components to consume values provided by a Context without explicitly passing props through every level of the component tree. It is used to share global data such as themes, authentication state, or localization settings across an application efficiently.\n\nIn practice, using useContext requires careful performance consideration because every context value update triggers a re-render of all consuming components. By analyzing the Fiber model, developers must optimize update propagation to prevent rendering bottlenecks."
     },
     "links": []
   },
   "state-machines-distributed-client-state-s": {
     "it": {
-      "body": "Architettura dello stato in applicazioni enterprise, con enfasi sulle macchine a stati per gestire logiche di business complesse. Riduzione degli errori di sincronizzazione tra client e server."
+      "body": "Lo State Management è l'architettura che definisce come i dati di un'applicazione vengono archiviati, aggiornati e sincronizzati tra i vari componenti. Si usa per gestire logiche di business complesse e garantire che l'interfaccia rifletta sempre lo stato corrente del sistema.\n\nPer applicazioni enterprise, l'adozione di macchine a stati permette di definire transizioni prevedibili, riducendo drasticamente gli errori di sincronizzazione tra client e server. Strumenti come `XState` aiutano a modellare flussi di lavoro complessi in modo deterministico e testabile."
     },
     "en": {
-      "body": "State architecture for enterprise applications, with an emphasis on state machines for handling complex business logic. Reducing synchronization errors between client and server."
+      "body": "State Management is the architecture that defines how application data is stored, updated, and synchronized across various components. It is used to handle complex business logic and ensure that the user interface always accurately reflects the current state of the system.\n\nFor enterprise applications, adopting state machines allows for defining predictable transitions, drastically reducing synchronization errors between client and server. Tools like `XState` help model complex workflows in a deterministic and testable manner."
     },
     "links": [],
     "diagram": "graph TD\n    S[State Management] --> L[Local State]\n    S --> G[Global State]\n    L --> US[useState]\n    G --> RD[Redux / Toolkit]\n    G --> ZU[Zustand]\n    G --> CT[Context API]"
   },
   "state-machines-distributed-client-state-l": {
     "it": {
-      "body": "Strategie ottimali per la gestione dello stato locale per prevenire render superflui e migliorare la manutenibilità del codice nei componenti più complessi."
+      "body": "Il Local State è la gestione dei dati confinati all'interno di un singolo componente o di una piccola porzione dell'albero dei componenti. Si usa per mantenere informazioni temporanee come input di form, stati di apertura di modali o interazioni locali dell'interfaccia utente.\n\nStrategie ottimali prevedono l'uso di `useState` o `useReducer` per prevenire render superflui e mantenere il codice pulito. Una corretta gestione del ciclo di vita locale migliora significativamente la manutenibilità, isolando le responsabilità e facilitando il refactoring dei componenti complessi."
     },
     "en": {
-      "body": "Optimal strategies for managing local state to prevent unnecessary renders and improve code maintainability in complex components."
+      "body": "Local State refers to the management of data confined within a single component or a small subtree of the application. It is used to maintain temporary information such as form inputs, modal visibility states, or local user interface interactions.\n\nOptimal strategies involve using `useState` or `useReducer` to prevent unnecessary renders and keep code clean. Proper local lifecycle management significantly improves maintainability by isolating responsibilities and facilitating the refactoring of complex components."
     },
     "links": []
   },
   "state-machines-distributed-client-state-g": {
     "it": {
-      "body": "Approcci moderni alla gestione dello stato globale per garantire coerenza e scalabilità. Confronto tra approcci centralizzati e distribuiti in applicazioni di larga scala."
+      "body": "Il Global State è l'insieme dei dati condivisi che devono essere accessibili da più parti dell'applicazione indipendentemente dalla gerarchia dei componenti. Si usa per mantenere la coerenza dei dati critici, come il profilo utente o il carrello, in tutta l'interfaccia.\n\nApprocci moderni includono l'uso di librerie specializzate per garantire scalabilità e performance. Il confronto tra soluzioni centralizzate e distribuite permette di scegliere il pattern più adatto, bilanciando la semplicità di implementazione con la necessità di mantenere uno stato coerente e reattivo."
     },
     "en": {
-      "body": "Modern approaches to global state management to ensure consistency and scalability. Comparing centralized and distributed patterns in large-scale applications."
+      "body": "Global State is the collection of shared data that must be accessible from multiple parts of the application regardless of the component hierarchy. It is used to maintain the consistency of critical data, such as user profiles or shopping carts, across the entire user interface.\n\nModern approaches include using specialized libraries to ensure scalability and performance. Comparing centralized and distributed solutions allows developers to choose the most suitable pattern, balancing implementation simplicity with the need for a consistent and reactive state."
     },
     "links": []
   },
   "state-machines-distributed-client-state-us": {
     "it": {
-      "body": "Principi avanzati di incapsulamento dello stato per facilitare il testing e il riutilizzo dei componenti. Gestione dello stato derivato per mantenere la sincronizzazione dei dati."
+      "body": "useState è l'hook fondamentale di React per aggiungere e gestire lo stato interno all'interno di un componente funzionale. Si usa per memorizzare valori che cambiano nel tempo e che devono innescare un aggiornamento dell'interfaccia grafica quando vengono modificati.\n\nPrincipi avanzati di incapsulamento dello stato facilitano il testing e il riutilizzo dei componenti in contesti diversi. Gestire correttamente lo stato derivato, evitando duplicazioni inutili, è essenziale per mantenere la sincronizzazione dei dati e prevenire bug legati a stati inconsistenti durante il ciclo di vita."
     },
     "en": {
-      "body": "Advanced principles of state encapsulation to facilitate testing and component reuse. Handling derived state to maintain data synchronization."
+      "body": "useState is the fundamental React hook for adding and managing internal state within a functional component. It is used to store values that change over time and that must trigger a user interface update whenever they are modified.\n\nAdvanced state encapsulation principles facilitate testing and component reusability in different contexts. Correctly managing derived state, while avoiding unnecessary duplication, is essential to maintain data synchronization and prevent bugs related to inconsistent states during the lifecycle."
     },
     "links": []
   },
   "state-machines-distributed-client-state-rd": {
     "it": {
-      "body": "L'insieme di strumenti ufficiale per lo sviluppo Redux, progettato per semplificare radicalmente il boilerplate e configurare un'architettura robusta basata su slice."
+      "body": "Redux Toolkit è l'insieme di strumenti ufficiale progettato per semplificare radicalmente lo sviluppo con Redux, riducendo la complessità del codice. Si usa per gestire lo stato globale in applicazioni complesse dove è necessaria una struttura prevedibile e centralizzata.\n\nGrazie all'architettura basata su `createSlice` e `configureStore`, è possibile eliminare il boilerplate eccessivo tipico delle versioni precedenti. Questo approccio permette di configurare rapidamente un'architettura robusta, facilitando la manutenzione e l'integrazione di middleware potenti per la gestione di effetti collaterali."
     },
     "en": {
-      "body": "The official toolset for Redux development, designed to radically simplify boilerplate and set up a robust slice-based architecture."
+      "body": "Redux Toolkit is the official set of tools designed to radically simplify development with Redux by reducing code complexity. It is used to manage global state in complex applications where a predictable and centralized structure is required.\n\nThanks to the architecture based on `createSlice` and `configureStore`, it is possible to eliminate the excessive boilerplate typical of previous versions. This approach allows for quickly configuring a robust architecture, facilitating maintenance and the integration of powerful middleware for side-effect management."
     },
     "links": []
   },
   "state-machines-distributed-client-state-zu": {
     "it": {
-      "body": "Esplorazione di Zustand come alternativa performante per la gestione dello stato. Libreria ultra-leggera che semplifica radicalmente l'accesso allo stato globale senza complicati provider."
+      "body": "Zustand è una libreria di gestione dello stato ultra-leggera e performante che offre un'alternativa moderna ai sistemi più complessi. Si usa per semplificare l'accesso allo stato globale senza la necessità di avvolgere l'intera applicazione in provider ingombranti.\n\nLa sua API basata su hook permette di sottoscriversi selettivamente ai cambiamenti di stato, minimizzando i re-render inutili. È una soluzione ideale per chi cerca un equilibrio tra semplicità di configurazione e prestazioni elevate in applicazioni frontend di qualsiasi dimensione."
     },
     "en": {
-      "body": "Exploring Zustand as a high-performance alternative for state management. An ultra-lightweight library that simplifies global state access without complicated providers."
+      "body": "Zustand is an ultra-lightweight and performant state management library that offers a modern alternative to more complex systems. It is used to simplify global state access without the need to wrap the entire application in cumbersome providers.\n\nIts hook-based API allows for selective subscription to state changes, minimizing unnecessary re-renders. It is an ideal solution for those seeking a balance between configuration simplicity and high performance in frontend applications of any size."
     },
     "links": []
   },
   "state-machines-distributed-client-state-ct": {
     "it": {
-      "body": "Sistema nativo di React per il passaggio di dati attraverso l'albero dei componenti, evitando il prop-drilling. Analisi dei casi d'uso ottimali per evitare problemi di prestazioni."
+      "body": "La Context API è il sistema nativo di React progettato per trasmettere dati attraverso l'albero dei componenti senza dover passare manualmente le proprietà. Si usa per evitare il fenomeno del prop-drilling, rendendo i dati accessibili a qualsiasi livello della gerarchia.\n\nSebbene sia potente, è necessario seguire le best practice per evitare problemi di prestazioni legati a render non necessari. Analizzare i casi d'uso ottimali, come la gestione di temi o preferenze utente, garantisce che il sistema rimanga efficiente anche in applicazioni di grandi dimensioni."
     },
     "en": {
-      "body": "React's native system for passing data through the component tree, avoiding prop-drilling. Analyzing optimal use cases to prevent performance bottlenecks."
+      "body": "The Context API is the native React system designed to pass data through the component tree without having to manually pass props. It is used to avoid the prop-drilling phenomenon, making data accessible at any level of the hierarchy.\n\nAlthough powerful, it is necessary to follow best practices to avoid performance issues related to unnecessary renders. Analyzing optimal use cases, such as managing themes or user preferences, ensures that the system remains efficient even in large-scale applications."
     },
     "links": []
   },
   "typescript-type-level-programming-fe": {
     "it": {
-      "body": "Approfondimento sulle tecniche di programmazione di alto livello in TypeScript per garantire l'integrità dei dati nel frontend. Utilizzo di tipi avanzati per componenti complessi."
+      "body": "La Frontend Mastery con TypeScript rappresenta l'abilità di sfruttare il sistema di tipi avanzato per costruire interfacce robuste e manutenibili. Si usa per definire contratti chiari tra i componenti e garantire che le interazioni con le API siano sempre sicure.\n\nAttraverso l'uso di tipi condizionali, mapped types e utility avanzate, è possibile modellare logiche complesse direttamente nel sistema di tipi. Questo approccio riduce drasticamente i bug a runtime, migliorando l'esperienza di sviluppo e la qualità del codice prodotto in progetti frontend su larga scala."
     },
     "en": {
-      "body": "Deep dive into advanced TypeScript programming techniques to ensure data integrity in the frontend. Leveraging advanced types for complex components."
+      "body": "Frontend Mastery with TypeScript represents the ability to leverage the advanced type system to build robust and maintainable interfaces. It is used to define clear contracts between components and ensure that interactions with APIs are always type-safe.\n\nThrough the use of conditional types, mapped types, and advanced utilities, it is possible to model complex logic directly within the type system. This approach drastically reduces runtime bugs, improving the developer experience and the quality of code produced in large-scale frontend projects."
     },
     "links": [],
     "diagram": "graph TD\n    FE[Frontend Mastery] --> JS[JS & TS Core]\n    FE --> HTML_CSS[Modern HTML & CSS]\n    FE --> OPT[A11y & Performance]\n    \n    JS --> JS1[ES6+ Syntax]\n    JS --> JS2[Type Systems - Generics/Utility]\n    JS --> JS3[Asynchronous - Event Loop]\n    \n    HTML_CSS --> HC1[Semantic HTML & ARIA]\n    HTML_CSS --> HC2[Cascade Layers - @layer]\n    HTML_CSS --> HC3[Container Queries]\n    \n    OPT --> O1[Core Web Vitals - LCP/FID/CLS]\n    OPT --> O2[SEO Fundamentals]\n    OPT --> O3[Accessibility - WCAG/ARIA]"
   },
   "typescript-type-level-programming-js": {
     "it": {
-      "body": "Analisi dei pilastri di JavaScript e TypeScript per scrivere codice più sicuro e performante. Integrazione dei concetti di type-safety nelle moderne pipeline di sviluppo frontend."
+      "body": "I JS (JavaScript) e TS (TypeScript) Core Fundamentals sono i pilastri fondamentali necessari per padroneggiare lo sviluppo web moderno. Si usano per comprendere come il linguaggio gestisce memoria, asincronia e tipi, garantendo una base solida per ogni applicazione.\n\nL'integrazione della type-safety nelle pipeline di sviluppo permette di scrivere codice più sicuro e performante. Comprendere profondamente `async/await`, le closure e il sistema di inferenza dei tipi di TypeScript è essenziale per risolvere problemi complessi e ottimizzare le prestazioni del frontend."
     },
     "en": {
-      "body": "Analysis of the core foundations of JavaScript and TypeScript for writing safer and more performant code. Integrating type-safety concepts into modern frontend development pipelines."
+      "body": "JS (JavaScript) and TS (TypeScript) Core Fundamentals are the essential pillars required to master modern web development. They are used to understand how the language handles memory, asynchrony, and types, providing a solid foundation for any application.\n\nIntegrating type-safety into development pipelines allows for writing safer and more performant code. Deeply understanding `async/await`, closures, and TypeScript's type inference system is essential for solving complex problems and optimizing frontend performance."
     },
     "links": []
   },
   "typescript-type-level-programming-html-css": {
     "it": {
-      "body": "Approfondimento approfondito sulle pratiche di Modern HTML & CSS per la creazione di interfacce web moderne e scalabili. Vengono analizzate le specifiche più recenti per garantire una struttura solida."
+      "body": "Modern HTML & CSS è l'insieme delle specifiche e delle tecniche attuali utilizzate per strutturare e stilizzare interfacce web scalabili. Si usa per creare layout robusti, manutenibili e semanticamente corretti, garantendo una solida base per ogni applicazione moderna.\n\nNella pratica, questo approccio sfrutta le ultime novità del linguaggio come `Flexbox`, `Grid` e le proprietà personalizzate per gestire stili complessi. L'obiettivo è scrivere codice pulito che rispetti gli standard del W3C, riducendo la dipendenza da framework esterni e migliorando la leggibilità del DOM."
     },
     "en": {
-      "body": "In-depth study of Modern HTML & CSS practices for creating modern and scalable web interfaces. The latest specifications are analyzed to ensure a solid structure."
+      "body": "Modern HTML & CSS is the collection of current specifications and techniques used to structure and style scalable web interfaces. It is used to build robust, maintainable, and semantically correct layouts, providing a solid foundation for any modern application.\n\nIn practice, this approach leverages the latest language features such as `Flexbox`, `Grid`, and custom properties to manage complex styles. The goal is to write clean code that adheres to W3C standards, reducing dependency on external frameworks and improving DOM readability."
     },
     "links": []
   },
   "typescript-type-level-programming-opt": {
     "it": {
-      "body": "Analisi combinata di accessibilità e performance per garantire che le applicazioni web siano veloci e utilizzabili da qualsiasi utente. Un approccio olistico per migliorare l'esperienza utente complessiva."
+      "body": "A11y (Accessibility) & Performance è l'integrazione di pratiche volte a rendere le applicazioni web veloci e fruibili da qualsiasi utente, indipendentemente dalle abilità. Si usa per abbattere le barriere digitali e ottimizzare i tempi di caricamento, migliorando l'esperienza utente complessiva.\n\nL'approccio prevede l'uso di strumenti di audit per monitorare metriche critiche e l'implementazione di pattern inclusivi. Si lavora attivamente su `lazy loading`, ottimizzazione delle risorse e corretta gerarchia semantica per garantire un'esperienza fluida e accessibile a tutti."
     },
     "en": {
-      "body": "Combined analysis of accessibility and performance to ensure web applications are fast and usable by any user. A holistic approach to improving the overall user experience."
+      "body": "A11y (Accessibility) & Performance is the integration of practices aimed at making web applications fast and usable by any user, regardless of their abilities. It is used to break down digital barriers and optimize loading times, enhancing the overall user experience.\n\nThis approach involves using audit tools to monitor critical metrics and implementing inclusive patterns. Developers actively work on `lazy loading`, resource optimization, and correct semantic hierarchy to ensure a fluid and accessible experience for everyone."
     },
     "links": []
   },
   "typescript-type-level-programming-js1": {
     "it": {
-      "body": "Studio delle funzionalità moderne di ECMAScript per scrivere codice JavaScript più pulito, modulare ed efficiente. Utilizzo di arrow functions, destrutturazione e moduli nativi."
+      "body": "ES6+ (ECMAScript 2015+) Syntax è l'evoluzione moderna del linguaggio JavaScript che introduce costrutti potenti per scrivere codice più modulare ed efficiente. Si usa per semplificare la logica applicativa, migliorare la leggibilità e gestire meglio il flusso dei dati.\n\nIl lavoro quotidiano si basa sull'uso di `arrow functions`, destrutturazione di oggetti e array, e l'importazione di moduli nativi tramite `import/export`. Queste funzionalità permettono di ridurre drasticamente la verbosità del codice, facilitando la manutenzione di progetti complessi."
     },
     "en": {
-      "body": "Study of modern ECMAScript features to write cleaner, more modular, and efficient JavaScript code. Use of arrow functions, destructuring, and native modules."
+      "body": "ES6+ (ECMAScript 2015+) Syntax is the modern evolution of the JavaScript language that introduces powerful constructs for writing more modular and efficient code. It is used to simplify application logic, improve readability, and better manage data flow.\n\nDaily work relies on using `arrow functions`, object and array destructuring, and native module imports via `import/export`. These features allow developers to drastically reduce code verbosity, making it easier to maintain complex projects."
     },
     "links": []
   },
   "typescript-type-level-programming-js2": {
     "it": {
-      "body": "Uso di Generics e Utility Types (Record, Pick, Omit) per creare interfacce flessibili e tipizzazione sicura. Permette di catturare errori direttamente in fase di compilazione."
+      "body": "Advanced TypeScript è un set di funzionalità avanzate del linguaggio che estende JavaScript con una tipizzazione statica rigorosa e flessibile. Si usa per prevenire errori comuni in fase di compilazione, garantendo che le interfacce siano sempre coerenti e sicure.\n\nSi utilizzano concetti avanzati come `Generics`, `Mapped Types` e utility integrate come `Record`, `Pick` o `Omit` per modellare dati complessi. Questo approccio trasforma lo sviluppo in un processo più prevedibile, riducendo drasticamente i bug critici nel codice prodotto."
     },
     "en": {
-      "body": "Usage of Generics and Utility Types (Record, Pick, Omit) to create flexible interfaces and type safety. It allows capturing errors directly during the compilation phase."
+      "body": "Advanced TypeScript is a set of sophisticated language features that extends JavaScript with rigorous and flexible static typing. It is used to prevent common errors during compilation, ensuring that interfaces are always consistent and type-safe.\n\nDevelopers utilize advanced concepts like `Generics`, `Mapped Types`, and built-in utilities such as `Record`, `Pick`, or `Omit` to model complex data. This approach transforms development into a more predictable process, drastically reducing critical bugs in production code."
     },
     "links": []
   },
   "typescript-type-level-programming-js3": {
     "it": {
-      "body": "Il cuore di JavaScript che gestisce l'esecuzione asincrona, permettendo di non bloccare il browser durante operazioni lunghe. Gestione ottimale della coda dei microtask e macrotask."
+      "body": "L'Event Loop è il meccanismo fondamentale di JavaScript che gestisce l'esecuzione asincrona, permettendo al browser di non bloccarsi durante operazioni pesanti. Si usa per orchestrare correttamente le chiamate API, i timer e le interazioni utente in un ambiente single-threaded.\n\nIl funzionamento si basa sulla distinzione tra `macrotasks` e `microtasks`, gestendo la coda di esecuzione in modo efficiente. Comprendere come `async/await` e le `Promises` interagiscono con questo ciclo è essenziale per scrivere codice performante e privo di blocchi indesiderati."
     },
     "en": {
-      "body": "The heart of JavaScript that manages asynchronous execution, preventing the browser from blocking during long operations. Optimal management of the microtask and macrotask queues."
+      "body": "The Event Loop is the fundamental JavaScript mechanism that manages asynchronous execution, allowing the browser to remain responsive during heavy operations. It is used to correctly orchestrate API calls, timers, and user interactions in a single-threaded environment.\n\nIts operation relies on the distinction between `macrotasks` and `microtasks`, managing the execution queue efficiently. Understanding how `async/await` and `Promises` interact with this loop is essential for writing performant, non-blocking code."
     },
     "links": []
   },
   "typescript-type-level-programming-hc1": {
     "it": {
-      "body": "Insieme di pratiche (ARIA roles, contrasto, testi alternativi) per rendere il web inclusivo anche per chi usa screen reader. Garantisce la conformità agli standard internazionali."
+      "body": "Web Accessibility (A11y) è l'insieme di standard e pratiche progettate per rendere il web inclusivo, permettendo a chiunque di navigare senza ostacoli. Si usa per garantire che siti e applicazioni siano pienamente compatibili con tecnologie assistive come gli screen reader.\n\nL'implementazione richiede l'uso corretto di `ARIA roles`, un contrasto cromatico adeguato e testi alternativi per le immagini. Seguendo le linee guida internazionali, si assicura che l'interfaccia sia navigabile tramite tastiera e comprensibile per ogni tipologia di utente."
     },
     "en": {
-      "body": "Set of practices (ARIA roles, contrast, alternative texts) to make the web inclusive even for screen reader users. Ensures compliance with international standards."
+      "body": "Web Accessibility (A11y) is the set of standards and practices designed to make the web inclusive, allowing everyone to navigate without barriers. It is used to ensure that websites and applications are fully compatible with assistive technologies like screen readers.\n\nImplementation requires the correct use of `ARIA roles`, adequate color contrast, and alternative text for images. By following international guidelines, developers ensure the interface is keyboard-navigable and understandable for every type of user."
     },
     "links": []
   },
   "typescript-type-level-programming-hc2": {
     "it": {
-      "body": "Studio approfondito della regola @layer in CSS per gestire la specificità dei selettori in modo controllato. Evita conflitti di stile indesiderati nei progetti di grandi dimensioni."
+      "body": "Cascade Layers (@layer) è una funzionalità CSS che permette di gestire la specificità dei selettori in modo esplicito e controllato. Si usa per organizzare gli stili in livelli gerarchici, evitando conflitti indesiderati tra diverse parti di un progetto di grandi dimensioni.\n\nDefinendo i layer con la regola `@layer`, è possibile stabilire l'ordine di priorità indipendentemente dalla posizione nel file CSS. Questo approccio risolve definitivamente i problemi legati alla sovrascrittura accidentale delle regole, rendendo il foglio di stile molto più prevedibile."
     },
     "en": {
-      "body": "In-depth study of the @layer rule in CSS to manage selector specificity in a controlled manner. Prevents unwanted style conflicts in large-scale projects."
+      "body": "Cascade Layers (@layer) is a CSS feature that allows for explicit and controlled management of selector specificity. It is used to organize styles into hierarchical layers, avoiding unwanted conflicts between different parts of large-scale projects.\n\nBy defining layers with the `@layer` rule, developers can establish priority order regardless of the position in the CSS file. This approach definitively solves issues related to accidental rule overriding, making stylesheets much more predictable."
     },
     "links": []
   },
   "typescript-type-level-programming-hc3": {
     "it": {
-      "body": "La nuova frontiera del design reattivo: permette agli elementi di cambiare stile in base alla dimensione del proprio contenitore invece dell'intera viewport. Offre una modularità senza precedenti."
+      "body": "Container Queries sono una tecnica CSS rivoluzionaria che permette agli elementi di adattarsi in base alle dimensioni del loro contenitore padre. Si usa per creare componenti modulari e flessibili che funzionano correttamente in qualsiasi contesto di layout, superando i limiti delle media queries.\n\nUtilizzando la sintassi `@container`, è possibile definire stili condizionali che reagiscono dinamicamente allo spazio disponibile. Questo approccio abilita una vera architettura a componenti, dove ogni elemento è responsabile del proprio adattamento visivo senza dipendere dalla viewport."
     },
     "en": {
-      "body": "The new frontier of responsive design: it allows elements to change style based on the size of their container instead of the entire viewport. It offers unprecedented modularity."
+      "body": "Container Queries are a revolutionary CSS technique that allows elements to adapt based on the dimensions of their parent container. It is used to create modular and flexible components that function correctly in any layout context, overcoming the limitations of media queries.\n\nBy using the `@container` syntax, developers can define conditional styles that react dynamically to available space. This approach enables true component-based architecture, where each element is responsible for its own visual adaptation without depending on the viewport."
     },
     "links": []
   },
   "typescript-type-level-programming-o1": {
     "it": {
-      "body": "Metriche di Google (LCP, FID, CLS) che misurano velocità di caricamento, interattività e stabilità visiva delle pagine. Fondamentali per ottimizzare l'esperienza utente e il posizionamento sui motori di ricerca."
+      "body": "Core Web Vitals sono le metriche ufficiali di Google che misurano la qualità dell'esperienza utente in termini di velocità, interattività e stabilità visiva. Si usano per identificare colli di bottiglia nelle prestazioni e migliorare il posizionamento sui motori di ricerca.\n\nGli indicatori chiave includono `LCP` per il caricamento, `INP` per l'interattività e `CLS` per la stabilità. Ottimizzare questi valori richiede un monitoraggio costante e interventi mirati su script, immagini e rendering per garantire un'esperienza utente eccellente e rapida."
     },
     "en": {
-      "body": "Google metrics (LCP, FID, CLS) that measure loading speed, interactivity, and visual stability of pages. Essential for optimizing user experience and search engine ranking."
+      "body": "Core Web Vitals are Google's official metrics that measure the quality of the user experience in terms of speed, interactivity, and visual stability. They are used to identify performance bottlenecks and improve search engine rankings.\n\nKey indicators include `LCP` for loading, `INP` for interactivity, and `CLS` for layout stability. Optimizing these values requires constant monitoring and targeted interventions on scripts, images, and rendering to ensure an excellent and fast user experience."
     },
     "links": []
   },
   "typescript-type-level-programming-o2": {
     "it": {
-      "body": "Ottimizzazione per i motori di ricerca tramite meta tag, semantica HTML5 e performance per migliorare il ranking del sito. Aiuta i contenuti a raggiungere il pubblico di riferimento in modo efficace."
+      "body": "SEO (Search Engine Optimization) Fundamentals è l'insieme di strategie tecniche e di contenuto per migliorare la visibilità di un sito sui motori di ricerca. Si usa per garantire che i contenuti siano facilmente indicizzabili e raggiungibili dal pubblico di riferimento.\n\nIl processo include l'uso corretto di tag semantici `HTML5`, meta tag ottimizzati e una struttura URL pulita. L'attenzione alle performance e alla velocità di caricamento completa il quadro, rendendo il sito non solo visibile, ma anche altamente competitivo nel ranking organico."
     },
     "en": {
-      "body": "Search engine optimization using meta tags, HTML5 semantics, and performance to improve site ranking. It helps content reach the target audience effectively."
+      "body": "SEO (Search Engine Optimization) Fundamentals is the set of technical and content strategies used to improve a website's visibility on search engines. It is used to ensure that content is easily indexable and reachable by the target audience.\n\nThe process includes the correct use of `HTML5` semantic tags, optimized meta tags, and a clean URL structure. Attention to performance and loading speed completes the picture, making the site not only visible but also highly competitive in organic rankings."
     },
     "links": []
   },
   "typescript-type-level-programming-o3": {
     "it": {
-      "body": "Approfondimento sulle direttive WCAG e sui ruoli ARIA per la conformità legale e tecnica dell'accessibilità web. Garantisce che le applicazioni siano utilizzabili da persone con disabilità visive o motorie."
+      "body": "L'accessibilità (A11y) basata su WCAG (Web Content Accessibility Guidelines) e ARIA (Accessible Rich Internet Applications) è l'insieme di standard internazionali progettati per rendere i contenuti web fruibili da chiunque, incluse le persone con disabilità. Si usa per garantire che interfacce complesse, componenti dinamici e strutture semantiche siano correttamente interpretati dalle tecnologie assistive come gli screen reader.\n\nNella pratica, l'implementazione richiede l'uso corretto di attributi `aria-*` per descrivere stati e proprietà di elementi non nativi, assicurando che ogni interazione sia accessibile via tastiera. È fondamentale testare il flusso di navigazione tramite `tabindex` e verificare il contrasto cromatico, rispettando le linee guida WCAG per raggiungere i livelli di conformità richiesti in contesti professionali."
     },
     "en": {
-      "body": "Deep dive into WCAG guidelines and ARIA roles for legal and technical compliance in web accessibility. Ensures applications are usable by people with visual or motor disabilities."
+      "body": "Accessibility (A11y) based on WCAG (Web Content Accessibility Guidelines) and ARIA (Accessible Rich Internet Applications) is a set of international standards designed to make web content usable by everyone, including people with disabilities. It is used to ensure that complex interfaces, dynamic components, and semantic structures are correctly interpreted by assistive technologies such as screen readers.\n\nIn practice, implementation requires the correct use of `aria-*` attributes to describe states and properties of non-native elements, ensuring every interaction is keyboard accessible. It is essential to test navigation flows using `tabindex` and verify color contrast, strictly adhering to WCAG guidelines to achieve the compliance levels required in professional environments."
     },
     "links": []
   }

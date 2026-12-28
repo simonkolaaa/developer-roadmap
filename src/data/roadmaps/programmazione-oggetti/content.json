@@ -1,10 +1,10 @@
 {
   "01-modellazione-e-oggetti-02-dall-idea-al-progetto-uml": {
     "it": {
-      "body": "La Programmazione Orientata agli Oggetti non si concentra sul come risolvere un problema passo dopo passo, ma sul chi è responsabile di fare cosa. Iniziamo a pensare in termini di oggetti, entità autonome dotate di caratteristiche e azioni proprie."
+      "body": "UML (Unified Modeling Language) è un linguaggio di modellazione standardizzato utilizzato per visualizzare, specificare e documentare la struttura di un sistema software. Si usa per tradurre requisiti astratti in una rappresentazione grafica chiara, definendo le responsabilità delle entità prima di scrivere una sola riga di codice.\n\nNella pratica, la programmazione orientata agli oggetti sposta il focus dal flusso procedurale al chi è responsabile di ogni azione. Attraverso l'uso di diagrammi, identifichiamo entità autonome dotate di caratteristiche e comportamenti propri, trasformando concetti complessi in un progetto solido e manutenibile che guida lo sviluppo successivo."
     },
     "en": {
-      "body": "Object-Oriented Programming does not focus on how to solve a problem step by step, but rather on who is responsible for doing what. We start thinking in terms of objects, which are autonomous entities with their own characteristics and actions."
+      "body": "UML (Unified Modeling Language) is a standardized modeling language used to visualize, specify, and document the structure of a software system. It is used to translate abstract requirements into a clear graphical representation, defining the responsibilities of entities before writing a single line of code.\n\nIn practice, object-oriented programming shifts the focus from procedural flow to who is responsible for each action. Through diagrams, we identify autonomous entities equipped with their own characteristics and behaviors, transforming complex concepts into a solid and maintainable design that guides subsequent development."
     },
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
@@ -12,10 +12,10 @@
   },
   "01-modellazione-e-oggetti-03-dal-progetto-al-codice-python": {
     "it": {
-      "body": "Partendo dal nostro progetto UML per la classe Personaggio, vediamo come costruirla usando il codice Python. La traduzione da un diagramma UML di base a una classe Python risulta quasi diretta."
+      "body": "La sintassi `class` in Python è il costrutto fondamentale che permette di definire un modello o blueprint per creare oggetti con attributi e metodi specifici. Si usa per trasformare un diagramma UML in codice eseguibile, garantendo che ogni istanza della classe rispetti la struttura definita nel progetto iniziale.\n\nLa traduzione da un diagramma UML a una classe Python è un processo quasi diretto e lineare. Definendo la classe, stabiliamo le basi per l'incapsulamento dei dati e la definizione delle funzionalità, permettendo al programmatore di istanziare oggetti che rappresentano entità del mondo reale in modo coerente e organizzato."
     },
     "en": {
-      "body": "Starting from our UML design for the Character class, we examine how to build it using Python code. Translating a basic UML diagram into a Python class is a nearly direct process."
+      "body": "The `class` syntax in Python is the fundamental construct that allows defining a blueprint to create objects with specific attributes and methods. It is used to translate a UML diagram into executable code, ensuring that every instance of the class adheres to the structure defined in the initial design.\n\nThe translation from a UML diagram to a Python class is an almost direct and linear process. By defining the class, we establish the foundations for data encapsulation and functionality, allowing the programmer to instantiate objects that represent real-world entities in a consistent and organized manner."
     },
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        +punti_vita: int\n        +livello: int\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
@@ -23,10 +23,10 @@
   },
   "02-costruzione-delle-classi-02-costruttori-e-incapsulamento": {
     "it": {
-      "body": "Per evitare approcci fragili e la dimenticanza di attributi fondamentali, utilizziamo il costruttore. Questo metodo speciale chiamato init viene eseguito automaticamente per inizializzare lo stato dell'oggetto."
+      "body": "Il costruttore è un metodo speciale, definito in Python come `__init__`, utilizzato per inizializzare lo stato interno di un oggetto al momento della sua creazione. Si usa per evitare approcci fragili, garantendo che ogni istanza parta con gli attributi necessari correttamente configurati ed evitando dimenticanze pericolose.\n\nL'incapsulamento protegge l'integrità dei dati raggruppando attributi e comportamenti all'interno della classe. Grazie al costruttore, possiamo forzare la validazione dei dati in ingresso, assicurando che l'oggetto sia sempre in uno stato valido e coerente durante tutto il suo ciclo di vita all'interno dell'applicazione."
     },
     "en": {
-      "body": "To avoid fragile approaches and forgotten fundamental attributes, we use the constructor. This special init method executes automatically to initialize the state of the object."
+      "body": "The constructor is a special method, defined in Python as `__init__`, used to initialize the internal state of an object at the moment of its creation. It is used to avoid fragile approaches, ensuring that every instance starts with the necessary attributes correctly configured and preventing dangerous omissions.\n\nEncapsulation protects data integrity by grouping attributes and behaviors within the class. Thanks to the constructor, we can enforce validation of input data, ensuring that the object is always in a valid and consistent state throughout its lifecycle within the application."
     },
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        +nome: str\n        -punti_vita: int\n        -livello: int\n        +__init__(nome, livello)\n        +presentati() void\n        +attacca(bersaglio) void\n    }",
@@ -34,30 +34,30 @@
   },
   "02-costruzione-delle-classi-03-accesso-controllato-properties": {
     "it": {
-      "body": "Abbiamo incapsulato i nostri dati, ma ora sorge la necessità di leggerli o modificarli in modo sicuro. In Python, questo viene risolto in modo elegante e potente attraverso l'uso delle properties."
+      "body": "Le `properties` in Python sono un meccanismo potente che permette di gestire l'accesso agli attributi di una classe in modo controllato e sicuro. Si usano per implementare logiche di lettura e scrittura personalizzate, mantenendo l'interfaccia pubblica dell'oggetto pulita mentre si proteggono i dati interni da modifiche non autorizzate.\n\nAttraverso l'uso del decoratore `@property`, possiamo definire metodi che si comportano come attributi, permettendo di aggiungere validazioni o trasformazioni al volo. Questo approccio elegante risolve il problema dell'incapsulamento, offrendo un controllo granulare senza complicare l'interazione con l'oggetto stesso."
     },
     "en": {
-      "body": "We have encapsulated our data, but now the need arises to read or modify it securely. In Python, this is solved elegantly and powerfully through the use of properties."
+      "body": "Properties in Python are a powerful mechanism that allows managing access to class attributes in a controlled and secure way. They are used to implement custom read and write logic, keeping the public interface of the object clean while protecting internal data from unauthorized modifications.\n\nThrough the use of the `@property` decorator, we can define methods that behave like attributes, allowing us to add validation or transformations on the fly. This elegant approach solves the encapsulation problem, offering granular control without complicating the interaction with the object itself."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/03_Accesso_Controllato_Properties.md"
   },
   "02-costruzione-delle-classi-04-metodi-speciali": {
     "it": {
-      "body": "Un oggetto in Python può essere stampato, confrontato e persino sommato implementando i metodi speciali. Questi metodi, delimitati da doppi underscore, permettono di definire comportamenti nativi per le nostre classi."
+      "body": "I metodi speciali, noti anche come dunder methods, sono funzioni predefinite in Python che iniziano e terminano con un doppio underscore, come `__str__` o `__add__`. Si usano per definire comportamenti nativi per le nostre classi, permettendo agli oggetti di interagire con gli operatori del linguaggio in modo intuitivo.\n\nImplementando questi metodi, possiamo rendere le nostre classi estremamente espressive, consentendo operazioni come la stampa formattata, il confronto tra istanze o l'esecuzione di calcoli matematici. Questo approccio permette di integrare perfettamente i nostri oggetti personalizzati nel ecosistema Python, rendendo il codice più leggibile e naturale."
     },
     "en": {
-      "body": "An object in Python can be printed, compared, and even added by implementing special methods. These methods, bounded by double underscores, allow us to define native behaviors for our classes."
+      "body": "Special methods, also known as dunder methods, are predefined functions in Python that start and end with a double underscore, such as `__str__` or `__add__`. They are used to define native behaviors for our classes, allowing objects to interact with language operators in an intuitive way.\n\nBy implementing these methods, we can make our classes extremely expressive, allowing operations like formatted printing, comparison between instances, or performing mathematical calculations. This approach allows us to integrate our custom objects perfectly into the Python ecosystem, making the code more readable and natural."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/02_Costruzione_delle_Classi/04_Metodi_Speciali.md"
   },
   "03-relazioni-tra-classi-02-ereditarieta-e-polimorfismo": {
     "it": {
-      "body": "L'ereditarietà permette a una sottoclasse di ereditare attributi e metodi da una superclasse. Questa relazione di tipo è un si utilizza quando una classe rappresenta una versione specializzata di un'altra."
+      "body": "L'ereditarietà è un meccanismo della programmazione a oggetti che permette a una sottoclasse di derivare attributi e metodi da una superclasse, stabilendo una relazione di tipo \"IS-A\". Si usa per creare gerarchie di classi, promuovendo il riutilizzo del codice e la specializzazione delle funzionalità.\n\nIl polimorfismo completa questo concetto permettendo a oggetti di classi diverse di rispondere allo stesso metodo in modi differenti. Insieme, queste tecniche permettono di scrivere codice flessibile e modulare, dove le classi derivate possono estendere o sovrascrivere il comportamento ereditato per adattarsi a contesti specifici."
     },
     "en": {
-      "body": "Inheritance allows a subclass to inherit attributes and methods from a superclass. This is-a relationship is used when a class represents a specialized version of another."
+      "body": "Inheritance is an object-oriented programming mechanism that allows a subclass to derive attributes and methods from a superclass, establishing an \"IS-A\" relationship. It is used to create class hierarchies, promoting code reuse and the specialization of functionalities.\n\nPolymorphism complements this concept by allowing objects of different classes to respond to the same method in different ways. Together, these techniques allow writing flexible and modular code, where derived classes can extend or override inherited behavior to adapt to specific contexts."
     },
     "links": [],
     "diagram": "classDiagram\n    class Personaggio {\n        -nome: str\n        -punti_vita: int\n        +attacca(bersaglio) void\n    }\n    class Guerriero {\n        +forza: int\n        +attacco_potenziato(bersaglio) void\n    }\n    class Mago {\n        +mana: int\n        +lancia_incantesimo(bersaglio) void\n    }\n\n    Personaggio <|-- Guerriero\n    Personaggio <|-- Mago",
@@ -65,10 +65,10 @@
   },
   "03-relazioni-tra-classi-03-associazioni-e-collaborazione": {
     "it": {
-      "body": "La relazione ha un modella come oggetti indipendenti collaborano tra loro attraverso le associazioni. Comprendere questi legami è cruciale per tradurre correttamente i diagrammi UML in codice funzionante."
+      "body": "L'associazione è una relazione tra classi che modella come oggetti indipendenti collaborano tra loro, definendo un legame di tipo \"HAS-A\". Si usa per collegare entità distinte che devono interagire senza necessariamente condividere una gerarchia di ereditarietà, permettendo la composizione di sistemi complessi.\n\nComprendere queste collaborazioni è fondamentale per tradurre correttamente i diagrammi UML in codice funzionante. Attraverso le associazioni, un oggetto può mantenere riferimenti ad altri oggetti, delegando compiti o scambiando informazioni, il che rende l'architettura del software più dinamica e facile da gestire nel tempo."
     },
     "en": {
-      "body": "The has-a relationship models how independent objects collaborate through associations. Understanding these links is crucial for correctly translating UML diagrams into working code."
+      "body": "Association is a relationship between classes that models how independent objects collaborate with each other, defining an \"HAS-A\" relationship. It is used to link distinct entities that must interact without necessarily sharing an inheritance hierarchy, allowing for the composition of complex systems.\n\nUnderstanding these collaborations is crucial for correctly translating UML diagrams into working code. Through associations, an object can maintain references to other objects, delegating tasks or exchanging information, which makes the software architecture more dynamic and easier to manage over time."
     },
     "links": [],
     "diagram": "classDiagram\n    Personaggio \"1\" -- \"1\" Inventario : possiede",
@@ -76,31 +76,31 @@
   },
   "03-relazioni-tra-classi-03-l-eroe-e-il-mondo": {
     "it": {
-      "body": "Questo esercizio mette in pratica ereditarietà, polimorfismo e composizione per espandere il progetto RPG. L'obiettivo consiste nel specializzare i personaggi definendo guerrieri e maghi con attributi dedicati."
+      "body": "Questo esercizio applica i concetti di ereditarietà, polimorfismo e composizione per espandere un sistema di gioco di ruolo (RPG). Si usa per consolidare la capacità di progettare classi che collaborano tra loro, specializzando i personaggi come guerrieri o maghi attraverso una struttura gerarchica ben definita.\n\nL'obiettivo è integrare la logica di gioco in un sistema coerente, dove l'ereditarietà definisce le caratteristiche comuni e la composizione gestisce le interazioni con il mondo circostante. Attraverso questa pratica, si impara a bilanciare la specializzazione delle classi con la necessità di mantenere un sistema flessibile e facilmente estensibile."
     },
     "en": {
-      "body": "This exercise puts inheritance, polymorphism, and composition into practice to expand the RPG project. The objective is to specialize characters by defining warriors and mages with dedicated attributes."
+      "body": "This exercise applies the concepts of inheritance, polymorphism, and composition to expand a role-playing game (RPG) system. It is used to consolidate the ability to design classes that collaborate with each other, specializing characters as warriors or mages through a well-defined hierarchical structure.\n\nThe goal is to integrate game logic into a coherent system, where inheritance defines common characteristics and composition handles interactions with the surrounding world. Through this practice, one learns to balance class specialization with the need to maintain a flexible and easily extensible system."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/03_Relazioni_tra_Classi/03_L_Eroe_e_il_Mondo.md"
   },
   "04-progettazione-sistemi-complessi-uml-02-analisi-dei-requisiti-": {
     "it": {
-      "body": "Finora abbiamo modellato e implementato sistemi relativamente semplici, con poche classi. Ma come si affronta un problema complesso, descritto da un lungo testo di requisiti? L'obiettivo di questo modulo è imparare a trasformare quella descrizione in un progetto UML robusto."
+      "body": "L'analisi dei requisiti è il processo critico di estrazione delle necessità funzionali da una descrizione testuale per trasformarle in un modello architetturale. Si usa per affrontare problemi complessi, garantendo che il progetto UML finale sia robusto, completo e capace di rispondere a tutte le specifiche richieste dal cliente.\n\nAffrontare un sistema complesso richiede una strategia di design che scomponga il problema in entità gestibili e relazioni chiare. Attraverso l'analisi, identifichiamo le classi principali, le loro responsabilità e le interazioni necessarie, creando una base solida che riduce drasticamente il rischio di errori durante la fase di implementazione del codice."
     },
     "en": {
-      "body": "So far we have modeled and implemented relatively simple systems with few classes. However, how do you approach a complex problem described by a lengthy requirements text? The goal of this module is to learn how to transform that description into a robust UML design."
+      "body": "Requirements analysis is the critical process of extracting functional needs from a textual description to transform them into an architectural model. It is used to tackle complex problems, ensuring that the final UML design is robust, complete, and capable of meeting all the specifications requested by the client.\n\nTackling a complex system requires a design strategy that breaks the problem down into manageable entities and clear relationships. Through analysis, we identify the main classes, their responsibilities, and the necessary interactions, creating a solid foundation that drastically reduces the risk of errors during the code implementation phase."
     },
     "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/02_Analisi_dei_Requisiti_e_Design.md",
-    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A / USES-A</b><br/>(ha un / usa un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[\"Implementata come <b>Attributo</b><br/>(Legame Forte)\"];\n        C1 --> C1b[\"Implementata come <b>Parametro di Metodo</b><br/>(Legame Debole)\"];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione con Cardinalità];"
+    "diagram": "graph TD\n    A[Relazioni tra Classi] --> B[\"Relazione <b>IS-A</b><br/>(è un)\"];\n    A --> C[\"Relazione <b>HAS-A / USES-A</b><br/>(ha un / usa un)\"];\n\n    subgraph Ereditarietà e Polimorfismo\n        B --> B1[Ereditarietà];\n        B --> B2[Polimorfismo];\n        B1 --> B1a[Classe Base & Derivata];\n        B1 --> B1b[Riutilizzo del Codice con <code>super</code>];\n        B2 --> B2a[Override dei Metodi];\n    end\n\n    subgraph Associazione e Collaborazione\n        C --> C1[Associazione];\n        C1 --> C1a[\"Implementata come <b>Attributo</b><br/>(Legame Forte)\"];\n        C1 --> C1b[\"Implementata come <b>Parametro di Metodo</b><br/>(Legame Debole)\"];\n    end\n\n    B -- Modellata in UML con --> Z1[Freccia di Generalizzazione];\n    C -- Modellata in UML con --> Z2[Linea di Associazione con Cardinalità];",
+    "notePath": "02_Programmazione_a_Oggetti/04_Progettazione_Sistemi_Complessi_UML/02_Analisi_dei_Requisiti_e_Design.md"
   },
   "04-progettazione-sistemi-complessi-uml-03-processo-di-modellazio": {
     "it": {
-      "body": "Abbiamo analizzato diversi scenari e creato diagrammi UML. Ora, formalizziamo il processo con due diagrammi di flusso che possono servirvi come una checklist o una guida passo-passo quando affrontate un nuovo problema di design."
+      "body": "Il processo di modellazione è una metodologia strutturata che guida lo sviluppatore dalla comprensione del problema alla creazione di diagrammi UML dettagliati. Si usa come checklist operativa per garantire che ogni aspetto del design sia considerato, evitando dimenticanze e assicurando una coerenza logica tra le varie parti del sistema.\n\nAttraverso l'uso di diagrammi di flusso e guide passo-passo, formalizziamo le decisioni di design in modo professionale. Questo approccio sistematico trasforma l'incertezza iniziale in una roadmap chiara, permettendo di affrontare sfide di progettazione complesse con metodo, precisione e una visione d'insieme sempre orientata alla qualità del software finale."
     },
     "en": {
-      "body": "We have analyzed various scenarios and created UML diagrams. Now, we formalize the process with two flowcharts that can serve as a checklist or a step-by-step guide when tackling a new design problem."
+      "body": "The modeling process is a structured methodology that guides the developer from understanding the problem to creating detailed UML diagrams. It is used as an operational checklist to ensure that every aspect of the design is considered, avoiding omissions and ensuring logical consistency between the various parts of the system.\n\nThrough the use of flowcharts and step-by-step guides, we formalize design decisions in a professional manner. This systematic approach transforms initial uncertainty into a clear roadmap, allowing one to tackle complex design challenges with method, precision, and an overall vision always oriented towards the quality of the final software."
     },
     "links": [],
     "diagram": "flowchart TD\n    A[Parti da un'informazione del requisito] --> B{{\"È un dato semplice e primitivo?<br/>(es. nome, età, prezzo, un numero, una stringa...)\"}};\n    B -->|Sì| C[È un <b>Attributo</b> di una classe];\n\n    B -->|No| D{{\"Ha dati propri e comportamenti?<br/>(È un 'sostantivo' importante con delle sue caratteristiche?)\"}};\n    D -->|Sì| E{{\"È un tipo specializzato di un'altra classe?<br/>(Relazione 'IS-A')\"}};\n    E -->|Sì| F[È una <b>Classe Derivata</b><br/>Usa l'Ereditarietà];\n    E -->|No| G[È una <b>Classe Base</b>];\n\n    D -->|No| H[Probabilmente è una <b>Relazione</b> tra classi<br/>un verbo che le collega];",
@@ -108,344 +108,344 @@
   },
   "05-contesto-e-qualita-del-codice-02-testare-gli-oggetti": {
     "it": {
-      "body": "Abbiamo già visto nel corso precedente come testare le funzioni pure, quelle che dato un input restituiscono semplicemente un output. Ma come si testa una classe, un'entità che ha uno stato interno che cambia nel tempo?"
+      "body": "Il testing degli oggetti con `pytest` è la pratica di verificare che le classi si comportino correttamente, mantenendo uno stato interno coerente durante l'esecuzione. Si usa per garantire che i metodi di un oggetto, che spesso dipendono da dati mutabili, producano i risultati attesi in ogni scenario possibile.\n\nA differenza delle funzioni pure, testare una classe richiede di gestire il ciclo di vita dell'oggetto e le sue transizioni di stato. Utilizzando le `fixture` di `pytest`, possiamo creare istanze di test in condizioni controllate, verificando che ogni metodo modifichi correttamente gli attributi interni senza introdurre bug o comportamenti imprevedibili."
     },
     "en": {
-      "body": "We have already seen in the previous course how to test pure functions, which simply return an output given an input. But how do you test a class, an entity with internal state that changes over time?"
+      "body": "Testing objects with `pytest` is the practice of verifying that classes behave correctly, maintaining a consistent internal state during execution. It is used to ensure that an object's methods, which often depend on mutable data, produce the expected results in every possible scenario.\n\nUnlike pure functions, testing a class requires managing the object's lifecycle and its state transitions. By using `pytest` fixtures, we can create test instances under controlled conditions, verifying that each method correctly modifies internal attributes without introducing bugs or unpredictable behaviors."
     },
     "links": [],
-    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/02_Testare_gli_Oggetti.md",
-    "diagram": "graph TD\n    A[Software a Oggetti] --> B[Qualità del Codice];\n    A --> C[Contesto Legale e Collaborativo];\n\n    subgraph Qualità\n        B --> B1[Testing Automatico];\n        B1 --> B2[\"Testing degli Oggetti con <code>pytest</code>\"];\n        B2 --> B3[\"Test del Costruttore (Stato Iniziale)\"];\n        B2 --> B4[\"Test dei Metodi (Modifiche di Stato)\"];\n        B2 --> B5[\"Test delle Properties (Validazione)\"];\n    end\n\n    subgraph Contesto\n        C --> C1[Proprietà Intellettuale];\n        C1 --> C2[Licenze Software];\n        C2 --> C3[\"Open Source vs. Proprietario\"];\n        C3 --> C4[\"Permissive (MIT) vs. Copyleft (GPL)\"];\n    end"
+    "diagram": "graph TD\n    A[Software a Oggetti] --> B[Qualità del Codice];\n    A --> C[Contesto Legale e Collaborativo];\n\n    subgraph Qualità\n        B --> B1[Testing Automatico];\n        B1 --> B2[\"Testing degli Oggetti con <code>pytest</code>\"];\n        B2 --> B3[\"Test del Costruttore (Stato Iniziale)\"];\n        B2 --> B4[\"Test dei Metodi (Modifiche di Stato)\"];\n        B2 --> B5[\"Test delle Properties (Validazione)\"];\n    end\n\n    subgraph Contesto\n        C --> C1[Proprietà Intellettuale];\n        C1 --> C2[Licenze Software];\n        C2 --> C3[\"Open Source vs. Proprietario\"];\n        C3 --> C4[\"Permissive (MIT) vs. Copyleft (GPL)\"];\n    end",
+    "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/02_Testare_gli_Oggetti.md"
   },
   "05-contesto-e-qualita-del-codice-03-le-licenze-software": {
     "it": {
-      "body": "Quando creiamo un'opera dell'ingegno, questa è automaticamente protetta dal diritto d'autore. Nessuno può copiarla, modificarla o distribuirla senza il nostro permesso formale."
+      "body": "Le licenze software sono strumenti legali che definiscono i termini e le condizioni sotto cui un'opera dell'ingegno può essere utilizzata, modificata o distribuita. Si usano per proteggere il diritto d'autore del creatore, stabilendo chiaramente cosa terze parti hanno il permesso di fare con il codice sorgente prodotto.\n\nScegliere la licenza corretta è fondamentale per il successo di un progetto, poiché influenza la collaborazione e la diffusione del software. Che si tratti di licenze permissive o copyleft, queste definiscono il quadro normativo che tutela l'autore e garantisce la conformità legale, permettendo una gestione consapevole della proprietà intellettuale nel mondo open source."
     },
     "en": {
-      "body": "When we create an intellectual work, it is automatically protected by copyright. No one can copy, modify, or distribute it without our formal permission."
+      "body": "Software licenses are legal instruments that define the terms and conditions under which a work of authorship can be used, modified, or distributed. They are used to protect the creator's copyright, clearly establishing what third parties are permitted to do with the produced source code.\n\nChoosing the correct license is crucial for the success of a project, as it influences collaboration and software distribution. Whether dealing with permissive or copyleft licenses, they define the regulatory framework that protects the author and ensures legal compliance, allowing for conscious management of intellectual property in the open source world."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/05_Contesto_e_Qualita_del_Codice/03_Le_Licenze_Software.md"
   },
   "classi-oggetti-costruttori-e-stato-c": {
     "it": {
-      "body": "Approfondimento su Classi e Oggetti nel modulo dedicato ai costruttori e allo stato."
+      "body": "Le classi e gli oggetti sono i pilastri della programmazione orientata agli oggetti, definendo rispettivamente il modello e l'istanza concreta. Si usano per organizzare il codice in entità logiche, gestendo lo stato interno attraverso costruttori che inizializzano le proprietà essenziali per il funzionamento del sistema.\n\nIn questo contesto, la classe agisce come un progetto architettonico, mentre l'oggetto rappresenta la costruzione reale derivata da tale progetto. Questa separazione permette di creare sistemi modulari, dove ogni componente mantiene i propri dati e comportamenti, facilitando la gestione della complessità e migliorando la leggibilità del software."
     },
     "en": {
-      "body": "In-depth study of Classes and Objects in the module dedicated to constructors and state."
+      "body": "Classes and objects are the pillars of object-oriented programming, defining respectively the blueprint and the concrete instance. They are used to organize code into logical entities, managing internal state through constructors that initialize the properties essential for the system's operation.\n\nIn this context, the class acts as an architectural blueprint, while the object represents the actual construction derived from that blueprint. This separation allows for creating modular systems, where each component maintains its own data and behaviors, facilitating the management of complexity and improving software readability."
     },
     "links": [],
     "diagram": "graph TD\n    C[Classi & Oggetti] --> P[Progetto: Classe]\n    C --> I[Istanza: Oggetto]\n    P --> A[Attributi]\n    P --> M[Metodi]\n    I --> S[Stato]\n    I --> B[Comportamento]"
   },
   "classi-oggetti-costruttori-e-stato-p": {
     "it": {
-      "body": "Un modello o blueprint che definisce la struttura comune degli oggetti che verranno creati."
+      "body": "Una classe è un modello o blueprint che definisce la struttura comune, gli attributi e i metodi di un insieme di oggetti. Si usa per creare una definizione astratta che verrà poi istanziata, garantendo che tutti gli oggetti creati a partire da essa condividano le stesse caratteristiche fondamentali.\n\nDefinire una classe significa stabilire le regole di comportamento e la struttura dei dati per le entità del nostro sistema. Questo approccio permette di centralizzare la logica di gestione, rendendo il codice più facile da mantenere e permettendo la creazione di molteplici oggetti basati sullo stesso schema senza dover duplicare la logica di programmazione."
     },
     "en": {
-      "body": "A model or blueprint that defines the common structure of the objects that will be created."
+      "body": "A class is a blueprint that defines the common structure, attributes, and methods of a set of objects. It is used to create an abstract definition that will then be instantiated, ensuring that all objects created from it share the same fundamental characteristics.\n\nDefining a class means establishing the behavioral rules and data structure for the entities in our system. This approach allows for centralizing management logic, making the code easier to maintain and allowing the creation of multiple objects based on the same schema without having to duplicate programming logic."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
   },
   "classi-oggetti-costruttori-e-stato-i": {
     "it": {
-      "body": "Un'entità concreta creata a partire da una classe, dotata di dati specifici e propri."
+      "body": "Un oggetto è un'entità concreta creata a partire da una classe, che possiede dati specifici e propri definiti durante la sua istanziazione. Si usa per rappresentare elementi reali o concettuali all'interno di un programma, permettendo di manipolare lo stato e invocare comportamenti in modo isolato.\n\nOgni oggetto vive nel sistema come un'istanza indipendente, mantenendo i propri valori negli attributi senza interferire con altri oggetti della stessa classe. Questa autonomia è il cuore della programmazione a oggetti, poiché permette di modellare interazioni complesse tra entità distinte, rendendo il software più dinamico, testabile e modulare."
     },
     "en": {
-      "body": "A concrete entity created from a class, equipped with its own specific data."
+      "body": "An object is a concrete entity created from a class, which possesses specific and unique data defined during its instantiation. It is used to represent real or conceptual elements within a program, allowing for the manipulation of state and the invocation of behaviors in an isolated manner.\n\nEach object lives in the system as an independent instance, maintaining its own values in attributes without interfering with other objects of the same class. This autonomy is the heart of object-oriented programming, as it allows modeling complex interactions between distinct entities, making the software more dynamic, testable, and modular."
     },
     "links": [],
     "notePath": "02_Programmazione_a_Oggetti/01_Modellazione_e_Oggetti/01_Mappa_Concettuale_Modulo_01.md"
   },
   "classi-oggetti-costruttori-e-stato-a": {
     "it": {
-      "body": "Approfondimento sugli attributi nel modulo Classi, Oggetti, Costruttori e Stato."
+      "body": "Gli attributi sono variabili definite all'interno di una classe che rappresentano le caratteristiche o le proprietà di un oggetto. Si usano per memorizzare i dati necessari a descrivere lo stato di un'istanza specifica durante il ciclo di vita del software.\n\nNella pratica, gli attributi definiscono la struttura dei dati che ogni oggetto possiederà una volta istanziato. Vengono dichiarati con un tipo specifico e possono essere inizializzati direttamente o tramite il costruttore, permettendo di mantenere traccia di informazioni come `id`, `name` o `timestamp` in modo persistente."
     },
     "en": {
-      "body": "In-depth look at attributes within the Classes, Objects, Constructors, and State module."
+      "body": "Attributes are variables defined within a class that represent the characteristics or properties of an object. They are used to store the data necessary to describe the state of a specific instance throughout the software's lifecycle.\n\nIn practice, attributes define the data structure that each object will possess once instantiated. They are declared with a specific type and can be initialized directly or via the constructor, allowing you to track information like `id`, `name`, or `timestamp` in a persistent manner."
     },
     "links": []
   },
   "classi-oggetti-costruttori-e-stato-m": {
     "it": {
-      "body": "Funzioni definite all'interno di una classe che rappresentano ciò che l'oggetto può fare."
+      "body": "I metodi sono funzioni definite all'interno di una classe che rappresentano ciò che l'oggetto può fare. Si usano per implementare le logiche operative, manipolare i dati interni e definire le interazioni tra gli oggetti nel sistema.\n\nNel lavoro reale, i metodi incapsulano algoritmi o trasformazioni, permettendo di invocare azioni tramite chiamate come `object.process()` o `object.calculate()`. Questi elementi sono fondamentali per definire il comportamento dinamico dell'applicazione, garantendo che le operazioni siano eseguite coerentemente."
     },
     "en": {
-      "body": "Functions defined inside a class that represent what the object can do."
+      "body": "Methods are functions defined within a class that represent what an object can do. They are used to implement operational logic, manipulate internal data, and define interactions between objects within the system.\n\nIn real-world work, methods encapsulate algorithms or transformations, allowing you to trigger actions through calls like `object.process()` or `object.calculate()`. These elements are essential for defining the dynamic behavior of the application, ensuring that operations are executed consistently."
     },
     "links": []
   },
   "classi-oggetti-costruttori-e-stato-s": {
     "it": {
-      "body": "Approfondimento sullo stato nel modulo Classi, Oggetti, Costruttori e Stato."
+      "body": "Lo stato è l'insieme dei valori correnti assunti dagli attributi di un oggetto in un dato momento dell'esecuzione. Si usa per rappresentare la condizione attuale dell'entità, permettendo al sistema di distinguere tra diverse istanze della stessa classe.\n\nNella programmazione quotidiana, gestire lo stato significa monitorare come i dati cambiano in risposta ai metodi invocati. Un oggetto ben progettato mantiene il proprio stato coerente, evitando inconsistenze che potrebbero compromettere l'integrità dei dati durante l'elaborazione delle logiche di business."
     },
     "en": {
-      "body": "In-depth study of state in the Classes, Objects, Constructors, and State module."
+      "body": "State is the set of current values held by an object's attributes at a given moment during execution. It is used to represent the current condition of the entity, allowing the system to distinguish between different instances of the same class.\n\nIn daily programming, managing state means monitoring how data changes in response to invoked methods. A well-designed object maintains its state consistently, avoiding inconsistencies that could compromise data integrity while processing business logic."
     },
     "links": []
   },
   "classi-oggetti-costruttori-e-stato-b": {
     "it": {
-      "body": "Questo argomento analizza il comportamento degli oggetti all'interno del modulo Classi, Oggetti, Costruttori e Stato. Permette di definire le azioni che un'entità può compiere durante la sua esecuzione."
+      "body": "Il comportamento è l'insieme delle azioni e delle risposte che un oggetto può fornire in risposta a stimoli esterni o interni. Si usa per definire le funzionalità dell'entità, permettendo di modellare processi complessi attraverso l'interazione tra componenti.\n\nIn fase di sviluppo, il comportamento viene implementato tramite metodi che modificano lo stato o producono output. Questo approccio permette di creare sistemi modulari dove ogni oggetto gestisce autonomamente le proprie responsabilità, rendendo il codice più manutenibile e facile da testare."
     },
     "en": {
-      "body": "This topic analyzes the behavior of objects within the Classes, Objects, Constructors, and State module. It allows defining the actions that an entity can perform during its execution."
+      "body": "Behavior is the set of actions and responses that an object can provide in response to external or internal stimuli. It is used to define the entity's functionality, allowing you to model complex processes through the interaction between components.\n\nDuring development, behavior is implemented via methods that modify state or produce output. This approach allows for the creation of modular systems where each object independently manages its own responsibilities, making the code more maintainable and easier to test."
     },
     "links": []
   },
   "incapsulamento-information-hiding-e-visibilita-i": {
     "it": {
-      "body": "Questo argomento approfondisce l'incapsulamento nel modulo omonimo, focalizzandosi sull'occultamento delle informazioni e sulla visibilità. È un principio fondamentale per proteggere lo stato interno degli oggetti."
+      "body": "L'incapsulamento è un principio fondamentale della programmazione orientata agli oggetti che consiste nel raggruppare dati e metodi in un'unica unità. Si usa per proteggere lo stato interno degli oggetti, nascondendo i dettagli implementativi e prevenendo accessi non autorizzati.\n\nNella pratica, questo concetto si realizza limitando la visibilità dei membri tramite modificatori, esponendo solo un'interfaccia pubblica controllata. Questo approccio garantisce che le modifiche interne non rompano il codice client, promuovendo una separazione netta tra interfaccia e implementazione."
     },
     "en": {
-      "body": "This topic explores encapsulation within the homonymous module, focusing on information hiding and visibility. It is a fundamental principle for protecting the internal state of objects."
+      "body": "Encapsulation is a fundamental principle of object-oriented programming that consists of bundling data and methods into a single unit. It is used to protect the internal state of objects, hiding implementation details and preventing unauthorized access.\n\nIn practice, this concept is achieved by limiting member visibility through modifiers, exposing only a controlled public interface. This approach ensures that internal changes do not break client code, promoting a clear separation between interface and implementation."
     },
     "links": [],
     "diagram": "graph LR\n    I[Incapsulamento] --> M[Modificatori Accesso]\n    M --> P[Public]\n    M --> PR[Protected _]\n    M --> PV[Private __]\n    I --> GS[Getter & Setter]"
   },
   "incapsulamento-information-hiding-e-visibilita-m": {
     "it": {
-      "body": "Questo argomento esamina i modificatori di accesso nel modulo di incapsulamento e information hiding. Permettono di stabilire quali parti del codice possono interagire con attributi e metodi."
+      "body": "I modificatori di accesso sono parole chiave utilizzate per definire il livello di visibilità e accessibilità di classi, attributi e metodi. Si usano per controllare chi può interagire con le componenti di un oggetto, garantendo la sicurezza e la coerenza del sistema.\n\nNel lavoro reale, si utilizzano modificatori come `public`, `private` o `protected` per gestire il design dell'API. Una corretta applicazione di questi strumenti impedisce l'accoppiamento eccessivo tra le classi, facilitando il refactoring e migliorando la robustezza complessiva dell'architettura software."
     },
     "en": {
-      "body": "This topic examines access modifiers within the encapsulation and information hiding module. They allow establishing which parts of the code can interact with attributes and methods."
+      "body": "Access modifiers are keywords used to define the level of visibility and accessibility of classes, attributes, and methods. They are used to control who can interact with an object's components, ensuring system security and consistency.\n\nIn real-world work, modifiers like `public`, `private`, or `protected` are used to manage API design. A proper application of these tools prevents excessive coupling between classes, facilitating refactoring and improving the overall robustness of the software architecture."
     },
     "links": []
   },
   "incapsulamento-information-hiding-e-visibilita-p": {
     "it": {
-      "body": "Questo argomento descrive il livello di visibilità pubblico, accessibile da qualsiasi altra classe senza restrizioni. È utile per esporre le interfacce principali di un oggetto."
+      "body": "Il livello di visibilità pubblico (public) è un modificatore che rende un membro accessibile da qualsiasi altra classe nel progetto. Si usa per esporre le funzionalità principali di un oggetto, definendo il contratto pubblico su cui il resto del sistema può fare affidamento.\n\nNella pratica, gli elementi marcati come `public` costituiscono l'interfaccia esterna dell'oggetto. È fondamentale limitare l'uso di questo modificatore solo ai metodi necessari, evitando di esporre attributi interni che dovrebbero rimanere protetti per mantenere l'integrità dei dati."
     },
     "en": {
-      "body": "This topic describes the public visibility level, accessible from any other class without restrictions. It is useful for exposing the main interfaces of an object."
+      "body": "The public visibility level is a modifier that makes a member accessible from any other class in the project. It is used to expose the main functionalities of an object, defining the public contract that the rest of the system can rely upon.\n\nIn practice, elements marked as `public` constitute the external interface of the object. It is essential to limit the use of this modifier only to necessary methods, avoiding the exposure of internal attributes that should remain protected to maintain data integrity."
     },
     "links": []
   },
   "incapsulamento-information-hiding-e-visibilita-pr": {
     "it": {
-      "body": "Questo argomento tratta il livello protetto, che consente l'accesso alle classi derivate e allo stesso package. Garantisce una visibilità controllata nell'ambito della gerarchia di ereditarietà."
+      "body": "Il livello di visibilità protetto (protected) è un modificatore che consente l'accesso ai membri solo all'interno dello stesso package o nelle classi derivate. Si usa per condividere risorse tra componenti strettamente correlati in una gerarchia di ereditarietà.\n\nNel lavoro reale, l'uso di `protected` permette di creare una base solida per le sottoclassi, consentendo loro di accedere a dettagli implementativi che rimangono nascosti al resto dell'applicazione. È uno strumento potente per bilanciare l'incapsulamento con la necessità di estendibilità del codice."
     },
     "en": {
-      "body": "This topic covers the protected level, which allows access to derived classes and within the same package. It ensures controlled visibility within the inheritance hierarchy."
+      "body": "The protected visibility level is a modifier that allows access to members only within the same package or in derived classes. It is used to share resources between closely related components in an inheritance hierarchy.\n\nIn real-world work, using `protected` allows you to create a solid base for subclasses, enabling them to access implementation details that remain hidden from the rest of the application. It is a powerful tool to balance encapsulation with the need for code extensibility."
     },
     "links": []
   },
   "incapsulamento-information-hiding-e-visibilita-pv": {
     "it": {
-      "body": "Membro accessibile solo all'interno della classe stessa; garantisce che i dati interni non siano corrotti dall'esterno. È il pilastro principale dell'information hiding."
+      "body": "Il livello di visibilità privato (private) è un modificatore che limita l'accesso ai membri esclusivamente all'interno della classe in cui sono definiti. Si usa per nascondere i dettagli implementativi e proteggere lo stato interno da manipolazioni esterne non autorizzate.\n\nNella pratica, dichiarare attributi come `private` è il pilastro dell'information hiding. Questo garantisce che l'oggetto mantenga il controllo totale sui propri dati, permettendo di validare ogni modifica attraverso metodi dedicati ed evitando che lo stato diventi inconsistente."
     },
     "en": {
-      "body": "Member accessible only within the class itself; it ensures that internal data is not corrupted from the outside. It is the main pillar of information hiding."
+      "body": "The private visibility level is a modifier that limits access to members exclusively within the class where they are defined. It is used to hide implementation details and protect the internal state from unauthorized external manipulation.\n\nIn practice, declaring attributes as `private` is the pillar of information hiding. This ensures that the object maintains total control over its data, allowing you to validate every change through dedicated methods and preventing the state from becoming inconsistent."
     },
     "links": []
   },
   "incapsulamento-information-hiding-e-visibilita-gs": {
     "it": {
-      "body": "Metodi usati per leggere o modificare in modo controllato gli attributi privati di un oggetto. Permettono di applicare logiche di validazione prima di assegnare o restituire un valore."
+      "body": "I Getter e Setter sono metodi speciali utilizzati per leggere o modificare in modo controllato gli attributi privati di un oggetto. Si usano per fornire un'interfaccia sicura, permettendo di applicare logiche di validazione prima di accettare un nuovo valore.\n\nNel lavoro reale, l'implementazione di `getters` e `setters` è una best practice per mantenere l'incapsulamento. Ad esempio, un setter può verificare che un'età non sia negativa prima di aggiornare l'attributo, garantendo che l'oggetto rimanga sempre in uno stato valido e coerente."
     },
     "en": {
-      "body": "Methods used to read or modify the private attributes of an object in a controlled manner. They allow applying validation logic before assigning or returning a value."
+      "body": "Getters and Setters are special methods used to read or modify an object's private attributes in a controlled manner. They are used to provide a secure interface, allowing you to apply validation logic before accepting a new value.\n\nIn real-world work, implementing `getters` and `setters` is a best practice to maintain encapsulation. For example, a setter can verify that an age is not negative before updating the attribute, ensuring that the object always remains in a valid and consistent state."
     },
     "links": []
   },
   "ereditarieta-classi-astratte-e-interfacce-e": {
     "it": {
-      "body": "Meccanismo che permette a una classe di derivare caratteristiche da un'altra (Relazione IS-A). Favorisce il riuso del codice e la strutturazione gerarchica dei componenti software."
+      "body": "L'ereditarietà è un meccanismo che permette a una classe di derivare caratteristiche e comportamenti da un'altra classe esistente. Si usa per stabilire una relazione di tipo IS-A, favorendo il riuso del codice e la creazione di gerarchie logiche tra componenti.\n\nNella pratica, una sottoclasse eredita campi e metodi dalla superclasse, potendo poi estenderli o specializzarli. Questo approccio riduce la duplicazione del codice, permettendo di definire comportamenti comuni in un unico punto e di specializzare le funzionalità solo dove necessario."
     },
     "en": {
-      "body": "Mechanism that allows a class to derive features from another (IS-A relationship). It promotes code reuse and the hierarchical structuring of software components."
+      "body": "Inheritance is a mechanism that allows a class to derive characteristics and behaviors from another existing class. It is used to establish an IS-A relationship, promoting code reuse and the creation of logical hierarchies between components.\n\nIn practice, a subclass inherits fields and methods from the superclass, which it can then extend or specialize. This approach reduces code duplication, allowing you to define common behaviors in a single place and specialize functionality only where necessary."
     },
     "links": [],
     "diagram": "graph TD\n    E[Ereditarietà] --> S[Superclasse]\n    E --> SU[Sottoclasse]\n    S --> D[Metodi Comuni]\n    SU --> O[Override]\n    SU --> SP[Specializzazione]"
   },
   "ereditarieta-classi-astratte-e-interfacce-s": {
     "it": {
-      "body": "Questo argomento approfondisce la superclasse nel modulo Ereditarietà, Classi Astratte e Interfacce. Rappresenta la classe genitore da cui vengono ereditati campi e metodi."
+      "body": "La superclasse è la classe genitore da cui altre classi, dette sottoclassi, ereditano proprietà e metodi. Si usa per definire le caratteristiche comuni e i comportamenti di base che saranno condivisi da un gruppo di classi correlate.\n\nNel lavoro reale, la superclasse funge da modello fondamentale per l'architettura. Definendo metodi e attributi in una superclasse, si assicura che tutte le classi derivate mantengano una struttura coerente, semplificando la manutenzione e l'estensione del sistema tramite il polimorfismo."
     },
     "en": {
-      "body": "This topic explores the superclass in the Inheritance, Abstract Classes, and Interfaces module. It represents the parent class from which fields and methods are inherited."
+      "body": "The superclass is the parent class from which other classes, called subclasses, inherit properties and methods. It is used to define common characteristics and basic behaviors that will be shared by a group of related classes.\n\nIn real-world work, the superclass acts as a foundational template for the architecture. By defining methods and attributes in a superclass, you ensure that all derived classes maintain a consistent structure, simplifying system maintenance and extension through polymorphism."
     },
     "links": []
   },
   "ereditarieta-classi-astratte-e-interfacce-su": {
     "it": {
-      "body": "Questo argomento approfondisce la sottoclasse nel modulo Ereditarietà, Classi Astratte e Interfacce. Estende la superclasse aggiungendo o specializzando il comportamento ereditato."
+      "body": "La sottoclasse è una classe che estende una superclasse, ereditandone le caratteristiche e aggiungendo nuove funzionalità o specializzazioni. Si usa per creare versioni più specifiche di un concetto generale, adattando il comportamento alle esigenze particolari.\n\nNella pratica, la sottoclasse può aggiungere nuovi metodi o ridefinire quelli esistenti per cambiare la logica operativa. Questo permette di costruire sistemi flessibili dove le entità specializzate possono essere trattate come istanze della superclasse, migliorando l'astrazione e la modularità."
     },
     "en": {
-      "body": "This topic explores the subclass in the Inheritance, Abstract Classes, and Interfaces module. It extends the superclass by adding or specializing the inherited behavior."
+      "body": "The subclass is a class that extends a superclass, inheriting its characteristics and adding new functionality or specializations. It is used to create more specific versions of a general concept, adapting behavior to particular needs.\n\nIn practice, the subclass can add new methods or redefine existing ones to change the operational logic. This allows for building flexible systems where specialized entities can be treated as instances of the superclass, improving abstraction and modularity."
     },
     "links": []
   },
   "ereditarieta-classi-astratte-e-interfacce-d": {
     "it": {
-      "body": "Questo argomento esamina i metodi comuni condivisi tra le classi nel modulo di ereditarietà. Permette di definire logiche standardizzate riutilizzabili nell'intera gerarchia."
+      "body": "I metodi comuni sono funzioni condivise tra diverse classi all'interno di una gerarchia, solitamente definite nella superclasse. Si usano per standardizzare le operazioni che ogni entità derivata deve essere in grado di eseguire, garantendo uniformità di comportamento.\n\nNel lavoro reale, definire metodi comuni permette di scrivere codice polimorfo che non dipende dall'implementazione specifica. Questo semplifica notevolmente la gestione di collezioni di oggetti eterogenei, poiché è possibile invocare lo stesso metodo su ogni elemento senza conoscere la sua classe concreta."
     },
     "en": {
-      "body": "This topic examines common methods shared among classes in the inheritance module. It allows defining standardized reusable logic across the entire hierarchy."
+      "body": "Common methods are functions shared among different classes within a hierarchy, typically defined in the superclass. They are used to standardize the operations that every derived entity must be able to perform, ensuring uniformity of behavior.\n\nIn real-world work, defining common methods allows you to write polymorphic code that does not depend on specific implementation. This greatly simplifies the management of collections of heterogeneous objects, as you can invoke the same method on every element without knowing its concrete class."
     },
     "links": []
   },
   "ereditarieta-classi-astratte-e-interfacce-o": {
     "it": {
-      "body": "Ridefinizione di un metodo della superclasse all'interno della sottoclasse per cambiarne la logica. Consente di personalizzare il comportamento polimorfo dell'oggetto derivato."
+      "body": "Il method override è la tecnica di ridefinizione di un metodo della superclasse all'interno di una sottoclasse per modificarne la logica. Si usa per personalizzare il comportamento di un oggetto derivato, mantenendo la stessa firma del metodo originale.\n\nNella pratica, l'override è essenziale per implementare il polimorfismo. Quando un metodo viene invocato su un oggetto, il runtime esegue la versione specifica definita nella sottoclasse invece di quella generica, permettendo di adattare le risposte del sistema alle diverse tipologie di entità gestite."
     },
     "en": {
-      "body": "Redefinition of a superclass method within the subclass to change its logic. It allows customizing the polymorphic behavior of the derived object."
+      "body": "Method override is the technique of redefining a superclass method within a subclass to modify its logic. It is used to customize the behavior of a derived object while maintaining the same signature as the original method.\n\nIn practice, overriding is essential for implementing polymorphism. When a method is invoked on an object, the runtime executes the specific version defined in the subclass instead of the generic one, allowing you to adapt system responses to the different types of entities being managed."
     },
     "links": []
   },
   "ereditarieta-classi-astratte-e-interfacce-sp": {
     "it": {
-      "body": "Aggiunta di nuovi attributi o metodi specifici alla sottoclasse che non esistono nella superclasse. Rappresenta il processo di adattamento della classe figlia a contesti particolari."
+      "body": "La specializzazione è un meccanismo fondamentale della programmazione orientata agli oggetti che permette di definire sottoclassi più specifiche partendo da una superclasse generica. Si usa per estendere le funzionalità di base aggiungendo attributi o metodi peculiari, adattando così la classe figlia a contesti applicativi particolari.\n\nIn pratica, questo processo avviene tramite l'ereditarietà, dove la sottoclasse acquisisce il comportamento del genitore e lo arricchisce con logiche dedicate. Questo approccio favorisce il riutilizzo del codice, consentendo di mantenere una gerarchia pulita dove le entità specializzate ereditano le caratteristiche comuni evitando inutili duplicazioni."
     },
     "en": {
-      "body": "Addition of new attributes or specific methods to the subclass that do not exist in the superclass. It represents the process of adapting the child class to specific contexts."
+      "body": "Specialization is a core object-oriented programming mechanism that allows for the definition of more specific subclasses starting from a generic superclass. It is used to extend base functionality by adding unique attributes or methods, thereby tailoring the child class to meet specific application requirements.\n\nIn practice, this process occurs through inheritance, where the subclass acquires the parent's behavior and enhances it with dedicated logic. This approach promotes code reuse, allowing developers to maintain a clean hierarchy where specialized entities inherit common traits while avoiding redundant code."
     },
     "links": []
   },
   "polimorfismo-overloading-overriding-e-dynamic-binding-p": {
     "it": {
-      "body": "La capacità di oggetti di classi diverse di rispondere allo stesso messaggio (metodo) in modi differenti. Aumenta la flessibilità e l'estendibilità del sistema software."
+      "body": "Il polimorfismo è un concetto cardine della programmazione a oggetti che permette a oggetti di classi diverse di rispondere allo stesso messaggio o chiamata di metodo in modi differenti. Si usa per rendere il sistema software più flessibile ed estendibile, permettendo di trattare oggetti eterogenei tramite un'interfaccia comune.\n\nNella pratica, questo si traduce nella capacità di invocare metodi su istanze differenti senza conoscere il loro tipo specifico a tempo di compilazione. Grazie a questo meccanismo, è possibile scrivere codice generico che gestisce nuove classi senza dover modificare la logica esistente, migliorando drasticamente la manutenibilità del progetto."
     },
     "en": {
-      "body": "The ability of objects of different classes to respond to the same message (method) in different ways. It increases the flexibility and extensibility of the software system."
+      "body": "Polymorphism is a cornerstone concept of object-oriented programming that allows objects of different classes to respond to the same message or method call in different ways. It is used to make software systems more flexible and extensible, enabling the handling of heterogeneous objects through a common interface.\n\nIn practice, this translates to the ability to invoke methods on different instances without knowing their specific type at compile-time. Thanks to this mechanism, developers can write generic code that handles new classes without modifying existing logic, significantly improving the maintainability of the project."
     },
     "links": [],
     "diagram": "graph TD\n    P[Polimorfismo] --> O[Overriding]\n    P --> DT[Duck Typing]\n    P --> DB[Dynamic Binding]\n    O --> S[Stesso Nome, Comportamento Diverso]"
   },
   "polimorfismo-overloading-overriding-e-dynamic-binding-o": {
     "it": {
-      "body": "Questo argomento approfondisce l'overriding nel modulo di polimorfismo, overloading e dynamic binding. Si concentra sulla sostituzione del comportamento ereditato a runtime."
+      "body": "L'overriding è una tecnica di programmazione orientata agli oggetti che consente a una sottoclasse di fornire una specifica implementazione di un metodo già definito nella sua superclasse. Si usa per ridefinire o personalizzare il comportamento ereditato, garantendo che l'oggetto esegua la logica più appropriata al suo tipo specifico.\n\nQuesto meccanismo opera a runtime, permettendo al sistema di invocare la versione corretta del metodo in base all'istanza effettiva dell'oggetto. È uno strumento essenziale per implementare il polimorfismo, poiché permette di sovrascrivere metodi esistenti con nuove funzionalità mantenendo intatta la firma originale definita nella classe base."
     },
     "en": {
-      "body": "This topic explores overriding within the polymorphism, overloading, and dynamic binding module. It focuses on replacing inherited behavior at runtime."
+      "body": "Overriding is an object-oriented programming technique that allows a subclass to provide a specific implementation of a method already defined in its superclass. It is used to redefine or customize inherited behavior, ensuring that the object executes the logic most appropriate for its specific type.\n\nThis mechanism operates at runtime, allowing the system to invoke the correct version of the method based on the actual instance of the object. It is an essential tool for implementing polymorphism, as it allows developers to replace existing methods with new functionality while keeping the original signature defined in the base class intact."
     },
     "links": []
   },
   "polimorfismo-overloading-overriding-e-dynamic-binding-dt": {
     "it": {
-      "body": "Se un oggetto cammina come una papera e gracida come una papera, allora è una papera. Questo approccio è tipico di linguaggi come Python e JavaScript, dove conta il comportamento anziché il tipo esplicito."
+      "body": "Il Duck Typing è un paradigma di programmazione dinamica basato sul principio secondo cui se un oggetto cammina come una papera e gracida come una papera, allora è una papera. Si usa per focalizzarsi sul comportamento effettivo di un oggetto piuttosto che sulla sua classe o sul suo tipo esplicito, semplificando la scrittura di codice flessibile.\n\nQuesto approccio è tipico di linguaggi come `Python` o `JavaScript`, dove non è necessario dichiarare interfacce rigide per garantire l'interoperabilità. Invece di verificare il tipo, il sistema tenta semplicemente di invocare il metodo desiderato, confidando che l'oggetto sia in grado di rispondere correttamente alla chiamata."
     },
     "en": {
-      "body": "If an object walks like a duck and quacks like a duck, then it is a duck. This approach is typical of languages like Python and JavaScript, where behavior matters rather than explicit typing."
+      "body": "Duck Typing is a dynamic programming paradigm based on the principle that if an object walks like a duck and quacks like a duck, then it is a duck. It is used to focus on the actual behavior of an object rather than its class or explicit type, simplifying the creation of flexible code.\n\nThis approach is typical of languages like `Python` or `JavaScript`, where it is not necessary to declare rigid interfaces to ensure interoperability. Instead of checking the type, the system simply attempts to invoke the desired method, trusting that the object is capable of responding correctly to the call."
     },
     "links": []
   },
   "polimorfismo-overloading-overriding-e-dynamic-binding-db": {
     "it": {
-      "body": "Il dynamic binding permette di risolvere le chiamate ai metodi a runtime anziché a compile-time. Questo meccanismo garantisce la massima flessibilità ed è alla base del polimorfismo nei linguaggi orientati agli oggetti."
+      "body": "Il dynamic binding (legame dinamico) è il meccanismo che permette di risolvere le chiamate ai metodi a runtime anziché durante la fase di compilazione. Si usa per garantire la massima flessibilità nel sistema, permettendo al programma di decidere quale implementazione eseguire in base all'oggetto reale coinvolto.\n\nQuesta funzionalità è alla base del polimorfismo nei linguaggi orientati agli oggetti, poiché permette di gestire gerarchie di classi complesse in modo trasparente. Grazie al dynamic binding, il compilatore non deve conoscere in anticipo la classe esatta dell'oggetto, delegando la risoluzione del metodo all'ambiente di esecuzione."
     },
     "en": {
-      "body": "Dynamic binding allows method calls to be resolved at runtime rather than compile-time. This mechanism ensures maximum flexibility and forms the foundation of polymorphism in object-oriented languages."
+      "body": "Dynamic binding is the mechanism that allows method calls to be resolved at runtime rather than during the compilation phase. It is used to ensure maximum flexibility in the system, allowing the program to decide which implementation to execute based on the actual object involved.\n\nThis functionality is the foundation of polymorphism in object-oriented languages, as it allows for the transparent management of complex class hierarchies. Thanks to dynamic binding, the compiler does not need to know the exact class of the object in advance, delegating method resolution to the execution environment."
     },
     "links": []
   },
   "polimorfismo-overloading-overriding-e-dynamic-binding-s": {
     "it": {
-      "body": "Lo stesso nome di metodo può produrre comportamenti differenti a seconda dell'oggetto che lo invoca. Questo principio semplifica l'interfaccia utente del codice e promuove la riusabilità."
+      "body": "Il principio dello stesso nome con comportamento diverso descrive la capacità di un sistema di invocare metodi identici che producono risultati differenti in base all'oggetto che li riceve. Si usa per semplificare l'interfaccia utente del codice e promuovere la riusabilità, nascondendo la complessità dei dettagli implementativi dietro un'astrazione comune.\n\nQuesto concetto è strettamente legato al polimorfismo e permette di scrivere algoritmi che operano su interfacce astratte senza preoccuparsi delle classi concrete. In questo modo, il codice risulta più pulito e modulare, poiché l'aggiunta di nuove classi che implementano lo stesso metodo non richiede modifiche ai moduli che le utilizzano."
     },
     "en": {
-      "body": "The same method name can produce different behaviors depending on the object invoking it. This principle simplifies the code interface and promotes reusability."
+      "body": "The same name with different behavior principle describes a system's ability to invoke identical methods that produce different results based on the object receiving them. It is used to simplify code interfaces and promote reusability, hiding the complexity of implementation details behind a common abstraction.\n\nThis concept is closely tied to polymorphism and allows developers to write algorithms that operate on abstract interfaces without worrying about concrete classes. As a result, the code becomes cleaner and more modular, since adding new classes that implement the same method does not require changes to the modules that consume them."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-sd": {
     "it": {
-      "body": "Il design software definisce l'architettura generale di un sistema per renderlo scalabile e manutenibile. Una buona progettazione previene problemi critici durante le fasi di sviluppo e crescita."
+      "body": "Il software design è l'insieme delle attività che definiscono l'architettura generale di un sistema per renderlo scalabile, robusto e manutenibile nel tempo. Si usa per pianificare la struttura del software prima dello sviluppo, prevenendo problemi critici che potrebbero emergere durante le fasi di crescita e manutenzione del progetto.\n\nUna buona progettazione si avvale di principi come `SOLID` e di modelli architetturali per organizzare le responsabilità tra le classi. Investire tempo nel design permette di ridurre il debito tecnico, facilitando l'integrazione di nuove funzionalità e migliorando la collaborazione tra i membri del team di sviluppo."
     },
     "en": {
-      "body": "Software design defines the overall architecture of a system to make it scalable and maintainable. Good design prevents critical problems during the development and growth phases."
+      "body": "Software design is the set of activities that define the overall architecture of a system to make it scalable, robust, and maintainable over time. It is used to plan the software structure before development, preventing critical issues that might emerge during the growth and maintenance phases of the project.\n\nGood design leverages principles like `SOLID` and architectural patterns to organize responsibilities among classes. Investing time in design helps reduce technical debt, facilitating the integration of new features and improving collaboration among members of the development team."
     },
     "links": [],
     "diagram": "graph TD\n    SD[Software Design] --> DP[Design Patterns]\n    SD --> UML[UML Diagrams]\n    DP --> CR[Creational]\n    DP --> ST[Structural]\n    DP --> BE[Behavioral]\n    CR --> SI[Singleton / Factory]\n    ST --> AD[Adapter / Decorator]\n    BE --> OB[Observer / Strategy]\n    UML --> CL[Class Diagram]\n    UML --> SQ[Sequence / Use Case]"
   },
   "principi-solid-uml-e-design-patterns-gof-dp": {
     "it": {
-      "body": "I design patterns offrono soluzioni riutilizzabili a problemi comuni di progettazione software. Non sono codice pronto all'uso, ma modelli logici da adattare al proprio contesto."
+      "body": "I design patterns sono soluzioni riutilizzabili e consolidate per risolvere problemi ricorrenti che si presentano durante la progettazione del software. Si usano per fornire un vocabolario comune tra gli sviluppatori e per applicare best practice che migliorano la qualità e la struttura del codice in contesti complessi.\n\nQuesti modelli non rappresentano codice pronto all'uso, ma schemi logici che devono essere adattati alle specifiche esigenze del proprio progetto. Conoscere pattern come `Singleton` o `Observer` permette di affrontare sfide architetturali con soluzioni testate, riducendo il rischio di errori di progettazione e migliorando la leggibilità."
     },
     "en": {
-      "body": "Design patterns provide reusable solutions to common software design problems. They are not ready-to-use code, but logical templates to be adapted to your context."
+      "body": "Design patterns are reusable and established solutions for solving recurring problems that arise during software design. They are used to provide a common vocabulary among developers and to apply best practices that improve the quality and structure of code in complex contexts.\n\nThese patterns do not represent ready-to-use code, but rather logical templates that must be adapted to the specific needs of your project. Knowing patterns like `Singleton` or `Observer` allows developers to tackle architectural challenges with tested solutions, reducing the risk of design errors and improving readability."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-uml": {
     "it": {
-      "body": "I diagrammi UML permettono di visualizzare, specificare e documentare i componenti di un sistema software. Sono strumenti fondamentali per comunicare l'architettura tecnica tra i membri del team."
+      "body": "I diagrammi UML (Unified Modeling Language) sono strumenti grafici standardizzati utilizzati per visualizzare, specificare e documentare i componenti di un sistema software. Si usano per comunicare l'architettura tecnica tra i membri del team, garantendo una comprensione condivisa delle relazioni tra classi e flussi di controllo.\n\nNella pratica, diagrammi come quelli delle classi o di sequenza aiutano a mappare le dipendenze e le interazioni prima di scrivere una singola riga di codice. Utilizzare `UML` permette di identificare falle logiche precocemente e funge da documentazione viva che accompagna il progetto durante tutto il suo ciclo di vita."
     },
     "en": {
-      "body": "UML diagrams allow you to visualize, specify, and document the components of a software system. They are essential tools for communicating technical architecture among team members."
+      "body": "UML (Unified Modeling Language) diagrams are standardized graphical tools used to visualize, specify, and document the components of a software system. They are used to communicate technical architecture among team members, ensuring a shared understanding of class relationships and control flows.\n\nIn practice, diagrams such as class or sequence diagrams help map dependencies and interactions before writing a single line of code. Using `UML` allows developers to identify logical flaws early and serves as living documentation that accompanies the project throughout its entire lifecycle."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-cr": {
     "it": {
-      "body": "I pattern creazionali si occupano dei meccanismi di creazione degli oggetti. Aiutano a rendere un sistema indipendente da come i suoi oggetti vengono creati, composti e rappresentati."
+      "body": "I pattern creazionali sono modelli di progettazione che si occupano dei meccanismi di creazione degli oggetti, isolando il processo di istanziazione dal resto del sistema. Si usano per rendere un'applicazione indipendente da come i suoi oggetti vengono creati, composti e rappresentati, aumentando la flessibilità del codice.\n\nQuesti pattern, come `Factory` o `Builder`, permettono di gestire la creazione di oggetti complessi in modo centralizzato e controllato. Utilizzarli significa poter modificare le classi concrete istanziate senza dover alterare il codice client, promuovendo un design più disaccoppiato e facile da estendere."
     },
     "en": {
-      "body": "Creational patterns deal with object creation mechanisms. They help make a system independent of how its objects are created, composed, and represented."
+      "body": "Creational patterns are design patterns that deal with object creation mechanisms, isolating the instantiation process from the rest of the system. They are used to make an application independent of how its objects are created, composed, and represented, increasing code flexibility.\n\nThese patterns, such as `Factory` or `Builder`, allow for managing the creation of complex objects in a centralized and controlled manner. Using them means being able to modify the concrete classes instantiated without having to alter the client code, promoting a more decoupled and extensible design."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-st": {
     "it": {
-      "body": "I pattern strutturali spiegano come assemblare classi e oggetti in strutture più grandi. Semplificano la progettazione identificando un modo semplice per realizzare relazioni tra le entità."
+      "body": "I pattern strutturali sono modelli di progettazione che spiegano come assemblare classi e oggetti in strutture più grandi e complesse. Si usano per semplificare la progettazione identificando modi efficienti per realizzare relazioni tra le entità, garantendo che il sistema rimanga flessibile e facile da gestire.\n\nQuesti pattern, come l' `Adapter` o il `Decorator`, permettono di modificare la struttura di un oggetto o di una classe senza alterarne l'interfaccia pubblica. Grazie a essi, è possibile integrare componenti incompatibili o aggiungere funzionalità dinamiche in modo pulito, evitando di creare gerarchie di ereditarietà troppo rigide o profonde."
     },
     "en": {
-      "body": "Structural patterns explain how to assemble classes and objects into larger structures. They simplify design by identifying a simple way to realize relationships between entities."
+      "body": "Structural patterns are design patterns that explain how to assemble classes and objects into larger and more complex structures. They are used to simplify design by identifying efficient ways to realize relationships between entities, ensuring the system remains flexible and easy to manage.\n\nThese patterns, such as the `Adapter` or `Decorator`, allow for modifying the structure of an object or class without altering its public interface. Thanks to them, it is possible to integrate incompatible components or add dynamic functionality cleanly, avoiding overly rigid or deep inheritance hierarchies."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-be": {
     "it": {
-      "body": "I pattern comportamentali si occupano della comunicazione efficace e dell'assegnazione di responsabilità tra gli oggetti. Riducono le dipendenze complesse tra algoritmi e classi."
+      "body": "I pattern comportamentali sono modelli di progettazione che si occupano della comunicazione efficace e dell'assegnazione di responsabilità tra gli oggetti. Si usano per gestire le interazioni complesse tra componenti, riducendo le dipendenze dirette e rendendo il comportamento del sistema più dinamico e facile da modificare.\n\nAttraverso pattern come `Observer` o `Strategy`, è possibile isolare algoritmi o logiche di notifica, permettendo di variare il comportamento a runtime. Questo approccio favorisce la modularità, poiché le classi possono interagire tra loro senza conoscere i dettagli implementativi reciproci, facilitando test e manutenzione."
     },
     "en": {
-      "body": "Behavioral patterns are concerned with effective communication and assignment of responsibilities between objects. They reduce complex dependencies between algorithms and classes."
+      "body": "Behavioral patterns are design patterns that deal with effective communication and the assignment of responsibilities between objects. They are used to manage complex interactions between components, reducing direct dependencies and making the system's behavior more dynamic and easier to modify.\n\nThrough patterns like `Observer` or `Strategy`, it is possible to isolate algorithms or notification logic, allowing behavior to be varied at runtime. This approach promotes modularity, as classes can interact with each other without knowing each other's implementation details, facilitating testing and maintenance."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-si": {
     "it": {
-      "body": "Il pattern Singleton garantisce un'unica istanza di una classe, mentre la Factory crea oggetti senza specificare direttamente la classe esatta da istanziare. Entrambi migliorano il controllo sulle risorse."
+      "body": "Il pattern Singleton e la Factory sono soluzioni fondamentali per gestire la creazione e l'accesso alle risorse in un sistema software. Il `Singleton` garantisce che una classe abbia una sola istanza globale, mentre la `Factory` crea oggetti senza specificare direttamente la classe esatta, migliorando il controllo sulle risorse.\n\nQuesti pattern sono ampiamente utilizzati per gestire configurazioni, connessioni al database o la creazione di oggetti complessi in modo centralizzato. Implementarli correttamente permette di ridurre l'accoppiamento tra i moduli e garantisce una gestione delle risorse più sicura ed efficiente all'interno dell'intera applicazione."
     },
     "en": {
-      "body": "The Singleton pattern ensures a single instance of a class, while the Factory creates objects without directly specifying the exact class to instantiate. Both improve resource control."
+      "body": "The Singleton pattern and the Factory are fundamental solutions for managing the creation and access of resources in a software system. The `Singleton` ensures that a class has only one global instance, while the `Factory` creates objects without directly specifying the exact class, improving resource control.\n\nThese patterns are widely used to manage configurations, database connections, or the creation of complex objects in a centralized manner. Implementing them correctly allows for reduced coupling between modules and ensures safer and more efficient resource management throughout the entire application."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-ad": {
     "it": {
-      "body": "L'Adapter permette a interfacce incompatibili di collaborare senza modifiche al codice esistente. Il Decorator aggiunge funzionalità a un oggetto dinamicamente senza alterare la sua struttura di base."
+      "body": "L'Adapter e il Decorator sono pattern strutturali che permettono di adattare interfacce o estendere funzionalità senza modificare il codice sorgente originale. L' `Adapter` permette a interfacce incompatibili di collaborare, mentre il `Decorator` aggiunge comportamenti a un oggetto dinamicamente in modo trasparente.\n\nQuesti strumenti sono essenziali per mantenere il codice pulito e aderente ai principi di progettazione, evitando di riscrivere intere classi per aggiungere piccole modifiche. Utilizzando questi pattern, è possibile creare sistemi altamente modulari dove le nuove funzionalità possono essere integrate o rimosse senza impattare sulla struttura di base."
     },
     "en": {
-      "body": "The Adapter allows incompatible interfaces to work together without modifying existing code. The Decorator adds functionality to an object dynamically without altering its core structure."
+      "body": "The Adapter and the Decorator are structural patterns that allow for adapting interfaces or extending functionality without modifying the original source code. The `Adapter` allows incompatible interfaces to work together, while the `Decorator` adds behavior to an object dynamically in a transparent way.\n\nThese tools are essential for keeping code clean and adherent to design principles, avoiding the need to rewrite entire classes for minor changes. By using these patterns, it is possible to create highly modular systems where new features can be integrated or removed without impacting the base structure."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-ob": {
     "it": {
-      "body": "L'Observer gestisce in modo efficiente le notifiche tra oggetti dipendenti. La Strategy consente di incapsulare una famiglia di algoritmi intercambiabili all'interno di classi dedicate."
+      "body": "L'Observer e la Strategy sono pattern comportamentali che migliorano la flessibilità e la comunicazione tra gli oggetti in un sistema. L' `Observer` gestisce le notifiche tra oggetti dipendenti in modo efficiente, mentre la `Strategy` incapsula algoritmi intercambiabili in classi dedicate, rendendo il comportamento del sistema facilmente configurabile.\n\nQuesti pattern permettono di separare la logica di business dalla gestione degli eventi o dalle variazioni algoritmiche. Grazie a essi, è possibile modificare il comportamento di un'applicazione senza alterare il codice che lo utilizza, promuovendo un'architettura basata su componenti indipendenti e facilmente testabili."
     },
     "en": {
-      "body": "The Observer efficiently manages notifications between dependent objects. The Strategy allows you to encapsulate a family of interchangeable algorithms within dedicated classes."
+      "body": "The Observer and the Strategy are behavioral patterns that improve flexibility and communication between objects in a system. The `Observer` manages notifications between dependent objects efficiently, while the `Strategy` encapsulates interchangeable algorithms in dedicated classes, making the system's behavior easily configurable.\n\nThese patterns allow for separating business logic from event handling or algorithmic variations. Thanks to them, it is possible to change an application's behavior without altering the code that uses it, promoting an architecture based on independent and easily testable components."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-cl": {
     "it": {
-      "body": "Il diagramma delle classi è un diagramma strutturale statico che descrive il sistema mostrando classi, attributi, operazioni e le relazioni reciproche. È il pilastro principale della modellazione object-oriented."
+      "body": "Il Class Diagram (Diagramma delle Classi) è un diagramma strutturale statico che definisce la struttura di un sistema mostrando classi, attributi, operazioni e le relazioni reciproche. Si usa per visualizzare l'architettura logica di un software, facilitando la comunicazione tra sviluppatori e garantendo una progettazione coerente prima della fase di scrittura del codice.\n\nNella pratica professionale, questo diagramma rappresenta il pilastro fondamentale della modellazione object-oriented per mappare le entità del dominio. Si utilizzano notazioni standard per indicare ereditarietà, associazioni e molteplicità, permettendo di definire chiaramente le interfacce e la visibilità dei membri all'interno del sistema."
     },
     "en": {
-      "body": "The class diagram is a static structural diagram that describes the system by showing classes, attributes, operations, and their mutual relationships. It is the primary pillar of object-oriented modeling."
+      "body": "A Class Diagram is a static structural diagram that defines the structure of a system by showing classes, attributes, operations, and their mutual relationships. It is used to visualize the logical architecture of software, facilitating communication among developers and ensuring a consistent design before the actual coding phase begins.\n\nIn professional practice, this diagram represents the cornerstone of object-oriented modeling to map domain entities. Standard notations are used to indicate inheritance, associations, and multiplicity, allowing for the clear definition of interfaces and member visibility within the system."
     },
     "links": []
   },
   "principi-solid-uml-e-design-patterns-gof-sq": {
     "it": {
-      "body": "Il diagramma di sequenza mostra come i vari componenti interagiscono tra loro nel tempo. Evidenzia l'ordine cronologico dei messaggi scambiati durante l'esecuzione di uno scenario."
+      "body": "Il Sequence Diagram (Diagramma di Sequenza) è un diagramma di interazione UML che illustra come i vari componenti di un sistema comunicano tra loro nel corso del tempo. Si usa per modellare il comportamento dinamico di uno scenario specifico, rendendo esplicito l'ordine cronologico dei messaggi scambiati tra gli oggetti durante l'esecuzione.\n\nQuesto strumento è essenziale per analizzare la logica di business complessa e identificare potenziali colli di bottiglia nelle chiamate sincrone o asincrone. Attraverso le linee di vita e i messaggi, permette di documentare accuratamente il flusso di controllo, facilitando il debug e la comprensione delle interazioni tra i moduli del sistema."
     },
     "en": {
-      "body": "The sequence diagram shows how various components interact with each other over time. It highlights the chronological order of messages exchanged during the execution of a scenario."
+      "body": "A Sequence Diagram is a UML interaction diagram that illustrates how various system components communicate with each other over time. It is used to model the dynamic behavior of a specific scenario, making the chronological order of messages exchanged between objects during execution explicit.\n\nThis tool is essential for analyzing complex business logic and identifying potential bottlenecks in synchronous or asynchronous calls. Through lifelines and messages, it allows for the accurate documentation of the control flow, facilitating debugging and the understanding of interactions between system modules."
     },
     "links": []
   }

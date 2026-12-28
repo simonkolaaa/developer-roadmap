@@ -31,10 +31,10 @@
   },
   "md-mdx-alerts": {
     "it": {
-      "body": "Gli **Alert GitHub** (`> [!IMPORTANT]`, `> [!WARNING]`) evidenziano avvisi critici nella documentazione, mentre **MDX** permette di importare e montare componenti React/Astro interattivi direttamente dentro una pagina Markdown."
+      "body": "Gli Alert GitHub e MDX sono estensioni avanzate del linguaggio Markdown che permettono di arricchire la documentazione tecnica con elementi visivi e interattività. Si usano per migliorare la leggibilità dei contenuti critici e per integrare componenti dinamici direttamente nei file di testo.\n\nNella pratica, gli alert come `> [!IMPORTANT]` o `> [!WARNING]` creano blocchi di richiamo visivo immediato per l'utente. MDX eleva ulteriormente il formato permettendo di importare e montare componenti React o Astro, trasformando una semplice pagina statica in un'esperienza utente interattiva e modulare."
     },
     "en": {
-      "body": "**GitHub Alerts** (`> [!IMPORTANT]`, `> [!WARNING]`) spotlight critical notices in documentation, while **MDX** lets you import and render interactive React/Astro components right inside Markdown pages."
+      "body": "GitHub Alerts and MDX are advanced extensions of the Markdown language designed to enhance technical documentation with visual cues and interactivity. They are used to improve the readability of critical content and to integrate dynamic components directly into text files.\n\nIn practice, alerts like `> [!IMPORTANT]` or `> [!WARNING]` create immediate visual callouts for the reader. MDX further elevates the format by allowing you to import and mount React or Astro components, effectively transforming a static page into a highly interactive and modular user experience."
     },
     "links": [
       {
@@ -46,10 +46,10 @@
   },
   "html-semantic": {
     "it": {
-      "body": "**HTML5** non serve a stilizzare ma a dichiarare il **significato strutturale** della pagina (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`). Un HTML semantico pulito regala accessibilità da tastiera, screen reader funzionanti e SEO migliore a costo zero."
+      "body": "L'HTML Semantico è una metodologia di marcatura che utilizza tag specifici per definire il significato strutturale di una pagina web, andando oltre la semplice presentazione visiva. Si usa per garantire che il contenuto sia accessibile, ben indicizzato dai motori di ricerca e facilmente interpretabile dagli screen reader.\n\nUtilizzando tag come `<header>`, `<nav>`, `<main>`, `<article>` e `<button>` al posto di generici contenitori, si costruisce un DOM solido e coerente. Questo approccio garantisce un'accessibilità da tastiera ottimale e una SEO superiore, migliorando la qualità del codice senza costi aggiuntivi di sviluppo."
     },
     "en": {
-      "body": "**HTML5** declares **structural meaning** rather than visual appearance (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`). Clean semantic HTML gives you keyboard accessibility, screen-reader support, and better SEO for free."
+      "body": "Semantic HTML is a markup methodology that uses specific tags to define the structural meaning of a web page, going beyond simple visual presentation. It is used to ensure that content is accessible, well-indexed by search engines, and easily interpretable by screen readers.\n\nBy using tags like `<header>`, `<nav>`, `<main>`, `<article>`, and `<button>` instead of generic containers, you build a solid and coherent DOM. This approach ensures optimal keyboard accessibility and superior SEO, significantly improving code quality without any additional development costs."
     },
     "links": [
       {
@@ -76,10 +76,10 @@
   },
   "svg-markup": {
     "it": {
-      "body": "**SVG (Scalable Vector Graphics)** è un dialetto XML per grafica vettoriale nitida a qualsiasi risoluzione. Essendo testo puro, puoi stilizzarlo via CSS, versionarlo in Git e usarlo per icone, loghi, favicon e diagrammi interattivi."
+      "body": "SVG (Scalable Vector Graphics) è un formato basato su XML utilizzato per descrivere grafica vettoriale bidimensionale che mantiene la nitidezza a qualsiasi risoluzione. Si usa per creare icone, loghi, diagrammi interattivi e grafiche complesse che devono scalare perfettamente su ogni dispositivo.\n\nEssendo un formato testuale puro, SVG può essere manipolato direttamente tramite CSS, versionato in Git e integrato nel flusso di lavoro di sviluppo. Questa caratteristica permette di gestire elementi grafici con la stessa precisione e flessibilità riservate al codice sorgente, facilitando la manutenzione di interfacce moderne."
     },
     "en": {
-      "body": "**SVG (Scalable Vector Graphics)** is an XML dialect for resolution-independent graphics. Because it is plain text, you can style it with CSS, diff it in Git, and use it for icons, favicons, and interactive charts."
+      "body": "SVG (Scalable Vector Graphics) is an XML-based format used to describe two-dimensional vector graphics that maintain sharpness at any resolution. It is used to create icons, logos, interactive diagrams, and complex graphics that must scale perfectly across all devices.\n\nAs a pure text format, SVG can be manipulated directly via CSS, versioned in Git, and integrated into the development workflow. This feature allows you to manage graphical elements with the same precision and flexibility reserved for source code, greatly simplifying the maintenance of modern interfaces."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "docs-mermaid": {
     "it": {
-      "body": "**Mermaid** genera diagrammi di architettura, flussi, schema ER e `gitGraph` direttamente da testo dentro Markdown, così i diagrammi restano versionati in Git insieme al codice senza mai diventare immagini obsolete."
+      "body": "Mermaid è un potente strumento di generazione diagrammi che trasforma definizioni testuali in rappresentazioni grafiche come flowchart, diagrammi ER e `gitGraph`. Si usa per documentare architetture, flussi logici e processi complessi direttamente all'interno dei file Markdown.\n\nIl vantaggio principale è che i diagrammi restano versionati in Git insieme al codice, evitando il problema delle immagini binarie che diventano obsolete rapidamente. Integrando Mermaid, il team può aggiornare la documentazione tecnica con la stessa facilità con cui scrive una riga di codice, mantenendo tutto sincronizzato."
     },
     "en": {
-      "body": "**Mermaid** renders architecture flowcharts, ER diagrams, and `gitGraph` views straight from plain text inside Markdown, keeping diagrams version-controlled alongside code instead of rotting as static PNGs."
+      "body": "Mermaid is a powerful diagramming tool that transforms text definitions into graphical representations such as flowcharts, ER diagrams, and `gitGraph`. It is used to document architectures, logical flows, and complex processes directly within Markdown files.\n\nThe main advantage is that diagrams remain versioned in Git alongside the code, avoiding the issue of binary images becoming obsolete quickly. By integrating Mermaid, the team can update technical documentation as easily as writing a line of code, keeping everything perfectly synchronized."
     },
     "links": [
       {
@@ -107,10 +107,10 @@
   },
   "docs-latex-katex": {
     "it": {
-      "body": "**LaTeX** (e **KaTeX** sul Web) è lo standard per scrivere formule matematiche, complessità algoritmiche e documenti accademici puliti (`O(n \\log n)`, sommatorie, matrici) in modo riproducibile."
+      "body": "LaTeX e KaTeX sono standard di riferimento per la scrittura di formule matematiche, notazioni algoritmiche e documentazione scientifica complessa. Si usano per rappresentare in modo chiaro e riproducibile elementi come `O(n \\log n)`, sommatorie, matrici e calcoli avanzati all'interno di pagine web.\n\nKaTeX, in particolare, è una libreria ottimizzata che permette di renderizzare queste espressioni in tempo reale con prestazioni elevate. Grazie a questo approccio, la documentazione tecnica guadagna un livello di precisione formale indispensabile per descrivere algoritmi o analisi dati senza ambiguità."
     },
     "en": {
-      "body": "**LaTeX** (and **KaTeX** on the web) is the gold standard for typesetting equations, algorithmic complexity (`O(n \\log n)`), matrices, and academic papers reproducibly."
+      "body": "LaTeX and KaTeX are industry standards for writing mathematical formulas, algorithmic notations, and complex scientific documentation. They are used to represent elements like `O(n \\log n)`, summations, matrices, and advanced calculations clearly and reproducibly within web pages.\n\nKaTeX, in particular, is an optimized library that allows for high-performance rendering of these expressions in real-time. Thanks to this approach, technical documentation gains a level of formal precision that is essential for describing algorithms or data analysis without any ambiguity."
     },
     "links": [
       {
@@ -122,10 +122,10 @@
   },
   "docs-as-code": {
     "it": {
-      "body": "**Docs-as-Code** applica alla documentazione gli stessi strumenti del software: file Markdown nel repository, Pull Request, lint automatici e **ADR (Architecture Decision Records)** numerati in `docs/decisions/` per spiegare *perché* hai fatto una scelta tecnica."
+      "body": "Docs-as-Code è una filosofia che applica le best practice dello sviluppo software alla creazione di documentazione tecnica. Si usa per mantenere la documentazione aggiornata, coerente e tracciabile, trattandola esattamente come il codice sorgente all'interno del repository.\n\nIl processo prevede l'uso di file Markdown, Pull Request per le revisioni e l'adozione di ADR (Architecture Decision Records) situati in `docs/decisions/`. Questi record numerati sono fondamentali per spiegare il contesto e le motivazioni dietro ogni scelta tecnica, garantendo una memoria storica chiara per tutto il team di sviluppo."
     },
     "en": {
-      "body": "**Docs-as-Code** treats documentation like source code: Markdown in Git, Pull Request reviews, automated checks, and numbered **ADRs (Architecture Decision Records)** under `docs/decisions/` explaining *why* key choices were made."
+      "body": "Docs-as-Code is a philosophy that applies software development best practices to the creation of technical documentation. It is used to keep documentation updated, consistent, and traceable by treating it exactly like source code within the repository.\n\nThe process involves using Markdown files, Pull Requests for reviews, and the adoption of ADRs (Architecture Decision Records) located in `docs/decisions/`. These numbered records are essential for explaining the context and reasoning behind every technical choice, ensuring a clear historical record for the entire development team."
     },
     "links": [
       {
@@ -152,10 +152,10 @@
   },
   "json-limits-jsonc": {
     "it": {
-      "body": "JSON standard vieta commenti e virgole finali. Per file di configurazione come `tsconfig.json` gli editor supportano **JSONC** (JSON with Comments), mentre per log e dataset streaming si usa **JSONL / NDJSON** (un oggetto JSON valido per riga, leggibile riga per riga senza caricare tutto in RAM)."
+      "body": "JSON, JSONC e JSONL sono varianti del formato di interscambio dati standard progettate per rispondere a esigenze specifiche di configurazione e logging. Si usano per superare i limiti del JSON standard, che proibisce commenti e virgole finali, facilitando la gestione di file complessi o flussi di dati.\n\nJSONC (JSON with Comments) è ideale per file come `tsconfig.json`, dove i commenti sono necessari per la manutenzione. JSONL (JSON Lines) è invece ottimizzato per il logging e l'elaborazione di grandi dataset, permettendo di leggere un oggetto per riga senza dover caricare l'intero file in memoria RAM."
     },
     "en": {
-      "body": "Standard JSON forbids comments and trailing commas. Tooling configs like `tsconfig.json` often allow **JSONC** (JSON with Comments), while logs and datasets rely on **JSONL / NDJSON** (one valid JSON object per line for low-memory streaming)."
+      "body": "JSON, JSONC, and JSONL are variants of the standard data interchange format designed to address specific configuration and logging needs. They are used to overcome the limitations of standard JSON, which forbids comments and trailing commas, facilitating the management of complex files or data streams.\n\nJSONC (JSON with Comments) is ideal for files like `tsconfig.json`, where comments are necessary for maintenance. JSONL (JSON Lines) is instead optimized for logging and processing large datasets, allowing you to read one object per line without loading the entire file into RAM."
     },
     "links": [
       {
@@ -167,10 +167,10 @@
   },
   "json-serialization": {
     "it": {
-      "body": "Attenzione ai tipi non nativi in JSON: rappresenta sempre le date in **ISO-8601 UTC** (`2026-12-26T15:00:00Z`) e gli interi a 64 bit (`BigInt` / ID Twitter/Snowflake) come **stringhe** per evitare perdite di precisione nei float IEEE-754 di JavaScript (`Number.MAX_SAFE_INTEGER`)."
+      "body": "La serializzazione JSON è il processo di conversione di oggetti in stringhe, che richiede attenzione particolare per tipi non nativi come date e grandi numeri. Si usa per garantire che i dati scambiati tra sistemi diversi mantengano la loro integrità e precisione originale.\n\nPer evitare errori, le date devono essere formattate in `ISO-8601 UTC` (es. `2026-12-26T15:00:00Z`), mentre i numeri a 64 bit o gli ID di grandi dimensioni devono essere trattati come stringhe. Questo previene la perdita di precisione tipica dei float IEEE-754 di JavaScript quando si superano i limiti di `Number.MAX_SAFE_INTEGER`."
     },
     "en": {
-      "body": "Watch out for non-native types in JSON: serialize timestamps as **ISO-8601 UTC** strings (`2026-12-26T15:00:00Z`) and 64-bit IDs (`BigInt` / Snowflakes) as **strings** to avoid IEEE-754 precision loss beyond `Number.MAX_SAFE_INTEGER`."
+      "body": "JSON serialization is the process of converting objects into strings, which requires special attention for non-native types like dates and large numbers. It is used to ensure that data exchanged between different systems maintains its original integrity and precision.\n\nTo avoid errors, dates should be formatted in `ISO-8601 UTC` (e.g., `2026-12-26T15:00:00Z`), while 64-bit integers or large IDs must be handled as strings. This prevents the loss of precision typical of JavaScript's IEEE-754 floats when exceeding the `Number.MAX_SAFE_INTEGER` limit."
     },
     "links": [
       {
@@ -182,10 +182,10 @@
   },
   "json-schema": {
     "it": {
-      "body": "**JSON Schema** descrive formalmente struttura, tipi, range numerici, pattern regex e campi obbligatori di un payload JSON. È indipendente dal linguaggio ed è alla base di OpenAPI, Structured Outputs degli LLM e autocompletamento negli IDE."
+      "body": "JSON Schema è uno standard formale utilizzato per definire la struttura, i tipi di dati e i vincoli di validazione di un oggetto JSON. Si usa per creare contratti API robusti, garantendo che i dati scambiati tra client e server rispettino sempre le specifiche attese.\n\nEssendo indipendente dal linguaggio, JSON Schema è alla base di tecnologie come OpenAPI e viene utilizzato per validare gli output strutturati degli LLM. Grazie a questo strumento, gli IDE possono offrire un autocompletamento preciso e gli sviluppatori possono automatizzare i test di validazione dei payload in ingresso."
     },
     "en": {
-      "body": "**JSON Schema** formally describes structure, types, numeric bounds, regex patterns, and required fields of a JSON payload. It is language-agnostic and underpins OpenAPI, LLM Structured Outputs, and IDE autocompletion."
+      "body": "JSON Schema is a formal standard used to define the structure, data types, and validation constraints of a JSON object. It is used to create robust API contracts, ensuring that data exchanged between clients and servers always adheres to the expected specifications.\n\nBeing language-independent, JSON Schema is the foundation for technologies like OpenAPI and is used to validate structured outputs from LLMs. Thanks to this tool, IDEs can offer precise autocompletion and developers can automate validation tests for incoming payloads."
     },
     "links": [
       {
@@ -198,10 +198,10 @@
   },
   "zod-runtime-ts": {
     "it": {
-      "body": "I tipi TypeScript spariscono a runtime! **Zod** risolve il problema definendo uno schema unico che valida i dati reali in ingresso e inferisce automaticamente il tipo TypeScript con `z.infer<typeof Schema>` — è esattamente ciò che valida tutte le roadmap di questo sito."
+      "body": "Zod è una libreria di dichiarazione e validazione di schemi progettata per colmare il divario tra i tipi statici di TypeScript e i dati dinamici a runtime. Si usa per validare input esterni, come risposte API o variabili d'ambiente, garantendo che i dati corrispondano esattamente al tipo TypeScript previsto.\n\nDefinendo uno schema unico, Zod permette di inferire automaticamente il tipo con `z.infer<typeof Schema>`, eliminando la necessità di scrivere interfacce duplicate. È lo strumento standard per garantire la sicurezza dei tipi in applicazioni moderne, validando i dati nel momento esatto in cui entrano nel sistema."
     },
     "en": {
-      "body": "TypeScript types vanish at runtime! **Zod** solves this with a single schema that validates real incoming data and infers the exact TypeScript type via `z.infer<typeof Schema>` — the exact pattern validating every roadmap on this site."
+      "body": "Zod is a schema declaration and validation library designed to bridge the gap between TypeScript's static types and dynamic runtime data. It is used to validate external inputs, such as API responses or environment variables, ensuring that data matches the expected TypeScript type exactly.\n\nBy defining a single schema, Zod allows you to automatically infer the type with `z.infer<typeof Schema>`, eliminating the need to write duplicate interfaces. It is the standard tool for ensuring type safety in modern applications, validating data the moment it enters the system."
     },
     "links": [
       {
@@ -217,10 +217,10 @@
   },
   "pydantic-python": {
     "it": {
-      "body": "In Python **Pydantic v2** (cuore di FastAPI) offre validazione ultraveloce scritta in Rust partendo direttamente dai type hints Python, con conversioni controllate e serializzazione JSON integrata."
+      "body": "Pydantic è una libreria di validazione dati per Python che sfrutta i type hints per garantire l'integrità delle strutture dati. Si usa per definire modelli robusti che convertono automaticamente input grezzi in oggetti tipizzati, facilitando lo sviluppo di API sicure.\n\nLa versione v2, scritta in Rust, offre prestazioni ultraveloci per la validazione e la serializzazione. Utilizzando Pydantic, puoi gestire facilmente la validazione complessa e la conversione dei tipi, garantendo che i dati in ingresso siano sempre conformi alle specifiche attese dal tuo sistema."
     },
     "en": {
-      "body": "In Python, **Pydantic v2** (powering FastAPI) delivers Rust-accelerated validation straight from Python type hints, complete with strict parsing and JSON serialization."
+      "body": "Pydantic is a data validation library for Python that leverages type hints to ensure the integrity of data structures. It is used to define robust models that automatically convert raw input into typed objects, facilitating the development of secure and reliable APIs.\n\nThe v2 version, written in Rust, provides lightning-fast performance for validation and serialization. By using Pydantic, you can easily handle complex validation and type conversion, ensuring that incoming data always complies with the specifications expected by your system."
     },
     "links": [
       {
@@ -232,10 +232,10 @@
   },
   "csv-rfc4180": {
     "it": {
-      "body": "**CSV (Comma-Separated Values)** rappresenta dati tabellari piatti. Sembra banale ma non va mai parsato con `.split(\",\")` perché un campo può contenere virgole, a-capo o doppi apici escapati (`\"\"`) secondo **RFC 4180**: usa sempre una libreria dedicata (`csv` in Python, PapaParse in JS)."
+      "body": "CSV (Comma-Separated Values) è un formato di file testuale utilizzato per rappresentare dati tabellari in modo semplice e universale. Si usa per lo scambio di dati tra sistemi eterogenei, garantendo che tabelle di database o fogli di calcolo siano facilmente leggibili da qualsiasi applicazione.\n\nNon tentare mai di parsare manualmente i CSV con semplici split, poiché il formato segue lo standard RFC 4180 che gestisce virgole, a-capo e doppi apici escapati. Utilizza sempre librerie consolidate come il modulo `csv` in Python o PapaParse in JavaScript per evitare errori di corruzione dati."
     },
     "en": {
-      "body": "**CSV (Comma-Separated Values)** stores flat tabular records. Never parse it with `.split(\",\")` because quoted cells can contain commas, newlines, or escaped quotes (`\"\"`) per **RFC 4180**: always use a real parser (`csv` in Python, PapaParse in JS)."
+      "body": "CSV (Comma-Separated Values) is a text file format used to represent tabular data in a simple and universal way. It is used for data exchange between heterogeneous systems, ensuring that database tables or spreadsheets are easily readable by any application.\n\nNever attempt to manually parse CSVs with simple splits, as the format follows the RFC 4180 standard which handles commas, newlines, and escaped double quotes. Always use established libraries like the `csv` module in Python or PapaParse in JavaScript to avoid data corruption errors."
     },
     "links": [
       {
@@ -247,10 +247,10 @@
   },
   "tsv-encoding": {
     "it": {
-      "body": "**TSV (Tab-Separated Values)** evita molti conflitti con le virgole decimali europee (dove Excel italiano usa spesso `;` al posto di `,`). Esporta sempre in **UTF-8** (con BOM opzionale solo se il target principale è Excel su Windows) per non corrompere vocali accentate."
+      "body": "TSV (Tab-Separated Values) è un formato di file che utilizza il carattere di tabulazione come delimitatore tra i campi di una riga. Si usa per evitare conflitti comuni nei file CSV, specialmente quando i dati contengono virgole decimali o caratteri speciali tipici delle lingue europee.\n\nPer garantire la massima compatibilità, esporta sempre i file in codifica UTF-8, aggiungendo un BOM solo se il target è Excel su Windows. Questo approccio previene la corruzione di caratteri accentati e garantisce che i dati siano correttamente interpretati da ogni software di analisi."
     },
     "en": {
-      "body": "**TSV (Tab-Separated Values)** avoids clashes with European decimal commas (where localized Excel expects `;`). Always export **UTF-8** (adding BOM only if Windows Excel compatibility is required) to preserve accented characters."
+      "body": "TSV (Tab-Separated Values) is a file format that uses the tab character as a delimiter between fields in a row. It is used to avoid common conflicts found in CSV files, especially when data contains decimal commas or special characters typical of European languages.\n\nTo ensure maximum compatibility, always export files in UTF-8 encoding, adding a BOM only if the target is Excel on Windows. This approach prevents the corruption of accented characters and ensures that data is correctly interpreted by any analysis software."
     },
     "links": [
       {
@@ -262,10 +262,10 @@
   },
   "csv-streaming": {
     "it": {
-      "body": "Su file CSV/JSONL da centinaia di MB non caricare l’intero file con `readFileSync`: usa **stream riga per riga** (`createReadStream` / generatori Python) per mantenere l’uso di memoria costante `O(1)`."
+      "body": "Lo streaming di file tabellari è una tecnica di elaborazione dati che permette di leggere file di grandi dimensioni senza caricare l'intero contenuto nella RAM. Si usa per gestire dataset massivi in modo efficiente, mantenendo l'utilizzo di memoria costante e prevenendo crash del sistema.\n\nInvece di utilizzare metodi come `readFileSync`, implementa lo streaming riga per riga tramite `createReadStream` in Node.js o generatori in Python. Questo approccio garantisce una complessità di memoria `O(1)`, permettendo di processare file da centinaia di megabyte con un impatto minimo sulle risorse hardware."
     },
     "en": {
-      "body": "For multi-hundred-MB CSV/JSONL exports, never load the entire file into RAM: process rows via **streaming iterators** (`createReadStream` / Python generators) to keep memory usage `O(1)`."
+      "body": "Streaming tabular files is a data processing technique that allows reading large files without loading the entire content into RAM. It is used to handle massive datasets efficiently, maintaining constant memory usage and preventing system crashes.\n\nInstead of using methods like `readFileSync`, implement line-by-line streaming via `createReadStream` in Node.js or generators in Python. This approach ensures `O(1)` memory complexity, allowing you to process files of hundreds of megabytes with minimal impact on hardware resources."
     },
     "links": [
       {
@@ -292,10 +292,10 @@
   },
   "yaml-anchors-multiline": {
     "it": {
-      "body": "YAML offre due scorciatoie utilissime: **blocchi multiriga** (`|` conserva gli a-capo, `>` li unisce in spazi) e **ancore/alias** (`&defaults` + `<<: *defaults`) per riutilizzare blocchi di configurazione senza duplicarli."
+      "body": "YAML (YAML Ain't Markup Language) è un formato di serializzazione dati orientato alla leggibilità umana, spesso usato per file di configurazione. Si usa per definire strutture gerarchiche complesse in modo chiaro, supportando tipi di dati avanzati e riferimenti interni.\n\nSfrutta le funzionalità avanzate come i blocchi multiriga, usando `|` per conservare gli a-capo o `>` per unirli. Inoltre, utilizza le ancore `&` e gli alias `*` per definire configurazioni riutilizzabili, evitando la duplicazione del codice e mantenendo i file di configurazione puliti e facili da mantenere."
     },
     "en": {
-      "body": "YAML includes two handy shortcuts: **multiline blocks** (`|` preserves newlines, `>` folds them into spaces) and **anchors/aliases** (`&defaults` + `<<: *defaults`) to reuse shared config blocks cleanly."
+      "body": "YAML (YAML Ain't Markup Language) is a data serialization format oriented towards human readability, often used for configuration files. It is used to define complex hierarchical structures clearly, supporting advanced data types and internal references.\n\nLeverage advanced features like multiline blocks, using `|` to preserve newlines or `>` to join them. Additionally, use anchors `&` and aliases `*` to define reusable configurations, avoiding code duplication and keeping configuration files clean and easy to maintain."
     },
     "links": [
       {
@@ -307,10 +307,10 @@
   },
   "yaml-pitfalls": {
     "it": {
-      "body": "Le tre trappole classiche di YAML: il **Norway Problem** (`NO`, `yes`, `off` convertiti in booleani in YAML 1.1), i numeri ottali o versioni non quotate (`3.10` diventa `3.1`!) e le porte tipo `22:22` interpretate come sessagesimali. Regola semplice: **metti sempre tra virgolette stringhe critiche, porte e versioni**."
+      "body": "Le trappole di YAML sono comportamenti inaspettati del parser che possono causare bug critici nelle configurazioni. Si usa la consapevolezza di questi limiti per scrivere file più sicuri, evitando conversioni automatiche indesiderate che potrebbero alterare i valori dei parametri.\n\nIl problema principale è il Norway Problem, dove valori come `NO` o `off` vengono convertiti in booleani, oltre all'interpretazione errata di numeri o porte. La regola d'oro per evitare questi errori è racchiudere sempre tra virgolette stringhe critiche, versioni e porte, garantendo che il parser le tratti come testo semplice."
     },
     "en": {
-      "body": "Three classic YAML traps: the **Norway Problem** (`NO`, `yes`, `off` coerced into booleans in YAML 1.1), unquoted version floats (`3.10` turning into `3.1`), and unquoted ports like `22:22`. Simple rule: **always quote ports, country codes, and version strings**."
+      "body": "YAML pitfalls are unexpected parser behaviors that can cause critical bugs in configurations. You use awareness of these limits to write safer files, avoiding unwanted automatic conversions that could alter parameter values.\n\nThe main issue is the Norway Problem, where values like `NO` or `off` are converted to booleans, along with the misinterpretation of numbers or ports. The golden rule to avoid these errors is to always wrap critical strings, versions, and ports in quotes, ensuring the parser treats them as plain text."
     },
     "links": [
       {
@@ -341,10 +341,10 @@
   },
   "toml-pyproject-cargo": {
     "it": {
-      "body": "TOML è diventato lo standard di configurazione degli ecosistemi moderni: **`Cargo.toml`** in Rust, **`pyproject.toml`** in Python (PEP 518/621, `uv`, `pytest`, `ruff`) e **`wrangler.toml`** su Cloudflare."
+      "body": "TOML (Tom's Obvious, Minimal Language) è un formato di file di configurazione progettato per essere facile da leggere e scrivere grazie a una mappatura diretta con le tabelle hash. Si usa come standard moderno per la gestione dei progetti software, offrendo una sintassi rigorosa e priva di ambiguità.\n\nOggi TOML è onnipresente negli ecosistemi di programmazione moderni, come dimostrato da `Cargo.toml` per Rust e `pyproject.toml` per Python. Questi file centralizzano le dipendenze e le impostazioni di build, garantendo coerenza tra diversi strumenti come `uv`, `pytest` e `ruff`."
     },
     "en": {
-      "body": "TOML has become the default config format across modern toolchains: **`Cargo.toml`** in Rust, **`pyproject.toml`** in Python (PEP 518/621, `uv`, `pytest`, `ruff`), and **`wrangler.toml`** on Cloudflare."
+      "body": "TOML (Tom's Obvious, Minimal Language) is a configuration file format designed to be easy to read and write thanks to a direct mapping to hash tables. It is used as a modern standard for software project management, offering a strict and unambiguous syntax.\n\nToday TOML is ubiquitous in modern programming ecosystems, as demonstrated by `Cargo.toml` for Rust and `pyproject.toml` for Python. These files centralize dependencies and build settings, ensuring consistency across different tools like `uv`, `pytest`, and `ruff`."
     },
     "links": [
       {
@@ -356,10 +356,10 @@
   },
   "toml-vs-yaml": {
     "it": {
-      "body": "Scegli **TOML** per file di configurazione piatti o a 2–3 livelli scritti da esseri umani (chiarissimo nei diff Git). Scegli **YAML** solo dove è imposto dall’ecosistema (Kubernetes, Docker Compose, GitHub Actions) o per strutture molto annidate."
+      "body": "La scelta tra TOML e YAML dipende principalmente dalla complessità della struttura dati e dall'ecosistema di riferimento. Si usa TOML per configurazioni piatte o moderatamente annidate, dove la leggibilità umana e la facilità di gestione nei diff Git sono prioritarie.\n\nAl contrario, YAML rimane la scelta obbligata quando si lavora con strumenti che lo impongono nativamente, come Kubernetes, Docker Compose o le GitHub Actions. Scegli TOML per i tuoi progetti personali o librerie per beneficiare di una sintassi più pulita e meno soggetta a errori di interpretazione."
     },
     "en": {
-      "body": "Choose **TOML** for flat or 2–3 level human-maintained configs (super clean in Git diffs). Reach for **YAML** mainly where ecosystems require it (Kubernetes, Docker Compose, GitHub Actions) or for deeply nested manifests."
+      "body": "The choice between TOML and YAML depends primarily on the complexity of the data structure and the target ecosystem. You use TOML for flat or moderately nested configurations, where human readability and ease of management in Git diffs are prioritized.\n\nConversely, YAML remains the mandatory choice when working with tools that natively require it, such as Kubernetes, Docker Compose, or GitHub Actions. Choose TOML for your personal projects or libraries to benefit from a cleaner syntax that is less prone to interpretation errors."
     },
     "links": [
       {
@@ -386,10 +386,10 @@
   },
   "ini-legacy-config": {
     "it": {
-      "body": "Il formato **INI** (`[sezione]` + `chiave = valore`) è privo di standard formale rigido ma ancora diffusissimo in `.gitconfig`, `.editorconfig`, `pytest.ini` e `php.ini`. Tratta ogni valore come stringa finché il tuo codice non lo converte."
+      "body": "Il formato INI (Initialization) è un formato di file di configurazione basato su sezioni e coppie chiave-valore. Si usa per impostazioni semplici e di sistema, essendo un formato storico che non possiede uno standard formale rigido ma è estremamente diffuso in software legacy e moderni.\n\nSebbene sia molto comune in file come `.gitconfig`, `.editorconfig` o `pytest.ini`, è importante ricordare che il parser tratta inizialmente ogni valore come una stringa. Spetta al tuo codice applicare la logica di conversione necessaria per trasformare i valori in tipi numerici o booleani dopo la lettura."
     },
     "en": {
-      "body": "The **INI** format (`[section]` + `key = value`) lacks one strict spec yet remains ubiquitous in `.gitconfig`, `.editorconfig`, `pytest.ini`, and `php.ini`. Treat every value as a string until explicitly parsed."
+      "body": "The INI (Initialization) format is a configuration file format based on sections and key-value pairs. It is used for simple and system settings, being a historical format that lacks a strict formal standard but is extremely widespread in legacy and modern software.\n\nAlthough it is very common in files like `.gitconfig`, `.editorconfig`, or `pytest.ini`, it is important to remember that the parser initially treats every value as a string. It is up to your code to apply the necessary conversion logic to transform values into numeric or boolean types after reading."
     },
     "links": [
       {
@@ -401,10 +401,10 @@
   },
   "env-validation": {
     "it": {
-      "body": "Invece di scoprire un `undefined` a mezzanotte in produzione, valida tutte le variabili d’ambiente **all’avvio dell’app** (con Zod in Node/TS o `config.validate()` in Python) facendo fallire subito il processo con un messaggio esplicito su quale chiave manca."
+      "body": "La validazione delle variabili d'ambiente è il processo di verifica della presenza e del formato corretto dei parametri di configurazione all'avvio di un'applicazione. Si usa per prevenire errori critici in produzione, garantendo che il sistema abbia tutte le chiavi necessarie per operare correttamente.\n\nInvece di gestire valori mancanti durante l'esecuzione, valida l'intero schema all'avvio usando strumenti come Zod in TypeScript o validatori dedicati in Python. Se una variabile è assente o malformata, il processo deve fallire immediatamente con un messaggio di errore chiaro, evitando comportamenti imprevedibili."
     },
     "en": {
-      "body": "Instead of crashing on `undefined` at midnight in production, validate all environment variables **at startup** (with Zod in Node/TS or `config.validate()` in Python) and fail fast with a clear message naming any missing key."
+      "body": "Environment variable validation is the process of verifying the presence and correct format of configuration parameters at application startup. It is used to prevent critical errors in production, ensuring that the system has all the necessary keys to operate correctly.\n\nInstead of handling missing values during execution, validate the entire schema at startup using tools like Zod in TypeScript or dedicated validators in Python. If a variable is missing or malformed, the process should fail immediately with a clear error message, avoiding unpredictable behavior."
     },
     "links": [
       {
@@ -436,10 +436,10 @@
   },
   "matrix-human-vs-machine": {
     "it": {
-      "body": "I formati testuali (JSON, YAML, TOML, CSV) ottimizzano **leggibilità e debug**; i formati binari (Protobuf, Parquet) ottimizzano **byte sul cavo e CPU**. Parti sempre da testo leggibile e passa al binario solo davanti a metriche reali."
+      "body": "La leggibilità umana vs la velocità macchina è una matrice decisionale che mette a confronto formati testuali come JSON, YAML, TOML e CSV contro formati binari come Protobuf e Parquet. Si usa per bilanciare la facilità di debug e sviluppo con l'efficienza computazionale richiesta dai sistemi ad alte prestazioni.\n\nI formati testuali ottimizzano la leggibilità e facilitano il debug immediato durante lo sviluppo. Al contrario, i formati binari riducono drasticamente i byte sul cavo e il carico della CPU, quindi è consigliabile partire sempre da testo leggibile e migrare al binario solo quando le metriche di sistema giustificano tale complessità."
     },
     "en": {
-      "body": "Text formats (JSON, YAML, TOML, CSV) optimize **human readability and debugging**; binary formats (Protobuf, Parquet) optimize **wire size and CPU**. Always start with readable text and optimize to binary only when measurements justify it."
+      "body": "Human readability vs machine speed is a decision matrix comparing textual formats like JSON, YAML, TOML, and CSV against binary formats such as Protobuf and Parquet. It is used to balance the ease of debugging and development with the computational efficiency required by high-performance systems.\n\nTextual formats optimize for readability and simplify debugging during development. Conversely, binary formats drastically reduce bytes on the wire and CPU overhead, so it is best practice to start with readable text and transition to binary only when performance metrics justify the added complexity."
     },
     "links": [
       {
@@ -451,10 +451,10 @@
   },
   "matrix-schema-evolution": {
     "it": {
-      "body": "Per aggiornare un formato dati senza rompere i client vecchi segui due regole: **aggiungi solo campi opzionali con default sicuri** e **non cambiare mai il tipo o il significato di un campo esistente** (in Protobuf non riutilizzare mai i field tag rimossi)."
+      "body": "L'evoluzione degli schemi e la retrocompatibilità rappresentano le strategie fondamentali per aggiornare i formati dati senza interrompere il funzionamento dei client esistenti. Si usa per garantire che un sistema distribuito possa evolvere nel tempo mantenendo la stabilità delle comunicazioni tra servizi diversi.\n\nPer gestire correttamente queste modifiche, aggiungi sempre campi opzionali con valori di default sicuri e non modificare mai il tipo o il significato di un campo già esistente. Se utilizzi Protobuf, non riutilizzare mai i field tag rimossi per evitare conflitti di deserializzazione nei sistemi legacy."
     },
     "en": {
-      "body": "To evolve data formats without breaking older clients, follow two rules: **only add optional fields with safe defaults** and **never mutate the type or semantics of an existing field** (and in Protobuf never reuse deleted field tags)."
+      "body": "Schema evolution and backward compatibility represent the fundamental strategies for updating data formats without breaking existing clients. It is used to ensure that a distributed system can evolve over time while maintaining stable communication between different services.\n\nTo manage these changes correctly, always add optional fields with safe default values and never change the type or meaning of an existing field. If you are using Protobuf, never reuse removed field tags to avoid deserialization conflicts in legacy systems."
     },
     "links": [
       {
@@ -466,10 +466,10 @@
   },
   "binary-protobuf": {
     "it": {
-      "body": "**Protocol Buffers (Protobuf)** di Google definisce i messaggi in un file `.proto` tipizzato e genera automaticamente codice di serializzazione compatto in Go, Rust, Python, Java e TypeScript. È il formato standard di **gRPC**."
+      "body": "Protocol Buffers (Protobuf) è un formato di serializzazione binaria sviluppato da Google che definisce la struttura dei messaggi tramite file `.proto` fortemente tipizzati. Si usa per generare automaticamente codice efficiente in linguaggi come Go, Rust, Python e Java, garantendo prestazioni elevate nelle comunicazioni di rete.\n\nQuesto formato è lo standard de facto per le architetture basate su gRPC grazie alla sua natura compatta e veloce. Il compilatore `protoc` trasforma le definizioni in classi o strutture native, eliminando la necessità di parsing testuale oneroso e riducendo sensibilmente il consumo di banda."
     },
     "en": {
-      "body": "Google’s **Protocol Buffers (Protobuf)** defines typed message schemas in `.proto` files and generates compact serialization code across Go, Rust, Python, Java, and TypeScript. It is the default wire format for **gRPC**."
+      "body": "Protocol Buffers (Protobuf) is a binary serialization format developed by Google that defines message structures using strongly-typed `.proto` files. It is used to automatically generate efficient code in languages like Go, Rust, Python, and Java, ensuring high performance in network communications.\n\nThis format is the de facto standard for gRPC-based architectures due to its compact and fast nature. The `protoc` compiler transforms definitions into native classes or structures, eliminating the need for expensive text parsing and significantly reducing bandwidth consumption."
     },
     "links": [
       {
@@ -481,10 +481,10 @@
   },
   "binary-msgpack-cbor": {
     "it": {
-      "body": "**MessagePack** e **CBOR (RFC 8949)** sono “JSON in formato binario” schema-less: mantengono lo stesso modello dati di JSON riducendo dimensioni e tempi di parsing, utili su WebSocket, IoT e token WebAuthn/Passkey (che usano CBOR)."
+      "body": "MessagePack e CBOR (Concise Binary Object Representation) sono formati binari schema-less progettati per replicare il modello dati JSON in una forma più compatta. Si usano per migliorare le prestazioni di serializzazione e ridurre le dimensioni dei payload in contesti come WebSocket, IoT e protocolli di autenticazione.\n\nEntrambi i formati offrono un parsing molto più rapido rispetto al JSON testuale, mantenendo una struttura flessibile senza richiedere schemi rigidi. Il formato CBOR, definito nella RFC 8949, è ampiamente adottato in standard moderni come WebAuthn e nelle specifiche di sicurezza per le Passkey."
     },
     "en": {
-      "body": "**MessagePack** and **CBOR (RFC 8949)** act as schema-less binary JSON: they keep JSON’s data model while shrinking payload size and parse time, widely used in WebSockets, IoT, and WebAuthn/Passkeys (CBOR)."
+      "body": "MessagePack and CBOR (Concise Binary Object Representation) are schema-less binary formats designed to replicate the JSON data model in a more compact form. They are used to improve serialization performance and reduce payload sizes in contexts such as WebSockets, IoT, and authentication protocols.\n\nBoth formats offer much faster parsing compared to textual JSON while maintaining a flexible structure without requiring rigid schemas. The CBOR format, defined in RFC 8949, is widely adopted in modern standards like WebAuthn and security specifications for Passkeys."
     },
     "links": [
       {
@@ -496,10 +496,10 @@
   },
   "binary-parquet-arrow": {
     "it": {
-      "body": "**Apache Parquet** archivia i dati **per colonne** invece che per righe con compressione elevatissima: leggere 2 colonne su un dataset da 50 milioni di righe è ordini di grandezza più veloce rispetto a CSV o JSON."
+      "body": "Apache Parquet è un formato di archiviazione colonnare progettato per ottimizzare l'analisi di grandi volumi di dati in ambienti Big Data. Si usa per eseguire query analitiche complesse su dataset massivi, dove la lettura di poche colonne specifiche è preferibile rispetto all'intero record.\n\nGrazie a tecniche di compressione avanzate e alla disposizione dei dati per colonne, leggere subset di dati risulta ordini di grandezza più veloce rispetto a formati riga come CSV o JSON. È lo standard di riferimento per l'ecosistema Apache Arrow e per i data lake moderni basati su cloud."
     },
     "en": {
-      "body": "**Apache Parquet** stores tabular data in **columnar** form with aggressive compression: querying 2 columns out of 50 million rows runs orders of magnitude faster than scanning CSV or JSON."
+      "body": "Apache Parquet is a columnar storage format designed to optimize the analysis of large volumes of data in Big Data environments. It is used to execute complex analytical queries on massive datasets, where reading only a few specific columns is preferable to accessing the entire record.\n\nThanks to advanced compression techniques and column-oriented data layout, reading subsets of data is orders of magnitude faster than row-based formats like CSV or JSON. It is the reference standard for the Apache Arrow ecosystem and modern cloud-based data lakes."
     },
     "links": [
       {
@@ -511,10 +511,10 @@
   },
   "sec-xxe-billion-laughs": {
     "it": {
-      "body": "I parser XML configurati male subiscono due attacchi classici: **XXE (XML External Entity)** che permette di leggere file locali del server (`/etc/passwd`) e **Billion Laughs** (entità nidificate che espandono pochi KB in gigabyte di RAM). Disabilita sempre DTD ed entità esterne (es. `defusedxml` in Python)."
+      "body": "XXE (XML External Entity) e Billion Laughs sono vulnerabilità critiche che colpiscono i parser XML e YAML configurati in modo insicuro. Si usano per prevenire attacchi in cui entità esterne leggono file locali del server o entità ricorsive causano un esaurimento della memoria RAM (Denial of Service).\n\nPer mitigare questi rischi, è necessario disabilitare sempre il supporto per DTD ed entità esterne durante il parsing. In ambienti Python, ad esempio, si consiglia l'uso di librerie come `defusedxml` per garantire che il parser ignori definizioni malevole che potrebbero compromettere l'integrità del sistema."
     },
     "en": {
-      "body": "Misconfigured XML parsers face two classic attacks: **XXE (XML External Entity)** exposing local server files (`/etc/passwd`) and **Billion Laughs** (nested entity expansion blowing up RAM). Always disable DTDs and external entities (e.g. `defusedxml` in Python)."
+      "body": "XXE (XML External Entity) and Billion Laughs are critical vulnerabilities that affect insecurely configured XML and YAML parsers. They are used to prevent attacks where external entities read local server files or recursive entities cause memory exhaustion (Denial of Service).\n\nTo mitigate these risks, it is necessary to always disable support for DTDs and external entities during parsing. In Python environments, for example, it is recommended to use libraries like `defusedxml` to ensure that the parser ignores malicious definitions that could compromise system integrity."
     },
     "links": [
       {
@@ -527,10 +527,10 @@
   },
   "sec-yaml-safe-load": {
     "it": {
-      "body": "In Python chiamare `yaml.load(data)` con il loader insicuro permette l’esecuzione di codice arbitrario (RCE) tramite tag YAML speciali (`!!python/object/apply`). Usa **sempre `yaml.safe_load()`** e non deserializzare mai file `pickle` provenienti da utenti esterni."
+      "body": "YAML safe_load e la deserializzazione sicura sono concetti di sicurezza essenziali per evitare l'esecuzione di codice arbitrario (RCE) durante il parsing di file di configurazione. Si usano per impedire che tag YAML speciali, come `!!python/object/apply`, vengano interpretati dal parser per eseguire comandi malevoli.\n\nÈ fondamentale utilizzare sempre `yaml.safe_load()` invece del metodo `yaml.load()` standard per limitare il parser ai tipi di dati base. Inoltre, non bisogna mai deserializzare file in formato `pickle` provenienti da fonti esterne non attendibili, poiché espongono il sistema a gravi rischi di sicurezza."
     },
     "en": {
-      "body": "In Python, calling `yaml.load(data)` with an unsafe loader enables Remote Code Execution (RCE) through custom tags (`!!python/object/apply`). Always use **`yaml.safe_load()`** and never unpickle untrusted user payloads."
+      "body": "YAML safe_load and secure deserialization are essential security concepts to prevent Remote Code Execution (RCE) during the parsing of configuration files. They are used to prevent special YAML tags, such as `!!python/object/apply`, from being interpreted by the parser to execute malicious commands.\n\nIt is critical to always use `yaml.safe_load()` instead of the standard `yaml.load()` method to restrict the parser to basic data types. Furthermore, one should never deserialize files in `pickle` format from untrusted external sources, as they expose the system to severe security risks."
     },
     "links": [
       {

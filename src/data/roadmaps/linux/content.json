@@ -1,10 +1,10 @@
 {
   "file-system-hierarchy": {
     "it": {
-      "body": "Comprendere lo standard FHS è fondamentale per sapere dove risiedono binari, configurazioni e log. È il primo passo per orientarsi in ogni distribuzione."
+      "body": "La Gerarchia del File System (FHS - Filesystem Hierarchy Standard) è lo schema gerarchico che definisce la struttura delle directory in un sistema operativo Linux. Si usa per garantire coerenza tra diverse distribuzioni, permettendo agli amministratori di sapere esattamente dove risiedono binari, file di configurazione e log di sistema.\n\nComprendere lo standard FHS è il primo passo fondamentale per orientarsi efficacemente in ogni ambiente Linux. Conoscere il ruolo di directory come `/etc`, `/var` e `/usr` permette di gestire correttamente le risorse e mantenere il sistema organizzato durante le operazioni quotidiane di manutenzione."
     },
     "en": {
-      "body": "Understanding the FHS standard is crucial to know where binaries, configurations, and logs reside. It is the first step to navigate any distribution."
+      "body": "The File System Hierarchy (FHS - Filesystem Hierarchy Standard) is the hierarchical layout that defines the directory structure in a Linux operating system. It is used to ensure consistency across different distributions, allowing administrators to know exactly where binaries, configuration files, and system logs reside.\n\nUnderstanding the FHS standard is a fundamental first step to navigate effectively in any Linux environment. Knowing the role of directories like `/etc`, `/var`, and `/usr` allows you to manage resources correctly and keep the system organized during daily maintenance tasks."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "shell-basics": {
     "it": {
-      "body": "La shell è lo strumento principale del sysadmin. Imparare a gestire file, permessi e flussi di output è essenziale per l'automazione."
+      "body": "La CLI (Command Line Interface) e Bash (Bourne Again SHell) rappresentano l'interfaccia testuale principale per interagire con il kernel Linux. Si usano per eseguire comandi, gestire file e automatizzare operazioni complesse che richiederebbero troppo tempo tramite un'interfaccia grafica.\n\nLa shell è lo strumento principale del sysadmin per il controllo del sistema. Imparare a gestire permessi, flussi di output e comandi come `ls`, `grep` o `chmod` è essenziale per padroneggiare l'automazione e risolvere problemi in modo rapido ed efficiente su server remoti."
     },
     "en": {
-      "body": "The shell is the primary tool for the sysadmin. Learning how to manage files, permissions, and output streams is essential for automation."
+      "body": "The CLI (Command Line Interface) and Bash (Bourne Again SHell) represent the primary textual interface for interacting with the Linux kernel. They are used to execute commands, manage files, and automate complex operations that would be too time-consuming through a graphical interface.\n\nThe shell is the sysadmin's primary tool for system control. Learning to manage permissions, output streams, and commands like `ls`, `grep`, or `chmod` is essential to master automation and troubleshoot issues quickly and efficiently on remote servers."
     },
     "links": [
       {
@@ -46,10 +46,10 @@
   },
   "package-management": {
     "it": {
-      "body": "Installare, aggiornare e rimuovere software in sicurezza. Le differenze tra APT, YUM e DNF determinano la gestione del ciclo di vita del software."
+      "body": "La gestione pacchetti è il processo di installazione, aggiornamento e rimozione del software tramite repository centralizzati in un sistema Linux. Si usa per mantenere il sistema aggiornato, risolvere automaticamente le dipendenze tra librerie e garantire la sicurezza del software installato.\n\nLe differenze tra gestori come `apt`, `yum` o `dnf` determinano il ciclo di vita del software. Padroneggiare questi strumenti permette di mantenere un ambiente stabile, gestire le versioni dei pacchetti e assicurare che ogni applicazione sia sempre aggiornata con le ultime patch di sicurezza disponibili."
     },
     "en": {
-      "body": "Installing, updating, and removing software safely. The differences between APT, YUM, and DNF dictate how you manage software lifecycles."
+      "body": "Package management is the process of installing, updating, and removing software via centralized repositories in a Linux system. It is used to keep the system up to date, automatically resolve dependencies between libraries, and ensure the security of the installed software.\n\nThe differences between managers like `apt`, `yum`, or `dnf` determine the software lifecycle. Mastering these tools allows you to maintain a stable environment, manage package versions, and ensure that every application is always updated with the latest security patches available."
     },
     "links": [
       {
@@ -66,10 +66,10 @@
   },
   "user-permissions": {
     "it": {
-      "body": "La gestione corretta di utenti, gruppi e permessi (rwx) è la prima linea di difesa. Il concetto di 'least privilege' è la regola d'oro."
+      "body": "La gestione di permessi e utenze è il sistema di controllo accessi che definisce chi può leggere, scrivere o eseguire file e directory in Linux. Si usa per proteggere le risorse critiche del sistema e garantire che ogni utente abbia accesso solo a ciò che è strettamente necessario.\n\nIl concetto di 'least privilege' è la regola d'oro per la sicurezza informatica. Utilizzare correttamente i permessi `rwx` e i gruppi permette di limitare i danni in caso di compromissione, garantendo che i processi critici siano isolati e protetti da accessi non autorizzati o accidentali."
     },
     "en": {
-      "body": "Proper management of users, groups, and permissions (rwx) is the first line of defense. The 'least privilege' concept is the golden rule."
+      "body": "User and permission management is the access control system that defines who can read, write, or execute files and directories in Linux. It is used to protect critical system resources and ensure that each user has access only to what is strictly necessary.\n\nThe concept of 'least privilege' is the golden rule for cybersecurity. Correctly using `rwx` permissions and groups allows you to limit damage in case of compromise, ensuring that critical processes are isolated and protected from unauthorized or accidental access."
     },
     "links": [
       {
@@ -81,10 +81,10 @@
   },
   "sudo-configuration": {
     "it": {
-      "body": "Imparare a configurare /etc/sudoers permette di delegare compiti amministrativi in modo controllato. È più sicuro che usare l'utente root."
+      "body": "Sudo (SuperUser DO) è un programma che permette agli utenti di eseguire comandi con i privilegi di un altro utente, solitamente il superutente root. Si usa per delegare compiti amministrativi in modo controllato, evitando di dover accedere direttamente come root per operazioni quotidiane.\n\nImparare a configurare il file `/etc/sudoers` è fondamentale per la sicurezza. Questa pratica permette di tracciare le azioni amministrative e limitare i privilegi solo ai comandi necessari, riducendo drasticamente il rischio di errori fatali o abusi di potere all'interno del sistema."
     },
     "en": {
-      "body": "Learning to configure /etc/sudoers allows for delegating administrative tasks in a controlled manner. It is safer than using the root user."
+      "body": "Sudo (SuperUser DO) is a program that allows users to execute commands with the privileges of another user, usually the root superuser. It is used to delegate administrative tasks in a controlled manner, avoiding the need to log in directly as root for daily operations.\n\nLearning how to configure the `/etc/sudoers` file is critical for security. This practice allows you to track administrative actions and limit privileges only to necessary commands, drastically reducing the risk of fatal errors or abuse of power within the system."
     },
     "links": [
       {
@@ -101,10 +101,10 @@
   },
   "systemd": {
     "it": {
-      "body": "Systemd gestisce l'avvio del sistema e i servizi. Saper scrivere e debuggare file .service è vitale per mantenere applicazioni attive."
+      "body": "Systemd è il sistema di inizializzazione e gestione dei servizi standard utilizzato dalla maggior parte delle distribuzioni Linux moderne. Si usa per avviare il sistema, gestire i processi in background e monitorare lo stato delle applicazioni durante l'intero ciclo di vita del server.\n\nSaper scrivere e debuggare file `.service` è vitale per mantenere le applicazioni attive. Utilizzando comandi come `systemctl`, gli amministratori possono gestire i servizi, analizzare i log di avvio e configurare dipendenze complesse per garantire che i servizi ripartano automaticamente dopo un crash."
     },
     "en": {
-      "body": "Systemd handles system boot and services. Knowing how to write and debug .service files is vital for keeping applications running."
+      "body": "Systemd is the initialization and service management system used by most modern Linux distributions. It is used to boot the system, manage background processes, and monitor the status of applications throughout the entire lifecycle of the server.\n\nKnowing how to write and debug `.service` files is vital for keeping applications running. By using commands like `systemctl`, administrators can manage services, analyze boot logs, and configure complex dependencies to ensure that services restart automatically after a crash."
     },
     "links": [
       {
@@ -121,10 +121,10 @@
   },
   "cron-jobs": {
     "it": {
-      "body": "Pianificare task ricorrenti è necessario per manutenzione e backup. Cron rimane lo standard di fatto per l'automazione locale."
+      "body": "Cron è un demone di sistema utilizzato per pianificare l'esecuzione di task ricorrenti a intervalli di tempo specifici in un ambiente Linux. Si usa per automatizzare la manutenzione del sistema, come il backup dei database, la rotazione dei log o l'invio di report periodici.\n\nCron rimane lo standard di fatto per l'automazione locale grazie alla sua semplicità e affidabilità. Configurando correttamente il file `crontab`, è possibile programmare script complessi che vengono eseguiti in background senza intervento manuale, garantendo che le operazioni critiche siano sempre completate puntualmente."
     },
     "en": {
-      "body": "Scheduling recurring tasks is necessary for maintenance and backups. Cron remains the de-facto standard for local automation."
+      "body": "Cron is a system daemon used to schedule the execution of recurring tasks at specific time intervals in a Linux environment. It is used to automate system maintenance, such as database backups, log rotation, or sending periodic reports.\n\nCron remains the de facto standard for local automation due to its simplicity and reliability. By correctly configuring the `crontab` file, you can schedule complex scripts that run in the background without manual intervention, ensuring that critical operations are always completed on time."
     },
     "links": [
       {
@@ -136,10 +136,10 @@
   },
   "shell-scripting-adv": {
     "it": {
-      "body": "Utilizzare variabili, cicli e condizioni permette di creare script complessi. Utile per automatizzare task ripetitivi di amministrazione."
+      "body": "Lo scripting avanzato consiste nell'utilizzo di linguaggi di shell, come Bash, per creare programmi complessi che automatizzano flussi di lavoro sistemistici. Si usa per gestire configurazioni su larga scala, elaborare dati testuali e orchestrare l'esecuzione di più comandi in sequenza.\n\nUtilizzare variabili, cicli `for`/`while` e condizioni `if` permette di creare script robusti e riutilizzabili. Queste competenze sono essenziali per trasformare compiti ripetitivi di amministrazione in processi automatizzati, riducendo l'errore umano e aumentando la velocità di deploy in ambienti di produzione."
     },
     "en": {
-      "body": "Using variables, loops, and conditions allows for creating complex scripts. Useful for automating repetitive administrative tasks."
+      "body": "Advanced scripting consists of using shell languages, such as Bash, to create complex programs that automate system administration workflows. It is used to manage large-scale configurations, process text data, and orchestrate the execution of multiple commands in sequence.\n\nUsing variables, `for`/`while` loops, and `if` conditions allows you to create robust and reusable scripts. These skills are essential for transforming repetitive administration tasks into automated processes, reducing human error and increasing deployment speed in production environments."
     },
     "links": [
       {
@@ -156,10 +156,10 @@
   },
   "network-troubleshooting": {
     "it": {
-      "body": "Comprendere IP, DNS e porte di rete. Utilizzare strumenti come ip, ss e netcat per diagnosticare problemi di connettività."
+      "body": "Il networking di base in Linux comprende la configurazione e la diagnostica dei protocolli di rete che permettono la comunicazione tra host. Si usa per garantire che i server possano connettersi a internet, comunicare tra loro e servire correttamente le applicazioni agli utenti finali.\n\nComprendere IP, DNS e porte di rete è fondamentale per ogni sysadmin. Utilizzare strumenti diagnostici come `ip`, `ss` e `netcat` permette di identificare rapidamente colli di bottiglia o problemi di connettività, risolvendo i conflitti di rete prima che impattino sulla disponibilità dei servizi."
     },
     "en": {
-      "body": "Understanding IP, DNS, and network ports. Using tools like ip, ss, and netcat to diagnose connectivity issues."
+      "body": "Basic networking in Linux includes the configuration and diagnostics of network protocols that enable communication between hosts. It is used to ensure that servers can connect to the internet, communicate with each other, and correctly serve applications to end users.\n\nUnderstanding IP, DNS, and network ports is fundamental for every sysadmin. Using diagnostic tools like `ip`, `ss`, and `netcat` allows you to quickly identify bottlenecks or connectivity issues, resolving network conflicts before they impact service availability."
     },
     "links": [
       {
@@ -181,10 +181,10 @@
   },
   "log-analysis": {
     "it": {
-      "body": "I log situati in /var/log sono la fonte principale di verità. Saper usare journalctl è fondamentale per il debugging sistemistico."
+      "body": "L'analisi dei log è il processo di esame dei file di registro generati dal sistema e dalle applicazioni per identificare errori o comportamenti anomali. Si usa per il debugging sistemistico, la risoluzione di problemi di sicurezza e il monitoraggio della salute generale dell'infrastruttura.\n\nI log situati in `/var/log` sono la fonte principale di verità per ogni amministratore. Saper usare `journalctl` per filtrare i messaggi di sistema in tempo reale è fondamentale per isolare le cause di un crash o di un malfunzionamento, garantendo una risoluzione rapida dei problemi."
     },
     "en": {
-      "body": "Logs located in /var/log are the source of truth. Knowing how to use journalctl is essential for system-level debugging."
+      "body": "Log analysis is the process of examining log files generated by the system and applications to identify errors or anomalous behavior. It is used for system debugging, security troubleshooting, and monitoring the overall health of the infrastructure.\n\nLogs located in `/var/log` are the primary source of truth for every administrator. Knowing how to use `journalctl` to filter system messages in real time is fundamental for isolating the causes of a crash or malfunction, ensuring rapid problem resolution."
     },
     "links": [
       {
@@ -201,10 +201,10 @@
   },
   "storage-management": {
     "it": {
-      "body": "Gestire partizioni, LVM e file system (EXT4, XFS). Essenziale per garantire la persistenza dei dati e la scalabilità del disco."
+      "body": "La gestione dello storage riguarda l'organizzazione, il partizionamento e la formattazione dei dispositivi di memoria in un sistema Linux. Si usa per garantire la persistenza dei dati, ottimizzare le prestazioni di lettura/scrittura e gestire lo spazio su disco in modo scalabile.\n\nGestire partizioni, `LVM` (Logical Volume Manager) e file system come `EXT4` o `XFS` è essenziale per la stabilità del server. Queste tecnologie permettono di ridimensionare i volumi a caldo e gestire snapshot, garantendo che l'infrastruttura possa crescere in base alle esigenze di business senza interruzioni."
     },
     "en": {
-      "body": "Managing partitions, LVM, and file systems (EXT4, XFS). Essential for ensuring data persistence and disk scalability."
+      "body": "Storage management involves the organization, partitioning, and formatting of storage devices in a Linux system. It is used to ensure data persistence, optimize read/write performance, and manage disk space in a scalable way.\n\nManaging partitions, `LVM` (Logical Volume Manager), and file systems like `EXT4` or `XFS` is essential for server stability. These technologies allow you to resize volumes on the fly and manage snapshots, ensuring that the infrastructure can grow according to business needs without downtime."
     },
     "links": [
       {
@@ -221,10 +221,10 @@
   },
   "kernel-tuning": {
     "it": {
-      "body": "Modificare i parametri del kernel via sysctl per ottimizzare le performance di rete e memoria. Solo per scenari di carico elevato."
+      "body": "Il kernel tuning è la pratica di modificare i parametri operativi del kernel Linux per ottimizzare le prestazioni del sistema in base a carichi di lavoro specifici. Si usa per migliorare la gestione della rete, della memoria e dell'I/O su server che operano in condizioni di traffico elevato.\n\nAttraverso l'interfaccia `sysctl`, gli amministratori possono regolare dinamicamente il comportamento del sistema senza riavviare. Questa attività è riservata a scenari avanzati, dove la messa a punto dei buffer di rete o dei limiti di memoria può portare a significativi incrementi di efficienza operativa."
     },
     "en": {
-      "body": "Modifying kernel parameters via sysctl to optimize network and memory performance. Only for high-load scenarios."
+      "body": "Kernel tuning is the practice of modifying Linux kernel operational parameters to optimize system performance based on specific workloads. It is used to improve network, memory, and I/O management on servers operating under high-traffic conditions.\n\nThrough the `sysctl` interface, administrators can dynamically adjust system behavior without rebooting. This activity is reserved for advanced scenarios, where fine-tuning network buffers or memory limits can lead to significant increases in operational efficiency."
     },
     "links": [
       {
@@ -238,5 +238,23 @@
         "kind": "wiki"
       }
     ]
+  },
+  "storage-management-fs-ext4": {
+    "it": {
+      "body": "EXT4 (Fourth Extended Filesystem) è il file system predefinito per la maggior parte delle distribuzioni Linux, noto per la sua stabilità e affidabilità. Si usa per gestire la memorizzazione dei dati su disco, offrendo un ottimo equilibrio tra prestazioni e sicurezza per carichi di lavoro generici.\n\nGrazie al supporto per volumi fino a un exabyte e al journaling, `ext4` riduce drasticamente il rischio di corruzione dei dati in caso di interruzione improvvisa dell'alimentazione. È la scelta standard per la maggior parte delle installazioni desktop e server che richiedono una soluzione collaudata e robusta."
+    },
+    "en": {
+      "body": "EXT4 (Fourth Extended Filesystem) is the default file system for most Linux distributions, known for its stability and reliability. It is used to manage data storage on disk, offering an excellent balance between performance and security for general-purpose workloads.\n\nThanks to support for volumes up to an exabyte and journaling, `ext4` drastically reduces the risk of data corruption in the event of a sudden power failure. It is the standard choice for most desktop and server installations that require a proven and robust solution."
+    },
+    "links": []
+  },
+  "storage-management-fs-xfs": {
+    "it": {
+      "body": "XFS è un file system a 64 bit ad alte prestazioni, progettato per gestire grandi volumi di dati e carichi di lavoro intensivi. Si usa in ambienti enterprise dove la scalabilità, il throughput elevato e la gestione efficiente di file di grandi dimensioni sono requisiti critici.\n\nCaratterizzato da una struttura basata su B+ tree, `xfs` offre eccellenti capacità di parallelismo, rendendolo ideale per database e server di storage. La sua capacità di gestire metadati in modo efficiente permette prestazioni superiori rispetto ad altri file system in scenari di I/O ad alta intensità."
+    },
+    "en": {
+      "body": "XFS is a high-performance 64-bit file system designed to handle large volumes of data and intensive workloads. It is used in enterprise environments where scalability, high throughput, and efficient management of large files are critical requirements.\n\nCharacterized by a B+ tree-based structure, `xfs` offers excellent parallelism capabilities, making it ideal for databases and storage servers. Its ability to manage metadata efficiently allows for superior performance compared to other file systems in high-intensity I/O scenarios."
+    },
+    "links": []
   }
 }

@@ -1,10 +1,10 @@
 {
   "html5": {
     "it": {
-      "body": "Impara la struttura dei documenti e l'uso corretto dei tag semantici per l'accessibilità e la SEO. La semantica è fondamentale per rendere il contenuto leggibile dalle macchine."
+      "body": "HTML5 (HyperText Markup Language 5) è il linguaggio di marcatura standard utilizzato per definire la struttura e il contenuto delle pagine web. Si usa per organizzare correttamente le informazioni, garantendo che il browser interpreti ogni elemento in modo coerente e accessibile.\n\nNella pratica, la semantica è fondamentale per rendere il contenuto leggibile dalle macchine, migliorando drasticamente la SEO e l'accessibilità. Utilizzare tag come `<article>`, `<section>` o `<nav>` al posto di generici `<div>` permette di creare documenti ben strutturati e pronti per essere indicizzati correttamente dai motori di ricerca."
     },
     "en": {
-      "body": "Learn document structure and correct usage of semantic tags for accessibility and SEO. Semantics are crucial for making content machine-readable."
+      "body": "HTML5 (HyperText Markup Language 5) is the standard markup language used to define the structure and content of web pages. It is used to organize information correctly, ensuring that the browser interprets every element in a consistent and accessible manner.\n\nIn practice, semantics are essential for making content machine-readable, significantly improving SEO and accessibility. Using tags like `<article>`, `<section>`, or `<nav>` instead of generic `<div>` elements allows you to create well-structured documents that are ready to be indexed correctly by search engines."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "css3": {
     "it": {
-      "body": "Padroneggia il modello a scatola, Flexbox e CSS Grid per creare interfacce responsive. Questi strumenti sono lo standard moderno per il posizionamento degli elementi."
+      "body": "CSS3 (Cascading Style Sheets 3) è il linguaggio di stile utilizzato per definire l'aspetto visivo, il layout e il design reattivo delle interfacce web. Si usa per trasformare documenti HTML grezzi in interfacce grafiche moderne, fluide e perfettamente adattabili a ogni dispositivo.\n\nPer padroneggiare il design moderno, è necessario comprendere a fondo il modello a scatola, `Flexbox` per l'allineamento monodimensionale e `CSS Grid` per strutture complesse bidimensionali. Questi strumenti rappresentano lo standard industriale per il posizionamento degli elementi e la creazione di layout responsive robusti."
     },
     "en": {
-      "body": "Master the box model, Flexbox, and CSS Grid to create responsive interfaces. These tools are the modern standard for element positioning."
+      "body": "CSS3 (Cascading Style Sheets 3) is the style sheet language used to define the visual appearance, layout, and responsive design of web interfaces. It is used to transform raw HTML documents into modern, fluid, and graphical interfaces that adapt perfectly to any device.\n\nTo master modern design, you must deeply understand the box model, `Flexbox` for one-dimensional alignment, and `CSS Grid` for complex two-dimensional structures. These tools represent the industry standard for positioning elements and creating robust, responsive layouts."
     },
     "links": [
       {
@@ -61,10 +61,10 @@
   },
   "http-basics": {
     "it": {
-      "body": "Comprendi come il browser comunica con il server tramite richieste HTTP e codici di stato. È essenziale per il debugging e il consumo di API."
+      "body": "HTTP (HyperText Transfer Protocol) è il protocollo fondamentale che definisce le regole di comunicazione tra il client, ovvero il browser, e il server web. Si usa per lo scambio di risorse, dati e documenti necessari al funzionamento di qualsiasi applicazione moderna su Internet.\n\nNel lavoro quotidiano, comprendere come funzionano le richieste, i metodi come `GET` o `POST` e i codici di stato come `200` o `404` è essenziale per il debugging. Questa competenza è indispensabile per gestire correttamente le chiamate API e risolvere problemi di rete durante lo sviluppo frontend."
     },
     "en": {
-      "body": "Understand how browsers communicate with servers via HTTP requests and status codes. This is essential for debugging and API consumption."
+      "body": "HTTP (HyperText Transfer Protocol) is the fundamental protocol that defines the communication rules between the client, such as a browser, and the web server. It is used for exchanging resources, data, and documents necessary for the operation of any modern application on the Internet.\n\nIn daily work, understanding how requests, methods like `GET` or `POST`, and status codes like `200` or `404` function is essential for debugging. This skill is indispensable for correctly handling API calls and resolving network issues during frontend development."
     },
     "links": [
       {
@@ -96,10 +96,10 @@
   },
   "es6plus": {
     "it": {
-      "body": "Studia le nuove funzionalità come destrutturazione, spread operator, moduli e arrow functions. Queste caratteristiche migliorano drasticamente la leggibilità del codice."
+      "body": "ES6+ (ECMAScript 2015 e versioni successive) rappresenta l'evoluzione moderna del linguaggio JavaScript, introducendo costrutti che semplificano la scrittura di codice complesso. Si usa per rendere lo sviluppo più efficiente, leggibile e manutenibile in progetti di grandi dimensioni.\n\nÈ fondamentale studiare funzionalità chiave come la destrutturazione, lo `spread operator`, i moduli `ESM` e le `arrow functions`. L'adozione di questa sintassi moderna permette di scrivere logica più concisa e dichiarativa, riducendo drasticamente la verbosità del codice rispetto alle versioni precedenti."
     },
     "en": {
-      "body": "Study new features like destructuring, spread operators, modules, and arrow functions. These features drastically improve code readability."
+      "body": "ES6+ (ECMAScript 2015 and later versions) represents the modern evolution of the JavaScript language, introducing constructs that simplify writing complex code. It is used to make development more efficient, readable, and maintainable in large-scale projects.\n\nIt is essential to study key features such as destructuring, the `spread operator`, `ESM` modules, and `arrow functions`. Adopting this modern syntax allows you to write more concise and declarative logic, drastically reducing code verbosity compared to older versions."
     },
     "links": [
       {
@@ -126,10 +126,10 @@
   },
   "async-programming": {
     "it": {
-      "body": "Gestisci operazioni asincrone utilizzando Promises e la sintassi async/await. Gestire il flusso di dati non bloccante è un pilastro del frontend."
+      "body": "La programmazione asincrona è un paradigma di sviluppo che permette di eseguire operazioni a lunga durata senza bloccare l'interfaccia utente. Si usa per gestire chiamate API, caricamento di file o timer, garantendo che l'applicazione rimanga reattiva durante l'attesa dei dati.\n\nNel lavoro reale, si utilizzano le `Promises` e la sintassi `async/await` per gestire il flusso di dati non bloccante in modo pulito e leggibile. Padroneggiare questi concetti è un pilastro fondamentale del frontend, poiché permette di orchestrare correttamente le dipendenze tra le varie operazioni asincrone."
     },
     "en": {
-      "body": "Handle asynchronous operations using Promises and the async/await syntax. Managing non-blocking data flow is a frontend pillar."
+      "body": "Asynchronous programming is a development paradigm that allows for the execution of long-running operations without blocking the user interface. It is used to handle API calls, file loading, or timers, ensuring that the application remains responsive while waiting for data.\n\nIn real-world work, `Promises` and the `async/await` syntax are used to manage non-blocking data flow in a clean and readable way. Mastering these concepts is a fundamental pillar of frontend development, as it allows you to correctly orchestrate dependencies between various asynchronous operations."
     },
     "links": [
       {
@@ -161,10 +161,10 @@
   },
   "dom-manipulation": {
     "it": {
-      "body": "Impara come interagire con il Document Object Model per aggiornare l'interfaccia dinamicamente. È importante comprendere l'impatto di queste operazioni sulle performance."
+      "body": "Il DOM (Document Object Model) è l'interfaccia di programmazione che rappresenta la struttura di un documento HTML come un albero di oggetti. Si usa per interagire dinamicamente con il contenuto, lo stile e la struttura di una pagina web tramite JavaScript.\n\nAttraverso metodi come `querySelector`, `createElement` o `addEventListener`, è possibile modificare il contenuto in tempo reale in risposta alle azioni dell'utente. Comprendere come manipolare il DOM è essenziale per creare interfacce interattive e dinamiche che reagiscono istantaneamente agli input."
     },
     "en": {
-      "body": "Learn how to interact with the Document Object Model to update the interface dynamically. It is important to understand the impact on performance."
+      "body": "The DOM (Document Object Model) is the programming interface that represents the structure of an HTML document as a tree of objects. It is used to interact dynamically with the content, style, and structure of a web page using JavaScript.\n\nThrough methods like `querySelector`, `createElement`, or `addEventListener`, you can modify content in real-time in response to user actions. Understanding how to manipulate the DOM is essential for creating interactive and dynamic interfaces that react instantly to user inputs."
     },
     "links": [
       {
@@ -196,10 +196,10 @@
   },
   "react": {
     "it": {
-      "body": "Impara a creare componenti riutilizzabili e a gestire lo stato dell'applicazione. È la libreria più richiesta sul mercato lavorativo attuale."
+      "body": "React.js è una libreria JavaScript dichiarativa e basata su componenti, sviluppata per costruire interfacce utente complesse in modo efficiente. Si usa per creare applicazioni web scalabili, dove lo stato dell'interfaccia è sincronizzato automaticamente con i dati sottostanti.\n\nIl cuore di React risiede nella gestione dei componenti, nell'uso del `Virtual DOM` per ottimizzare il rendering e negli `Hooks` per gestire lo stato e gli effetti collaterali. Questa libreria ha rivoluzionato il frontend, permettendo di incapsulare la logica e la vista in blocchi riutilizzabili e modulari."
     },
     "en": {
-      "body": "Learn to create reusable components and manage application state. It is the most requested library in the current job market."
+      "body": "React.js is a declarative, component-based JavaScript library developed to build complex user interfaces efficiently. It is used to create scalable web applications where the state of the interface is automatically synchronized with the underlying data.\n\nThe core of React lies in component management, the use of the `Virtual DOM` to optimize rendering, and `Hooks` for managing state and side effects. This library has revolutionized frontend development by allowing you to encapsulate logic and views into reusable and modular blocks."
     },
     "links": [
       {
@@ -231,10 +231,10 @@
   },
   "state-management": {
     "it": {
-      "body": "Esplora librerie come Redux o React Query per gestire dati globali e cache lato client. Aiuta a mantenere la coerenza dei dati nell'app."
+      "body": "Lo State Management è l'insieme di tecniche e strumenti utilizzati per gestire i dati condivisi all'interno di un'applicazione web. Si usa per mantenere la coerenza delle informazioni tra componenti diversi e per ottimizzare la sincronizzazione con le risorse lato server.\n\nEsplorare librerie come `Redux` o `React Query` è fondamentale per gestire dati globali e la cache lato client in modo strutturato. Una corretta gestione dello stato previene bug complessi e rende l'architettura dell'applicazione più solida, prevedibile e facile da testare nel tempo."
     },
     "en": {
-      "body": "Explore libraries like Redux or React Query to handle global data and client-side caching. This helps maintain data consistency in the app."
+      "body": "State Management is the set of techniques and tools used to manage shared data within a web application. It is used to maintain data consistency across different components and to optimize synchronization with server-side resources.\n\nExploring libraries like `Redux` or `React Query` is essential for managing global data and client-side caching in a structured way. Proper state management prevents complex bugs and makes the application architecture more robust, predictable, and easier to test over time."
     },
     "links": [
       {
@@ -261,10 +261,10 @@
   },
   "bundlers": {
     "it": {
-      "body": "Comprendi come i moduli JavaScript vengono raggruppati e ottimizzati per la produzione. Vite è oggi la scelta standard per la velocità di sviluppo."
+      "body": "I bundler sono strumenti di build che analizzano, raggruppano e ottimizzano i file sorgenti di un progetto per la distribuzione in produzione. Si usano per trasformare codice moderno, moduli e asset in bundle ottimizzati che il browser può caricare velocemente.\n\nOggi `Vite` è la scelta standard grazie alla sua velocità estrema, mentre `Webpack` rimane un'alternativa potente per configurazioni altamente personalizzate. Comprendere come questi strumenti gestiscono le dipendenze e il caricamento dei moduli è cruciale per migliorare le performance e l'esperienza utente finale."
     },
     "en": {
-      "body": "Understand how JavaScript modules are bundled and optimized for production. Vite is currently the standard choice for development speed."
+      "body": "Bundlers are build tools that analyze, bundle, and optimize a project's source files for production distribution. They are used to transform modern code, modules, and assets into optimized bundles that the browser can load quickly.\n\nToday, `Vite` is the standard choice due to its extreme speed, while `Webpack` remains a powerful alternative for highly customized configurations. Understanding how these tools manage dependencies and module loading is crucial for improving performance and the final user experience."
     },
     "links": [
       {
@@ -291,10 +291,10 @@
   },
   "typescript": {
     "it": {
-      "body": "Aggiungi tipizzazione statica al tuo codice JavaScript per ridurre i bug in fase di runtime. È diventato indispensabile nei progetti enterprise."
+      "body": "TypeScript è un linguaggio di programmazione che estende JavaScript aggiungendo la tipizzazione statica opzionale. Si usa per rilevare errori durante lo sviluppo, migliorare la qualità del codice e facilitare la collaborazione in team su progetti di grandi dimensioni.\n\nL'integrazione di interfacce, tipi e `generics` permette di definire contratti chiari tra le parti dell'applicazione, riducendo drasticamente i bug in fase di runtime. È diventato uno strumento indispensabile nei progetti enterprise, poiché aumenta la sicurezza del codice e la manutenibilità a lungo termine."
     },
     "en": {
-      "body": "Add static typing to your JavaScript code to reduce runtime bugs. It has become indispensable in enterprise projects."
+      "body": "TypeScript is a programming language that extends JavaScript by adding optional static typing. It is used to detect errors during development, improve code quality, and facilitate team collaboration on large-scale projects.\n\nIntegrating interfaces, types, and `generics` allows you to define clear contracts between parts of the application, drastically reducing runtime bugs. It has become an indispensable tool in enterprise projects, as it increases code safety and long-term maintainability."
     },
     "links": [
       {
@@ -321,10 +321,10 @@
   },
   "testing": {
     "it": {
-      "body": "Implementa test unitari e di integrazione per garantire che la tua applicazione sia stabile. La qualità del software inizia con la copertura dei test."
+      "body": "Il testing software è una pratica fondamentale che consiste nell'eseguire codice per verificare che il comportamento dell'applicazione rispetti i requisiti attesi. Si usa per prevenire regressioni, identificare bug critici in fase di sviluppo e garantire che ogni nuova funzionalità introdotta non comprometta la stabilità del sistema esistente.\n\nNella pratica, strumenti come `Jest` o `Vitest` permettono di scrivere test unitari e di integrazione in modo rapido ed efficiente. È essenziale adottare una strategia basata sulla copertura del codice, utilizzando asserzioni come `expect` e `toBe` per validare l'output delle funzioni e assicurare che la logica di business sia sempre corretta e robusta."
     },
     "en": {
-      "body": "Implement unit and integration tests to ensure your application is stable. Software quality starts with test coverage."
+      "body": "Software testing is a fundamental practice that involves executing code to verify that the application's behavior meets the expected requirements. It is used to prevent regressions, identify critical bugs during the development phase, and ensure that every new feature introduced does not compromise the stability of the existing system.\n\nIn practice, tools like `Jest` or `Vitest` allow developers to write unit and integration tests quickly and efficiently. It is essential to adopt a strategy based on code coverage, using assertions like `expect` and `toBe` to validate function outputs and ensure that the business logic remains consistently correct and robust."
     },
     "links": [
       {
@@ -351,10 +351,10 @@
   },
   "cicd": {
     "it": {
-      "body": "Automatizza il processo di rilascio utilizzando strumenti come GitHub Actions. Assicurati che ogni modifica sia testata e distribuita correttamente."
+      "body": "La CI/CD (Continuous Integration and Continuous Deployment) è una metodologia di sviluppo che automatizza le fasi di integrazione, test e rilascio del software. Si usa per eliminare gli errori manuali, accelerare il ciclo di vita del prodotto e garantire che ogni modifica al codice sia validata automaticamente prima di raggiungere l'ambiente di produzione.\n\nNel lavoro reale, si utilizzano piattaforme come `GitHub Actions` per definire pipeline che eseguono `npm test`, build e deployment in modo sequenziale. Configurando file YAML dedicati, è possibile orchestrare l'intero processo di rilascio, assicurando che solo il codice testato e approvato venga distribuito correttamente agli utenti finali."
     },
     "en": {
-      "body": "Automate the release process using tools like GitHub Actions. Ensure that every change is tested and deployed correctly."
+      "body": "CI/CD (Continuous Integration and Continuous Deployment) is a development methodology that automates the integration, testing, and release phases of software. It is used to eliminate manual errors, accelerate the product lifecycle, and ensure that every code change is automatically validated before it reaches the production environment.\n\nIn real-world scenarios, platforms like `GitHub Actions` are used to define pipelines that execute `npm test`, builds, and deployments sequentially. By configuring dedicated YAML files, it is possible to orchestrate the entire release process, ensuring that only tested and approved code is correctly deployed to end users."
     },
     "links": [
       {

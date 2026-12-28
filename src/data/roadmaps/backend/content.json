@@ -1,10 +1,10 @@
 {
   "http-protocol": {
     "it": {
-      "body": "Fondamentale per comprendere come i client comunicano con il server. È necessario studiare i verbi, gli status code e gli header."
+      "body": "HTTP (HyperText Transfer Protocol) è il protocollo fondamentale utilizzato per il trasferimento di dati sul web tra un client e un server. Si usa per definire le regole di comunicazione, permettendo lo scambio di risorse come documenti HTML, immagini e dati JSON attraverso richieste e risposte strutturate.\n\nNella pratica, il protocollo gestisce i metodi `GET`, `POST`, `PUT` e `DELETE` per manipolare le risorse. L'estensione HTTPS aggiunge un livello di sicurezza tramite il protocollo TLS/SSL, garantendo che i dati scambiati siano crittografati e protetti da intercettazioni durante il transito sulla rete."
     },
     "en": {
-      "body": "Essential to understand how clients communicate with the server. You must study verbs, status codes, and headers."
+      "body": "HTTP (HyperText Transfer Protocol) is the foundational protocol used for data transfer on the web between a client and a server. It is used to define communication rules, enabling the exchange of resources like HTML documents, images, and JSON data through structured requests and responses.\n\nIn practice, the protocol handles `GET`, `POST`, `PUT`, and `DELETE` methods to manipulate resources. The HTTPS extension adds a security layer via the TLS/SSL protocol, ensuring that exchanged data is encrypted and protected from interception while in transit across the network."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "os-basics": {
     "it": {
-      "body": "Conoscere la gestione dei processi, i permessi dei file e il terminale è cruciale per deployare applicazioni."
+      "body": "Il Sistema Operativo (OS) è il software di base che gestisce le risorse hardware e i servizi per i programmi in esecuzione su un computer. Si usa per fornire un'astrazione tra l'hardware fisico e le applicazioni, garantendo che i processi abbiano accesso alla memoria e alla CPU in modo isolato e sicuro.\n\nPer un backend developer, è cruciale padroneggiare la gestione dei processi, i permessi dei file tramite `chmod` o `chown` e l'uso avanzato del terminale. Queste competenze sono indispensabili per configurare ambienti di produzione, gestire i log e deployare applicazioni in modo efficiente su server Linux."
     },
     "en": {
-      "body": "Knowing process management, file permissions, and the terminal is crucial for deploying applications."
+      "body": "An Operating System (OS) is the system software that manages hardware resources and services for programs running on a computer. It is used to provide an abstraction between physical hardware and applications, ensuring that processes have access to memory and CPU in an isolated and secure manner.\n\nFor a backend developer, mastering process management, file permissions via `chmod` or `chown`, and advanced terminal usage is crucial. These skills are indispensable for configuring production environments, managing logs, and deploying applications efficiently on Linux servers."
     },
     "links": [
       {
@@ -56,10 +56,10 @@
   },
   "data-structures": {
     "it": {
-      "body": "La base per scrivere codice efficiente e scalabile. Fondamentale per affrontare colloqui tecnici di alto livello."
+      "body": "Le strutture dati sono formati specializzati per organizzare, gestire e archiviare i dati in modo da poterli accedere e modificare efficacemente. Si usano per ottimizzare le prestazioni degli algoritmi, garantendo che le operazioni di ricerca, inserimento e cancellazione siano eseguite nel minor tempo possibile.\n\nComprendere concetti come array, liste concatenate, alberi e tabelle hash è la base per scrivere codice scalabile. Queste conoscenze sono fondamentali per superare i colloqui tecnici di alto livello e per risolvere problemi complessi, scegliendo sempre la struttura più adatta al contesto specifico."
     },
     "en": {
-      "body": "The foundation for writing efficient and scalable code. Critical for high-level technical interviews."
+      "body": "Data structures are specialized formats for organizing, managing, and storing data so that it can be accessed and modified efficiently. They are used to optimize algorithm performance, ensuring that search, insertion, and deletion operations are executed in the shortest possible time.\n\nUnderstanding concepts like arrays, linked lists, trees, and hash tables is the foundation for writing scalable code. This knowledge is essential for passing high-level technical interviews and solving complex problems by always choosing the most suitable structure for the specific context."
     },
     "links": [
       {
@@ -86,10 +86,10 @@
   },
   "relational-db": {
     "it": {
-      "body": "Imparare a progettare schemi SQL normalizzati e gestire transazioni ACID. PostgreSQL è lo standard di settore."
+      "body": "Un database relazionale (RDBMS) è un sistema che organizza i dati in tabelle correlate tra loro tramite chiavi primarie ed esterne. Si usa per garantire l'integrità dei dati e la coerenza delle informazioni, permettendo query complesse su dataset strutturati in modo rigoroso.\n\nNel lavoro reale, è fondamentale progettare schemi SQL normalizzati e gestire transazioni `ACID` per mantenere l'affidabilità del sistema. PostgreSQL è considerato lo standard di settore grazie alla sua robustezza, supportando tipi di dati avanzati e vincoli di integrità che proteggono la qualità dei dati nel tempo."
     },
     "en": {
-      "body": "Learn to design normalized SQL schemas and handle ACID transactions. PostgreSQL is the industry standard."
+      "body": "A relational database (RDBMS) is a system that organizes data into tables related to each other via primary and foreign keys. It is used to ensure data integrity and information consistency, allowing complex queries on strictly structured datasets.\n\nIn real-world work, it is essential to design normalized SQL schemas and manage `ACID` transactions to maintain system reliability. PostgreSQL is considered the industry standard due to its robustness, supporting advanced data types and integrity constraints that protect data quality over time."
     },
     "links": [
       {
@@ -116,10 +116,10 @@
   },
   "nosql-db": {
     "it": {
-      "body": "Utili per gestire dati non strutturati o carichi di lettura/scrittura massivi dove SQL potrebbe essere un collo di bottiglia."
+      "body": "Un database NoSQL (Not Only SQL) è un sistema di gestione dati non relazionale progettato per gestire modelli di dati flessibili e volumi massivi. Si usa quando la struttura dei dati non è predefinita o quando sono necessarie prestazioni elevate in scenari di lettura e scrittura distribuiti su larga scala.\n\nQuesti database sono ideali per gestire dati non strutturati o carichi di lavoro dove SQL potrebbe diventare un collo di bottiglia. Utilizzano modelli come documenti, grafi o coppie chiave-valore, offrendo una scalabilità orizzontale superiore rispetto alle soluzioni relazionali tradizionali in contesti di big data."
     },
     "en": {
-      "body": "Useful for handling unstructured data or massive read/write loads where SQL might be a bottleneck."
+      "body": "A NoSQL (Not Only SQL) database is a non-relational data management system designed to handle flexible data models and massive volumes. It is used when data structure is not predefined or when high performance is required in large-scale distributed read and write scenarios.\n\nThese databases are ideal for handling unstructured data or workloads where SQL might become a bottleneck. They use models like documents, graphs, or key-value pairs, offering superior horizontal scalability compared to traditional relational solutions in big data contexts."
     },
     "links": [
       {
@@ -146,10 +146,10 @@
   },
   "caching": {
     "it": {
-      "body": "Utilizzare strumenti come Redis per ridurre la latenza e il carico sul database principale."
+      "body": "La caching è una tecnica che consiste nel memorizzare copie temporanee di dati in uno strato di archiviazione veloce per accelerare le richieste future. Si usa per ridurre drasticamente la latenza e il carico di lavoro sul database principale, migliorando sensibilmente l'esperienza utente finale.\n\nStrumenti come Redis sono ampiamente utilizzati per implementare strategie di caching efficienti, memorizzando risultati di query costose o sessioni utente. Configurare correttamente una policy di scadenza dei dati è essenziale per evitare la visualizzazione di informazioni obsolete e mantenere il sistema sempre sincronizzato."
     },
     "en": {
-      "body": "Use tools like Redis to reduce latency and load on the primary database."
+      "body": "Caching is a technique that involves storing temporary copies of data in a fast storage layer to speed up future requests. It is used to drastically reduce latency and the workload on the primary database, significantly improving the end-user experience.\n\nTools like Redis are widely used to implement efficient caching strategies, storing results of expensive queries or user sessions. Properly configuring data expiration policies is essential to avoid displaying stale information and to keep the system synchronized at all times."
     },
     "links": [
       {
@@ -181,10 +181,10 @@
   },
   "rest-api": {
     "it": {
-      "body": "L'architettura standard per comunicazioni client-server basata su risorse e metodi standard HTTP."
+      "body": "REST (Representational State Transfer) è uno stile architetturale per la progettazione di servizi web che sfrutta i protocolli standard di rete. Si usa per creare interfacce di comunicazione tra client e server basate su risorse, rendendo le API scalabili, stateless e facilmente integrabili tra sistemi diversi.\n\nL'architettura si basa sull'uso dei metodi HTTP standard come `GET`, `POST`, `PUT` e `DELETE` per interagire con le risorse identificate da URI univoci. È lo standard de facto per la maggior parte delle applicazioni web moderne, garantendo una separazione chiara tra la logica di backend e l'interfaccia utente."
     },
     "en": {
-      "body": "The standard architecture for client-server communication based on resources and standard HTTP methods."
+      "body": "REST (Representational State Transfer) is an architectural style for designing web services that leverages standard network protocols. It is used to create communication interfaces between clients and servers based on resources, making APIs scalable, stateless, and easily integrable across different systems.\n\nThis architecture relies on using standard HTTP methods like `GET`, `POST`, `PUT`, and `DELETE` to interact with resources identified by unique URIs. It is the de facto standard for most modern web applications, ensuring a clear separation between backend logic and the user interface."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "graphql": {
     "it": {
-      "body": "Un approccio moderno che permette al client di richiedere esattamente i dati necessari in una singola richiesta."
+      "body": "GraphQL è un linguaggio di query per API e un runtime per l'esecuzione di tali query, sviluppato per offrire un'alternativa flessibile a REST. Si usa per permettere al client di richiedere esattamente i dati necessari in una singola richiesta, evitando il problema del sovra-caricamento o sotto-caricamento delle informazioni.\n\nQuesto approccio moderno utilizza uno schema fortemente tipizzato che definisce le capacità dell'API, facilitando lo sviluppo frontend e backend. Con GraphQL, il client ha il controllo totale sulla struttura della risposta, migliorando l'efficienza della rete e semplificando l'evoluzione dell'API senza rompere i client esistenti."
     },
     "en": {
-      "body": "A modern approach that allows the client to request exactly the data needed in a single request."
+      "body": "GraphQL is a query language for APIs and a runtime for executing those queries, developed to offer a flexible alternative to REST. It is used to allow the client to request exactly the data needed in a single request, avoiding the problem of over-fetching or under-fetching information.\n\nThis modern approach uses a strongly typed schema that defines the API's capabilities, facilitating both frontend and backend development. With GraphQL, the client has total control over the response structure, improving network efficiency and simplifying API evolution without breaking existing clients."
     },
     "links": [
       {
@@ -241,10 +241,10 @@
   },
   "testing-types": {
     "it": {
-      "body": "Implementare unit test, integration test e end-to-end test per garantire la qualità del software nel tempo."
+      "body": "Il testing del software è il processo di verifica e validazione che un'applicazione funzioni correttamente secondo i requisiti definiti. Si usa per identificare bug precocemente, prevenire regressioni durante lo sviluppo e garantire che il codice sia robusto e manutenibile nel lungo periodo.\n\nLe strategie includono unit test per isolare le funzioni, integration test per verificare la comunicazione tra moduli e end-to-end test per simulare il comportamento reale dell'utente. Implementare una suite di test automatizzati è una pratica fondamentale per mantenere alta la qualità del prodotto in ambienti di continuous integration."
     },
     "en": {
-      "body": "Implement unit tests, integration tests, and end-to-end tests to ensure software quality over time."
+      "body": "Software testing is the process of verifying and validating that an application works correctly according to defined requirements. It is used to identify bugs early, prevent regressions during development, and ensure that the code is robust and maintainable in the long run.\n\nStrategies include unit tests to isolate functions, integration tests to verify communication between modules, and end-to-end tests to simulate real user behavior. Implementing an automated test suite is a fundamental practice for maintaining high product quality in continuous integration environments."
     },
     "links": [
       {
@@ -271,10 +271,10 @@
   },
   "web-security": {
     "it": {
-      "body": "Comprendere i rischi comuni come SQL Injection, XSS e CSRF. Proteggere sempre i dati sensibili degli utenti."
+      "body": "La sicurezza web comprende l'insieme di pratiche e protocolli volti a proteggere le applicazioni e i dati da accessi non autorizzati o attacchi malevoli. Si usa per mitigare rischi critici e garantire la riservatezza, l'integrità e la disponibilità delle informazioni gestite dal sistema backend.\n\nÈ fondamentale conoscere e prevenire vulnerabilità comuni come `SQL Injection`, `XSS` (Cross-Site Scripting) e `CSRF` (Cross-Site Request Forgery). Proteggere i dati sensibili degli utenti tramite hashing delle password, autenticazione sicura e validazione rigorosa degli input è un dovere imprescindibile per ogni ingegnere del software."
     },
     "en": {
-      "body": "Understand common risks like SQL Injection, XSS, and CSRF. Always protect sensitive user data."
+      "body": "Web security encompasses the set of practices and protocols aimed at protecting applications and data from unauthorized access or malicious attacks. It is used to mitigate critical risks and ensure the confidentiality, integrity, and availability of information managed by the backend system.\n\nIt is essential to know and prevent common vulnerabilities such as `SQL Injection`, `XSS` (Cross-Site Scripting), and `CSRF` (Cross-Site Request Forgery). Protecting sensitive user data through password hashing, secure authentication, and rigorous input validation is an essential duty for every software engineer."
     },
     "links": [
       {
@@ -306,10 +306,10 @@
   },
   "dockerization": {
     "it": {
-      "body": "Fondamentale per creare ambienti di sviluppo isolati e garantire che l'app giri ovunque allo stesso modo."
+      "body": "Docker è una piattaforma open source basata sulla containerizzazione che permette di impacchettare un'applicazione insieme a tutte le sue dipendenze in un'unità isolata. Si usa per garantire che il software venga eseguito in modo coerente e identico su qualsiasi ambiente, eliminando il classico problema del 'funziona solo sulla mia macchina'.\n\nNella pratica, si definisce l'infrastruttura tramite un file `Dockerfile` che specifica le istruzioni per costruire l'immagine dell'applicazione. Utilizzando comandi come `docker build` e `docker run`, gli sviluppatori creano ambienti isolati che includono runtime, librerie e file di configurazione, facilitando enormemente il deployment e la scalabilità dei servizi backend."
     },
     "en": {
-      "body": "Essential for creating isolated development environments and ensuring the app runs consistently everywhere."
+      "body": "Docker is an open-source platform based on containerization that allows you to package an application along with all its dependencies into an isolated unit. It is used to ensure that software runs consistently and identically across any environment, effectively eliminating the classic 'it works on my machine' problem that often plagues development teams.\n\nIn practice, you define the infrastructure using a `Dockerfile` that specifies the instructions to build the application image. By using commands like `docker build` and `docker run`, developers create isolated environments that include runtimes, libraries, and configuration files, which significantly simplifies the deployment and scalability of backend services."
     },
     "links": [
       {
@@ -336,10 +336,10 @@
   },
   "ci-cd": {
     "it": {
-      "body": "Automazione del processo di build, test e deploy per aumentare la velocità di rilascio del software."
+      "body": "CI/CD (Continuous Integration and Continuous Deployment) è una metodologia di sviluppo software che automatizza le fasi di integrazione, test e rilascio del codice. Si usa per ridurre drasticamente i tempi di feedback e minimizzare gli errori umani, permettendo ai team di rilasciare aggiornamenti frequenti, affidabili e sicuri in produzione.\n\nIl processo si basa su pipeline automatizzate che vengono attivate a ogni `git push` verso il repository principale. Strumenti come GitHub Actions o Jenkins eseguono automaticamente test unitari, analisi statica del codice e deployment, assicurando che solo il codice validato e privo di regressioni raggiunga l'ambiente di produzione finale."
     },
     "en": {
-      "body": "Automation of the build, test, and deploy process to increase software release speed."
+      "body": "CI/CD (Continuous Integration and Continuous Deployment) is a software development methodology that automates the stages of code integration, testing, and delivery. It is used to drastically reduce feedback loops and minimize human error, enabling teams to release frequent, reliable, and secure updates to production environments with high confidence.\n\nThe process relies on automated pipelines that are triggered upon every `git push` to the main repository. Tools like GitHub Actions or Jenkins automatically execute unit tests, static code analysis, and deployment tasks, ensuring that only validated code free from regressions reaches the final production environment."
     },
     "links": [
       {

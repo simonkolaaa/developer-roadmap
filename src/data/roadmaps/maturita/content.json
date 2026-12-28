@@ -1,10 +1,10 @@
 {
   "1-ecosistema-python-py1": {
     "it": {
-      "body": "Python usa la tipizzazione dinamica, determinando i tipi delle variabili a runtime. I Type Hints sono annotazioni facoltative introdotte per abilitare controlli statici e migliorare il supporto negli IDE."
+      "body": "Python è un linguaggio di programmazione interpretato che utilizza la tipizzazione dinamica, determinando i tipi delle variabili direttamente a runtime. I Type Hints sono annotazioni facoltative introdotte per abilitare controlli statici e migliorare drasticamente il supporto negli IDE durante lo sviluppo.\n\nNella pratica, queste annotazioni permettono di specificare il tipo atteso per parametri e ritorni di funzione, migliorando la leggibilità del codice. Strumenti come `mypy` analizzano queste firme per rilevare errori prima dell'esecuzione, garantendo una base di codice più robusta e manutenibile."
     },
     "en": {
-      "body": "Python relies on dynamic typing, inferring variable types at runtime. Type Hints are optional annotations introduced to enable static analysis and improve IDE autocompletion."
+      "body": "Python is an interpreted programming language that uses dynamic typing, determining variable types at runtime. Type Hints are optional annotations introduced to enable static analysis and significantly improve IDE support during the development process.\n\nIn practice, these annotations allow developers to specify expected types for function parameters and return values, enhancing code readability. Tools like `mypy` analyze these signatures to catch errors before execution, ensuring a more robust and maintainable codebase."
     },
     "links": [
       {
@@ -17,38 +17,38 @@
   },
   "1-ecosistema-python-py2": {
     "it": {
-      "body": "Un ambiente virtuale (venv) isola le dipendenze e gli interpreti dei progetti Python. Evita conflitti tra versioni di librerie esterne richieste da applicazioni diverse sulla stessa macchina."
+      "body": "Un ambiente virtuale (venv) è uno strumento fondamentale che isola le dipendenze e gli interpreti necessari per specifici progetti Python. Si usa per evitare conflitti tra versioni di librerie esterne richieste da applicazioni diverse che girano sulla stessa macchina di sviluppo.\n\nPer attivarlo, si utilizza solitamente il comando `python -m venv venv` seguito dall'attivazione tramite `source venv/bin/activate` su sistemi Unix. Questo crea una sandbox pulita dove installare pacchetti tramite `pip` senza interferire con l'installazione globale del sistema operativo."
     },
     "en": {
-      "body": "A virtual environment (venv) isolates project dependencies and Python interpreters. It prevents package version collisions across different applications on the same machine."
+      "body": "A virtual environment (venv) is a fundamental tool that isolates the dependencies and interpreters required for specific Python projects. It is used to prevent conflicts between versions of external libraries required by different applications running on the same development machine.\n\nTo activate it, one typically uses the command `python -m venv venv` followed by activation via `source venv/bin/activate` on Unix systems. This creates a clean sandbox where packages can be installed via `pip` without interfering with the global system installation."
     },
     "links": []
   },
   "1-ecosistema-python-py3": {
     "it": {
-      "body": "Il file requirements.txt elenca tutte le dipendenze necessarie per replicare l'ambiente di runtime. Il file .gitignore esclude dai commit di Git le cartelle generate (come il venv) e i segreti applicativi."
+      "body": "Il file requirements.txt è un documento di testo che elenca tutte le dipendenze necessarie per replicare esattamente l'ambiente di runtime di un progetto. Si usa per garantire che ogni sviluppatore o server utilizzi le medesime versioni delle librerie installate.\n\nIl file .gitignore è essenziale per escludere dai commit di Git le cartelle generate automaticamente, come `venv`, e i file contenenti segreti applicativi. Utilizzando il comando `pip freeze > requirements.txt`, si esporta facilmente la configurazione corrente per il controllo di versione."
     },
     "en": {
-      "body": "The requirements.txt file lists all runtime dependencies needed to reproduce the environment. The .gitignore file excludes generated directories (like virtualenvs) and sensitive keys from version control."
+      "body": "The requirements.txt file is a text document that lists all dependencies necessary to replicate a project's runtime environment exactly. It is used to ensure that every developer or server uses the same versions of the installed libraries for consistent deployments.\n\nThe .gitignore file is essential to exclude automatically generated folders, such as `venv`, and files containing application secrets from Git commits. By using the command `pip freeze > requirements.txt`, one easily exports the current configuration for version control."
     },
     "links": []
   },
   "2-progettazione-dati-db1": {
     "it": {
-      "body": "Un database garantisce la persistenza strutturata dei dati, mentre il DBMS e il software che ne gestisce memorizzazione e interrogazione. I sistemi relazionali usano schemi rigidi e tabelle, mentre le soluzioni NoSQL offrono flessibilita per documenti e grafi."
+      "body": "Un database è un sistema che garantisce la persistenza strutturata dei dati, mentre il DBMS (Database Management System) è il software che ne gestisce la memorizzazione e l'interrogazione. Si usano per organizzare grandi volumi di informazioni in modo sicuro e accessibile.\n\nI sistemi relazionali utilizzano schemi rigidi basati su tabelle e chiavi, ideali per dati strutturati. Al contrario, le soluzioni NoSQL offrono maggiore flessibilità per gestire documenti, grafi o dati non strutturati, adattandosi meglio a scenari di scalabilità orizzontale e schemi in continua evoluzione."
     },
     "en": {
-      "body": "A database provides persistent data storage, while a DBMS is the software governing its access and administration. Relational systems use structured tabular schemas, whereas NoSQL solutions cater to flexible document and graph paradigms."
+      "body": "A database is a system that ensures structured data persistence, while the DBMS (Database Management System) is the software that manages its storage and querying. They are used to organize large volumes of information in a secure and accessible manner.\n\nRelational systems use rigid schemas based on tables and keys, which are ideal for structured data. Conversely, NoSQL solutions offer greater flexibility to handle documents, graphs, or unstructured data, adapting better to horizontal scalability scenarios and evolving schemas."
     },
     "links": [],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "2-progettazione-dati-ac": {
     "it": {
-      "body": "Le transazioni ACID garantiscono l'affidabilita delle operazioni sui database relazionali. Comprendono Atomicita (tutto o niente), Consistenza, Isolamento tra transazioni parallele e Durabilita nel tempo."
+      "body": "Le transazioni ACID sono un insieme di proprietà che garantiscono l'affidabilità delle operazioni sui database relazionali. Si usano per assicurare che ogni operazione sia completata correttamente, proteggendo l'integrità dei dati anche in caso di errori di sistema.\n\nQueste proprietà comprendono l'Atomicità, che assicura che tutto venga eseguito o nulla, la Consistenza, l'Isolamento tra transazioni parallele e la Durabilità nel tempo. Grazie a questi principi, i comandi `COMMIT` e `ROLLBACK` permettono di gestire con precisione ogni singola transazione."
     },
     "en": {
-      "body": "ACID transactions guarantee consistency and reliability in relational databases. They enforce Atomicity (all-or-nothing), Consistency, Isolation across concurrent queries, and Durability on disk."
+      "body": "ACID transactions are a set of properties that guarantee the reliability of operations on relational databases. They are used to ensure that every operation is completed correctly, protecting data integrity even in the event of system failures or crashes.\n\nThese properties include Atomicity, which ensures that everything is executed or nothing at all, Consistency, Isolation between parallel transactions, and Durability over time. Thanks to these principles, `COMMIT` and `ROLLBACK` commands allow for precise management of every transaction."
     },
     "links": [
       {
@@ -60,84 +60,84 @@
   },
   "2-progettazione-dati-ar": {
     "it": {
-      "body": "L'analisi dei requisiti identifica e documenta gli obiettivi e i vincoli del sistema prima della fase implementativa. Seguire un approccio Design-First previene anomalie concettuali e riduce drasticamente i costi di refactoring."
+      "body": "L'analisi dei requisiti è la fase iniziale che identifica e documenta gli obiettivi e i vincoli tecnici di un sistema prima dell'implementazione. Si usa per definire chiaramente cosa il software deve fare, evitando ambiguità che potrebbero compromettere il progetto.\n\nSeguire un approccio Design-First in questa fase previene anomalie concettuali e riduce drasticamente i costi di refactoring futuro. Documentare accuratamente i casi d'uso e le entità coinvolte permette di costruire una solida base logica su cui sviluppare l'intera architettura applicativa."
     },
     "en": {
-      "body": "Requirements analysis gathers and documents system scope and constraints prior to development. A Design-First approach eliminates design flaws and significantly mitigates costly refactoring down the line."
+      "body": "Requirements analysis is the initial phase that identifies and documents the objectives and technical constraints of a system before implementation. It is used to clearly define what the software must do, avoiding ambiguities that could compromise the project.\n\nFollowing a Design-First approach in this phase prevents conceptual anomalies and drastically reduces future refactoring costs. Accurately documenting use cases and involved entities allows for building a solid logical foundation upon which the entire application architecture is developed."
     },
     "links": []
   },
   "2-progettazione-dati-er": {
     "it": {
-      "body": "Il modello Entita-Relazione schematizza il dominio tramite entita, attributi e associazioni con cardinalita (1:1, 1:N, N:N). In fase logica, le relazioni molti-a-molti vengono sempre convertite in tabelle di raccordo contenenti chiavi esterne."
+      "body": "Il modello ER (Entità-Relazione) è una tecnica di modellazione che schematizza il dominio applicativo tramite entità, attributi e associazioni. Si usa per rappresentare graficamente la struttura logica dei dati e le loro interazioni prima di passare alla fase di implementazione fisica.\n\nLe cardinalità, come 1:1, 1:N o N:N, definiscono come le entità interagiscono tra loro. In fase logica, le relazioni molti-a-molti vengono sempre convertite in tabelle di raccordo contenenti chiavi esterne, garantendo la normalizzazione e l'integrità referenziale del database finale."
     },
     "en": {
-      "body": "The Entity-Relationship model describes domains using entities, attributes, and relationships with cardinalities (1:1, 1:N, N:N). In logical design, many-to-many associations are resolved through junction tables carrying foreign keys."
+      "body": "The ER (Entity-Relationship) model is a modeling technique that schematizes the application domain through entities, attributes, and associations. It is used to graphically represent the logical structure of data and their interactions before moving to the physical implementation phase.\n\nCardinalities, such as 1:1, 1:N, or N:N, define how entities interact with each other. In the logical phase, many-to-many relationships are always converted into junction tables containing foreign keys, ensuring the normalization and referential integrity of the final database."
     },
     "links": []
   },
   "2-progettazione-dati-n": {
     "it": {
-      "body": "La normalizzazione organizza lo schema in forme normali (1NF, 2NF, 3NF) per ridurre ridondanze e anomalie di aggiornamento. I vincoli di integrita come PRIMARY KEY, FOREIGN KEY, NOT NULL e CHECK preservano la correttezza dei dati."
+      "body": "La normalizzazione è il processo di organizzazione dello schema di un database in forme normali per ridurre ridondanze e anomalie di aggiornamento. Si usa per garantire che ogni dato sia memorizzato in un unico posto, migliorando l'efficienza e la coerenza del sistema.\n\nI vincoli di integrità come `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL` e `CHECK` sono fondamentali per preservare la correttezza dei dati. Applicando rigorosamente queste regole, si evita che il database contenga informazioni inconsistenti o orfane durante le operazioni di manipolazione."
     },
     "en": {
-      "body": "Normalization systematically structures schemas into normal forms (1NF, 2NF, 3NF) to minimize redundancy and update anomalies. Constraints such as PRIMARY KEY, FOREIGN KEY, NOT NULL, and CHECK protect database integrity."
+      "body": "Normalization is the process of organizing a database schema into normal forms to reduce redundancy and update anomalies. It is used to ensure that each piece of data is stored in a single place, improving the efficiency and consistency of the system.\n\nIntegrity constraints such as `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, and `CHECK` are fundamental to preserve data correctness. By strictly applying these rules, one prevents the database from containing inconsistent or orphaned information during data manipulation operations."
     },
     "links": []
   },
   "3-interazione-dati-sd": {
     "it": {
-      "body": "SQL si divide in DDL per definire strutture (CREATE, DROP) e DML per manipolare record (INSERT, SELECT). Le JOIN collegano tabelle correlate, mentre GROUP BY aggrega le righe filtrabili tramite clausola HAVING."
+      "body": "SQL (Structured Query Language) è il linguaggio standard utilizzato per interagire con i database relazionali. Si divide in DDL per definire le strutture, come `CREATE` e `DROP`, e DML per manipolare i record, tramite comandi come `INSERT`, `UPDATE` e `SELECT`.\n\nLe clausole `JOIN` permettono di collegare tabelle correlate, mentre `GROUP BY` aggrega i dati per calcoli statistici, filtrabili tramite la clausola `HAVING`. Padroneggiare queste istruzioni è essenziale per estrarre informazioni complesse e mantenere la coerenza dei dati all'interno dell'applicazione."
     },
     "en": {
-      "body": "SQL divides into DDL for schema structure definitions and DML for row manipulation and querying. JOIN statements correlate tables, while GROUP BY aggregates records that can be filtered via HAVING clauses."
+      "body": "SQL (Structured Query Language) is the standard language used to interact with relational databases. It is divided into DDL for defining structures, such as `CREATE` and `DROP`, and DML for manipulating records, using commands like `INSERT`, `UPDATE`, and `SELECT`.\n\n`JOIN` clauses allow for linking related tables, while `GROUP BY` aggregates data for statistical calculations, which can be filtered using the `HAVING` clause. Mastering these instructions is essential for extracting complex information and maintaining data consistency within the application."
     },
     "links": [],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "3-interazione-dati-si": {
     "it": {
-      "body": "La SQL Injection e una vulnerabilita critica in cui input malevolo non sanitizzato altera la logica della query al database. Si neutralizza in modo definitivo adottando query parametrizzate o avvalendosi di un ORM."
+      "body": "La SQL Injection è una vulnerabilità di sicurezza critica in cui un utente malintenzionato inserisce input non sanitizzato per alterare la logica di una query al database. Si usa per tentare accessi non autorizzati o per estrarre informazioni sensibili dal server.\n\nIl rischio si neutralizza adottando query parametrizzate, che separano il codice SQL dai dati forniti in input, o avvalendosi di un ORM (Object-Relational Mapping). Questo approccio impedisce al database di interpretare l'input dell'utente come un comando eseguibile, proteggendo l'integrità del sistema."
     },
     "en": {
-      "body": "SQL Injection occurs when unescaped user input alters the database query logic. It is reliably mitigated by utilizing parameterized prepared statements or repository ORM layers."
+      "body": "SQL Injection is a critical security vulnerability where a malicious user inserts unsanitized input to alter the logic of a database query. It is used to attempt unauthorized access or to extract sensitive information from the server.\n\nThe risk is neutralized by adopting parameterized queries, which separate SQL code from user-supplied input, or by utilizing an ORM (Object-Relational Mapping). This approach prevents the database from interpreting user input as an executable command, protecting the system's integrity."
     },
     "links": []
   },
   "3-interazione-dati-rp": {
     "it": {
-      "body": "Il Repository Pattern astrae l'accesso ai dati incapsulando tutte le query SQL in una classe dedicata. Questo disaccoppia la persistenza dalla logica delle rotte web, facilitando la manutenzione e il testing."
+      "body": "Il Repository Pattern è un design pattern che astrae l'accesso ai dati incapsulando tutte le query SQL all'interno di una classe dedicata. Si usa per disaccoppiare la logica di persistenza dalla logica di business, rendendo il codice più pulito e facile da gestire.\n\nImplementando questo pattern con SQLite, le rotte web non interagiscono direttamente con il database, ma chiamano metodi astratti del repository. Questo facilita enormemente il testing unitario, poiché permette di sostituire facilmente l'implementazione reale con dei mock durante le fasi di test."
     },
     "en": {
-      "body": "The Repository Pattern encapsulates persistence logic and raw queries within dedicated data access layers. This decouples database interaction from web routing logic, facilitating unit testing and maintainability."
+      "body": "The Repository Pattern is a design pattern that abstracts data access by encapsulating all SQL queries within a dedicated class. It is used to decouple persistence logic from business logic, making the code cleaner and easier to manage.\n\nBy implementing this pattern with SQLite, web routes do not interact directly with the database, but instead call abstract repository methods. This greatly facilitates unit testing, as it allows for easily replacing the real implementation with mocks during the testing phases."
     },
     "links": []
   },
   "4-teoria-web-ht": {
     "it": {
-      "body": "Il protocollo HTTP opera tramite un ciclo di richiesta e risposta tra client e server. Il metodo GET richiede risorse mentre POST trasmette payload, con codici di stato (come 200 OK, 404 Not Found, 500 Error) che ne attestano l'esito."
+      "body": "Il protocollo HTTP (HyperText Transfer Protocol) è il fondamento della comunicazione web, operando tramite un ciclo di richiesta e risposta tra client e server. Si usa per trasferire risorse, dove `GET` richiede dati e `POST` trasmette payload al server.\n\nI codici di stato, come `200 OK` per il successo, `404 Not Found` per risorse mancanti o `500 Internal Server Error` per problemi del server, attestano l'esito di ogni operazione. Comprendere questi codici è essenziale per il debugging e per costruire interfacce web che comunicano correttamente con le API."
     },
     "en": {
-      "body": "HTTP follows a client-server request-response paradigm. GET retrieves resources whereas POST transmits payload bodies, each reply accompanied by standardized status codes (such as 200 OK, 404 Not Found, and 500 Error)."
+      "body": "The HTTP (HyperText Transfer Protocol) protocol is the foundation of web communication, operating through a request-response cycle between client and server. It is used to transfer resources, where `GET` requests data and `POST` transmits payloads to the server.\n\nStatus codes, such as `200 OK` for success, `404 Not Found` for missing resources, or `500 Internal Server Error` for server issues, attest to the outcome of each operation. Understanding these codes is essential for debugging and building web interfaces that communicate correctly with APIs."
     },
     "links": [],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "4-teoria-web-api": {
     "it": {
-      "body": "Le API REST espongono risorse del sistema identificate univocamente da percorsi URL e modificate tramite verbi HTTP standard. Un endpoint e dato dalla combinazione di URL e metodo (ad esempio GET /api/users)."
+      "body": "Le API REST (Representational State Transfer) sono un'architettura che espone le risorse del sistema tramite percorsi URL univoci, manipolate con verbi HTTP standard. Si usano per creare servizi web interoperabili che permettono a diverse applicazioni di scambiarsi dati in modo semplice.\n\nUn endpoint è definito dalla combinazione di un URL e un metodo, ad esempio `GET /api/users` per recuperare una lista di utenti. L'uso corretto di verbi come `GET`, `POST`, `PUT` e `DELETE` garantisce che l'API sia intuitiva, standardizzata e facilmente consumabile da qualsiasi client web."
     },
     "en": {
-      "body": "REST APIs expose business resources using distinct URL paths operated on via standard HTTP verbs. An endpoint is the concrete pairing of an HTTP method and resource URI (for example, GET /api/users)."
+      "body": "REST (Representational State Transfer) APIs are an architecture that exposes system resources via unique URL paths, manipulated using standard HTTP verbs. They are used to create interoperable web services that allow different applications to exchange data simply.\n\nAn endpoint is defined by the combination of a URL and a method, for example `GET /api/users` to retrieve a list of users. The correct use of verbs like `GET`, `POST`, `PUT`, and `DELETE` ensures that the API is intuitive, standardized, and easily consumable by any web client."
     },
     "links": []
   },
   "4-teoria-web-st": {
     "it": {
-      "body": "HTTP e per definizione un protocollo stateless, incapace di associare richieste indipendenti allo stesso client. Per mantenere lo stato applicativo si usano sessioni lato server, indicizzate tramite identificatori univoci salvati in cookie del browser."
+      "body": "HTTP è per definizione un protocollo stateless, il che significa che è incapace di associare richieste indipendenti allo stesso client senza un meccanismo aggiuntivo. Si usa per mantenere lo stato applicativo, come il login di un utente, attraverso sessioni lato server.\n\nQueste sessioni sono indicizzate tramite identificatori univoci, solitamente salvati in cookie del browser. Quando il client invia una richiesta, il server utilizza questo identificatore per recuperare i dati della sessione, garantendo una continuità nell'esperienza utente nonostante la natura intrinsecamente disconnessa del protocollo."
     },
     "en": {
-      "body": "HTTP is inherently stateless, treating subsequent requests without retained context. Stateful behavior is preserved using server-side sessions linked to unique identifiers stored in browser cookies."
+      "body": "HTTP is by definition a stateless protocol, meaning it is incapable of associating independent requests with the same client without an additional mechanism. It is used to maintain application state, such as a user login, through server-side sessions.\n\nThese sessions are indexed via unique identifiers, usually saved in browser cookies. When the client sends a request, the server uses this identifier to retrieve session data, ensuring continuity in the user experience despite the protocol's inherently disconnected nature."
     },
     "links": [
       {
@@ -149,75 +149,75 @@
   },
   "5-sviluppo-flask-aa": {
     "it": {
-      "body": "L'autenticazione verifica l'identita dell'utente, mentre l'autorizzazione stabilisce i permessi di accesso alle risorse. Le password non vanno mai salvate in chiaro ma protette tramite algoritmi di hashing sicuri e unidirezionali."
+      "body": "L'autenticazione verifica l'identità dell'utente, mentre l'autorizzazione stabilisce quali permessi di accesso alle risorse possiede. Si usano per proteggere le aree riservate di un'applicazione web, garantendo che solo gli utenti autorizzati possano eseguire determinate operazioni.\n\nLe password non vanno mai salvate in chiaro nel database, ma protette tramite algoritmi di hashing sicuri e unidirezionali. Utilizzando librerie dedicate, si genera un hash della password che viene confrontato durante il login, garantendo la sicurezza anche in caso di violazione del database."
     },
     "en": {
-      "body": "Authentication verifies user identity, whereas authorization determines resource access privileges. Passwords must never be stored in plain text and should always be encrypted with strong, salted one-way hashing algorithms."
+      "body": "Authentication verifies the user's identity, while authorization determines which access permissions to resources they possess. They are used to protect restricted areas of a web application, ensuring that only authorized users can perform specific operations.\n\nPasswords must never be saved in plain text in the database, but protected using secure, one-way hashing algorithms. By using dedicated libraries, a password hash is generated and compared during login, ensuring security even in the event of a database breach."
     },
     "links": [],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "5-sviluppo-flask-fb": {
     "it": {
-      "body": "In Flask, il file __init__.py funge da application factory per inizializzare estensioni e istanziare l'applicazione. I Blueprint permettono di modularizzare il codice raggruppando viste, controller e template per aree funzionali."
+      "body": "Il file __init__.py in Flask è il modulo che funge da application factory, essenziale per inizializzare le estensioni e configurare l'istanza dell'applicazione principale. Si usa per centralizzare la creazione dell'app e gestire le dipendenze in modo pulito e modulare.\n\nI Blueprint permettono di organizzare il codice in componenti riutilizzabili, raggruppando viste, controller e template per aree funzionali specifiche. Questa struttura facilita la manutenzione di progetti complessi, permettendo di registrare diversi moduli in un unico punto di ingresso."
     },
     "en": {
-      "body": "In Flask, __init__.py serves as the application factory initializing extensions and core instances. Blueprints provide modular organization by grouping related endpoints, templates, and handlers into domain modules."
+      "body": "The __init__.py file in Flask is the module that acts as an application factory, essential for initializing extensions and configuring the main application instance. It is used to centralize app creation and manage dependencies in a clean and modular way.\n\nBlueprints allow developers to organize code into reusable components, grouping views, controllers, and templates by specific functional areas. This structure simplifies the maintenance of complex projects by allowing the registration of different modules at a single entry point."
     },
     "links": []
   },
   "5-sviluppo-flask-j2": {
     "it": {
-      "body": "Jinja2 e il motore di rendering che fonde dati dinamici provenienti da Python con template HTML statici. Attraverso l'istruzione {% extends %} permette l'ereditarieta dei layout, favorendo il riuso del codice di interfaccia."
+      "body": "Jinja2 è il motore di rendering predefinito di Flask, progettato per fondere dati dinamici provenienti dal backend Python con file HTML statici. Si usa per generare interfacce web dinamiche in modo sicuro, separando chiaramente la logica di presentazione dai dati.\n\nAttraverso l'istruzione {% extends %}, il sistema abilita l'ereditarietà dei layout, permettendo di definire blocchi riutilizzabili come header e footer. Questo approccio riduce drasticamente la duplicazione del codice HTML, garantendo coerenza visiva in tutta l'applicazione."
     },
     "en": {
-      "body": "Jinja2 is Flask's template engine, dynamically injecting Python-rendered variables into standard HTML layouts. Its {% extends %} directive enables structural template inheritance, promoting reusability across views."
+      "body": "Jinja2 is the default rendering engine for Flask, designed to merge dynamic data from the Python backend with static HTML files. It is used to generate dynamic web interfaces securely, clearly separating presentation logic from the underlying data.\n\nThrough the {% extends %} directive, the system enables layout inheritance, allowing developers to define reusable blocks like headers and footers. This approach drastically reduces HTML code duplication, ensuring visual consistency throughout the entire application."
     },
     "links": []
   },
   "6-deployment-sicurezza-ev": {
     "it": {
-      "body": "I file .env conservano chiavi private, stringhe di connessione al database e flag di configurazione dell'ambiente. Questi file non devono mai essere caricati nei repository Git, inserendoli esplicitamente all'interno del .gitignore."
+      "body": "Le variabili d'ambiente (.env) sono file di configurazione utilizzati per conservare chiavi API, credenziali del database e flag di sistema sensibili. Si usano per separare le impostazioni di configurazione dal codice sorgente, evitando l'esposizione accidentale di dati critici.\n\nPer garantire la sicurezza, questi file devono essere sempre inclusi nel file .gitignore, impedendo che vengano caricati accidentalmente su repository pubblici. In produzione, le variabili vengono iniettate direttamente nel sistema operativo o tramite i pannelli di controllo del cloud provider."
     },
     "en": {
-      "body": "The .env file stores critical secrets, database connection strings, and application configuration flags. These files must remain excluded from public Git version control by listing them inside .gitignore."
+      "body": "Environment variables (.env) are configuration files used to store API keys, database credentials, and sensitive system flags. They are used to separate configuration settings from the source code, preventing the accidental exposure of critical data.\n\nTo ensure security, these files must always be included in the .gitignore file, preventing them from being accidentally uploaded to public repositories. In production, these variables are injected directly into the operating system or via the cloud provider's control panels."
     },
     "links": [],
     "diagram": "graph TD\n  subgraph 1. Ecosistema Python\n    PY1[Python: Tipizzazione dinamica e Type Hints] --> PY2[Ambiente Virtuale venv]\n    PY2 --> PY3[requirements.txt]\n  end\n\n  subgraph 2. Progettazione Dati\n    DB1[DB, DBMS e Relazionale vs NoSQL] --> AC[Transazioni ACID]\n    DB1 --> AR[Analisi Requisiti]\n    AR --> ER[Modello ER e Cardinalità]\n    ER --> N[Normalizzazione e Vincoli PK/FK]\n  end\n\n  subgraph 3. Interazione Dati\n    SD[SQL: DML, DDL, JOIN, GROUP BY] --> SI[SQL Injection]\n    SD --> RP[Repository Pattern e SQLite]\n  end\n\n  subgraph 4. Teoria Web\n    HT[HTTP: GET/POST e Status Code] --> API[API REST ed Endpoint]\n    HT --> ST[Natura Stateless e Sessioni]\n  end\n\n  subgraph 5. Sviluppo Flask\n    AA[Autenticazione, Autorizzazione e Hash]\n    FB[Flask: __init__.py e Blueprints] --> J2[Template Jinja2 e extends]\n  end\n\n  subgraph 6. Deployment & Sicurezza\n    EV[Variabili Ambiente .env e .gitignore] --> WS[WSGI e Gunicorn]\n    WS --> DP[Sviluppo vs Produzione]\n    DP --> DE[Deploy Cloud e Dati Effimeri]\n  end\n\n  subgraph 7. Sistemi e Reti\n    OSI[Modello OSI e TCP/IP] --> IP[Livello Rete: IPv4/IPv6 e Routing]\n    IP --> TCP[Livello Trasporto: TCP e UDP]\n    TCP --> CRYPTO[Sicurezza: Crittografia, SSL/TLS e HTTPS]\n  end\n\n  %% Inter-subgraph links\n  N --> SD\n  RP --> FB\n  SI --> EV\n  API --> FB\n  ST --> FB\n  PY3 --> FB\n  AA --> EV\n  AA --> FB\n  CRYPTO -.-> HT\n  CRYPTO -.-> AA"
   },
   "6-deployment-sicurezza-ws": {
     "it": {
-      "body": "WSGI e lo standard di interfaccia tra web server e applicazioni web Python. Server applicativi WSGI come Gunicorn gestiscono processi worker paralleli e carichi concorrenti, sostituendo il server di sviluppo integrato in Flask."
+      "body": "WSGI (Web Server Gateway Interface) è lo standard di interfaccia che definisce la comunicazione tra un server web e le applicazioni Python. Si usa per garantire che l'applicazione sia in grado di gestire richieste HTTP in modo professionale e scalabile.\n\nGunicorn è un server applicativo WSGI che gestisce processi worker paralleli per servire carichi concorrenti, superando i limiti del server di sviluppo integrato. È lo standard industriale per il deployment, poiché garantisce stabilità e performance elevate in ambienti di produzione."
     },
     "en": {
-      "body": "WSGI provides the standard calling convention between web servers and Python web backends. Production servers like Gunicorn supervise concurrent worker processes, replacing Flask's built-in single-threaded development server."
+      "body": "WSGI (Web Server Gateway Interface) is the interface standard that defines communication between a web server and Python applications. It is used to ensure that the application is capable of handling HTTP requests in a professional and scalable manner.\n\nGunicorn is a WSGI application server that manages parallel worker processes to handle concurrent loads, overcoming the limitations of the built-in development server. It is the industry standard for deployment, as it ensures stability and high performance in production."
     },
     "links": []
   },
   "6-deployment-sicurezza-dp": {
     "it": {
-      "body": "L'ambiente di sviluppo privilegia strumenti di debug, reload automatico e tracciamento immediato degli errori. L'ambiente di produzione deve essere isolato, sicuro, performante e configurato per garantire continuita e privacy agli utenti finali."
+      "body": "L'ambiente di sviluppo è la configurazione ottimizzata per il debugging, che include strumenti come il reload automatico e il tracciamento dettagliato degli errori. Si usa durante la fase di scrittura del codice per velocizzare il ciclo di feedback tra modifica e test.\n\nL'ambiente di produzione deve invece essere isolato, sicuro e performante, configurato per garantire la massima continuità di servizio. In questa fase, si disabilitano i messaggi di errore dettagliati e si ottimizzano le risorse per proteggere la privacy degli utenti finali."
     },
     "en": {
-      "body": "Development environments prioritize hot reloading, verbose stack traces, and local testing sandboxes. Production environments require hardened security, minimal logging disclosure, and scalability for real users."
+      "body": "The development environment is the configuration optimized for debugging, which includes tools like auto-reload and detailed error tracking. It is used during the coding phase to speed up the feedback loop between modifications and testing.\n\nThe production environment must instead be isolated, secure, and performant, configured to ensure maximum service continuity. In this phase, detailed error messages are disabled, and resources are optimized to protect the privacy of the end users."
     },
     "links": []
   },
   "6-deployment-sicurezza-de": {
     "it": {
-      "body": "Il deploy su infrastrutture cloud PaaS moderne distribuisce le applicazioni all'interno di container gestiti. I container gratuiti spesso adottano file system effimeri, rendendo necessario un database esterno poiche i file SQLite locali vengono azzerati ai riavvii."
+      "body": "Il deploy su infrastrutture cloud PaaS (Platform as a Service) è il processo di distribuzione di applicazioni all'interno di container gestiti. Si usa per automatizzare la messa in produzione, garantendo scalabilità e facilità di gestione dell'infrastruttura sottostante.\n\nMolti container gratuiti utilizzano file system effimeri, il che significa che i dati locali come i file SQLite vengono azzerati a ogni riavvio. Per evitare la perdita di dati, è necessario configurare database esterni persistenti che sopravvivano al ciclo di vita del container."
     },
     "en": {
-      "body": "Deploying to modern PaaS cloud tiers packages applications into containerized instances. Free instances typically have ephemeral local storage, requiring external managed databases since local SQLite files are wiped on restarts."
+      "body": "Cloud deployment on PaaS (Platform as a Service) infrastructure is the process of distributing applications within managed containers. It is used to automate production releases, ensuring scalability and ease of management for the underlying infrastructure.\n\nMany free containers use ephemeral file systems, meaning that local data like SQLite files are wiped upon every restart. To avoid data loss, it is necessary to configure persistent external databases that survive the container's lifecycle."
     },
     "links": []
   },
   "7-sistemi-e-reti-osi": {
     "it": {
-      "body": "Il modello OSI organizza la comunicazione di rete in sette livelli logici standardizzati. La suite TCP/IP adotta invece una struttura a quattro livelli piu pragmatica, rappresentando l'effettiva architettura di base di Internet."
+      "body": "Il modello OSI (Open Systems Interconnection) è un framework teorico a sette livelli che standardizza le funzioni di comunicazione di rete. Si usa per comprendere e risolvere i problemi di interoperabilità tra sistemi eterogenei in modo strutturato.\n\nLa suite TCP/IP adotta una struttura a quattro livelli più pragmatica, che rappresenta l'architettura reale su cui si basa il funzionamento di Internet. Mentre il modello OSI è didattico, il protocollo TCP/IP è quello effettivamente implementato nei sistemi operativi moderni."
     },
     "en": {
-      "body": "The OSI model standardizes network communications into seven conceptual abstraction layers. The pragmatic TCP/IP suite condenses these into four functional layers, constituting the foundational architecture of the modern Internet."
+      "body": "The OSI (Open Systems Interconnection) model is a seven-layer theoretical framework that standardizes network communication functions. It is used to understand and troubleshoot interoperability issues between heterogeneous systems in a structured way.\n\nThe TCP/IP suite adopts a more pragmatic four-layer structure, which represents the actual architecture upon which the Internet is based. While the OSI model is educational, the TCP/IP protocol is the one actually implemented in modern operating systems."
     },
     "links": [
       {
@@ -230,28 +230,28 @@
   },
   "7-sistemi-e-reti-ip": {
     "it": {
-      "body": "Il livello di rete si occupa dell'instradamento logico dei pacchetti dati attraverso router interconnessi. Gli indirizzi IPv4 e IPv6 identificano univocamente gli host e consentono ai protocolli di routing di determinare il percorso ottimale."
+      "body": "Il livello di rete è lo strato del modello OSI responsabile dell'instradamento logico dei pacchetti dati tra host diversi. Si usa per determinare il percorso ottimale che i dati devono seguire attraverso router interconnessi per raggiungere la destinazione.\n\nGli indirizzi IPv4 e IPv6 identificano univocamente ogni dispositivo sulla rete, permettendo ai protocolli di routing di gestire il traffico in modo efficiente. Senza questo livello, non sarebbe possibile la comunicazione tra reti geograficamente distanti o su larga scala."
     },
     "en": {
-      "body": "The network layer routes discrete data packets across interconnected networks and routing appliances. IPv4 and IPv6 addresses uniquely identify hosts, enabling routing protocols to establish the most efficient transmission path."
+      "body": "The network layer is the layer of the OSI model responsible for the logical routing of data packets between different hosts. It is used to determine the optimal path that data must follow through interconnected routers to reach its destination.\n\nIPv4 and IPv6 addresses uniquely identify every device on the network, allowing routing protocols to manage traffic efficiently. Without this layer, communication between geographically distant or large-scale networks would not be possible."
     },
     "links": []
   },
   "7-sistemi-e-reti-tcp": {
     "it": {
-      "body": "Il protocollo TCP e connection-oriented e garantisce la consegna ordinata e integra dei pacchetti tramite handshake e ritrasmissioni. Al contrario, UDP e connectionless e minimale, ideale per applicazioni real-time come streaming e giochi online."
+      "body": "Il livello di trasporto gestisce la comunicazione end-to-end tra applicazioni, garantendo la corretta consegna dei dati. Si usa per regolare il flusso e la segmentazione dei messaggi inviati tra client e server attraverso la rete.\n\nIl protocollo TCP è connection-oriented e assicura l'integrità tramite handshake e ritrasmissioni, mentre UDP è connectionless e minimale. UDP è preferito per applicazioni real-time come lo streaming, dove la velocità è più importante della consegna garantita di ogni singolo pacchetto."
     },
     "en": {
-      "body": "TCP is a connection-oriented transport protocol ensuring ordered, reliable packet delivery via three-way handshakes. In contrast, UDP is connectionless and prioritizes low latency, ideal for real-time streaming and gaming."
+      "body": "The transport layer manages end-to-end communication between applications, ensuring the correct delivery of data. It is used to regulate the flow and segmentation of messages sent between clients and servers across the network.\n\nThe TCP protocol is connection-oriented and ensures integrity through handshakes and retransmissions, while UDP is connectionless and minimal. UDP is preferred for real-time applications like streaming, where speed is more important than the guaranteed delivery of every single packet."
     },
     "links": []
   },
   "7-sistemi-e-reti-crypto": {
     "it": {
-      "body": "La crittografia protegge i dati tramite algoritmi a chiave simmetrica (cifratura rapida) e asimmetrica (scambio chiavi e firme). I protocolli SSL/TLS impiegano certificati digitali X.509 per incapsulare il traffico HTTP in un canale sicuro HTTPS."
+      "body": "La crittografia è la disciplina che protegge le informazioni tramite algoritmi matematici, garantendo riservatezza e integrità dei dati. Si usa per prevenire intercettazioni non autorizzate durante il transito delle informazioni su reti pubbliche.\n\nI protocolli SSL/TLS utilizzano certificati digitali X.509 per stabilire una connessione sicura HTTPS, combinando cifratura simmetrica e asimmetrica. Questo processo assicura che solo il destinatario legittimo possa decifrare i dati scambiati, proteggendo la privacy dell'utente."
     },
     "en": {
-      "body": "Cryptography safeguards transmissions via symmetric ciphers for fast encryption and asymmetric key pairs for handshakes. SSL/TLS uses X.509 certificates to establish encrypted tunnels, forming the foundation of HTTPS."
+      "body": "Cryptography is the discipline that protects information through mathematical algorithms, ensuring data confidentiality and integrity. It is used to prevent unauthorized interception during the transit of information over public networks.\n\nSSL/TLS protocols use X.509 digital certificates to establish a secure HTTPS connection, combining symmetric and asymmetric encryption. This process ensures that only the legitimate recipient can decrypt the exchanged data, protecting user privacy."
     },
     "links": [
       {
@@ -263,266 +263,266 @@
   },
   "progettazione-database-e-r-logica-sql-db": {
     "it": {
-      "body": "I sistemi di storage e database strutturano la memorizzazione permanente dei dati su disco, bilanciando efficienza di I/O e persistenza. La scelta del motore di storage impatta direttamente sui tempi di accesso e sulla robustezza ai guasti hardware."
+      "body": "I database e i sistemi di storage sono componenti fondamentali che strutturano la memorizzazione permanente dei dati su supporti fisici. Si usano per garantire che le informazioni siano accessibili, organizzate e protette da perdite improvvise.\n\nLa scelta del motore di storage influisce direttamente sulle prestazioni di I/O e sulla robustezza del sistema. Un'architettura ben progettata bilancia la velocità di accesso ai dati con la necessità di mantenere la coerenza e la persistenza a lungo termine."
     },
     "en": {
-      "body": "Databases and storage engines manage durable disk persistence while optimizing I/O throughput and consistency. The choice of underlying storage engine dictates read/write speeds, query capabilities, and fault tolerance."
+      "body": "Databases and storage systems are fundamental components that structure the permanent storage of data on physical media. They are used to ensure that information is accessible, organized, and protected against sudden loss.\n\nThe choice of storage engine directly impacts I/O performance and system robustness. A well-designed architecture balances data access speed with the need to maintain long-term consistency and persistence."
     },
     "links": [],
     "diagram": "graph TD\n    DB[Databases & Storage] --> REL[Relational SQL]\n    DB --> NOSQL[NoSQL Ecosystem]\n    DB --> PERF[Performance & Scalability]\n    \n    REL --> R1[Normalization & Schema Design]\n    REL --> R2[ACID Transactions]\n    REL --> R3[PostgreSQL / MySQL / SQLite]\n    \n    NOSQL --> N1[Document - MongoDB]\n    NOSQL --> N2[KV Store - Redis / Memcached]\n    NOSQL --> N3[Graph - Neo4j / EdgeDB]\n    \n    PERF --> P1[Indexes - B-Tree / Hash]\n    PERF --> P2[Partitioning & Sharding]\n    PERF --> P3[Replication - Master/Slave]\n    PERF --> P4[CAP Theorem]"
   },
   "progettazione-database-e-r-logica-sql-rel": {
     "it": {
-      "body": "I database relazionali organizzano le informazioni in tabelle collegate da relazioni matematiche basate su algebra relazionale. L'interrogazione tramite SQL standard garantisce precisione analitica, vincoli ferrei e consistenza transazionale."
+      "body": "I database relazionali organizzano le informazioni in tabelle interconnesse, basandosi sui principi dell'algebra relazionale. Si usano per gestire dati strutturati garantendo precisione analitica e integrità referenziale tra le diverse entità.\n\nL'interrogazione tramite il linguaggio SQL standard permette di eseguire operazioni complesse, assicurando la consistenza transazionale delle modifiche. Grazie ai vincoli definiti nello schema, è possibile mantenere la qualità dei dati ed evitare anomalie logiche nel tempo."
     },
     "en": {
-      "body": "Relational databases structure data in typed tables connected via mathematical relations founded on relational algebra. SQL querying provides precise analytical capabilities, enforced relational constraints, and strong consistency."
+      "body": "Relational databases organize information into interconnected tables, based on the principles of relational algebra. They are used to manage structured data while ensuring analytical precision and referential integrity between different entities.\n\nQuerying via the standard SQL language allows for complex operations while ensuring the transactional consistency of changes. Thanks to constraints defined in the schema, it is possible to maintain data quality and avoid logical anomalies over time."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-nosql": {
     "it": {
-      "body": "L'ecosistema NoSQL comprende architetture non relazionali pensate per scalabilita orizzontale, alte velocita di scrittura e schemi dinamici. Raggruppa soluzioni basate su documenti JSON, grafi, modelli a colonna larga e coppie chiave-valore."
+      "body": "L'ecosistema NoSQL comprende architetture non relazionali progettate per gestire grandi volumi di dati e scalabilità orizzontale. Si usa quando la flessibilità dello schema è prioritaria rispetto alla rigidità dei modelli relazionali tradizionali.\n\nQueste soluzioni includono database orientati ai documenti, grafi, modelli a colonna larga e coppie chiave-valore. Sono ideali per applicazioni web moderne che richiedono alte velocità di scrittura e la capacità di adattarsi rapidamente a cambiamenti nella struttura dei dati."
     },
     "en": {
-      "body": "The NoSQL ecosystem encompasses non-relational database architectures built for horizontal scaling, rapid ingestion, and fluid schemas. It includes JSON document stores, graph databases, wide-column engines, and key-value caches."
+      "body": "The NoSQL ecosystem includes non-relational architectures designed to handle large volumes of data and horizontal scalability. It is used when schema flexibility is a higher priority than the rigidity of traditional relational models.\n\nThese solutions include document-oriented databases, graphs, wide-column stores, and key-value pairs. They are ideal for modern web applications that require high write speeds and the ability to adapt quickly to changes in data structure."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-perf": {
     "it": {
-      "body": "L'ottimizzazione delle prestazioni di un database richiede l'analisi dei piani di esecuzione delle query, il tuning degli indici e l'uso del caching. La scalabilita puo essere verticale (aumento di hardware) o orizzontale (distribuzione su nodi multipli)."
+      "body": "L'ottimizzazione delle prestazioni di un database è il processo di analisi e miglioramento dell'efficienza delle query e della gestione delle risorse. Si usa per ridurre i tempi di risposta e garantire che l'applicazione rimanga reattiva sotto carico.\n\nLe tecniche chiave includono l'analisi dei piani di esecuzione, il tuning degli indici e l'implementazione del caching. La scalabilità può essere verticale, potenziando l'hardware, o orizzontale, distribuendo il carico su più nodi per gestire picchi di traffico."
     },
     "en": {
-      "body": "Database performance optimization hinges on analyzing query execution plans, tuning indexes, and deploying memory caching. Systems scale vertically via expanded hardware capacity or horizontally across distributed nodes."
+      "body": "Database performance optimization is the process of analyzing and improving query efficiency and resource management. It is used to reduce response times and ensure that the application remains responsive under load.\n\nKey techniques include analyzing execution plans, index tuning, and implementing caching. Scalability can be vertical, by upgrading hardware, or horizontal, by distributing the load across multiple nodes to handle traffic spikes."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-r1": {
     "it": {
-      "body": "La progettazione dello schema logico traduce il diagramma concettuale in tabelle relazionali prive di anomalie. Applicare la prima, seconda e terza forma normale elimina duplicazioni inutili e garantisce dipendenze funzionali corrette."
+      "body": "La normalizzazione è il processo di progettazione dello schema logico che traduce un modello concettuale in tabelle relazionali prive di ridondanze. Si usa per eliminare le anomalie di inserimento, aggiornamento e cancellazione nei dati.\n\nApplicando la prima, seconda e terza forma normale, si garantisce che ogni attributo dipenda correttamente dalla chiave primaria. Questo approccio metodico assicura che il database sia efficiente, facile da mantenere e privo di duplicazioni di informazioni non necessarie."
     },
     "en": {
-      "body": "Schema design translates conceptual models into relational tables while enforcing functional dependencies. Adhering to the first, second, and third normal forms prevents data anomalies and redundant entity duplication."
+      "body": "Normalization is the logical schema design process that translates a conceptual model into relational tables free of redundancies. It is used to eliminate insertion, update, and deletion anomalies within the data.\n\nBy applying the first, second, and third normal forms, it is guaranteed that every attribute depends correctly on the primary key. This methodical approach ensures that the database is efficient, easy to maintain, and free of unnecessary information duplication."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-r2": {
     "it": {
-      "body": "Le proprieta ACID definiscono i requisiti fondamentali per considerare affidabile una transazione in un database relazionale. Proteggono lo stato applicativo contro arresti anomali, errori software e interferenze da accessi concorrenti."
+      "body": "Le proprietà ACID (Atomicity, Consistency, Isolation, Durability) definiscono i requisiti fondamentali per garantire l'affidabilità di una transazione in un database relazionale. Si usano per proteggere lo stato applicativo contro arresti anomali, errori software e interferenze causate da accessi concorrenti.\n\nQueste proprietà assicurano che ogni operazione sia trattata come un'unità indivisibile, mantenendo il database in uno stato coerente prima e dopo l'esecuzione. In pratica, il sistema utilizza meccanismi di locking e log di transazione per gestire il commit o il rollback, garantendo che i dati siano persistenti anche in caso di crash improvviso del server."
     },
     "en": {
-      "body": "ACID properties define the foundational criteria that ensure database transaction reliability and system integrity. They protect operational datasets against power failures, application crashes, and concurrent read-write races."
+      "body": "ACID (Atomicity, Consistency, Isolation, Durability) properties define the essential requirements to ensure the reliability of a transaction within a relational database. They are used to protect the application state against system crashes, software errors, and interference caused by concurrent data access.\n\nThese properties ensure that every operation is treated as an indivisible unit, keeping the database in a consistent state before and after execution. In practice, the system uses locking mechanisms and transaction logs to manage commits or rollbacks, ensuring data persistence even in the event of a sudden server crash."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-r3": {
     "it": {
-      "body": "PostgreSQL, MySQL e SQLite rappresentano i principali RDBMS SQL nel panorama moderno. PostgreSQL eccelle per conformita agli standard e tipi avanzati, MySQL per il supporto web, mentre SQLite e ideale per applicazioni embedded e prototipazione."
+      "body": "PostgreSQL, MySQL e SQLite sono i principali RDBMS (Relational Database Management Systems) utilizzati nel panorama dello sviluppo software moderno. Si usano per gestire dati strutturati in tabelle relazionali, offrendo linguaggi standardizzati per l'interrogazione e la manipolazione dei record.\n\nPostgreSQL eccelle per la conformità agli standard SQL e il supporto a tipi di dati avanzati, MySQL è ampiamente adottato per la sua velocità in ambienti web, mentre SQLite è ideale per applicazioni embedded e prototipazione rapida. Gli sviluppatori interagiscono con questi sistemi tramite comandi come `SELECT`, `INSERT` o `UPDATE` per gestire il ciclo di vita dei dati."
     },
     "en": {
-      "body": "PostgreSQL, MySQL, and SQLite represent the primary relational engines used across production systems. PostgreSQL excels in standards compliance and complex types, MySQL powers high-throughput web apps, and SQLite serves serverless environments."
+      "body": "PostgreSQL, MySQL, and SQLite are the primary RDBMS (Relational Database Management Systems) used in the modern software development landscape. They are used to manage structured data within relational tables, offering standardized languages for querying and manipulating records.\n\nPostgreSQL excels in SQL standard compliance and advanced data types, MySQL is widely adopted for its speed in web environments, and SQLite is ideal for embedded applications and rapid prototyping. Developers interact with these systems using commands like `SELECT`, `INSERT`, or `UPDATE` to manage the data lifecycle."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-n1": {
     "it": {
-      "body": "MongoDB e un database orientato ai documenti che memorizza dati semi-strutturati in formato BSON. Risulta particolarmente efficace per applicazioni ad evoluzione rapida dove i record possiedono strutture variabili o gerarchie annidate."
+      "body": "MongoDB è un database orientato ai documenti che memorizza dati semi-strutturati utilizzando il formato BSON (Binary JSON). Si usa per gestire applicazioni ad evoluzione rapida dove i record presentano strutture variabili, gerarchie annidate o schemi che cambiano frequentemente nel tempo.\n\nA differenza dei database relazionali, MongoDB permette di inserire documenti senza uno schema rigido, offrendo grande flessibilità nello sviluppo. Gli sviluppatori utilizzano query basate su oggetti per filtrare e aggregare i dati, sfruttando indici specifici per ottimizzare le prestazioni su collezioni di documenti di grandi dimensioni."
     },
     "en": {
-      "body": "MongoDB is a leading document-oriented database storing semi-structured records in binary JSON (BSON). It is well-suited for rapidly evolving products requiring dynamic schemas, embedded arrays, and nested structures."
+      "body": "MongoDB is a document-oriented database that stores semi-structured data using the BSON (Binary JSON) format. It is used to manage rapidly evolving applications where records have variable structures, nested hierarchies, or schemas that change frequently over time.\n\nUnlike relational databases, MongoDB allows inserting documents without a rigid schema, offering great flexibility during development. Developers use object-based queries to filter and aggregate data, leveraging specific indexes to optimize performance across large collections of documents."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-n2": {
     "it": {
-      "body": "Redis e Memcached sono data store in-memory utilizzati prevalentemente per il caching ad altissima velocita e la gestione delle sessioni. Redis supporta anche strutture dati complesse in memoria e meccanismi opzionali di persistenza periodica su disco."
+      "body": "Redis e Memcached sono data store in-memory utilizzati prevalentemente per il caching ad altissima velocità e la gestione delle sessioni utente. Si usano per ridurre drasticamente la latenza di lettura, offrendo un accesso quasi istantaneo ai dati richiesti frequentemente dalle applicazioni web.\n\nRedis si distingue per il supporto a strutture dati complesse come liste, set e hash, oltre a offrire meccanismi opzionali di persistenza periodica su disco. In un'architettura reale, vengono impiegati per alleggerire il carico sul database principale, memorizzando temporaneamente risultati di query pesanti o stati di autenticazione."
     },
     "en": {
-      "body": "Redis and Memcached are ultra-fast in-memory stores commonly deployed for caching, session management, and rate limiting. Redis additionally supports complex data structures and configurable persistence pipelines."
+      "body": "Redis and Memcached are in-memory data stores primarily used for high-speed caching and user session management. They are used to drastically reduce read latency, providing near-instant access to data frequently requested by web applications.\n\nRedis stands out for its support of complex data structures like lists, sets, and hashes, while also offering optional periodic disk persistence mechanisms. In real-world architectures, they are employed to offload the primary database by temporarily storing heavy query results or authentication states."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-n3": {
     "it": {
-      "body": "I database a grafo memorizzano le entita sotto forma di nodi e le relazioni tra di esse come archi con proprieta associate. Questa architettura consente di eseguire attraversamenti ed esplorazioni di percorsi complessi con prestazioni costanti rispetto ai database relazionali."
+      "body": "I database a grafo (Graph Databases) sono sistemi di gestione dati che memorizzano le entità come nodi e le relazioni tra di esse come archi con proprietà associate. Si usano per modellare e interrogare dati altamente interconnessi, dove la relazione tra gli elementi è importante quanto l'elemento stesso.\n\nQuesta architettura consente di eseguire attraversamenti ed esplorazioni di percorsi complessi con prestazioni costanti, superando i limiti delle JOIN ricorsive tipiche dei database relazionali. Sono strumenti fondamentali per motori di raccomandazione, analisi di social network e sistemi di rilevamento frodi basati su connessioni."
     },
     "en": {
-      "body": "Graph databases represent entities as nodes and relationships as edges with direct pointers and rich properties. They excel at traversing deeply interconnected networks, such as social graphs and recommendation engines."
+      "body": "Graph databases are data management systems that store entities as nodes and the relationships between them as edges with associated properties. They are used to model and query highly interconnected data, where the relationship between elements is as important as the elements themselves.\n\nThis architecture allows for complex path traversals and explorations with constant performance, overcoming the limitations of recursive JOINs typical of relational databases. They are essential tools for recommendation engines, social network analysis, and fraud detection systems based on connections."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-p1": {
     "it": {
-      "body": "Gli indici del database sono strutture accessorie, come gli alberi B-Tree o le tabelle hash, create per accelerare le clausole di ricerca WHERE e JOIN. Consentono un accesso quasi istantaneo ai record a fronte di un costo aggiuntivo di scrittura e occupazione su disco."
+      "body": "Gli indici del database sono strutture accessorie, come gli alberi B-Tree o le tabelle hash, create per accelerare le clausole di ricerca `WHERE` e le operazioni di `JOIN`. Si usano per consentire un accesso quasi istantaneo ai record specifici, migliorando drasticamente le prestazioni di lettura in tabelle di grandi dimensioni.\n\nSebbene gli indici velocizzino le interrogazioni, comportano un costo aggiuntivo in termini di spazio su disco e rallentano le operazioni di scrittura, poiché ogni modifica deve aggiornare anche l'indice. Una corretta strategia di indicizzazione è cruciale per bilanciare la velocità di recupero dei dati con l'efficienza delle operazioni di inserimento."
     },
     "en": {
-      "body": "Database indexes, such as B-Trees, expedite row retrieval across WHERE clauses and JOIN operations. They dramatically accelerate read queries while introducing moderate overhead during write, update, and insert tasks."
+      "body": "Database indexes are auxiliary structures, such as B-Trees or hash tables, created to accelerate `WHERE` search clauses and `JOIN` operations. They are used to allow near-instant access to specific records, drastically improving read performance in large tables.\n\nAlthough indexes speed up queries, they come with an additional cost in terms of disk space and slow down write operations, as every modification must also update the index. A proper indexing strategy is crucial to balance data retrieval speed with the efficiency of write operations."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-p2": {
     "it": {
-      "body": "Lo sharding e una tecnica di partizionamento orizzontale in cui una singola base dati viene frammentata tra istanze fisiche indipendenti. Ogni server (shard) memorizza un sottoinsieme dei record determinato da una chiave di partizionamento (shard key)."
+      "body": "Lo sharding è una tecnica di partizionamento orizzontale in cui una singola base dati viene frammentata tra più istanze fisiche indipendenti. Si usa per scalare orizzontalmente un sistema, distribuendo il carico di lavoro su più server quando il volume dei dati supera la capacità di un singolo nodo.\n\nOgni server, chiamato shard, memorizza un sottoinsieme dei record determinato da una chiave di partizionamento, nota come shard key. Questa strategia è fondamentale per applicazioni ad alto traffico, poiché permette di parallelizzare le operazioni di lettura e scrittura, garantendo che il sistema rimanga reattivo anche con milioni di utenti."
     },
     "en": {
-      "body": "Sharding is a horizontal partitioning strategy that divides large datasets across multiple independent database instances. Each partition, or shard, stores a designated subset determined by a shared hashing key."
+      "body": "Sharding is a horizontal partitioning technique where a single database is fragmented across multiple independent physical instances. It is used to scale a system horizontally, distributing the workload across multiple servers when data volume exceeds the capacity of a single node.\n\nEach server, called a shard, stores a subset of the records determined by a partitioning key, known as a shard key. This strategy is essential for high-traffic applications, as it allows for the parallelization of read and write operations, ensuring the system remains responsive even with millions of users."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-p3": {
     "it": {
-      "body": "La replica consiste nel sincronizzare continuamente i dati su piu server primari e secondari. Questa strategia garantisce tolleranza ai guasti, continuita del servizio in caso di disaster recovery e distribuisce le operazioni di sola lettura su piu repliche."
+      "body": "La replica consiste nel sincronizzare continuamente i dati su più server, distinguendo tra istanze primarie e secondarie. Si usa per garantire la tolleranza ai guasti, assicurare la continuità del servizio in caso di disaster recovery e distribuire le operazioni di sola lettura su più repliche.\n\nIn un ambiente di produzione, la replica permette di mantenere copie aggiornate dei dati, riducendo il rischio di perdita di informazioni. Se il server primario fallisce, una delle repliche può essere promossa per ripristinare rapidamente l'operatività, garantendo un'alta disponibilità del sistema per gli utenti finali."
     },
     "en": {
-      "body": "Replication continuously copies and synchronizes data across primary and replica nodes. This mechanism provides disaster resilience, high service availability, and allows scaling read loads across multiple read-only instances."
+      "body": "Replication consists of continuously synchronizing data across multiple servers, distinguishing between primary and secondary instances. It is used to ensure fault tolerance, guarantee service continuity in case of disaster recovery, and distribute read-only operations across multiple replicas.\n\nIn a production environment, replication allows for maintaining up-to-date copies of data, reducing the risk of information loss. If the primary server fails, one of the replicas can be promoted to quickly restore operations, ensuring high system availability for end users."
     },
     "links": []
   },
   "progettazione-database-e-r-logica-sql-p4": {
     "it": {
-      "body": "Il Teorema CAP stabilisce che un sistema distribuito puo garantire al massimo due proprieta su tre tra Consistenza, Disponibilita e Tolleranza alle partizioni di rete. In presenza di un partizionamento (P), l'architettura deve necessariamente scegliere se favorire la consistenza o la disponibilita."
+      "body": "Il Teorema CAP stabilisce che un sistema distribuito può garantire al massimo due proprietà su tre tra Consistenza, Disponibilità e Tolleranza alle partizioni di rete. Si usa per guidare le scelte architetturali, definendo come il sistema deve comportarsi in caso di guasti di rete o isolamento dei nodi.\n\nIn presenza di un partizionamento (P), l'architettura deve necessariamente scegliere se favorire la consistenza (C), garantendo dati sempre aggiornati ma rischiando errori, o la disponibilità (A), garantendo risposte rapide ma potenzialmente basate su dati obsoleti. Questa scelta influenza profondamente la progettazione di database distribuiti moderni."
     },
     "en": {
-      "body": "The CAP Theorem states that distributed datastores can simultaneously guarantee at most two of three traits: Consistency, Availability, and Partition Tolerance. When network splits occur, systems must choose between consistency or availability."
+      "body": "The CAP Theorem states that a distributed system can guarantee at most two out of three properties: Consistency, Availability, and Partition Tolerance. It is used to guide architectural choices, defining how the system should behave in the event of network failures or node isolation.\n\nIn the presence of a partition (P), the architecture must necessarily choose whether to favor consistency (C), ensuring data is always up-to-date but risking errors, or availability (A), ensuring fast responses but potentially based on stale data. This choice deeply influences the design of modern distributed databases."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-web": {
     "it": {
-      "body": "Flask e un micro-framework essenziale per Python progettato per fornire gli strumenti minimi necessari allo sviluppo web rapido. Non impone strumenti ORM o validatori specifici, lasciando allo sviluppatore la piena liberta architetturale."
+      "body": "Flask è un micro-framework essenziale per Python progettato per fornire gli strumenti minimi necessari allo sviluppo web rapido. Si usa per creare applicazioni web leggere e modulari, lasciando allo sviluppatore la piena libertà di scegliere librerie esterne per ORM, validazione o autenticazione.\n\nGrazie alla sua natura minimalista, Flask non impone una struttura rigida, permettendo di integrare facilmente componenti come SQLAlchemy o Flask-WTF. È la scelta ideale per chi desidera un controllo totale sull'architettura del backend, mantenendo il codice pulito e focalizzato sulle funzionalità specifiche del progetto."
     },
     "en": {
-      "body": "Flask is a lightweight Python micro-framework designed to supply core primitives for modern web routing and requests. It avoids imposing rigid conventions or ORMs, granting developers complete architectural flexibility."
+      "body": "Flask is an essential micro-framework for Python designed to provide the minimal tools necessary for rapid web development. It is used to create lightweight and modular web applications, leaving the developer full freedom to choose external libraries for ORM, validation, or authentication.\n\nDue to its minimalist nature, Flask does not impose a rigid structure, allowing for easy integration of components like SQLAlchemy or Flask-WTF. It is the ideal choice for those who want total control over the backend architecture while keeping the code clean and focused on specific project features."
     },
     "links": [],
     "diagram": "graph TD\n    WEB[Flask Web Dev] --> ARCH[Architettura App]\n    WEB --> ROUTE[Routing & Request]\n    WEB --> TEMP[Templating: Jinja2]\n    \n    TEMP --> T1[Inheritance base.html]\n    TEMP --> T2[Variables & Filters]\n    TEMP --> T3[Control Structures]"
   },
   "backend-web-con-flask-jinja2-arch": {
     "it": {
-      "body": "Un'architettura solida in Flask separa nettamente le rotte di routing, la logica di dominio e i repository di accesso al database. Questa modularita agevola l'estensibilita, la manutenzione e la predisposizione di test automatici dell'applicazione."
+      "body": "Un'architettura solida in Flask separa nettamente le rotte di routing, la logica di business e i repository di accesso al database. Si usa per garantire che il codice sia manutenibile, scalabile e facilmente testabile, evitando che la logica applicativa si mescoli con la gestione delle richieste HTTP.\n\nSeguendo pattern come il Model-View-Controller o l'architettura a livelli, gli sviluppatori possono organizzare i file in blueprint o moduli distinti. Questa modularità facilita l'aggiunta di nuove funzionalità e la scrittura di test automatici, assicurando che ogni parte dell'applicazione abbia una responsabilità ben definita e isolata."
     },
     "en": {
-      "body": "A scalable Flask architecture decouples endpoint routing, core business domain logic, and persistent repository layers. This separation of concerns improves maintainability, automated testing, and long-term modularity."
+      "body": "A solid Flask architecture clearly separates routing, business logic, and database access repositories. It is used to ensure that the code is maintainable, scalable, and easily testable, preventing application logic from mixing with HTTP request handling.\n\nBy following patterns like Model-View-Controller or layered architecture, developers can organize files into distinct blueprints or modules. This modularity facilitates adding new features and writing automated tests, ensuring that each part of the application has a well-defined and isolated responsibility."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-route": {
     "it": {
-      "body": "Il modulo di routing associa gli endpoint URL alle funzioni Python delegando l'elaborazione dei parametri di richiesta. Flask incapsula i parametri di query, gli header e i corpi JSON nell'oggetto globale contestuale 'request'."
+      "body": "Il modulo di routing in Flask associa gli endpoint URL alle funzioni Python, delegando l'elaborazione dei parametri di richiesta. Si usa per gestire le interazioni tra il client e il server, definendo come l'applicazione debba rispondere a diversi metodi HTTP come `GET` o `POST`.\n\nFlask incapsula i parametri di query, gli header e i corpi JSON nell'oggetto globale contestuale `request`. Attraverso i decoratori `@app.route`, lo sviluppatore può mappare facilmente percorsi dinamici, estraendo variabili direttamente dall'URL per personalizzare la logica di risposta in modo efficiente e leggibile."
     },
     "en": {
-      "body": "Flask routing maps requested URL patterns directly to Python controller functions. It provides convenient access to query parameters, headers, cookies, and posted JSON payloads via the thread-safe request object."
+      "body": "The routing module in Flask maps URL endpoints to Python functions, delegating request processing. It is used to manage interactions between the client and the server, defining how the application should respond to different HTTP methods such as `GET` or `POST`.\n\nFlask encapsulates query parameters, headers, and JSON bodies in the global contextual `request` object. Through `@app.route` decorators, developers can easily map dynamic paths, extracting variables directly from the URL to customize response logic in an efficient and readable way."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-temp": {
     "it": {
-      "body": "Jinja2 compila file modello in puro HTML iniettando i contesti di dati passati dal controller Flask. Offre sintassi espressive per cicli, controlli condizionali e filtri di trasformazione automatica dei dati renderizzati."
+      "body": "Jinja2 è il motore di template predefinito di Flask che compila file modello in puro HTML iniettando i contesti di dati passati dal controller. Si usa per generare dinamicamente le pagine web, separando la logica di presentazione dal codice Python del backend.\n\nOffre sintassi espressive per cicli, controlli condizionali e filtri di trasformazione automatica dei dati renderizzati. Grazie alla sua potenza, è possibile creare interfacce utente dinamiche in modo sicuro, poiché Jinja2 applica automaticamente l'escape dei caratteri per prevenire vulnerabilità come gli attacchi Cross-Site Scripting (XSS)."
     },
     "en": {
-      "body": "Jinja2 compiles static template files into browser-ready HTML by injecting contextual data delivered from Flask. It features rich syntax for looping, conditional branching, and automatic string transformation filters."
+      "body": "Jinja2 is the default template engine for Flask that compiles template files into pure HTML by injecting data contexts passed from the controller. It is used to dynamically generate web pages, separating presentation logic from backend Python code.\n\nIt offers expressive syntax for loops, conditional checks, and automatic data transformation filters. Thanks to its power, it is possible to create dynamic user interfaces securely, as Jinja2 automatically escapes characters to prevent vulnerabilities such as Cross-Site Scripting (XSS) attacks."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-t1": {
     "it": {
-      "body": "L'ereditarieta dei template in Jinja2 consente di creare un layout master condiviso contenente l'impalcatura HTML comune. I template figli ereditano la struttura estendendola e popolando solo i blocchi specifici di contenuto."
+      "body": "L'ereditarietà dei template in Jinja2 consente di creare un layout master condiviso contenente l'impalcatura HTML comune a tutte le pagine. Si usa per mantenere la coerenza visiva e strutturale del sito, evitando la duplicazione del codice in ogni file di template.\n\nI template figli ereditano la struttura base utilizzando il tag `{% extends %}` e popolano solo i blocchi specifici definiti con `{% block %}`. Questo approccio modulare semplifica enormemente la manutenzione, permettendo di aggiornare elementi globali come header o footer in un unico punto centrale."
     },
     "en": {
-      "body": "Template inheritance in Jinja2 allows defining a base master template containing common UI chrome and scripts. Child templates extend this skeleton, overriding designated content blocks without duplicating page layouts."
+      "body": "Template inheritance in Jinja2 allows for creating a shared master layout containing the HTML scaffolding common to all pages. It is used to maintain visual and structural consistency across the site, avoiding code duplication in every template file.\n\nChild templates inherit the base structure using the `{% extends %}` tag and populate only the specific blocks defined with `{% block %}`. This modular approach greatly simplifies maintenance, allowing global elements like headers or footers to be updated in a single central location."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-t2": {
     "it": {
-      "body": "Le variabili Jinja2 mostrano i dati dinamici racchiudendoli all'interno delle doppie parentesi graffe. I filtri permettono di manipolare al volo i valori renderizzati applicando operazioni di formattazione, maiuscole o escape sicuro."
+      "body": "Le variabili e i filtri in Jinja2 permettono di visualizzare dati dinamici e manipolarli direttamente all'interno dei template HTML. Si usano per iniettare valori provenienti dal backend e formattarli in modo leggibile per l'utente finale senza dover scrivere logica complessa nel controller.\n\nLe variabili vengono racchiuse tra doppie parentesi graffe `{{ ... }}`, mentre i filtri applicano trasformazioni come la conversione in maiuscolo, la formattazione di date o l'escape sicuro tramite la sintassi `|`. Questo sistema rende i template estremamente flessibili e pronti a gestire qualsiasi tipo di dato in modo pulito."
     },
     "en": {
-      "body": "Jinja2 variables render contextual data onto pages using double-curly-brace interpolation syntax. Filters piped onto variables allow developers to alter values dynamically with formatting, case adjustments, and escaping."
+      "body": "Variables and filters in Jinja2 allow for displaying dynamic data and manipulating it directly within HTML templates. They are used to inject values from the backend and format them in a readable way for the end user without writing complex logic in the controller.\n\nVariables are enclosed in double curly braces `{{ ... }}`, while filters apply transformations such as uppercase conversion, date formatting, or safe escaping using the `|` syntax. This system makes templates extremely flexible and ready to handle any type of data in a clean way."
     },
     "links": []
   },
   "backend-web-con-flask-jinja2-t3": {
     "it": {
-      "body": "Le strutture di controllo in Jinja2 includono i blocchi condizionali if/else e i cicli for per scorrere sequenze di dati. Consentono di comporre interfacce dinamiche e generare tabelle o elenchi HTML direttamente dal backend."
+      "body": "Le Control Structures (strutture di controllo) in Jinja2 sono costrutti logici fondamentali utilizzati per gestire il flusso di esecuzione durante il rendering dei template HTML. Si usano per trasformare dati grezzi provenienti dal backend in interfacce utente dinamiche, permettendo di visualizzare contenuti condizionali o iterare su collezioni di oggetti.\n\nNella pratica, queste strutture includono blocchi condizionali `{% if %}` / `{% else %}` per mostrare elementi in base allo stato dell'utente e cicli `{% for %}` per scorrere sequenze di dati. Grazie a questi strumenti, è possibile generare tabelle, elenchi o componenti complessi direttamente dal server, mantenendo il codice pulito e altamente leggibile."
     },
     "en": {
-      "body": "Jinja2 control structures introduce if/else conditional blocks and for loops into page templates. They enable server-side rendering of dynamic tables, repeating lists, and conditional layout components."
+      "body": "Control Structures in Jinja2 are essential logical constructs used to manage the execution flow during the rendering of HTML templates. They are used to transform raw backend data into dynamic user interfaces, allowing developers to display conditional content or iterate over collections of objects efficiently.\n\nIn practice, these structures include `{% if %}` / `{% else %}` conditional blocks to show elements based on user state and `{% for %}` loops to traverse data sequences. Using these tools, you can generate tables, lists, or complex components directly from the server, keeping the codebase clean and highly readable."
     },
     "links": []
   },
   "sicurezza-web-autenticazione-au": {
     "it": {
-      "body": "I meccanismi di autenticazione confermano l'identita dichiarata dall'utente prima di concedere l'accesso al sistema. Comprendono credenziali classiche, autenticazione a piu fattori (MFA) e flussi basati su token firmati."
+      "body": "L'Authentication (autenticazione) è il processo di sicurezza che verifica l'identità dichiarata da un utente prima di concedere l'accesso a risorse protette. Si usa per garantire che solo gli utenti autorizzati possano interagire con il sistema, proteggendo i dati sensibili da accessi non autorizzati.\n\nIl processo include la gestione di credenziali classiche come username e password, l'autenticazione a più fattori (MFA) per un livello extra di protezione e flussi basati su token firmati. Implementare un sistema robusto è cruciale per prevenire violazioni e garantire l'integrità dell'intera architettura applicativa."
     },
     "en": {
-      "body": "Authentication mechanisms formally verify the identity claimed by users before granting system access. Implementation strategies range from traditional passwords and Multi-Factor Authentication (MFA) to cryptographically signed tokens."
+      "body": "Authentication is the security process that verifies the identity claimed by a user before granting access to protected resources. It is used to ensure that only authorized users can interact with the system, effectively protecting sensitive data from unauthorized access attempts.\n\nThe process includes managing classic credentials like usernames and passwords, multi-factor authentication (MFA) for an extra layer of protection, and flows based on signed tokens. Implementing a robust system is crucial to prevent breaches and ensure the integrity of the entire application architecture."
     },
     "links": [],
     "diagram": "graph LR\n    AU[Authentication] --> JW[JWT]\n    AU --> SE[Sessions]\n    AU --> OA[OAuth2 / OIDC]\n    JW --> ST[Stateless]\n    SE --> HT[HTTP Only Cookies]"
   },
   "sicurezza-web-autenticazione-jw": {
     "it": {
-      "body": "JSON Web Token e uno standard compatto e autosufficiente (RFC 7519) per trasmettere in sicurezza asserzioni JSON firmate digitalmente. E ampiamente impiegato per gestire l'autenticazione stateless in API moderne e architetture a microservizi."
+      "body": "JWT (JSON Web Token) è uno standard aperto (RFC 7519) che definisce un metodo compatto e autosufficiente per trasmettere in sicurezza informazioni tra le parti come oggetto JSON. Si usa per gestire l'autenticazione stateless in API moderne e architetture a microservizi, eliminando la necessità di query al database per ogni richiesta.\n\nIl token è composto da tre parti: header, payload e signature, firmate digitalmente per garantirne l'integrità. Nel lavoro reale, il server emette il token dopo il login e il client lo invia nell'header `Authorization: Bearer <token>` per autenticare ogni successiva chiamata API in modo sicuro."
     },
     "en": {
-      "body": "JSON Web Token (JWT) is a compact, URL-safe standard (RFC 7519) for transmitting digitally signed security claims. It is predominantly used for stateless authentication in distributed systems and modern microservice APIs."
+      "body": "JWT (JSON Web Token) is an open standard (RFC 7519) that defines a compact and self-contained method for securely transmitting information between parties as a JSON object. It is used to manage stateless authentication in modern APIs and microservice architectures, eliminating the need for database queries on every request.\n\nThe token consists of three parts: header, payload, and signature, which are digitally signed to ensure integrity. In real-world scenarios, the server issues the token after login, and the client sends it in the `Authorization: Bearer <token>` header to authenticate every subsequent API call securely."
     },
     "links": []
   },
   "sicurezza-web-autenticazione-se": {
     "it": {
-      "body": "La gestione delle sessioni salva le informazioni di stato dell'utente sul server, rilasciando al client un ID di sessione univoco memorizzato nei cookie. Questa tecnica consente al backend di invalidare o rinnovare l'accesso in modo immediato e centralizzato."
+      "body": "Le Sessions (sessioni) sono un meccanismo di gestione dello stato che salva le informazioni dell'utente direttamente sul server dopo l'avvenuta autenticazione. Si usano per mantenere traccia dell'utente durante la navigazione, associando a ogni sessione un identificativo univoco memorizzato nel browser tramite cookie.\n\nQuesta tecnica consente al backend di avere un controllo centralizzato, permettendo di invalidare o rinnovare l'accesso in modo immediato. Quando l'utente effettua il logout, il server elimina il riferimento alla sessione, garantendo che l'accesso venga revocato istantaneamente su tutti i dispositivi collegati."
     },
     "en": {
-      "body": "Server-side sessions store user session state in application memory or a shared database, issuing an opaque session cookie. This allows instant centralized invalidation and granular control over authenticated client lifetimes."
+      "body": "Sessions are a state management mechanism that saves user information directly on the server after successful authentication. They are used to keep track of the user during navigation, associating each session with a unique identifier stored in the browser via cookies.\n\nThis technique allows the backend to have centralized control, enabling the immediate invalidation or renewal of access. When the user logs out, the server deletes the session reference, ensuring that access is revoked instantly across all connected devices."
     },
     "links": []
   },
   "sicurezza-web-autenticazione-oa": {
     "it": {
-      "body": "OAuth 2.0 e il framework standard di autorizzazione che consente a un'applicazione terza di accedere a risorse protette per conto dell'utente senza conoscerne la password. E il fondamento tecnico delle funzionalita di social login tramite Google o GitHub."
+      "body": "OAuth 2.0 è il framework standard di autorizzazione che permette a un'applicazione terza di accedere a risorse protette per conto dell'utente senza mai conoscerne le credenziali. Si usa per delegare l'autenticazione a provider esterni, garantendo un'esperienza utente fluida e sicura tramite il social login.\n\nIl protocollo si basa sullo scambio di access token che limitano l'ambito delle operazioni consentite all'applicazione. È il fondamento tecnico dietro le funzionalità di login con Google, GitHub o Facebook, dove l'utente autorizza esplicitamente l'accesso ai propri dati senza condividere la password principale."
     },
     "en": {
-      "body": "OAuth 2.0 is the industry authorization framework enabling third-party services to access protected resources on behalf of users. It removes the need to expose user passwords and powers federated login providers like Google and GitHub."
+      "body": "OAuth 2.0 is the standard authorization framework that allows a third-party application to access protected resources on behalf of the user without ever knowing their credentials. It is used to delegate authentication to external providers, ensuring a smooth and secure user experience through social login.\n\nThe protocol is based on the exchange of access tokens that limit the scope of operations allowed to the application. It is the technical foundation behind login features with Google, GitHub, or Facebook, where the user explicitly authorizes access to their data without sharing their main password."
     },
     "links": []
   },
   "sicurezza-web-autenticazione-st": {
     "it": {
-      "body": "L'autenticazione stateless delega la verifica delle credenziali a un token crittografico validabile autonomamente da qualsiasi server. Elimina la necessita di conservare lo stato della sessione sul database, facilitando la scalabilita orizzontale del backend."
+      "body": "L'architettura Stateless (senza stato) è un paradigma di progettazione in cui il server non conserva alcuna informazione sulla sessione dell'utente tra una richiesta e l'altra. Si usa per delegare la verifica delle credenziali a token crittografici validabili autonomamente, migliorando drasticamente la scalabilità orizzontale.\n\nIn questo modello, ogni richiesta HTTP deve contenere tutte le informazioni necessarie per l'autenticazione, come ad esempio un token JWT. Eliminando la necessità di consultare il database o la memoria del server per ogni operazione, il sistema diventa più performante e facile da distribuire su più nodi."
     },
     "en": {
-      "body": "Stateless authentication requires clients to provide a self-contained signed token with every incoming HTTP request. Because servers do not preserve local session state, backends scale horizontally across distributed clusters effortlessly."
+      "body": "Stateless architecture is a design paradigm where the server does not store any information about the user's session between requests. It is used to delegate credential verification to cryptographic tokens that can be validated independently, drastically improving horizontal scalability.\n\nIn this model, every HTTP request must contain all the information necessary for authentication, such as a JWT token. By eliminating the need to consult the database or server memory for every operation, the system becomes more performant and easier to deploy across multiple nodes."
     },
     "links": []
   },
   "sicurezza-web-autenticazione-ht": {
     "it": {
-      "body": "I cookie con attributo HttpOnly non sono accessibili da script JavaScript in esecuzione nel browser. Questa configurazione riduce drasticamente l'esposizione al furto di token o sessioni derivante da attacchi Cross-Site Scripting (XSS)."
+      "body": "Gli HTTP Only Cookies sono una configurazione di sicurezza che impedisce l'accesso ai cookie tramite script lato client come JavaScript. Si usano per proteggere i token di sessione sensibili, riducendo drasticamente l'esposizione al furto di dati derivante da attacchi di tipo Cross-Site Scripting (XSS).\n\nQuando un cookie viene impostato con il flag `HttpOnly`, il browser impedisce a qualsiasi script di leggerne il contenuto tramite l'oggetto `document.cookie`. Questa è una best practice fondamentale per rafforzare la sicurezza delle applicazioni web, assicurando che le informazioni di autenticazione siano gestite esclusivamente dal protocollo HTTP."
     },
     "en": {
-      "body": "Cookies flagged with the HttpOnly attribute cannot be accessed by client-side JavaScript executing in the browser. This setting prevents session token interception in the event of Cross-Site Scripting (XSS) vulnerabilities."
+      "body": "HTTP-Only Cookies are a security configuration that prevents access to cookies via client-side scripts like JavaScript. They are used to protect sensitive session tokens, drastically reducing the exposure to data theft resulting from Cross-Site Scripting (XSS) attacks.\n\nWhen a cookie is set with the `HttpOnly` flag, the browser prevents any script from reading its content via the `document.cookie` object. This is a fundamental best practice for hardening web application security, ensuring that authentication information is handled exclusively by the HTTP protocol."
     },
     "links": []
   },
   "progetti-3m": {
     "it": {
-      "body": "Progetto di fine quadrimestre per la classe terza superiore focalizzato su un'applicazione da terminale ben strutturata. Gli studenti svilupperanno un gioco o gestionale applicando algoritmi, strutture dati e codice pulito in Python."
+      "body": "La Python Creative Challenge è un progetto didattico di fine quadrimestre pensato per consolidare le competenze di programmazione nel terzo anno. Si usa per applicare concretamente algoritmi, strutture dati e principi di codice pulito nello sviluppo di un'applicazione da terminale ben strutturata.\n\nGli studenti devono progettare e implementare un gioco o un gestionale, focalizzandosi sulla logica di business e sulla gestione degli input. Il progetto richiede l'uso di funzioni, cicli e strutture condizionali, incoraggiando gli studenti a scrivere software modulare, testabile e documentato correttamente."
     },
     "en": {
-      "body": "High school junior term project centered on developing an interactive, command-line Python application. Students demonstrate practical mastery over data structures, modular programming, and procedural logic."
+      "body": "The Python Creative Challenge is an educational end-of-term project designed to consolidate programming skills in the third year. It is used to concretely apply algorithms, data structures, and clean code principles in the development of a well-structured terminal application.\n\nStudents must design and implement a game or a management tool, focusing on business logic and input handling. The project requires the use of functions, loops, and conditional structures, encouraging students to write modular, testable, and properly documented software."
     },
     "links": [],
     "notePath": "_Progetti/3m.md"
   },
   "progetti-5m-esempio-documento-requisiti": {
     "it": {
-      "body": "Guida pratica alla stesura di un Documento dei Requisiti Software (SRS) per il progetto di sviluppo web e database. Illustra come descrivere requisiti funzionali, casi d'uso e vincoli tecnici per un ricettario digitale condiviso."
+      "body": "L'esempio di Documento dei Requisiti Software (SRS - Software Requirements Specification) è una guida tecnica che definisce le funzionalità e i vincoli di un progetto di sviluppo. Si usa per pianificare correttamente l'architettura di un'applicazione, come un ricettario digitale, prima di iniziare la fase di scrittura del codice.\n\nIl documento illustra come descrivere i requisiti funzionali, i casi d'uso e i vincoli tecnici necessari per il database. Seguendo questo standard, gli studenti imparano a tradurre le necessità dell'utente in specifiche tecniche chiare, facilitando la comunicazione e la gestione del ciclo di vita del software."
     },
     "en": {
-      "body": "A reference guide showcasing how to author a Software Requirements Specification (SRS) for web applications. It details functional requirements, actor personas, and technical constraints through a sample digital recipe hub."
+      "body": "The Software Requirements Specification (SRS) example is a technical guide that defines the features and constraints of a development project. It is used to correctly plan the architecture of an application, such as a digital cookbook, before starting the coding phase.\n\nThe document illustrates how to describe functional requirements, use cases, and technical constraints necessary for the database. By following this standard, students learn to translate user needs into clear technical specifications, facilitating communication and software lifecycle management."
     },
     "links": [],
     "diagram": "gantt\r\n    dateFormat  YYYY-MM-DD\r\n    title Piano di progetto esempio\r\n    section Analisi\r\n    Requisiti e schema ER         :a1, 2026-04-15, 5d\r\n    Diagramma UML                  :a2, after a1, 3d\r\n    section Sviluppo\r\n    Autenticazione utente          :b1, after a2, 5d\r\n    CRUD ricette                   :b2, after b1, 6d\r\n    Filtri e ricerca               :b3, after b2, 4d\r\n    Preferiti e profilo            :b4, after b3, 4d\r\n    section Rifinitura\r\n    Test e documentazione          :c1, after b4, 4d\r\n    Consegna su GitHub             :c2, after c1, 2d",
@@ -530,10 +530,10 @@
   },
   "progetti-5m": {
     "it": {
-      "body": "Progetto pratico individuale di sviluppo web per l'ultimo anno delle scuole superiori. Prevede la progettazione di un database con modello ER, la normalizzazione logica e l'implementazione del backend Flask con Repository Pattern."
+      "body": "Il progetto di Sviluppo Web con Flask è un'attività pratica individuale di fine percorso che integra le competenze acquisite durante l'ultimo anno. Si usa per dimostrare la capacità di progettare un'applicazione web completa, partendo dalla modellazione dei dati fino all'implementazione del backend.\n\nIl lavoro prevede la creazione di un database tramite modello ER, la normalizzazione logica e lo sviluppo di un'API robusta utilizzando il Repository Pattern. Gli studenti devono gestire l'autenticazione e la persistenza dei dati, applicando le migliori pratiche di ingegneria del software per creare un prodotto finito e professionale."
     },
     "en": {
-      "body": "Comprehensive individual web project designed for graduating high school seniors. It covers conceptual ER modeling, relational normalization, and a complete Flask backend architected with the Repository Pattern."
+      "body": "The Web Development with Flask project is an individual practical activity that integrates the skills acquired during the final year. It is used to demonstrate the ability to design a complete web application, starting from data modeling to backend implementation.\n\nThe work involves creating a database using an ER model, logical normalization, and developing a robust API using the Repository Pattern. Students must handle authentication and data persistence, applying software engineering best practices to create a finished and professional product."
     },
     "links": [],
     "notePath": "_Progetti/5m.md"

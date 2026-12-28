@@ -1,10 +1,10 @@
 {
   "select-basics": {
     "it": {
-      "body": "Impara a recuperare dati dalle tabelle usando le clausole fondamentali come SELECT, FROM e WHERE. È essenziale per estrarre informazioni specifiche filtrando i record in base a criteri definiti."
+      "body": "La DQL (Data Query Language) di base è il sottoinsieme del linguaggio SQL utilizzato per interrogare e recuperare dati archiviati in un database relazionale. Si usa per estrarre informazioni specifiche da una o più tabelle, permettendo di filtrare e ordinare i risultati in base a criteri definiti dall'utente.\n\nNella pratica quotidiana, il comando fondamentale è `SELECT`, spesso accompagnato dalla clausola `WHERE` per filtrare le righe e da `ORDER BY` per organizzare l'output. Padroneggiare queste istruzioni è il primo passo essenziale per trasformare i dati grezzi in informazioni leggibili e utili per qualsiasi applicazione."
     },
     "en": {
-      "body": "Learn to retrieve data from tables using fundamental clauses like SELECT, FROM, and WHERE. It is essential for extracting specific information by filtering records based on defined criteria."
+      "body": "DQL (Data Query Language) is the subset of the SQL language used to query and retrieve data stored within a relational database. It is used to extract specific information from one or more tables, allowing users to filter and sort the results based on precise criteria defined by the business requirements.\n\nIn daily practice, the fundamental command is `SELECT`, often paired with the `WHERE` clause for filtering rows and `ORDER BY` for organizing the output. Mastering these statements is the essential first step to transform raw data into readable and actionable information for any software application."
     },
     "links": [
       {
@@ -21,10 +21,10 @@
   },
   "aggregations": {
     "it": {
-      "body": "Utilizza le funzioni di aggregazione come COUNT, SUM e AVG per sintetizzare dati complessi. Il raggruppamento tramite GROUP BY permette di analizzare insiemi di dati categorizzati."
+      "body": "Le aggregazioni in SQL sono funzioni matematiche e statistiche progettate per sintetizzare grandi volumi di dati in singoli valori riassuntivi. Si usano per calcolare metriche chiave come totali, medie o conteggi, trasformando set di dati complessi in report sintetici e leggibili.\n\nUtilizza le funzioni di aggregazione come `COUNT`, `SUM` e `AVG` per elaborare i dati. Il raggruppamento tramite `GROUP BY` permette di analizzare insiemi di dati categorizzati, consentendo di segmentare le informazioni in base a colonne specifiche per ottenere analisi dettagliate e precise."
     },
     "en": {
-      "body": "Use aggregate functions like COUNT, SUM, and AVG to summarize complex data. Grouping via GROUP BY allows you to analyze categorized data sets."
+      "body": "SQL aggregations are mathematical and statistical functions designed to synthesize large volumes of data into single summary values. They are used to calculate key metrics such as totals, averages, or counts, effectively transforming complex datasets into concise and readable reports for decision-making.\n\nUse aggregation functions like `COUNT`, `SUM`, and `AVG` to process data. Grouping via the `GROUP BY` clause allows you to analyze categorized datasets, enabling you to segment information based on specific columns to obtain detailed and accurate analytical insights."
     },
     "links": [
       {
@@ -36,10 +36,10 @@
   },
   "joins-fundamentals": {
     "it": {
-      "body": "Comprendi come relazionare tabelle diverse utilizzando INNER e LEFT JOIN. Queste operazioni sono il cuore della normalizzazione e della gestione di basi di dati relazionali."
+      "body": "I JOIN in SQL sono operatori relazionali che permettono di combinare righe provenienti da due o più tabelle basandosi su una colonna correlata tra loro. Si usano per ricostruire relazioni logiche tra entità distinte, superando i limiti della memorizzazione dei dati in una singola tabella piatta.\n\nComprendi come relazionare tabelle diverse utilizzando `INNER JOIN` per le corrispondenze esatte e `LEFT JOIN` per includere tutti i record della tabella principale. Queste operazioni sono il cuore della normalizzazione e della gestione efficiente di basi di dati relazionali complesse."
     },
     "en": {
-      "body": "Understand how to relate different tables using INNER and LEFT JOIN. These operations are the heart of normalization and relational database management."
+      "body": "SQL JOINs are relational operators that allow you to combine rows from two or more tables based on a related column between them. They are used to reconstruct logical relationships between distinct entities, overcoming the limitations of storing all data within a single flat table structure.\n\nUnderstand how to relate different tables using `INNER JOIN` for exact matches and `LEFT JOIN` to include all records from the primary table. These operations are the core of database normalization and the efficient management of complex relational database systems."
     },
     "links": [
       {
@@ -56,10 +56,10 @@
   },
   "ddl-basics": {
     "it": {
-      "body": "Impara a definire la struttura dello schema mediante i comandi CREATE, ALTER e DROP. La progettazione corretta delle tabelle garantisce integrità e performance nel lungo periodo."
+      "body": "Il DDL (Data Definition Language) è il sottoinsieme di SQL dedicato alla definizione e alla gestione della struttura fisica e logica degli oggetti di un database. Si usa per creare, modificare o eliminare tabelle, indici, viste e altri schemi che ospitano i dati all'interno del sistema.\n\nAttraverso comandi come `CREATE`, `ALTER` e `DROP`, gli ingegneri definiscono lo schema del database e i tipi di dati associati alle colonne. Questa fase è cruciale perché stabilisce le fondamenta su cui verranno costruite tutte le successive operazioni di manipolazione e interrogazione dei dati."
     },
     "en": {
-      "body": "Learn to define schema structure using CREATE, ALTER, and DROP commands. Correct table design ensures integrity and long-term performance."
+      "body": "DDL (Data Definition Language) is the subset of SQL dedicated to defining and managing the physical and logical structure of database objects. It is used to create, modify, or delete tables, indexes, views, and other schemas that host the data within the system architecture.\n\nThrough commands like `CREATE`, `ALTER`, and `DROP`, engineers define the database schema and the data types associated with columns. This phase is crucial because it establishes the foundation upon which all subsequent data manipulation and querying operations will be built."
     },
     "links": [
       {
@@ -76,10 +76,10 @@
   },
   "dml-basics": {
     "it": {
-      "body": "Gestisci il ciclo di vita dei dati inserendo, aggiornando o eliminando record tramite INSERT, UPDATE e DELETE. È fondamentale applicare i vincoli di integrità referenziale."
+      "body": "Il DML (Data Manipulation Language) è la componente di SQL che permette di interagire direttamente con i dati contenuti all'interno delle tabelle del database. Si usa per gestire il ciclo di vita delle informazioni, consentendo di popolare, aggiornare o rimuovere record in base alle necessità dell'applicazione.\n\nGestisci il ciclo di vita dei dati inserendo, aggiornando o eliminando record tramite `INSERT`, `UPDATE` e `DELETE`. È fondamentale applicare i vincoli di integrità referenziale durante queste operazioni per garantire che i dati rimangano coerenti e affidabili nel tempo."
     },
     "en": {
-      "body": "Manage the data lifecycle by inserting, updating, or deleting records via INSERT, UPDATE, and DELETE. It is crucial to apply referential integrity constraints."
+      "body": "DML (Data Manipulation Language) is the component of SQL that allows you to interact directly with the data contained within database tables. It is used to manage the data lifecycle, enabling you to populate, update, or remove records based on the specific needs of the application.\n\nManage the data lifecycle by inserting, updating, or deleting records using `INSERT`, `UPDATE`, and `DELETE`. It is critical to apply referential integrity constraints during these operations to ensure that the data remains consistent and reliable over time."
     },
     "links": [
       {
@@ -96,19 +96,19 @@
   },
   "constraints": {
     "it": {
-      "body": "Proteggi la qualità dei dati usando chiavi primarie, esterne, vincoli NOT NULL e CHECK. L'integrità è il baluardo contro dati inconsistenti."
+      "body": "I vincoli di integrità sono regole applicate alle colonne di una tabella per garantire l'accuratezza e l'affidabilità dei dati inseriti nel database. Si usano per prevenire l'inserimento di informazioni errate, incomplete o duplicate, mantenendo la coerenza logica dell'intero sistema informativo.\n\nProteggi la qualità dei dati usando chiavi primarie, esterne, vincoli `NOT NULL` e `CHECK`. L'integrità è il baluardo contro dati inconsistenti e garantisce che ogni record rispetti le specifiche di business definite durante la fase di progettazione del database."
     },
     "en": {
-      "body": "Protect data quality using primary keys, foreign keys, NOT NULL, and CHECK constraints. Integrity is the bulwark against inconsistent data."
+      "body": "Integrity constraints are rules applied to table columns to ensure the accuracy and reliability of the data entered into the database. They are used to prevent the insertion of incorrect, incomplete, or duplicate information, maintaining the logical consistency of the entire information system.\n\nProtect data quality using primary keys, foreign keys, `NOT NULL` constraints, and `CHECK` constraints. Integrity is the bulwark against inconsistent data and ensures that every record adheres to the business specifications defined during the database design phase."
     },
     "links": []
   },
   "subqueries": {
     "it": {
-      "body": "Utilizza sotto-query e CTE (WITH clause) per scrivere interrogazioni complesse e leggibili. Sono indispensabili per analisi gerarchiche e computazioni in più passaggi."
+      "body": "Le subquery e le CTE (Common Table Expressions) sono tecniche avanzate per strutturare interrogazioni complesse in modo modulare e leggibile. Si usano per eseguire calcoli intermedi o filtrare dati basandosi su risultati ottenuti da un'altra query, evitando la duplicazione di logica.\n\nUtilizza sotto-query e CTE tramite la clausola `WITH` per scrivere interrogazioni complesse e leggibili. Sono indispensabili per analisi gerarchiche, calcoli ricorsivi e computazioni in più passaggi, rendendo il codice SQL più manutenibile e facile da sottoporre a debug per i team di sviluppo."
     },
     "en": {
-      "body": "Use subqueries and CTEs (WITH clause) to write complex and readable queries. They are indispensable for hierarchical analysis and multi-step computations."
+      "body": "Subqueries and CTEs (Common Table Expressions) are advanced techniques for structuring complex queries in a modular and readable way. They are used to perform intermediate calculations or filter data based on results obtained from another query, effectively avoiding redundant logic.\n\nUse subqueries and CTEs via the `WITH` clause to write complex and readable queries. They are indispensable for hierarchical analysis, recursive calculations, and multi-step computations, making the SQL code more maintainable and easier to debug for development teams."
     },
     "links": [
       {
@@ -125,10 +125,10 @@
   },
   "window-functions": {
     "it": {
-      "body": "Le funzioni finestra come ROW_NUMBER, RANK e LAG permettono di eseguire calcoli su un set di righe correlate. Evitano l'uso di join complessi per operazioni di aggregazione temporale."
+      "body": "Le funzioni finestra (Window Functions) sono strumenti SQL potenti che permettono di eseguire calcoli su un set di righe correlate senza raggrupparle in un unico risultato. Si usano per ottenere analisi comparative, classifiche o medie mobili mantenendo il dettaglio di ogni singola riga originale.\n\nLe funzioni finestra come `ROW_NUMBER`, `RANK` e `LAG` permettono di eseguire calcoli su un set di righe correlate. Evitano l'uso di join complessi o sotto-query per operazioni di aggregazione temporale, semplificando drasticamente la scrittura di report analitici avanzati e performanti."
     },
     "en": {
-      "body": "Window functions like ROW_NUMBER, RANK, and LAG allow performing calculations on a set of related rows. They avoid complex joins for time-based aggregation."
+      "body": "Window functions are powerful SQL tools that allow you to perform calculations across a set of related rows without collapsing them into a single result. They are used to obtain comparative analysis, rankings, or moving averages while preserving the detail of every individual original row.\n\nWindow functions like `ROW_NUMBER`, `RANK`, and `LAG` allow you to perform calculations on a set of related rows. They avoid the use of complex joins or subqueries for temporal aggregation operations, drastically simplifying the writing of advanced and performant analytical reports."
     },
     "links": [
       {
@@ -145,10 +145,10 @@
   },
   "set-operators": {
     "it": {
-      "body": "Combina i risultati di più query usando UNION, INTERSECT e EXCEPT. Sono essenziali per confrontare dataset differenti o unificare report."
+      "body": "Gli operatori di insieme in SQL sono comandi utilizzati per combinare i risultati di due o più query in un unico set di dati finale. Si usano per confrontare dataset differenti, unificare elenchi o identificare intersezioni tra informazioni provenienti da fonti diverse all'interno del database.\n\nCombina i risultati di più query usando `UNION`, `INTERSECT` e `EXCEPT`. Questi operatori sono essenziali per confrontare dataset differenti o unificare report, permettendo di gestire la logica insiemistica direttamente a livello di database invece di elaborare i dati nel codice dell'applicazione."
     },
     "en": {
-      "body": "Combine results from multiple queries using UNION, INTERSECT, and EXCEPT. These are essential to compare different datasets or consolidate reports."
+      "body": "Set operators in SQL are commands used to combine the results of two or more queries into a single final dataset. They are used to compare different datasets, unify lists, or identify intersections between information coming from various sources within the database.\n\nCombine the results of multiple queries using `UNION`, `INTERSECT`, and `EXCEPT`. These operators are essential for comparing different datasets or unifying reports, allowing you to handle set logic directly at the database level instead of processing the data within the application code."
     },
     "links": [
       {
@@ -160,10 +160,10 @@
   },
   "indexing-strategy": {
     "it": {
-      "body": "Ottimizza la velocità di lettura creando indici appropriati (B-Tree, Hash, GIN). Comprendere quando un indice è utile previene degradi prestazionali severi."
+      "body": "La strategia di indicizzazione è l'insieme di tecniche utilizzate per ottimizzare la velocità di recupero dei dati in un database. Si usa per ridurre drasticamente il tempo necessario alle query per trovare record specifici, evitando scansioni complete delle tabelle che degraderebbero le prestazioni.\n\nOttimizza la velocità di lettura creando indici appropriati come `B-Tree`, `Hash` o `GIN`. Comprendere quando un indice è utile previene degradi prestazionali severi, ma è necessario bilanciare il numero di indici per non rallentare eccessivamente le operazioni di scrittura come `INSERT` o `UPDATE`."
     },
     "en": {
-      "body": "Optimize read speed by creating appropriate indexes (B-Tree, Hash, GIN). Understanding when an index is useful prevents severe performance degradation."
+      "body": "Indexing strategy is the set of techniques used to optimize the speed of data retrieval in a database. It is used to drastically reduce the time required for queries to find specific records, avoiding full table scans that would otherwise degrade system performance.\n\nOptimize read speed by creating appropriate indexes such as `B-Tree`, `Hash`, or `GIN`. Understanding when an index is useful prevents severe performance degradation, but you must balance the number of indexes to avoid slowing down write operations like `INSERT` or `UPDATE`."
     },
     "links": [
       {
@@ -180,10 +180,10 @@
   },
   "execution-plans": {
     "it": {
-      "body": "Analizza i piani di esecuzione (EXPLAIN ANALYZE) per identificare colli di bottiglia nelle query. Questa competenza è necessaria per diagnosticare query lente in produzione."
+      "body": "I piani di esecuzione sono le rappresentazioni dettagliate del percorso che il motore del database segue per recuperare i dati richiesti da una query. Si usano per identificare colli di bottiglia, operazioni costose o scansioni non necessarie che rallentano le prestazioni del sistema.\n\nAnalizza i piani di esecuzione tramite il comando `EXPLAIN ANALYZE` per identificare colli di bottiglia nelle query. Questa competenza è necessaria per diagnosticare query lente in produzione, permettendo di ottimizzare la struttura delle interrogazioni o aggiungere indici mirati per migliorare l'efficienza."
     },
     "en": {
-      "body": "Analyze execution plans (EXPLAIN ANALYZE) to identify bottlenecks in queries. This skill is necessary to diagnose slow queries in production."
+      "body": "Execution plans are detailed representations of the path the database engine follows to retrieve the data requested by a query. They are used to identify bottlenecks, expensive operations, or unnecessary scans that slow down system performance.\n\nAnalyze execution plans using the `EXPLAIN ANALYZE` command to identify bottlenecks in your queries. This skill is necessary for diagnosing slow queries in production, allowing you to optimize query structure or add targeted indexes to improve overall system efficiency."
     },
     "links": [
       {
@@ -200,10 +200,10 @@
   },
   "normalisation": {
     "it": {
-      "body": "Bilancia la teoria della normalizzazione (3NF) con le necessità pratiche di lettura veloce (denormalizzazione). Una scelta sbagliata può compromettere la scalabilità del database."
+      "body": "La normalizzazione è un processo di progettazione del database volto a ridurre la ridondanza dei dati e migliorare l'integrità strutturale. Si usa per organizzare le tabelle in modo logico, seguendo le forme normali (come la 3NF), per evitare anomalie durante l'inserimento o l'aggiornamento.\n\nBilancia la teoria della normalizzazione con le necessità pratiche di lettura veloce, nota come denormalizzazione. Una scelta sbagliata tra queste due strategie può compromettere la scalabilità del database, pertanto è fondamentale valutare il carico di lavoro previsto prima di definire lo schema finale."
     },
     "en": {
-      "body": "Balance normalization theory (3NF) with practical read-heavy requirements (denormalization). A wrong choice can compromise database scalability."
+      "body": "Normalization is a database design process aimed at reducing data redundancy and improving structural integrity. It is used to organize tables logically, following normal forms (such as 3NF), to avoid anomalies during data insertion or updates.\n\nBalance the theory of normalization with the practical needs of fast reading, known as denormalization. A wrong choice between these two strategies can compromise database scalability, so it is crucial to evaluate the expected workload before defining the final schema."
     },
     "links": [
       {
@@ -215,10 +215,10 @@
   },
   "transactions": {
     "it": {
-      "body": "Garantisci l'integrità atomica delle operazioni tramite transazioni (BEGIN, COMMIT, ROLLBACK). Le proprietà ACID sono fondamentali per applicazioni finanziarie o mission-critical."
+      "body": "Le transazioni sono unità logiche di lavoro che garantiscono che una serie di operazioni SQL venga eseguita interamente o non venga eseguita affatto. Si usano per mantenere la coerenza dei dati in scenari dove più operazioni dipendono l'una dall'altra, evitando stati parziali o corrotti.\n\nGarantisci l'integrità atomica delle operazioni tramite transazioni usando `BEGIN`, `COMMIT` e `ROLLBACK`. Le proprietà ACID sono fondamentali per applicazioni finanziarie o mission-critical, assicurando che il database rimanga sempre in uno stato valido anche in caso di errori o interruzioni improvvise."
     },
     "en": {
-      "body": "Ensure atomic operation integrity using transactions (BEGIN, COMMIT, ROLLBACK). ACID properties are fundamental for financial or mission-critical applications."
+      "body": "Transactions are logical units of work that guarantee a series of SQL operations are executed entirely or not at all. They are used to maintain data consistency in scenarios where multiple operations depend on each other, preventing partial or corrupted states.\n\nEnsure the atomic integrity of operations through transactions using `BEGIN`, `COMMIT`, and `ROLLBACK`. ACID properties are fundamental for financial or mission-critical applications, ensuring that the database always remains in a valid state even in the event of errors or sudden system interruptions."
     },
     "links": [
       {
@@ -240,10 +240,10 @@
   },
   "views-stored-procs": {
     "it": {
-      "body": "Incapsula la logica di business nel database usando viste e stored procedure. Questo approccio favorisce il riuso e la sicurezza dei dati."
+      "body": "Le Viste e le Stored Procedure sono strumenti fondamentali per l'astrazione del database. Si usano per incapsulare logiche di business complesse, migliorare la sicurezza limitando l'accesso diretto alle tabelle e semplificare le interrogazioni frequenti per gli sviluppatori.\n\nNella pratica, una `VIEW` agisce come una tabella virtuale basata su una query `SELECT`, mentre una `STORED PROCEDURE` permette di eseguire blocchi di codice procedurale lato server. Questo approccio favorisce il riuso del codice, garantisce la coerenza dei dati e riduce drasticamente la latenza di rete nelle applicazioni enterprise."
     },
     "en": {
-      "body": "Encapsulate business logic in the database using views and stored procedures. This approach promotes data reuse and security."
+      "body": "Views and Stored Procedures are essential tools for database abstraction. They are used to encapsulate complex business logic, enhance security by restricting direct table access, and simplify frequent queries for developers.\n\nIn practice, a `VIEW` acts as a virtual table based on a `SELECT` query, while a `STORED PROCEDURE` allows executing procedural code blocks on the server side. This approach fosters code reuse, ensures data consistency, and significantly reduces network latency in enterprise applications."
     },
     "links": [
       {
@@ -260,10 +260,37 @@
   },
   "backups-security": {
     "it": {
-      "body": "Gestisci correttamente i permessi utente (GRANT/REVOKE) e le strategie di backup fisico e logico. La sicurezza dei dati non è opzionale in alcun sistema enterprise."
+      "body": "Il Backup e la Sicurezza dei dati rappresentano i pilastri per garantire l'integrità e la disponibilità di qualsiasi sistema informativo. Si usano per proteggere le informazioni critiche da accessi non autorizzati e per prevenire la perdita irreversibile di dati in caso di guasti hardware o errori umani.\n\nLa gestione operativa prevede l'uso di comandi `GRANT` e `REVOKE` per definire i permessi utente e l'implementazione di strategie di backup fisico e logico. Implementare una solida politica di sicurezza non è opzionale, poiché costituisce la difesa primaria contro minacce esterne e corruzioni accidentali del database."
     },
     "en": {
-      "body": "Manage user permissions (GRANT/REVOKE) and backup strategies (physical and logical) properly. Data security is never optional in any enterprise system."
+      "body": "Backup and Data Security represent the pillars for ensuring the integrity and availability of any information system. They are used to protect critical information from unauthorized access and to prevent irreversible data loss in the event of hardware failures or human errors.\n\nOperational management involves using `GRANT` and `REVOKE` commands to define user permissions and implementing physical and logical backup strategies. Implementing a robust security policy is not optional, as it serves as the primary defense against external threats and accidental database corruption."
+    },
+    "links": []
+  },
+  "constraints-fk": {
+    "it": {
+      "body": "Le chiavi esterne (Foreign Keys) sono vincoli che stabiliscono una relazione di dipendenza tra due tabelle, garantendo l'integrità referenziale tra i dati. Si usano per assicurare che un valore in una colonna corrisponda sempre a un valore esistente nella tabella di riferimento, evitando dati orfani.\n\nImplementando una `FOREIGN KEY`, il database rifiuta automaticamente qualsiasi operazione che violi il legame logico tra le entità. Questo meccanismo è essenziale per mantenere la coerenza relazionale, specialmente in sistemi complessi dove le informazioni sono distribuite su molteplici tabelle collegate."
+    },
+    "en": {
+      "body": "Foreign Keys are constraints that establish a dependency relationship between two tables, ensuring referential integrity across the data. They are used to guarantee that a value in a column always corresponds to an existing value in the referenced table, effectively preventing orphaned data records.\n\nBy implementing a `FOREIGN KEY`, the database automatically rejects any operation that violates the logical link between entities. This mechanism is essential for maintaining relational consistency, especially in complex systems where information is distributed across multiple linked tables."
+    },
+    "links": []
+  },
+  "constraints-unique-index": {
+    "it": {
+      "body": "Gli indici unici sono strutture di database che impongono l'univocità dei valori in una o più colonne, impedendo la duplicazione dei dati. Si usano per garantire che ogni record sia identificabile in modo univoco, migliorando al contempo la velocità di ricerca per quei campi specifici.\n\nDefinendo un vincolo `UNIQUE` o creando un indice univoco, il motore del database verifica che non esistano due righe con lo stesso valore. Questo strumento è fondamentale per campi come email, codici fiscali o identificativi utente, dove la duplicazione comporterebbe gravi errori logici."
+    },
+    "en": {
+      "body": "Unique indexes are database structures that enforce the uniqueness of values in one or more columns, preventing data duplication. They are used to ensure that every record is uniquely identifiable, while simultaneously improving the search performance for those specific fields.\n\nBy defining a `UNIQUE` constraint or creating a unique index, the database engine verifies that no two rows share the same value. This tool is fundamental for fields like emails, tax IDs, or user identifiers, where duplication would lead to severe logical errors in the application."
+    },
+    "links": []
+  },
+  "backups-security-rbac": {
+    "it": {
+      "body": "Il Role Based Access Control (RBAC) è un metodo di gestione degli accessi che assegna i permessi in base ai ruoli aziendali anziché ai singoli utenti. Si usa per semplificare l'amministrazione della sicurezza, garantendo che ogni membro del team abbia accesso solo alle risorse necessarie per il proprio lavoro.\n\nImplementare il RBAC significa definire ruoli specifici tramite comandi SQL, associando privilegi minimi necessari per ogni funzione lavorativa. Questo modello riduce il rischio di errori umani e accessi non autorizzati, rendendo la gestione dei permessi scalabile e facilmente verificabile durante gli audit di conformità."
+    },
+    "en": {
+      "body": "Role Based Access Control (RBAC) is an access management method that assigns permissions based on organizational roles rather than individual users. It is used to simplify security administration, ensuring that each team member has access only to the resources necessary for their specific job functions.\n\nImplementing RBAC means defining specific roles via SQL commands, associating the minimum necessary privileges for each job function. This model reduces the risk of human error and unauthorized access, making permission management scalable and easily verifiable during compliance audits."
     },
     "links": []
   }

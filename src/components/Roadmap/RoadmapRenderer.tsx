@@ -606,10 +606,11 @@ export function RoadmapRenderer({
               >
                 {/* Left (or single) Content Column */}
                 <div
+                  data-testid="modal-content-column"
                   className={
                     hasDiagram
-                      ? 'flex min-h-0 flex-col border-b border-white/[0.08] p-5 sm:p-7 lg:overflow-y-auto lg:border-r lg:border-b-0'
-                      : 'flex flex-col p-6 sm:p-8'
+                      ? 'flex min-h-0 flex-col overscroll-contain border-b border-white/[0.08] p-5 sm:p-7 lg:overflow-y-auto lg:border-r lg:border-b-0'
+                      : 'flex flex-col overscroll-contain p-5 sm:p-8'
                   }
                 >
                   {selected.parentTopic && (
@@ -734,7 +735,10 @@ export function RoadmapRenderer({
                       </p>
                     </div>
                   ) : (
-                    <div className="prose prose-invert prose-sm max-w-none leading-relaxed text-zinc-300 prose-code:rounded prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-cyan-200 prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#0D1020]">
+                    <div
+                      data-testid="modal-node-body"
+                      className="prose prose-invert prose-sm sm:prose-base max-w-none break-words leading-relaxed text-zinc-200/95 prose-p:my-3.5 prose-p:leading-[1.72] prose-p:text-zinc-200/95 prose-p:first:mt-0 prose-p:last:mb-0 prose-strong:font-semibold prose-strong:text-white prose-ul:my-3 prose-ul:space-y-1.5 prose-li:leading-relaxed prose-li:text-zinc-300 prose-code:rounded prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.86em] prose-code:text-cyan-200 prose-code:before:content-none prose-code:after:content-none prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#0D1020]"
+                    >
                       <ReactMarkdown>{selectedBody || selected.title}</ReactMarkdown>
                     </div>
                   )}

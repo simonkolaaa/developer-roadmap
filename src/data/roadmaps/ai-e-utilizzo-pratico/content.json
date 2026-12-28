@@ -244,10 +244,10 @@
   },
   "quality-api-hallucinations": {
     "it": {
-      "body": "I modelli possono inventare flag CLI, parametri di libreria o versioni inesistenti (*package hallucination*). Prima di installare un pacchetto o usare un’API nuova, verifica sempre la documentazione ufficiale o il file `package.json` locale."
+      "body": "La verifica di API e librerie è il processo di controllo rigoroso delle dipendenze suggerite da un modello di intelligenza artificiale. Si usa per evitare le cosiddette allucinazioni dei pacchetti, dove l'IA inventa flag CLI, parametri di libreria o versioni software inesistenti che potrebbero compromettere la stabilità del progetto.\n\nNel lavoro quotidiano, non fidarti mai ciecamente del codice generato. Verifica sempre la documentazione ufficiale o il file `package.json` locale per confermare che le librerie esistano davvero, evitando così di installare pacchetti malevoli o obsoleti che potrebbero causare errori critici durante la fase di build o runtime."
     },
     "en": {
-      "body": "Models can invent CLI flags, library options, or nonexistent package names (*package hallucination*). Always verify official documentation or your local `package.json` before installing dependencies or adopting unfamiliar APIs."
+      "body": "Verifying APIs and packages is the process of rigorously checking dependencies suggested by an AI model. It is used to prevent package hallucinations, where the AI invents non-existent CLI flags, library parameters, or software versions that could compromise the stability of your project.\n\nIn daily work, never blindly trust generated code. Always verify against official documentation or your local `package.json` file to confirm that libraries actually exist, thereby avoiding the installation of malicious or obsolete packages that could cause critical errors during the build or runtime phase."
     },
     "links": [
       {
@@ -304,10 +304,10 @@
   },
   "rag-embeddings": {
     "it": {
-      "body": "Un **Embedding** trasforma un testo in un vettore numerico che rappresenta il suo significato semantico. La **Vector Search** (es. cosine similarity su `pgvector` o Qdrant) trova i passaggi più affini alla domanda dell’utente anche se non contengono le stesse parole esatte."
+      "body": "Gli Embeddings sono rappresentazioni vettoriali numeriche che codificano il significato semantico di un testo all'interno di uno spazio multidimensionale. Si usano per abilitare la Vector Search, permettendo al sistema di recuperare informazioni rilevanti basandosi sul concetto espresso piuttosto che sulla semplice corrispondenza letterale delle parole.\n\nTecnicamente, questo processo sfrutta algoritmi di similarità come la cosine similarity su database vettoriali come `pgvector` o Qdrant. Questo approccio garantisce che il sistema trovi passaggi affini alla domanda dell'utente anche quando il vocabolario utilizzato nel documento differisce leggermente dalla query originale."
     },
     "en": {
-      "body": "An **Embedding** maps text into a numeric vector capturing semantic meaning. **Vector Search** (e.g. cosine similarity via `pgvector` or Qdrant) retrieves the most relevant passages even when the user uses different phrasing."
+      "body": "Embeddings are numerical vector representations that encode the semantic meaning of text within a multidimensional space. They are used to enable Vector Search, allowing the system to retrieve relevant information based on the expressed concept rather than simple literal keyword matching.\n\nTechnically, this process leverages similarity algorithms such as cosine similarity on vector databases like `pgvector` or Qdrant. This approach ensures that the system finds passages relevant to the user's question even when the vocabulary used in the document differs slightly from the original query."
     },
     "links": [
       {
@@ -340,10 +340,10 @@
   },
   "rag-grounding": {
     "it": {
-      "body": "Il **Grounding** vincola il modello a rispondere usando esclusivamente i documenti recuperati, citando fonte e sezione e dichiarando apertamente quando l’informazione manca invece di inventarla."
+      "body": "Il Grounding è una tecnica fondamentale che vincola il modello a generare risposte basandosi esclusivamente sui documenti recuperati dal contesto fornito. Si usa per aumentare l'affidabilità dell'output, riducendo drasticamente il rischio di allucinazioni e garantendo che l'IA citi correttamente le fonti utilizzate.\n\nIn pratica, il sistema deve essere istruito a dichiarare apertamente quando l'informazione richiesta non è presente nei dati forniti, invece di inventare risposte plausibili ma errate. Questo approccio è essenziale per applicazioni enterprise dove la precisione e la tracciabilità delle informazioni sono requisiti non negoziabili per l'utente finale."
     },
     "en": {
-      "body": "**Grounding** instructs the model to answer strictly from retrieved passages, cite sources, and explicitly state when information is missing rather than fabricating details."
+      "body": "Grounding is a fundamental technique that constrains the model to generate responses based exclusively on documents retrieved from the provided context. It is used to increase output reliability, drastically reducing the risk of hallucinations and ensuring that the AI correctly cites the sources used.\n\nIn practice, the system must be instructed to openly declare when the requested information is missing from the provided data, instead of inventing plausible but incorrect answers. This approach is essential for enterprise applications where accuracy and information traceability are non-negotiable requirements for the end user."
     },
     "links": [
       {
@@ -355,10 +355,10 @@
   },
   "agents-tool-mcp": {
     "it": {
-      "body": "Il **Function / Tool Calling** permette a un LLM di invocare funzioni tipizzate (ricerca DB, chiamate REST, lettura file) invece di limitarsi a produrre testo. Il **Model Context Protocol (MCP)** standardizza questo collegamento tra client AI e server di strumenti/risorse esterni."
+      "body": "Il Function Calling e il Model Context Protocol (MCP) rappresentano l'interfaccia operativa che permette a un LLM di interagire con il mondo esterno. Si usano per trasformare un modello da semplice generatore di testo a un agente capace di eseguire azioni concrete, come interrogare database, chiamare API REST o leggere file locali.\n\nL'MCP standardizza questo collegamento tra il client AI e i server di risorse, permettendo una comunicazione sicura e tipizzata. Grazie a questo protocollo, l'agente può invocare funzioni specifiche in modo deterministico, superando i limiti della generazione testuale e integrandosi profondamente nel workflow software esistente."
     },
     "en": {
-      "body": "**Function / Tool Calling** lets an LLM invoke typed external tools (database queries, REST APIs, file reads) instead of producing text alone. The **Model Context Protocol (MCP)** standardizes how AI clients connect to external tool and resource servers."
+      "body": "Function Calling and the Model Context Protocol (MCP) represent the operational interface that allows an LLM to interact with the outside world. They are used to transform a model from a simple text generator into an agent capable of performing concrete actions, such as querying databases, calling REST APIs, or reading local files.\n\nMCP standardizes this connection between the AI client and resource servers, enabling secure and typed communication. Thanks to this protocol, the agent can invoke specific functions in a deterministic way, overcoming the limitations of text generation and integrating deeply into existing software workflows."
     },
     "links": [
       {
@@ -395,10 +395,10 @@
   },
   "agents-plan-act-verify": {
     "it": {
-      "body": "Gli agenti affidabili non agiscono alla cieca: seguono il ciclo **Plan → Act → Verify**. Prima pianificano il passo minimo, eseguono lo strumento, controllano l’output reale (exit code, test, schema) e correggono solo in caso di errore, con un limite massimo di iterazioni."
+      "body": "Il loop Plan-Act-Verify è una metodologia di controllo iterativo utilizzata per garantire che gli agenti IA operino in modo affidabile e sicuro. Si usa per evitare azioni cieche, strutturando il lavoro dell'agente in fasi distinte: pianificazione del passo minimo, esecuzione dello strumento e verifica rigorosa dell'output ottenuto.\n\nDurante l'esecuzione, l'agente controlla parametri come exit code, test unitari o validità dello schema prima di procedere. Se viene rilevato un errore, il sistema tenta una correzione basata sul feedback ricevuto, il tutto entro un limite massimo di iterazioni predefinito per prevenire loop infiniti o consumi eccessivi di risorse."
     },
     "en": {
-      "body": "Reliable agents follow a **Plan → Act → Verify** loop: outline the minimal step, invoke the tool, inspect real feedback (exit codes, tests, schema checks), and retry within a strict step budget."
+      "body": "The Plan-Act-Verify loop is an iterative control methodology used to ensure that AI agents operate reliably and safely. It is used to avoid blind actions by structuring the agent's work into distinct phases: planning the minimal step, executing the tool, and rigorously verifying the resulting output.\n\nDuring execution, the agent checks parameters such as exit codes, unit tests, or schema validity before proceeding. If an error is detected, the system attempts a correction based on the feedback received, all within a predefined maximum number of iterations to prevent infinite loops or excessive resource consumption."
     },
     "links": [
       {
@@ -445,10 +445,10 @@
   },
   "auto-hitl": {
     "it": {
-      "body": "**Human-in-the-Loop (HITL)** inserisce un punto di conferma umana prima di azioni irreversibili (invio email a clienti, pagamenti, cancellazioni DB). Abbina sempre retry con **exponential backoff** per gli errori temporanei HTTP 429/503."
+      "body": "L'approccio Human-in-the-Loop (HITL) consiste nell'inserire un punto di conferma umana obbligatoria prima che un'automazione esegua azioni critiche o irreversibili. Si usa per mitigare i rischi associati a operazioni sensibili, come l'invio di email ai clienti, pagamenti finanziari o modifiche distruttive su database di produzione.\n\nPer gestire gli errori di rete temporanei, è fondamentale integrare strategie di retry con exponential backoff, specialmente per gestire risposte HTTP 429 o 503. Questa combinazione di supervisione umana e resilienza tecnica garantisce che i processi automatizzati siano sicuri, stabili e pronti per l'uso in ambienti professionali."
     },
     "en": {
-      "body": "**Human-in-the-Loop (HITL)** inserts explicit human approval before irreversible actions (customer emails, payments, database deletions). Pair it with **exponential backoff** retries for transient HTTP 429/503 errors."
+      "body": "The Human-in-the-Loop (HITL) approach consists of inserting a mandatory human confirmation point before an automation performs critical or irreversible actions. It is used to mitigate risks associated with sensitive operations, such as sending emails to customers, financial payments, or destructive changes to production databases.\n\nTo handle temporary network errors, it is essential to integrate retry strategies with exponential backoff, especially for managing HTTP 429 or 503 responses. This combination of human oversight and technical resilience ensures that automated processes are safe, stable, and ready for use in professional environments."
     },
     "links": [
       {
@@ -460,10 +460,10 @@
   },
   "eval-benchmarks": {
     "it": {
-      "body": "Valutare un prompt “a occhio” su 2 esempi inganna. Costruisci una piccola suite di **Eval** (15–30 casi reali inclusi edge case) per misurare qualità, aderenza allo schema e regressioni ogni volta che cambi prompt o modello."
+      "body": "Le Eval (valutazioni) sono suite di test strutturate utilizzate per misurare oggettivamente le prestazioni di un modello o di un prompt su casi d'uso reali. Si usano per superare la soggettività della valutazione \"a occhio\", permettendo di quantificare la qualità, l'aderenza allo schema e le regressioni ogni volta che si modifica il sistema.\n\nPer costruire una suite efficace, è necessario definire tra 15 e 30 casi di test che includano scenari limite (edge case) significativi. Automatizzando questi test, puoi validare rapidamente se un nuovo modello o un cambio di prompt migliora effettivamente il comportamento del sistema o se introduce inaspettati effetti collaterali."
     },
     "en": {
-      "body": "Eyeballing 2 prompt runs hides regressions. Build a compact **Eval suite** (15–30 real cases including edge cases) to measure accuracy, schema compliance, and regressions whenever you change prompts or models."
+      "body": "Evals (evaluations) are structured test suites used to objectively measure the performance of a model or prompt on real-world use cases. They are used to overcome the subjectivity of 'eyeballing' results, allowing you to quantify quality, schema adherence, and regressions every time you modify the system.\n\nTo build an effective suite, you need to define between 15 and 30 test cases that include significant edge cases. By automating these tests, you can quickly validate whether a new model or a prompt change actually improves system behavior or if it introduces unexpected side effects."
     },
     "links": [
       {
@@ -490,10 +490,10 @@
   },
   "eval-caching": {
     "it": {
-      "body": "Quando invii ripetutamente lo stesso system prompt o la stessa documentazione di base, il **Context/Prompt Caching** e il caching delle risposte identiche riducono drasticamente latenza e costi API."
+      "body": "Il Prompt Caching è una tecnica di ottimizzazione che memorizza system prompt o documenti di base inviati ripetutamente al modello. Si usa per ridurre drasticamente la latenza di risposta e i costi operativi delle API, evitando di rielaborare costantemente grandi volumi di dati di contesto già noti al sistema.\n\nImplementando il caching delle risposte identiche per query ricorrenti, il sistema diventa molto più efficiente e reattivo. Questa pratica è particolarmente vantaggiosa in applicazioni che utilizzano prompt di sistema complessi o basi di conoscenza estese, poiché permette di ottimizzare l'uso delle risorse senza sacrificare la qualità dell'output generato."
     },
     "en": {
-      "body": "When repeatedly sending the same large system prompt or reference docs, **Context/Prompt Caching** and deterministic response caching drastically lower both latency and API spend."
+      "body": "Prompt Caching is an optimization technique that stores system prompts or base documents sent repeatedly to the model. It is used to drastically reduce response latency and API operational costs, avoiding the constant reprocessing of large volumes of context data already known to the system.\n\nBy implementing caching for identical responses to recurring queries, the system becomes much more efficient and responsive. This practice is particularly advantageous in applications that use complex system prompts or extensive knowledge bases, as it allows for resource optimization without sacrificing the quality of the generated output."
     },
     "links": [
       {
@@ -536,10 +536,10 @@
   },
   "sec-guardrails-zod": {
     "it": {
-      "body": "I **Guardrail** sono controlli deterministici posti in ingresso e in uscita dal modello: validazione lunghezza, filtri su contenuti vietati, controllo schema con **Zod** e sanitizzazione HTML/Markdown prima del rendering nel browser."
+      "body": "I Guardrail sono controlli deterministici implementati in ingresso e in uscita per garantire che l'interazione con il modello rimanga entro limiti sicuri e definiti. Si usano per validare la lunghezza del contenuto, filtrare input vietati e assicurare che l'output rispetti rigorosamente lo schema atteso prima di essere elaborato.\n\nPer implementare questi controlli, si utilizzano strumenti come `Zod` per la validazione dello schema e procedure di sanitizzazione per pulire HTML o Markdown prima del rendering. Questo approccio protegge l'applicazione da iniezioni di prompt e garantisce che i dati processati dall'IA siano sempre conformi alle specifiche tecniche del software."
     },
     "en": {
-      "body": "**Guardrails** are deterministic checks wrapping the model: input size caps, policy filters, strict **Zod** schema validation, and HTML/Markdown sanitization before rendering in the browser."
+      "body": "Guardrails are deterministic controls implemented at the input and output stages to ensure that interaction with the model remains within safe and defined boundaries. They are used to validate content length, filter forbidden inputs, and ensure that the output strictly adheres to the expected schema before being processed.\n\nTo implement these controls, tools like `Zod` are used for schema validation, along with sanitization procedures to clean HTML or Markdown before rendering. This approach protects the application from prompt injections and ensures that the data processed by the AI is always compliant with the software's technical specifications."
     },
     "links": [
       {

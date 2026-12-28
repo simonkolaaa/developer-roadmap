@@ -17,10 +17,10 @@
   },
   "tax-paradigms": {
     "it": {
-      "body": "Quasi tutti i linguaggi moderni sono **multi-paradigma**, ma nascono con un’impronta dominante: **Imperativo/Procedurale** (C: sequenze di istruzioni passo-passo), **Object-Oriented** (Java, C#: stato e comportamento incapsulati in classi/oggetti) e **Funzionale** (immutabilità, funzioni pure, `map/filter/reduce` in Rust, TypeScript, Python)."
+      "body": "I paradigmi di programmazione sono i modelli concettuali che definiscono come strutturare il codice e risolvere i problemi. Si usano per organizzare la logica applicativa, spaziando dall'approccio imperativo che descrive il 'come' eseguire i task, a quello orientato agli oggetti che incapsula dati e comportamenti, fino al funzionale che predilige l'immutabilità.\n\nNella pratica, quasi tutti i linguaggi moderni sono multi-paradigma, permettendo di combinare stili diversi. Un software engineer esperto sa quando utilizzare sequenze di istruzioni passo-passo, quando creare classi e oggetti per modellare il dominio, o quando sfruttare funzioni pure e operatori come `map`, `filter` e `reduce` per un codice più pulito."
     },
     "en": {
-      "body": "Most modern languages are **multi-paradigm**, though each emphasizes core styles: **Imperative/Procedural** (C: step-by-step commands), **Object-Oriented** (Java, C#: encapsulated state and methods), and **Functional** (immutability, pure functions, `map/filter/reduce` in Rust, TypeScript, and Python)."
+      "body": "Programming paradigms are the conceptual models that define how to structure code and solve problems. They are used to organize application logic, ranging from the imperative approach that describes 'how' to execute tasks, to object-oriented programming that encapsulates data and behaviors, and functional programming that emphasizes immutability.\n\nIn practice, almost all modern languages are multi-paradigm, allowing developers to combine different styles. An experienced software engineer knows when to use step-by-step instruction sequences, when to create classes and objects to model the domain, or when to leverage pure functions and operators like `map`, `filter`, and `reduce` for cleaner code."
     },
     "links": [
       {
@@ -32,10 +32,10 @@
   },
   "tax-dsl": {
     "it": {
-      "body": "Un **DSL (Domain-Specific Language)** risolve un solo dominio con enorme espressività (es. `SQL` per database relazionali, `Regex` per pattern di testo, `Mermaid` per diagrammi, `Terraform HCL` per infrastruttura cloud)."
+      "body": "Un DSL (Domain-Specific Language) è un linguaggio progettato per risolvere problemi specifici in un ambito circoscritto, offrendo un'espressività superiore rispetto ai linguaggi general-purpose. Si usa per automatizzare compiti complessi in domini verticali, riducendo drasticamente la quantità di codice necessario per ottenere un risultato preciso.\n\nNel lavoro quotidiano, i DSL sono ovunque: usiamo `SQL` per interrogare database relazionali, `Regex` per la validazione di pattern testuali, `Mermaid` per generare diagrammi in modo dichiarativo e `Terraform HCL` per definire l'infrastruttura cloud. Questi strumenti permettono di concentrarsi sul 'cosa' ottenere piuttosto che sul 'come' implementarlo tecnicamente."
     },
     "en": {
-      "body": "A **DSL (Domain-Specific Language)** targets one narrow domain with high expressiveness (such as `SQL` for relational databases, `Regex` for text patterns, `Mermaid` for diagrams, and `Terraform HCL` for cloud infrastructure)."
+      "body": "A DSL (Domain-Specific Language) is a language designed to solve specific problems within a narrow scope, offering higher expressiveness than general-purpose languages. It is used to automate complex tasks in vertical domains, drastically reducing the amount of code needed to achieve a precise result.\n\nIn daily work, DSLs are everywhere: we use `SQL` to query relational databases, `Regex` for text pattern validation, `Mermaid` to generate diagrams declaratively, and `Terraform HCL` to define cloud infrastructure. These tools allow developers to focus on 'what' to achieve rather than 'how' to implement it technically."
     },
     "links": [
       {
@@ -82,10 +82,10 @@
   },
   "abs-tradeoffs": {
     "it": {
-      "body": "Nessun livello è “superiore”: un firmware medico o un driver GPU richiedono controllo deterministico al byte (`C/Rust`), mentre uno script di analisi dati o un prototipo web vincono grazie alla rapidità espressiva di `Python` o `TypeScript`."
+      "body": "I livelli di astrazione rappresentano il grado di separazione tra il codice scritto dallo sviluppatore e le istruzioni eseguite dall'hardware. Si usano per bilanciare il controllo granulare sulle risorse di sistema con la velocità di sviluppo, permettendo di scegliere lo strumento più adatto in base ai vincoli del progetto.\n\nNon esiste un livello superiore: un firmware medico o un driver GPU richiedono il controllo deterministico al byte offerto da `C` o `Rust`, mentre un prototipo web o uno script di analisi dati traggono vantaggio dalla rapidità espressiva di `Python` o `TypeScript`. La scelta dipende sempre dal compromesso necessario tra performance hardware e produttività del team."
     },
     "en": {
-      "body": "No tier is inherently superior: medical firmware and GPU drivers demand byte-level determinism (`C/Rust`), while data pipelines and web apps thrive on the rapid iteration of `Python` or `TypeScript`."
+      "body": "Abstraction levels represent the degree of separation between the code written by the developer and the instructions executed by the hardware. They are used to balance granular control over system resources with development speed, allowing one to choose the most suitable tool based on project constraints.\n\nThere is no superior level: medical firmware or GPU drivers require the deterministic byte-level control offered by `C` or `Rust`, while a web prototype or data analysis script benefits from the expressive speed of `Python` or `TypeScript`. The choice always depends on the necessary trade-off between hardware performance and team productivity."
     },
     "links": [
       {
@@ -112,10 +112,10 @@
   },
   "exec-static-dynamic": {
     "it": {
-      "body": "Con la **tipizzazione statica** (`TypeScript`, `Rust`, `Go`, `Java`, `C#`) gli errori di tipo emergono nell’editor e in build prima di andare in produzione. Con la **tipizzazione dinamica** (`Python`, `JavaScript`) scrivi velocemente ma i bug di tipo emergono solo quando quel ramo di codice viene eseguito (ecco perché TypeScript e i type hints Python sono diventati standard)."
+      "body": "La tipizzazione statica e dinamica definisce il momento in cui il sistema verifica la coerenza dei tipi di dato nel codice. Si usano per gestire la sicurezza e la flessibilità dello sviluppo, influenzando direttamente la velocità di scrittura e la facilità di individuazione dei bug durante il ciclo di vita del software.\n\nCon la tipizzazione statica come `TypeScript`, `Rust` o `Java`, gli errori emergono in fase di compilazione o build, prevenendo crash in produzione. Al contrario, con la tipizzazione dinamica di `Python` o `JavaScript`, si scrive codice più rapidamente, ma i bug di tipo si manifestano spesso solo a runtime, richiedendo test più rigorosi."
     },
     "en": {
-      "body": "**Static typing** (`TypeScript`, `Rust`, `Go`, `Java`, `C#`) catches type bugs in the editor and build step before shipping. **Dynamic typing** (`Python`, `JavaScript`) speeds up small scripts but defers type errors to runtime — explaining why TypeScript and Python type hints became standard."
+      "body": "Static and dynamic typing define when the system verifies the consistency of data types in the code. They are used to manage development safety and flexibility, directly influencing writing speed and the ease of bug detection throughout the software lifecycle.\n\nWith static typing like `TypeScript`, `Rust`, or `Java`, errors emerge during compilation or build, preventing production crashes. Conversely, with the dynamic typing of `Python` or `JavaScript`, one writes code more quickly, but type bugs often manifest only at runtime, requiring more rigorous testing."
     },
     "links": [
       {
@@ -127,10 +127,10 @@
   },
   "exec-strong-weak": {
     "it": {
-      "body": "Non confondere statico/dinamico con forte/debole: **Python** è dinamico ma **forte** (`\"5\" + 2` lancia `TypeError`), mentre **JavaScript** è dinamico e **debole** (`\"5\" + 2` diventa `\"52\"` per coercizione implicita)."
+      "body": "La tipizzazione forte e debole indica quanto rigorosamente un linguaggio gestisce le conversioni implicite tra tipi di dato diversi. Si usa per garantire l'integrità dei dati e prevenire comportamenti inaspettati durante le operazioni aritmetiche o di concatenazione, evitando che il sistema interpreti erroneamente i valori.\n\nNon bisogna confondere statico/dinamico con forte/debole: `Python` è dinamico ma forte, quindi `\"5\" + 2` solleva un `TypeError` perché non ammette conversioni ambigue. Al contrario, `JavaScript` è dinamico e debole, permettendo `\"5\" + 2` che diventa `\"52\"` tramite coercizione implicita, un comportamento che può generare bug difficili da tracciare."
     },
     "en": {
-      "body": "Do not confuse static/dynamic with strong/weak: **Python** is dynamic yet **strongly typed** (`\"5\" + 2` raises `TypeError`), whereas **JavaScript** is dynamic and **weakly typed** (`\"5\" + 2` coerces silently into `\"52\"`)."
+      "body": "Strong and weak typing indicates how strictly a language handles implicit conversions between different data types. It is used to ensure data integrity and prevent unexpected behavior during arithmetic or concatenation operations, avoiding system misinterpretation of values.\n\nDo not confuse static/dynamic with strong/weak: `Python` is dynamic but strong, so `\"5\" + 2` raises a `TypeError` because it does not allow ambiguous conversions. Conversely, `JavaScript` is dynamic and weak, allowing `\"5\" + 2` to become `\"52\"` via implicit coercion, a behavior that can generate hard-to-track bugs."
     },
     "links": [
       {
@@ -142,10 +142,10 @@
   },
   "low-machine-asm": {
     "it": {
-      "body": "La CPU comprende soltanto **Codice Macchina** (sequenze binarie di opcode e operandi). Nel **1949** nasce l’**Assembly**, che associa mnemonici leggibili (`MOV`, `ADD`, `JMP`) uno-a-uno alle istruzioni della specifica architettura hardware."
+      "body": "Il codice macchina è il linguaggio binario nativo che la CPU interpreta direttamente, mentre l'Assembly è la sua rappresentazione mnemonica leggibile dall'uomo. Si usano per interagire con l'hardware al livello più basso possibile, garantendo il massimo controllo sulle risorse e sulle prestazioni di calcolo.\n\nDal 1949, l'Assembly associa mnemonici come `MOV`, `ADD` e `JMP` direttamente alle istruzioni binarie della specifica architettura hardware. Sebbene sia complesso da scrivere, rimane fondamentale per comprendere come le istruzioni vengono caricate nei registri e come il processore esegue i calcoli a livello di singolo ciclo di clock."
     },
     "en": {
-      "body": "CPUs execute only **Machine Code** (binary opcodes and operands). **Assembly** emerged in **1949**, mapping human-readable mnemonics (`MOV`, `ADD`, `JMP`) 1-to-1 onto a specific processor’s instructions."
+      "body": "Machine code is the native binary language that the CPU interprets directly, while Assembly is its human-readable mnemonic representation. They are used to interact with hardware at the lowest possible level, ensuring maximum control over resources and computing performance.\n\nSince 1949, Assembly has mapped mnemonics like `MOV`, `ADD`, and `JMP` directly to the binary instructions of the specific hardware architecture. Although complex to write, it remains fundamental for understanding how instructions are loaded into registers and how the processor executes calculations at the single clock cycle level."
     },
     "links": [
       {
@@ -157,10 +157,10 @@
   },
   "low-registers-isa": {
     "it": {
-      "body": "Ogni famiglia di processori definisce un **ISA (Instruction Set Architecture)**: **x86-64** domina PC e server tradizionali, mentre **ARM64** domina smartphone, Apple Silicon e sempre più server cloud per efficienza energetica. I **registri** sono la memoria più veloce dentro la CPU; lo **stack** gestisce chiamate a funzione e variabili locali."
+      "body": "L'ISA (Instruction Set Architecture) definisce il set di istruzioni che un processore può eseguire, mentre registri e stack gestiscono la memoria interna alla CPU. Si usano per ottimizzare l'esecuzione del software, permettendo al compilatore di gestire il flusso di dati e le chiamate alle funzioni in modo efficiente.\n\nL'architettura `x86-64` domina server e PC, mentre `ARM64` guida il settore mobile e cloud per l'efficienza energetica. I registri rappresentano la memoria più veloce disponibile, mentre lo stack gestisce l'ordine delle chiamate a funzione e le variabili locali, formando il cuore pulsante di ogni esecuzione binaria."
     },
     "en": {
-      "body": "Each processor family defines an **ISA (Instruction Set Architecture)**: **x86-64** powers traditional PCs/servers, while **ARM64** dominates smartphones, Apple Silicon, and energy-efficient cloud servers. **Registers** are the fastest memory inside the CPU; the **stack** tracks function frames and locals."
+      "body": "The ISA (Instruction Set Architecture) defines the set of instructions a processor can execute, while registers and the stack manage internal CPU memory. They are used to optimize software execution, allowing the compiler to manage data flow and function calls efficiently.\n\nThe `x86-64` architecture dominates servers and PCs, while `ARM64` leads the mobile and cloud sectors due to energy efficiency. Registers represent the fastest memory available, while the stack manages the order of function calls and local variables, forming the beating heart of every binary execution."
     },
     "links": [
       {
@@ -172,10 +172,10 @@
   },
   "low-where-asm-lives": {
     "it": {
-      "body": "Oggi si scrive Assembly a mano quasi solo in bootloader, sezioni critiche di kernel, crittografia SIMD/AES-NI, sistemi embedded ultra-vincolati e reverse engineering / sicurezza."
+      "body": "L'Assembly è il linguaggio di programmazione di basso livello che permette il controllo totale sull'hardware, pur essendo estremamente difficile da mantenere su larga scala. Si usa oggi in contesti dove la performance estrema o l'interazione diretta con il silicio sono requisiti imprescindibili per il corretto funzionamento del sistema.\n\nAttualmente, scriviamo Assembly a mano quasi esclusivamente per sviluppare bootloader, ottimizzare sezioni critiche di kernel, implementare algoritmi di crittografia come `AES-NI` o istruzioni `SIMD`, e per attività di reverse engineering o analisi di sicurezza, dove ogni singolo byte di memoria conta."
     },
     "en": {
-      "body": "Today handwritten Assembly appears mainly in bootloaders, critical kernel paths, SIMD/AES-NI cryptography, ultra-constrained microcontrollers, and security reverse engineering."
+      "body": "Assembly is the low-level programming language that allows total control over hardware, despite being extremely difficult to maintain at scale. It is used today in contexts where extreme performance or direct interaction with silicon are essential requirements for the proper functioning of the system.\n\nCurrently, we write Assembly by hand almost exclusively to develop bootloaders, optimize critical kernel sections, implement cryptography algorithms like `AES-NI` or `SIMD` instructions, and for reverse engineering or security analysis tasks, where every single byte of memory counts."
     },
     "links": [
       {
@@ -187,10 +187,10 @@
   },
   "lang-c-1972": {
     "it": {
-      "body": "Creato da Dennis Ritchie ai Bell Labs nel **1972** per riscrivere **Unix**, **C** ha introdotto la portabilità nei sistemi operativi. Ancora oggi Linux, SQLite, Redis, Git, Python (CPython) e gran parte dei sistemi embedded sono scritti in C."
+      "body": "Il linguaggio C, creato da Dennis Ritchie nel 1972, è un pilastro fondamentale dell'informatica moderna che ha introdotto la portabilità del codice tra diverse architetture. Si usa per costruire sistemi operativi, compilatori e software che richiedono un'interazione diretta e performante con l'hardware sottostante.\n\nLa sua influenza è immensa: Linux, SQLite, Redis, Git e il runtime di Python (CPython) sono scritti in C. Grazie alla sua sintassi essenziale e alla capacità di gestire la memoria manualmente, il C rimane il linguaggio di riferimento per chiunque voglia comprendere le fondamenta del calcolo moderno."
     },
     "en": {
-      "body": "Created by Dennis Ritchie at Bell Labs in **1972** to rewrite **Unix**, **C** brought portability to operating systems. Linux, SQLite, Redis, Git, CPython, and most embedded firmware are still written in C today."
+      "body": "The C language, created by Dennis Ritchie in 1972, is a fundamental pillar of modern computing that introduced code portability across different architectures. It is used to build operating systems, compilers, and software that require direct and high-performance interaction with the underlying hardware.\n\nIts influence is immense: Linux, SQLite, Redis, Git, and the Python runtime (CPython) are written in C. Thanks to its essential syntax and ability to manage memory manually, C remains the reference language for anyone wanting to understand the foundations of modern computing."
     },
     "links": [
       {
@@ -202,10 +202,10 @@
   },
   "lang-c-pointers": {
     "it": {
-      "body": "I **puntatori** in C contengono direttamente indirizzi di memoria, permettendo strutture dati velocissime, aritmetica di memoria e allocazione dinamica sullo heap (`malloc` / `free`). Capirli chiarisce per sempre il passaggio per valore vs riferimento in tutti gli altri linguaggi."
+      "body": "I puntatori sono variabili che memorizzano l'indirizzo di memoria di un altro dato, permettendo al linguaggio C di manipolare direttamente la RAM. Si usano per creare strutture dati complesse ed efficienti, gestire l'allocazione dinamica della memoria e ottimizzare le prestazioni attraverso l'aritmetica dei puntatori.\n\nComprendere l'uso di `malloc` e `free` per gestire lo heap, contrapposto allo stack, è cruciale per padroneggiare la gestione della memoria. Capire come funzionano i puntatori chiarisce definitivamente la differenza tra passaggio per valore e per riferimento in quasi tutti gli altri linguaggi di programmazione."
     },
     "en": {
-      "body": "C **pointers** store raw memory addresses, enabling ultra-fast data structures and manual heap management (`malloc` / `free`). Mastering pointers illuminates pass-by-value versus pass-by-reference in every other language."
+      "body": "Pointers are variables that store the memory address of another piece of data, allowing the C language to manipulate RAM directly. They are used to create complex and efficient data structures, manage dynamic memory allocation, and optimize performance through pointer arithmetic.\n\nUnderstanding the use of `malloc` and `free` to manage the heap, as opposed to the stack, is crucial for mastering memory management. Grasping how pointers work clarifies once and for all the difference between pass-by-value and pass-by-reference in almost all other programming languages."
     },
     "links": [
       {
@@ -217,10 +217,10 @@
   },
   "lang-c-ub": {
     "it": {
-      "body": "La libertà totale di C ha un prezzo: circa il 70% delle vulnerabilità critiche storiche nei sistemi operativi e nei browser deriva da errori di memoria (buffer overflow, use-after-free, dereferenziazione NULL) — la spinta principale dietro la nascita di Rust."
+      "body": "Buffer Overflow e Undefined Behavior sono fenomeni critici che emergono quando un programma in C accede a zone di memoria non autorizzate o gestisce dati in modo imprevedibile. Si usano per descrivere le vulnerabilità che si verificano quando il linguaggio non impone controlli automatici sui limiti degli array o sulla validità dei puntatori.\n\nQuesta libertà totale ha un costo elevato, poiché circa il 70% delle vulnerabilità storiche nei sistemi operativi deriva da errori come `buffer overflow`, `use-after-free` o dereferenziazione di puntatori `NULL`. Tali problematiche rappresentano la spinta tecnica fondamentale che ha portato alla nascita di linguaggi moderni e sicuri come Rust."
     },
     "en": {
-      "body": "C’s unchecked freedom carries a cost: roughly 70% of historical high-severity OS and browser vulnerabilities stem from memory safety bugs (buffer overflows, use-after-free, null dereferences) — the core motivation behind Rust."
+      "body": "Buffer Overflows and Undefined Behavior are critical phenomena that occur when a C program accesses unauthorized memory regions or handles data in unpredictable ways. They are used to describe vulnerabilities arising from the language's lack of automatic boundary checks on arrays or validation of memory pointers.\n\nThis total freedom comes at a high price, as roughly 70% of historical critical vulnerabilities in operating systems stem from memory errors like `buffer overflow`, `use-after-free`, or `NULL` pointer dereferencing. These issues represent the primary technical motivation behind the creation of modern, memory-safe languages like Rust."
     },
     "links": [
       {
@@ -232,10 +232,10 @@
   },
   "lang-cpp-1985": {
     "it": {
-      "body": "Creato da Bjarne Stroustrup (**1985**), **C++** estende C con **OOP (classi, ereditarietà, polimorfismo)**, **Template generici** e la **STL** (vettori, mappe, algoritmi) mantenendo compatibilità con il mondo C e prestazioni massime."
+      "body": "C++ (C plus plus) è un linguaggio di programmazione multi-paradigma creato da Bjarne Stroustrup nel 1985 come estensione del linguaggio C. Si usa per sviluppare software ad alte prestazioni dove il controllo granulare sulle risorse hardware è essenziale per garantire velocità ed efficienza.\n\nIl linguaggio introduce concetti di programmazione orientata agli oggetti come classi, ereditarietà e polimorfismo, affiancati da template generici e dalla potente STL (Standard Template Library). Grazie a strutture come `std::vector` e `std::map`, gli sviluppatori possono scrivere codice complesso mantenendo la massima compatibilità con il mondo C."
     },
     "en": {
-      "body": "Created by Bjarne Stroustrup (**1985**), **C++** extends C with **OOP (classes, inheritance, polymorphism)**, **generic Templates**, and the **STL** while keeping raw native performance."
+      "body": "C++ (C plus plus) is a multi-paradigm programming language created by Bjarne Stroustrup in 1985 as an extension of the C language. It is used to develop high-performance software where granular control over hardware resources is essential to ensure maximum speed and efficiency.\n\nThe language introduces object-oriented programming concepts such as classes, inheritance, and polymorphism, alongside generic templates and the powerful STL (Standard Template Library). Through structures like `std::vector` and `std::map`, developers can write complex code while maintaining full compatibility with the C ecosystem."
     },
     "links": [
       {
@@ -247,10 +247,10 @@
   },
   "lang-cpp-raii": {
     "it": {
-      "body": "Il principio **RAII (Resource Acquisition Is Initialization)** lega il ciclo di vita di memoria, file e socket allo scope dell’oggetto, liberandoli automaticamente nel distruttore. In C++ moderno si usano `std::unique_ptr` e `std::shared_ptr` al posto di `new`/`delete` grezzi."
+      "body": "RAII (Resource Acquisition Is Initialization) è un pattern di progettazione fondamentale in C++ che lega il ciclo di vita di risorse come memoria, file e socket allo scope dell'oggetto. Si usa per garantire che le risorse vengano rilasciate automaticamente nel distruttore, evitando memory leak e corruzione dei dati.\n\nNel C++ moderno, questo approccio si concretizza attraverso l'uso di smart pointers come `std::unique_ptr` e `std::shared_ptr`. Sostituendo i comandi manuali `new` e `delete` con queste astrazioni, gli sviluppatori ottengono un codice più robusto, sicuro e privo di overhead aggiuntivo rispetto alla gestione manuale della memoria."
     },
     "en": {
-      "body": "**RAII (Resource Acquisition Is Initialization)** binds memory, file handles, and sockets to object scope so destructors release them deterministically. Modern C++ uses `std::unique_ptr` and `std::shared_ptr` over raw `new`/`delete`."
+      "body": "RAII (Resource Acquisition Is Initialization) is a fundamental design pattern in C++ that binds the lifecycle of resources like memory, files, and sockets to the object's scope. It is used to ensure that resources are automatically released in the destructor, effectively preventing memory leaks and data corruption.\n\nIn modern C++, this approach is implemented through smart pointers such as `std::unique_ptr` and `std::shared_ptr`. By replacing manual `new` and `delete` commands with these abstractions, developers achieve more robust, safer code without incurring additional overhead compared to manual memory management."
     },
     "links": [
       {
@@ -262,10 +262,10 @@
   },
   "lang-cpp-domains": {
     "it": {
-      "body": "C++ rimane pilastro indiscusso in **Game Engine** (Unreal Engine), motori browser (Chromium/V8), grafica 3D/CAD, trading ad alta frequenza, database ad alte prestazioni e robotica."
+      "body": "C++ è un linguaggio di programmazione di sistema che funge da pilastro tecnologico per le applicazioni dove la latenza deve essere minima e le prestazioni massime. Si usa per costruire infrastrutture complesse che richiedono una gestione diretta dell'hardware e calcoli computazionali intensivi.\n\nIl linguaggio rimane lo standard indiscusso per lo sviluppo di game engine come Unreal Engine, motori di rendering per browser come Chromium e V8, sistemi di trading ad alta frequenza e robotica avanzata. La sua capacità di gestire grafica 3D e database ad alte prestazioni lo rende insostituibile in contesti real-time."
     },
     "en": {
-      "body": "C++ remains dominant in **Game Engines** (Unreal Engine), browser engines (Chromium/V8), 3D/CAD rendering, high-frequency trading, databases, and robotics."
+      "body": "C++ is a systems programming language that serves as a technological pillar for applications where latency must be minimal and performance maximal. It is used to build complex infrastructures that require direct hardware management and intensive computational tasks.\n\nThe language remains the undisputed standard for developing game engines like Unreal Engine, browser rendering engines such as Chromium and V8, high-frequency trading systems, and advanced robotics. Its ability to handle 3D graphics and high-performance databases makes it irreplaceable in real-time contexts."
     },
     "links": [
       {
@@ -277,10 +277,10 @@
   },
   "lang-python-1991": {
     "it": {
-      "body": "Rilasciato da Guido van Rossum nel **1991**, **Python** mette al centro la leggibilità del codice (“*Readability counts*”). È il linguaggio preferito per imparare, scrivere automazioni rapide, bot e prototipi solidi."
+      "body": "Python è un linguaggio di programmazione interpretato ad alto livello, rilasciato da Guido van Rossum nel 1991 con l'obiettivo di massimizzare la leggibilità del codice. Si usa per accelerare lo sviluppo di software, rendendo la sintassi chiara e vicina al linguaggio naturale per favorire la produttività degli sviluppatori.\n\nGrazie alla sua filosofia basata sul principio che la leggibilità conta, è diventato il linguaggio preferito per l'apprendimento, la creazione di script di automazione, bot e prototipi software solidi. Il suo vasto ecosistema di librerie permette di passare rapidamente dall'idea alla messa in produzione di applicazioni complesse."
     },
     "en": {
-      "body": "Released by Guido van Rossum in **1991**, **Python** prioritizes code readability (“*Readability counts*”). It is the go-to language for learning, automation, bots, and rapid prototyping."
+      "body": "Python is a high-level interpreted programming language, released by Guido van Rossum in 1991 with the goal of maximizing code readability. It is used to accelerate software development by making the syntax clear and close to natural language to enhance developer productivity.\n\nThanks to its philosophy based on the principle that readability counts, it has become the preferred language for learning, creating automation scripts, bots, and solid software prototypes. Its vast ecosystem of libraries allows developers to move quickly from an initial idea to deploying complex applications."
     },
     "links": [
       {
@@ -292,10 +292,10 @@
   },
   "lang-python-ai-web": {
     "it": {
-      "body": "Python domina **AI, Machine Learning e Data Science** (PyTorch, NumPy, Pandas, SDK Gemini/LangChain) e offre framework backend solidi e puliti come **Flask**, **FastAPI** e **Django**."
+      "body": "Python è un linguaggio versatile ampiamente adottato per l'automazione, l'analisi dei dati e lo sviluppo backend di applicazioni web moderne. Si usa per integrare algoritmi complessi di intelligenza artificiale e per gestire flussi di lavoro scalabili in ambienti aziendali.\n\nIl linguaggio domina il settore della Data Science e del Machine Learning grazie a librerie come PyTorch, NumPy e Pandas, oltre a SDK avanzati come quelli per Gemini o LangChain. Sul fronte web, offre framework backend solidi e intuitivi come Flask, FastAPI e Django che semplificano la creazione di API e servizi web robusti."
     },
     "en": {
-      "body": "Python dominates **AI, Machine Learning, and Data Science** (PyTorch, NumPy, Pandas, Gemini/AI SDKs) alongside productive web frameworks like **Flask**, **FastAPI**, and **Django**."
+      "body": "Python is a versatile language widely adopted for automation, data analysis, and backend development of modern web applications. It is used to integrate complex artificial intelligence algorithms and to manage scalable workflows in enterprise environments.\n\nThe language dominates the Data Science and Machine Learning sector thanks to libraries like PyTorch, NumPy, and Pandas, as well as advanced SDKs like those for Gemini or LangChain. On the web front, it offers solid and intuitive backend frameworks such as Flask, FastAPI, and Django that simplify the creation of robust APIs and web services."
     },
     "links": [
       {
@@ -307,10 +307,10 @@
   },
   "lang-python-gil": {
     "it": {
-      "body": "Il trucco dietro la velocità dell’AI in Python: Python funge da **collante leggibile**, mentre i calcoli numerici pesanti girano dentro librerie compilate in **C, C++, CUDA o Rust** (come NumPy, PyTorch, Pydantic e Ruff)."
+      "body": "Il bytecode di CPython è la rappresentazione intermedia del codice Python, che viene eseguita dalla macchina virtuale standard del linguaggio. Si usa per bilanciare la facilità di scrittura con la necessità di eseguire operazioni complesse, gestendo internamente il Global Interpreter Lock (GIL) per la sincronizzazione dei thread.\n\nIl segreto della velocità di Python nell'AI risiede nel suo ruolo di collante: mentre il codice Python definisce la logica, i calcoli pesanti vengono delegati a librerie compilate in C, C++, CUDA o Rust. Strumenti come NumPy, PyTorch, Pydantic e Ruff permettono di superare i limiti del GIL, garantendo prestazioni native dove serve davvero."
     },
     "en": {
-      "body": "The secret behind Python’s AI speed: Python acts as **clean orchestration glue**, while heavy numeric loops run inside compiled **C, C++, CUDA, or Rust** extensions (NumPy, PyTorch, Pydantic, Ruff)."
+      "body": "CPython bytecode is the intermediate representation of Python code, which is executed by the language's standard virtual machine. It is used to balance ease of writing with the need to execute complex operations, internally managing the Global Interpreter Lock (GIL) for thread synchronization.\n\nThe secret to Python's speed in AI lies in its role as a glue language: while Python code defines the logic, heavy computations are delegated to libraries compiled in C, C++, CUDA, or Rust. Tools like NumPy, PyTorch, Pydantic, and Ruff allow developers to bypass GIL limitations, ensuring native performance where it is truly needed."
     },
     "links": [
       {
@@ -322,10 +322,10 @@
   },
   "lang-java-1995": {
     "it": {
-      "body": "Nato nel **1995** (Sun Microsystems), **Java** ha rivoluzionato il software enterprise con la **JVM (Java Virtual Machine)**: il codice si compila in bytecode portabile che gira ovunque, sostenuto da un ecosistema enorme (Spring Boot, Kafka, Android legacy)."
+      "body": "Java è un linguaggio di programmazione orientato agli oggetti creato da Sun Microsystems nel 1995, celebre per il suo motto Write Once Run Anywhere. Si usa per costruire applicazioni enterprise scalabili e portabili, grazie alla JVM (Java Virtual Machine) che permette di eseguire lo stesso bytecode su diverse architetture hardware.\n\nIl linguaggio è supportato da un ecosistema vastissimo che include framework come Spring Boot, sistemi di messaggistica come Kafka e lo sviluppo di applicazioni Android legacy. La sua architettura basata su macchine virtuali garantisce una gestione sicura della memoria e una stabilità operativa fondamentale per i sistemi aziendali critici."
     },
     "en": {
-      "body": "Launched in **1995** (Sun Microsystems), **Java** transformed enterprise computing with the **JVM (Java Virtual Machine)**: compiling once to portable bytecode backed by a massive ecosystem (Spring Boot, Kafka, distributed backends)."
+      "body": "Java is an object-oriented programming language created by Sun Microsystems in 1995, famous for its motto Write Once Run Anywhere. It is used to build scalable and portable enterprise applications, thanks to the JVM (Java Virtual Machine) which allows the same bytecode to run on different hardware architectures.\n\nThe language is supported by a vast ecosystem that includes frameworks like Spring Boot, messaging systems like Kafka, and legacy Android application development. Its virtual machine-based architecture ensures secure memory management and operational stability, which are fundamental for critical enterprise systems."
     },
     "links": [
       {
@@ -337,10 +337,10 @@
   },
   "lang-csharp-2000": {
     "it": {
-      "body": "Introdotto da Microsoft nel **2000** con `.NET`, **C#** unisce tipizzazione forte, `async/await` nativo, **LINQ** e prestazioni eccellenti in tre grandi aree: backend enterprise (**ASP.NET Core**), sviluppo giochi (**Unity**) e applicazioni desktop/cloud cross-platform."
+      "body": "C# (C Sharp) è un linguaggio moderno e orientato agli oggetti introdotto da Microsoft nel 2000 insieme alla piattaforma .NET. Si usa per sviluppare una vasta gamma di software, dal backend enterprise ad alte prestazioni alle applicazioni desktop cross-platform e allo sviluppo di videogiochi.\n\nGrazie a funzionalità come `async/await` nativo, LINQ per la manipolazione dei dati e l'integrazione profonda con ASP.NET Core, C# offre un'esperienza di sviluppo estremamente produttiva. È inoltre il linguaggio principale per il motore grafico Unity, rendendolo una scelta versatile sia per il cloud computing che per l'intrattenimento interattivo."
     },
     "en": {
-      "body": "Introduced by Microsoft in **2000** with `.NET`, **C#** blends strong typing, first-class `async/await`, **LINQ**, and great performance across enterprise APIs (**ASP.NET Core**), game development (**Unity**), and cross-platform apps."
+      "body": "C# (C Sharp) is a modern, object-oriented language introduced by Microsoft in 2000 alongside the .NET platform. It is used to develop a wide range of software, from high-performance enterprise backends to cross-platform desktop applications and video game development.\n\nThanks to features like native `async/await`, LINQ for data manipulation, and deep integration with ASP.NET Core, C# offers an extremely productive development experience. It is also the primary language for the Unity game engine, making it a versatile choice for both cloud computing and interactive entertainment."
     },
     "links": [
       {
@@ -352,10 +352,10 @@
   },
   "lang-enterprise-gc": {
     "it": {
-      "body": "Sia JVM sia .NET CLR sfruttano compilatori **JIT** avanzatissimi e **Garbage Collector generazionali** che rendono Java e C# molto vicini alle prestazioni native su server backend longevi."
+      "body": "JIT (Just-In-Time) e Garbage Collector sono componenti fondamentali della JVM e del CLR che ottimizzano l'esecuzione del codice a runtime. Si usano per trasformare il bytecode in istruzioni macchina native e per gestire automaticamente la memoria, liberando gli sviluppatori dalla deallocazione manuale.\n\nQuesti sistemi sfruttano Garbage Collector generazionali altamente sofisticati che minimizzano le pause durante l'esecuzione, rendendo Java e C# estremamente competitivi. Grazie a questa tecnologia, le applicazioni backend longeve possono raggiungere prestazioni vicine al codice nativo, garantendo al contempo sicurezza e affidabilità elevate."
     },
     "en": {
-      "body": "Both the JVM and .NET CLR use sophisticated **JIT** compilers and **generational Garbage Collectors**, bringing long-running Java and C# backend services remarkably close to native speed."
+      "body": "JIT (Just-In-Time) compilers and Garbage Collectors are fundamental components of the JVM and CLR that optimize code execution at runtime. They are used to transform bytecode into native machine instructions and to manage memory automatically, freeing developers from manual deallocation.\n\nThese systems leverage highly sophisticated generational Garbage Collectors that minimize pauses during execution, making Java and C# extremely competitive. Thanks to this technology, long-running backend applications can achieve performance levels close to native code, while ensuring high security and reliability."
     },
     "links": [
       {
@@ -367,10 +367,10 @@
   },
   "lang-js-1995": {
     "it": {
-      "body": "Creato da Brendan Eich in 10 giorni nel **1995** per dare interattività al browser, **JavaScript** è diventato il linguaggio più diffuso al mondo. Con il motore **V8** e **Node.js (2009)** ha conquistato anche backend, CLI, desktop (Electron) e mobile."
+      "body": "JavaScript (1995) è un linguaggio di scripting interpretato creato da Brendan Eich per introdurre interattività dinamica all'interno dei browser web. Si usa principalmente per manipolare il DOM, gestire eventi lato client e, grazie all'ecosistema Node.js, per costruire applicazioni server-side scalabili e performanti.\n\nNel lavoro quotidiano, JavaScript sfrutta il motore V8 per eseguire codice ad alta velocità, permettendo lo sviluppo di interfacce complesse e applicazioni desktop tramite Electron. Gli sviluppatori utilizzano costantemente paradigmi come l'asincronia tramite `async/await` e gestiscono pacchetti complessi tramite `npm` per creare architetture moderne e modulari."
     },
     "en": {
-      "body": "Created by Brendan Eich in 10 days in **1995** for browser scripting, **JavaScript** grew into the world’s most ubiquitous language. Powered by **V8** and **Node.js (2009)**, it expanded across backend APIs, CLIs, desktop, and mobile."
+      "body": "JavaScript (1995) is an interpreted scripting language created by Brendan Eich to introduce dynamic interactivity within web browsers. It is primarily used to manipulate the DOM, handle client-side events, and, thanks to the Node.js ecosystem, to build scalable and high-performance server-side applications.\n\nIn daily work, JavaScript leverages the V8 engine to execute code at high speed, enabling the development of complex interfaces and desktop applications via Electron. Developers constantly use paradigms like asynchrony via `async/await` and manage complex packages via `npm` to create modern and modular architectures."
     },
     "links": [
       {
@@ -382,10 +382,10 @@
   },
   "lang-php-1995": {
     "it": {
-      "body": "Nato anch’esso nel **1995**, **PHP** ha reso il Web dinamico accessibile a milioni di siti (WordPress, e-commerce). Nella sua versione moderna (**PHP 8+**, Composer, tipi stretti, **Laravel/Symfony**) resta un’opzione pragmatica e veloce per web app server-rendered."
+      "body": "PHP (Hypertext Preprocessor) è un linguaggio di programmazione lato server progettato specificamente per lo sviluppo web dinamico. Si usa per generare contenuti HTML lato server, gestire database relazionali e alimentare piattaforme di gestione contenuti come WordPress o framework robusti come Laravel.\n\nLa versione moderna, PHP 8+, introduce tipizzazione forte e prestazioni ottimizzate, rendendo il linguaggio estremamente pragmatico per applicazioni web server-rendered. Gli sviluppatori utilizzano `Composer` per la gestione delle dipendenze e sfruttano l'integrazione nativa con i database per creare soluzioni web veloci, sicure e facilmente manutenibili."
     },
     "en": {
-      "body": "Also born in **1995**, **PHP** democratized dynamic websites (WordPress, CMS, e-commerce). Modern **PHP 8+** with Composer, strict typing, and **Laravel/Symfony** remains a pragmatic, fast stack for server-rendered web apps."
+      "body": "PHP (Hypertext Preprocessor) is a server-side programming language specifically designed for dynamic web development. It is used to generate server-side HTML content, manage relational databases, and power content management platforms like WordPress or robust frameworks like Laravel.\n\nThe modern version, PHP 8+, introduces strong typing and optimized performance, making the language extremely pragmatic for server-rendered web applications. Developers use `Composer` for dependency management and leverage native database integration to create fast, secure, and easily maintainable web solutions."
     },
     "links": [
       {
@@ -397,10 +397,10 @@
   },
   "lang-web-evolution": {
     "it": {
-      "body": "Il Web si è evoluto da pagine HTML statiche a SPA interattive (React, Vue) fino alle moderne architetture ibride (Astro, Next.js) dove solo le isole interattive idratano JavaScript nel browser."
+      "body": "L'evoluzione del Web descrive il passaggio tecnologico da semplici pagine HTML statiche a complesse applicazioni full-stack altamente interattive. Si usa per definire architetture moderne che bilanciano l'esperienza utente nel browser con la potenza computazionale del server, migliorando le prestazioni e la SEO.\n\nOggi, framework come React o Vue permettono la creazione di Single Page Applications (SPA), mentre soluzioni ibride come Astro o Next.js ottimizzano il caricamento tramite il concetto di isole interattive. Questo approccio permette di idratare JavaScript solo dove necessario, garantendo un'esperienza fluida e un'architettura web moderna e scalabile."
     },
     "en": {
-      "body": "The Web evolved from static HTML pages to rich SPAs (React, Vue) and modern hybrid architectures (Astro, Next.js) that ship minimal JavaScript only for interactive islands."
+      "body": "The evolution of the Web describes the technological shift from simple static HTML pages to complex, highly interactive full-stack applications. It is used to define modern architectures that balance user experience in the browser with server-side computational power, improving performance and SEO.\n\nToday, frameworks like React or Vue allow for the creation of Single Page Applications (SPA), while hybrid solutions like Astro or Next.js optimize loading through the concept of interactive islands. This approach allows for hydrating JavaScript only where necessary, ensuring a fluid experience and a modern, scalable web architecture."
     },
     "links": [
       {
@@ -412,10 +412,10 @@
   },
   "lang-go-2009": {
     "it": {
-      "body": "Progettato in Google nel **2009** (Ken Thompson, Rob Pike, Robert Griesemer), **Go** punta su semplicità estrema, compilazione istantanea, binario statico singolo e concorrenza nativa tramite **goroutine e channel**. Docker, Kubernetes e Terraform sono scritti in Go."
+      "body": "Go (Golang) è un linguaggio di programmazione compilato e tipizzato, creato in Google per massimizzare la produttività e l'efficienza nel cloud computing. Si usa per costruire microservizi, strumenti di infrastruttura e sistemi distribuiti che richiedono alta velocità di esecuzione e una gestione semplificata delle dipendenze.\n\nIl linguaggio si distingue per la sua semplicità e per il supporto nativo alla concorrenza tramite `goroutine` e `channel`. Grazie alla compilazione in un singolo binario statico, Go è diventato lo standard de facto per software critici come Docker, Kubernetes e Terraform, garantendo affidabilità e prestazioni elevate in ambienti di produzione complessi."
     },
     "en": {
-      "body": "Designed at Google in **2009** (Ken Thompson, Rob Pike, Robert Griesemer), **Go** prizes simplicity, instant builds, single static binaries, and native concurrency via **goroutines and channels**. Docker, Kubernetes, and Terraform are written in Go."
+      "body": "Go (Golang) is a compiled, statically typed programming language created at Google to maximize productivity and efficiency in cloud computing. It is used to build microservices, infrastructure tools, and distributed systems that require high execution speed and simplified dependency management.\n\nThe language stands out for its simplicity and native support for concurrency via `goroutine` and `channel`. Thanks to compilation into a single static binary, Go has become the de facto standard for critical software like Docker, Kubernetes, and Terraform, ensuring reliability and high performance in complex production environments."
     },
     "links": [
       {
@@ -427,10 +427,10 @@
   },
   "lang-rust-2010": {
     "it": {
-      "body": "Avviato in Mozilla nel **2010** (v1.0 nel 2015), **Rust** garantisce **memory safety e thread safety a tempo di compilazione** senza Garbage Collector tramite il **Borrow Checker**. Oggi alimenta il kernel Linux, browser, infrastruttura Cloudflare, tool JS/Python (Vite/Rolldown, Ruff, uv) e WebAssembly."
+      "body": "Rust (2010) è un linguaggio di programmazione orientato ai sistemi che garantisce sicurezza della memoria e delle prestazioni senza l'uso di un Garbage Collector. Si usa per scrivere software dove la gestione delle risorse è critica, come kernel di sistemi operativi, motori di rendering e infrastrutture ad alte prestazioni.\n\nIl cuore di Rust è il sistema di `Ownership` e il `Borrow Checker`, che prevengono errori di memoria a tempo di compilazione. Questo rende il linguaggio ideale per progetti che richiedono sicurezza estrema, come l'integrazione in WebAssembly o lo sviluppo di tool moderni come `Ruff` e `Vite`, garantendo un'esecuzione sicura e deterministica."
     },
     "en": {
-      "body": "Started at Mozilla in **2010** (v1.0 in 2015), **Rust** enforces **compile-time memory and thread safety** with no Garbage Collector via its **Borrow Checker**. It powers Linux kernel modules, Cloudflare edge, modern JS/Python tooling (Ruff, uv), and WebAssembly."
+      "body": "Rust (2010) is a systems-oriented programming language that guarantees memory safety and performance without the use of a Garbage Collector. It is used to write software where resource management is critical, such as operating system kernels, rendering engines, and high-performance infrastructure.\n\nThe heart of Rust is the `Ownership` system and the `Borrow Checker`, which prevent memory errors at compile time. This makes the language ideal for projects requiring extreme safety, such as integration into WebAssembly or the development of modern tools like `Ruff` and `Vite`, ensuring safe and deterministic execution."
     },
     "links": [
       {
@@ -446,10 +446,10 @@
   },
   "lang-go-vs-rust": {
     "it": {
-      "body": "Scegli **Go** per API cloud, microservizi, CLI DevOps e team che vogliono produttività immediata con curva di apprendimento brevissima. Scegli **Rust** per sistemi ad altissima efficienza, latenza deterministica (zero GC), sicurezza critica, WebAssembly e motori di calcolo."
+      "body": "Il confronto tra Go e Rust aiuta gli ingegneri a scegliere lo strumento ottimale in base alle necessità specifiche del progetto e del team. Si usa per bilanciare la velocità di sviluppo e la semplicità operativa di Go contro il controllo granulare e la sicurezza rigorosa offerti da Rust.\n\nGo è la scelta ideale per API cloud e microservizi dove la produttività immediata è prioritaria, grazie a una curva di apprendimento breve. Rust è preferibile per sistemi ad alta efficienza, latenza deterministica e sicurezza critica, dove il controllo totale sulla memoria e l'assenza di un Garbage Collector sono requisiti fondamentali per il successo."
     },
     "en": {
-      "body": "Pick **Go** for cloud APIs, microservices, DevOps CLIs, and fast team onboarding. Pick **Rust** for peak efficiency, deterministic low latency (zero GC pauses), security-critical software, WebAssembly, and compute engines."
+      "body": "The comparison between Go and Rust helps engineers choose the optimal tool based on the specific needs of the project and the team. It is used to balance the development speed and operational simplicity of Go against the granular control and rigorous safety offered by Rust.\n\nGo is the ideal choice for cloud APIs and microservices where immediate productivity is a priority, thanks to a shallow learning curve. Rust is preferable for high-efficiency systems, deterministic latency, and critical security, where total control over memory and the absence of a Garbage Collector are fundamental requirements for success."
     },
     "links": [
       {
@@ -461,10 +461,10 @@
   },
   "lang-ts-2012": {
     "it": {
-      "body": "Creato da Microsoft nel **2012**, **TypeScript** è un superset tipizzato di JavaScript che si compila in JS standard. Ha reso manutenibili codebase web da centinaia di file grazie a autocompletamento preciso, refactoring sicuro e contratti condivisi tra frontend e backend."
+      "body": "TypeScript (2012) è un superset tipizzato di JavaScript sviluppato da Microsoft che aggiunge il controllo dei tipi statici al linguaggio. Si usa per rendere le codebase di grandi dimensioni più manutenibili, riducendo drasticamente i bug a runtime e migliorando l'esperienza di sviluppo tramite l'autocompletamento.\n\nIl compilatore TypeScript trasforma il codice tipizzato in JavaScript standard, garantendo compatibilità universale su ogni browser o ambiente server. Gli sviluppatori beneficiano di un refactoring sicuro e di contratti di interfaccia chiari tra frontend e backend, rendendo il lavoro in team su progetti complessi molto più fluido e meno incline a errori banali."
     },
     "en": {
-      "body": "Created by Microsoft in **2012**, **TypeScript** adds static typing on top of JavaScript and compiles cleanly back to standard JS. It made large web codebases maintainable via IDE autocompletion, safe refactoring, and shared full-stack contracts."
+      "body": "TypeScript (2012) is a typed superset of JavaScript developed by Microsoft that adds static type checking to the language. It is used to make large-scale codebases more maintainable, drastically reducing runtime bugs and improving the development experience through precise autocompletion.\n\nThe TypeScript compiler transforms typed code into standard JavaScript, ensuring universal compatibility across any browser or server environment. Developers benefit from safe refactoring and clear interface contracts between frontend and backend, making teamwork on complex projects much smoother and less prone to trivial errors."
     },
     "links": [
       {
@@ -496,10 +496,10 @@
   },
   "lang-null-safety": {
     "it": {
-      "body": "Il “miliardo di dollari di errore” (`NullPointerException`) è stato affrontato dai linguaggi moderni con **tipi nullable espliciti** (`String?` in Kotlin/Swift, `string | null` in TypeScript strict, `Option<T>` in Rust) che obbligano a gestire il caso assente prima della compilazione."
+      "body": "La Null Safety è un paradigma di programmazione moderno volto a prevenire il comune errore di riferimento nullo, spesso definito come l'errore da un miliardo di dollari. Si usa per obbligare il programmatore a gestire esplicitamente i casi in cui un valore potrebbe essere assente, aumentando la robustezza del software.\n\nLinguaggi come TypeScript, Kotlin e Rust implementano questo concetto tramite tipi nullable espliciti come `string | null` o `Option<T>`. Questo approccio sposta la verifica della presenza di dati dal runtime alla fase di compilazione, eliminando intere categorie di crash e rendendo il codice più prevedibile e sicuro per l'utente finale."
     },
     "en": {
-      "body": "The “billion-dollar mistake” (`NullPointerException`) is tackled in modern languages through **explicit nullability** (`String?` in Kotlin/Swift, strict `string | null` in TypeScript, `Option<T>` in Rust) enforced at compile time."
+      "body": "Null Safety is a modern programming paradigm aimed at preventing the common null reference error, often referred to as the billion-dollar mistake. It is used to force the programmer to explicitly handle cases where a value might be absent, increasing software robustness.\n\nLanguages like TypeScript, Kotlin, and Rust implement this concept through explicit nullable types such as `string | null` or `Option<T>`. This approach shifts data presence verification from runtime to compile time, eliminating entire categories of crashes and making code more predictable and secure for the end user."
     },
     "links": [
       {
@@ -511,10 +511,10 @@
   },
   "timeline-1949-today": {
     "it": {
-      "body": "Ogni generazione di linguaggi ha risolto i limiti della precedente: dall’hardware puro (1949) alla portabilità di sistema (1972), dalla produttività Web/Enterprise degli anni ’90 fino a sicurezza di memoria, concorrenza semplice e tipi statici del decennio moderno."
+      "body": "La timeline cronologica dei linguaggi di programmazione traccia l'evoluzione tecnologica dal 1949 fino ad oggi, evidenziando come ogni generazione abbia superato i limiti della precedente. Si usa per comprendere il contesto storico e le motivazioni tecniche che hanno portato alla nascita di nuovi paradigmi e strumenti di sviluppo.\n\nDalle prime istruzioni hardware, siamo passati alla portabilità di sistema, fino alla produttività estrema dell'era Web e alla sicurezza di memoria moderna. Analizzare questa evoluzione permette agli ingegneri di vedere oltre la sintassi, cogliendo i pattern ricorrenti che guidano l'innovazione tecnologica e la risoluzione di problemi complessi nel tempo."
     },
     "en": {
-      "body": "Every generation of languages solved the pain points of the previous one: from raw hardware (1949) to portable systems (1972), 1990s web/enterprise productivity, and modern memory safety, simple concurrency, and ergonomic static types."
+      "body": "The chronological timeline of programming languages tracks technological evolution from 1949 to the present, highlighting how each generation has overcome the limitations of the previous one. It is used to understand the historical context and technical motivations that led to the birth of new paradigms and development tools.\n\nFrom early hardware instructions, we moved to system portability, then to the extreme productivity of the Web era, and finally to modern memory safety. Analyzing this evolution allows engineers to see beyond syntax, grasping the recurring patterns that drive technological innovation and complex problem solving over time."
     },
     "links": [
       {
@@ -546,10 +546,10 @@
   },
   "polyglot-mindset": {
     "it": {
-      "body": "I linguaggi cambiano ogni decennio, i **concetti fondamentali** (strutture dati, complessità, HTTP, SQL, concorrenza, testing, architettura) durano tutta la carriera. Una volta padroneggiati due linguaggi di famiglie diverse, impararne un terzo richiede giorni, non anni."
+      "body": "La mentalità poliglotta è l'approccio professionale che privilegia la comprensione dei concetti fondamentali rispetto alla mera memorizzazione della sintassi di un singolo linguaggio. Si usa per diventare ingegneri versatili, capaci di adattarsi rapidamente a nuovi stack tecnologici e di scegliere lo strumento migliore per ogni specifico problema.\n\nPadroneggiare concetti come strutture dati, complessità algoritmica, protocolli HTTP e concorrenza permette di apprendere nuovi linguaggi in pochi giorni. Una volta compresi i principi architetturali di base, la sintassi diventa solo un dettaglio implementativo, consentendo una crescita professionale continua e una maggiore efficacia nel risolvere sfide ingegneristiche complesse."
     },
     "en": {
-      "body": "Languages shift every decade, while **core principles** (data structures, complexity, HTTP, SQL, concurrency, testing, architecture) last an entire career. Once you master two languages from different families, learning a third takes days rather than years."
+      "body": "The polyglot mindset is the professional approach that prioritizes understanding fundamental concepts over merely memorizing the syntax of a single language. It is used to become a versatile engineer, capable of quickly adapting to new technology stacks and choosing the best tool for every specific problem.\n\nMastering concepts like data structures, algorithmic complexity, HTTP protocols, and concurrency allows for learning new languages in a matter of days. Once the basic architectural principles are understood, syntax becomes just an implementation detail, enabling continuous professional growth and greater effectiveness in solving complex engineering challenges."
     },
     "links": [
       {

@@ -1,82 +1,82 @@
 {
   "00-introduzione-al-corso-02-storia-dei-linguaggi": {
     "it": {
-      "body": "Immagina la storia dei linguaggi di programmazione come una serie di inventori geniali che hanno cercato modi migliori per comunicare con le macchine. All'inizio, scrivere codice macchina basato su sequenze di zeri e uni era estremamente complesso."
+      "body": "La Storia dei Linguaggi di Programmazione è l'evoluzione cronologica dei metodi utilizzati dagli sviluppatori per impartire istruzioni ai computer. Si usa per comprendere come siamo passati dal complesso codice macchina, composto da sequenze di zeri e uni, a linguaggi di alto livello più leggibili e potenti.\n\nNel lavoro reale, questa evoluzione permette di scegliere lo strumento adatto in base all'astrazione necessaria. Concetti chiave come la compilazione, l'interpretazione e la gestione della memoria sono nati proprio per superare i limiti dei primi linguaggi, rendendo lo sviluppo software moderno incredibilmente più rapido ed efficiente rispetto al passato."
     },
     "en": {
-      "body": "Imagine the history of programming languages as a series of brilliant inventors seeking better ways to communicate with machines. Initially, writing machine code based on sequences of zeros and ones was extremely complex."
+      "body": "The History of Programming Languages is the chronological evolution of the methods used by developers to provide instructions to computers. It is used to understand how we transitioned from complex machine code, consisting of sequences of zeros and ones, to more readable and powerful high-level programming languages.\n\nIn real-world development, this evolution allows engineers to choose the right tool based on the required abstraction. Key concepts such as compilation, interpretation, and memory management were developed to overcome the limitations of early languages, making modern software development significantly faster and more efficient than in the past."
     },
     "links": [],
-    "notePath": "00_Introduzione_al_Corso/02_Storia_dei_Linguaggi.md",
-    "diagram": "graph TD\n    A[Introduzione alla<br>Programmazione] --> B[Cos'è la<br>Programmazione?];\n    A --> C[I Blocchi<br>Fondamentali];\n    A --> D[Il Contesto<br>Generale];\n\n    C --> C1[Variabili];\n    C --> C2[Istruzioni];\n    C --> C3[Controllo del<br>Flusso];\n    C3 --> C3a[Selezione<br>if/else];\n    C3 --> C3b[Iterazione<br>cicli];\n\n    D --> D1[Paradigmi di<br>Programmazione];\n    D1 --> D1a[Imperativo vs<br>Dichiarativo];\n\n    D --> D2[Livelli di<br>Astrazione];\n    D2 --> D2a[Basso Livello vs<br>Alto Livello];"
+    "diagram": "graph TD\n    A[Introduzione alla<br>Programmazione] --> B[Cos'è la<br>Programmazione?];\n    A --> C[I Blocchi<br>Fondamentali];\n    A --> D[Il Contesto<br>Generale];\n\n    C --> C1[Variabili];\n    C --> C2[Istruzioni];\n    C --> C3[Controllo del<br>Flusso];\n    C3 --> C3a[Selezione<br>if/else];\n    C3 --> C3b[Iterazione<br>cicli];\n\n    D --> D1[Paradigmi di<br>Programmazione];\n    D1 --> D1a[Imperativo vs<br>Dichiarativo];\n\n    D --> D2[Livelli di<br>Astrazione];\n    D2 --> D2a[Basso Livello vs<br>Alto Livello];",
+    "notePath": "00_Introduzione_al_Corso/02_Storia_dei_Linguaggi.md"
   },
   "00-introduzione-al-corso-03-confronto-tra-linguaggi": {
     "it": {
-      "body": "Pensa a ogni linguaggio come a un attrezzo specializzato nella cassetta di un programmatore. Ogni strumento ha il suo scopo specifico e va scelto in base alle necessità del progetto."
+      "body": "Il confronto tra linguaggi di programmazione è l'analisi comparativa delle caratteristiche, dei paradigmi e dei casi d'uso ottimali per ogni tecnologia. Si usa per selezionare lo strumento più idoneo nella cassetta degli attrezzi di un programmatore, garantendo che le prestazioni e la manutenibilità del progetto siano sempre allineate alle specifiche tecniche richieste.\n\nOgni linguaggio possiede peculiarità uniche, come la tipizzazione statica o dinamica, che influenzano direttamente il ciclo di vita del software. Comprendere le differenze tra linguaggi compilati come `C++` o interpretati come `Python` è fondamentale per ottimizzare le risorse e risolvere problemi complessi in modo efficace e scalabile."
     },
     "en": {
-      "body": "Think of each language as a specialized tool in a programmer's toolbox. Each instrument has a specific purpose and must be chosen based on project requirements."
+      "body": "Language comparison is the analytical study of the features, paradigms, and optimal use cases for each technology. It is used to select the most suitable tool from a developer's toolkit, ensuring that the performance and maintainability of the project are always aligned with the specific technical requirements of the application.\n\nEach language possesses unique characteristics, such as static or dynamic typing, which directly influence the software lifecycle. Understanding the differences between compiled languages like `C++` or interpreted ones like `Python` is essential for optimizing resources and solving complex problems in an effective and scalable manner."
     },
     "links": [],
     "notePath": "00_Introduzione_al_Corso/03_Confronto_tra_Linguaggi.md"
   },
   "00-introduzione-al-corso-04-metafora-dei-linguaggi": {
     "it": {
-      "body": "Immagina di dover compiere un viaggio e scegliere il veicolo giusto in base al percorso. Lo stesso principio vale per i linguaggi di programmazione nello sviluppo software."
+      "body": "La metafora dei linguaggi di programmazione è un modello concettuale che paragona lo sviluppo software alla scelta di un veicolo adatto per un determinato percorso. Si usa per spiegare come ogni linguaggio offra vantaggi specifici in termini di velocità, controllo o facilità d'uso, aiutando lo sviluppatore a decidere quale tecnologia adottare per raggiungere l'obiettivo prefissato.\n\nProprio come un fuoristrada è ideale per terreni impervi, linguaggi a basso livello offrono controllo hardware, mentre linguaggi ad alto livello permettono di viaggiare velocemente nello sviluppo di applicazioni web. Saper applicare questa metafora aiuta a evitare l'uso di strumenti inadeguati, migliorando drasticamente la qualità del codice finale."
     },
     "en": {
-      "body": "Imagine taking a trip and choosing the right vehicle based on the route. The same principle applies to programming languages in software development."
+      "body": "The metaphor of programming languages is a conceptual model that compares software development to choosing the right vehicle for a specific journey. It is used to explain how each language offers specific advantages in terms of speed, control, or ease of use, helping developers decide which technology to adopt to reach their intended destination effectively.\n\nJust as an off-road vehicle is ideal for rough terrain, low-level languages offer hardware control, while high-level languages allow for rapid web application development. Knowing how to apply this metaphor helps avoid using inappropriate tools, significantly improving the quality and maintainability of the final codebase."
     },
     "links": [],
     "notePath": "00_Introduzione_al_Corso/04_Metafora_dei_Linguaggi.md"
   },
   "00-introduzione-al-corso-05-glossario-informatico": {
     "it": {
-      "body": "Questo glossario è stato riorganizzato per argomenti per semplificare la consultazione. Le voci sono state raggruppate in sezioni tematiche per facilitare lo studio."
+      "body": "Il glossario di termini informatici è una raccolta strutturata di definizioni essenziali che definiscono il vocabolario tecnico fondamentale del settore. Si usa per standardizzare la comunicazione tra professionisti e per facilitare l'apprendimento di concetti complessi, raggruppando le voci in sezioni tematiche logiche per una consultazione rapida ed efficace.\n\nConsultare regolarmente questo glossario permette di padroneggiare la terminologia corretta utilizzata in contesti professionali, dai protocolli di rete alle architetture software. Conoscere termini come `API`, `middleware` o `repository` è il primo passo per comprendere la documentazione tecnica e collaborare proficuamente all'interno di team di sviluppo multidisciplinari."
     },
     "en": {
-      "body": "This glossary has been reorganized by topics to simplify consultation. Entries have been grouped into thematic sections to facilitate studying."
+      "body": "The computer science glossary is a structured collection of essential definitions that establish the fundamental technical vocabulary of the industry. It is used to standardize communication among professionals and to facilitate the learning of complex concepts, grouping entries into logical thematic sections for quick and effective reference during the study process.\n\nRegularly consulting this glossary allows you to master the correct terminology used in professional environments, from network protocols to software architectures. Knowing terms like `API`, `middleware`, or `repository` is the first step toward understanding technical documentation and collaborating effectively within multidisciplinary development teams."
     },
     "links": [],
     "notePath": "00_Introduzione_al_Corso/05_Glossario_Informatico.md"
   },
   "01-introduzione-02-introduzione-alla-programmazione": {
     "it": {
-      "body": "La programmazione è l'arte di dare istruzioni a un computer per fargli svolgere un compito tramite un linguaggio comprensibile. Ogni programma si basa su elementi fondamentali che formano il cuore dello sviluppo."
+      "body": "L'introduzione alla programmazione è il processo di apprendimento dell'arte di impartire istruzioni logiche a un computer per risolvere problemi specifici. Si usa per trasformare idee astratte in software funzionante, utilizzando linguaggi di programmazione che fungono da ponte tra il pensiero umano e l'esecuzione binaria della macchina.\n\nOgni programma si basa su pilastri fondamentali come variabili, cicli e condizionali, che formano il cuore pulsante di ogni applicazione. Padroneggiare questi elementi permette di costruire algoritmi robusti, trasformando le specifiche tecniche in codice eseguibile che risponde correttamente agli input dell'utente e gestisce i dati in modo coerente."
     },
     "en": {
-      "body": "Programming is the art of instructing a computer to perform a task using an understandable language. Every program relies on fundamental elements that form the core of development."
+      "body": "Introduction to programming is the process of learning the art of providing logical instructions to a computer to solve specific problems. It is used to transform abstract ideas into functional software, using programming languages that act as a bridge between human thought and the binary execution performed by the machine.\n\nEvery program is built upon fundamental pillars such as variables, loops, and conditionals, which form the beating heart of every application. Mastering these elements allows you to build robust algorithms, transforming technical specifications into executable code that correctly responds to user input and manages data in a consistent manner."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/01_Introduzione/02_Introduzione_alla_Programmazione.md"
   },
   "02-strumenti-dello-sviluppatore-02-la-shell-e-i-comandi-bash": {
     "it": {
-      "body": "La shell è un'interfaccia a riga di comando per interagire con il sistema operativo in modo rapido. Bash e PowerShell sono tra le shell più utilizzate per gestire file e processi."
+      "body": "La shell è un'interfaccia a riga di comando (CLI) che permette di interagire direttamente con il kernel del sistema operativo. Si usa per automatizzare compiti ripetitivi, gestire file system complessi e lanciare processi in modo rapido ed efficiente, superando le limitazioni delle interfacce grafiche tradizionali.\n\nNel lavoro quotidiano, l'utilizzo di `bash` o `PowerShell` è essenziale per eseguire script di automazione, gestire permessi e monitorare le risorse di sistema. Comandi come `ls`, `grep`, `chmod` o `ssh` rappresentano il linguaggio universale che ogni sviluppatore deve conoscere per operare con sicurezza su server remoti e ambienti di sviluppo locali."
     },
     "en": {
-      "body": "The shell is a command-line interface to interact with the operating system rapidly. Bash and PowerShell are among the most used shells for managing files and processes."
+      "body": "The shell is a command-line interface (CLI) that allows you to interact directly with the operating system kernel. It is used to automate repetitive tasks, manage complex file systems, and launch processes quickly and efficiently, bypassing the limitations often found in traditional graphical user interfaces.\n\nIn daily work, using `bash` or `PowerShell` is essential for executing automation scripts, managing permissions, and monitoring system resources. Commands like `ls`, `grep`, `chmod`, or `ssh` represent the universal language that every developer must master to operate securely on remote servers and local development environments."
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/02_La_Shell_e_i_Comandi_Bash.md",
-    "diagram": "graph TD\n    A[Strumenti dello<br>Sviluppatore] --> B[La Shell<br>e Bash];\n    A --> C[Controllo di Versione<br>con Git];\n    A --> D[Ambiente di<br>Sviluppo IDE];\n    A --> E[Ambienti Virtuali<br>Python];\n\n    B --> B1[Comandi<br>Essenziali];\n    C --> C1[Repository: Clonare,<br>Push, Pull];\n    D --> D1[VSCode];\n    D --> D2[WSL e SSH];"
+    "diagram": "graph TD\n    A[Strumenti dello<br>Sviluppatore] --> B[La Shell<br>e Bash];\n    A --> C[Controllo di Versione<br>con Git];\n    A --> D[Ambiente di<br>Sviluppo IDE];\n    A --> E[Ambienti Virtuali<br>Python];\n\n    B --> B1[Comandi<br>Essenziali];\n    C --> C1[Repository: Clonare,<br>Push, Pull];\n    D --> D1[VSCode];\n    D --> D2[WSL e SSH];",
+    "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/02_La_Shell_e_i_Comandi_Bash.md"
   },
   "02-strumenti-dello-sviluppatore-03-controllo-di-versione-con-git": {
     "it": {
-      "body": "Il controllo di versione tiene traccia delle modifiche ai file nel tempo, permettendo la collaborazione sicura. Git gestisce le modifiche locali mentre GitHub ospita i repository online."
+      "body": "Il controllo di versione con Git e GitHub è un sistema fondamentale per tracciare le modifiche al codice sorgente nel tempo e facilitare la collaborazione tra team. Si usa per gestire diverse versioni di un progetto, permettendo di tornare a stati precedenti in caso di errori e di integrare il lavoro di più sviluppatori senza conflitti distruttivi.\n\nGit gestisce le modifiche localmente tramite comandi come `git commit`, `git branch` e `git merge`, mentre GitHub funge da piattaforma cloud per l'hosting dei repository e la revisione del codice. Questo flusso di lavoro garantisce la tracciabilità totale delle modifiche e assicura che ogni contributo sia documentato e integrato in modo sicuro."
     },
     "en": {
-      "body": "Version control tracks file changes over time, enabling secure collaboration. Git manages local modifications while GitHub hosts online repositories."
+      "body": "Version control with Git and GitHub is a fundamental system for tracking source code changes over time and facilitating team collaboration. It is used to manage different versions of a project, allowing developers to revert to previous states in case of errors and to integrate the work of multiple contributors without destructive conflicts.\n\nGit manages changes locally using commands like `git commit`, `git branch`, and `git merge`, while GitHub serves as a cloud platform for repository hosting and code review. This workflow ensures total traceability of changes and guarantees that every contribution is documented and integrated in a secure and reliable manner."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/03_Controllo_di_Versione_con_Git.md"
   },
   "02-strumenti-dello-sviluppatore-04-ambiente-di-sviluppo-con-vsco": {
     "it": {
-      "body": "Un ambiente di sviluppo integrato (IDE) fornisce editor avanzati, debugger e terminali incorporati. Questi strumenti aiutano i programmatori a scrivere e correggere il codice efficacemente."
+      "body": "L'ambiente di sviluppo integrato (IDE), come VS Code (Visual Studio Code), è un software progettato per massimizzare la produttività durante la scrittura del codice. Si usa per fornire strumenti avanzati come l'evidenziazione della sintassi, il completamento automatico, il debugging integrato e l'accesso diretto al terminale, semplificando notevolmente il flusso di lavoro quotidiano.\n\nGrazie all'ecosistema di estensioni, VS Code può essere configurato per supportare quasi ogni linguaggio, rendendo semplice la gestione di progetti complessi. L'integrazione di strumenti come `git` e i debugger interattivi permette di individuare e correggere errori in tempo reale, migliorando la qualità del software prodotto e riducendo i tempi di sviluppo."
     },
     "en": {
-      "body": "An integrated development environment (IDE) provides advanced editors, debuggers, and built-in terminals. These tools help programmers write and debug code efficiently."
+      "body": "An Integrated Development Environment (IDE), such as VS Code (Visual Studio Code), is software designed to maximize productivity while writing code. It is used to provide advanced tools such as syntax highlighting, autocomplete, integrated debugging, and direct terminal access, significantly simplifying the daily development workflow.\n\nThanks to its extension ecosystem, VS Code can be configured to support almost any language, making it easy to manage complex projects. The integration of tools like `git` and interactive debuggers allows developers to identify and fix errors in real-time, improving the quality of the software produced and reducing overall development time."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/02_Strumenti_dello_Sviluppatore/04_Ambiente_di_Sviluppo_con_VSCode.md"
@@ -125,8 +125,8 @@
         "kind": "video"
       }
     ],
-    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/02_Variabili_Tipi_e_Strutture_Dati.md",
-    "diagram": "graph TD\n    A[Basi di<br>Python] --> B[Variabili, Tipi e<br>Strutture Dati];\n    B --> C[Funzioni e<br>Progettazione Modulare];\n    C --> D[Gestione dei<br>File];\n    D --> E[Gestione delle<br>Eccezioni];\n    E --> F[Organizzazione<br>del Codice];\n\n    B --> B1[Tipi Primitivi con<br>Type Hinting];\n    B --> B2[Liste, Tuple,<br>Dizionari];\n    B --> B3[JSON];\n\n    C --> C1[Definire<br>Funzioni];\n    C --> C2[Parametri: *args<br>e **kwargs];\n\n    F --> F1[Moduli];\n    F --> F2[Package];"
+    "diagram": "graph TD\n    A[Basi di<br>Python] --> B[Variabili, Tipi e<br>Strutture Dati];\n    B --> C[Funzioni e<br>Progettazione Modulare];\n    C --> D[Gestione dei<br>File];\n    D --> E[Gestione delle<br>Eccezioni];\n    E --> F[Organizzazione<br>del Codice];\n\n    B --> B1[Tipi Primitivi con<br>Type Hinting];\n    B --> B2[Liste, Tuple,<br>Dizionari];\n    B --> B3[JSON];\n\n    C --> C1[Definire<br>Funzioni];\n    C --> C2[Parametri: *args<br>e **kwargs];\n\n    F --> F1[Moduli];\n    F --> F2[Package];",
+    "notePath": "01_Fondamenti_di_Programmazione/03_Basi_della_Programmazione_Python/02_Variabili_Tipi_e_Strutture_Dati.md"
   },
   "03-basi-della-programmazione-python-03-funzioni-e-progettazione-": {
     "it": {
@@ -176,8 +176,8 @@
       "body": "Until now, to check if our code worked, we probably used a very simple method: adding `print()` statements and running the script to see what happened. This is called **manual testing**.\n\nManual testing is fine for scripts of just a few lines, but it has huge limitations as projects grow:\n\n- **It is tedious and repetitive:** You have to run the program and enter the same inputs every time.\n- **It is error-prone:** It is easy to forget a specific edge case or misread a result.\n- **It does not scale:** With 50 functions, testing everything by hand after every change becomes a full-time job."
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md",
-    "diagram": "graph TD\n    A[Testing<br>del Codice] --> B[Perché Scrivere<br>Test?];\n    A --> C[Unit Test];\n    A --> D[Pytest];\n\n    B --> B1[Limiti del Testing<br>Manuale con print];\n    B --> B2[Vantaggi del Testing<br>Automatico];\n    B2 --> B2a[Prevenzione delle<br>Regressioni];\n    B2 --> B2b[Documentazione<br>Vivente];\n    B2 --> B2c[Migliore<br>Progettazione];\n\n    C --> C1[Testare Piccole<br>Unità Isolate];\n    C1 --> C1a[Una Funzione è<br>un'Unità Perfetta];\n\n    D --> D1[Installazione e<br>Configurazione];\n    D --> D2[Convenzioni di<br>Pytest];\n    D --> D3[L'istruzione<br>'assert'];\n    D --> D4[Eseguire i<br>Test];"
+    "diagram": "graph TD\n    A[Testing<br>del Codice] --> B[Perché Scrivere<br>Test?];\n    A --> C[Unit Test];\n    A --> D[Pytest];\n\n    B --> B1[Limiti del Testing<br>Manuale con print];\n    B --> B2[Vantaggi del Testing<br>Automatico];\n    B2 --> B2a[Prevenzione delle<br>Regressioni];\n    B2 --> B2b[Documentazione<br>Vivente];\n    B2 --> B2c[Migliore<br>Progettazione];\n\n    C --> C1[Testare Piccole<br>Unità Isolate];\n    C1 --> C1a[Una Funzione è<br>un'Unità Perfetta];\n\n    D --> D1[Installazione e<br>Configurazione];\n    D --> D2[Convenzioni di<br>Pytest];\n    D --> D3[L'istruzione<br>'assert'];\n    D --> D4[Eseguire i<br>Test];",
+    "notePath": "01_Fondamenti_di_Programmazione/04_Testing_e_Qualita_del_Codice/02_Perche_Scrivere_Test.md"
   },
   "04-testing-e-qualita-del-codice-03-il-tuo-primo-unit-test-con-py": {
     "it": {
@@ -191,88 +191,88 @@
   },
   "05-logica-e-manipolazione-dati-02-dall-idea-al-codice-problem-so": {
     "it": {
-      "body": "Sapere come funzionano cicli e strutture dati è come conoscere le regole grammaticali; ora dobbiamo imparare a scrivere storie trasformando un problema in un programma funzionante tramite il problem solving."
+      "body": "Il problem solving applicato alla programmazione è il processo metodologico che trasforma un'esigenza complessa in una sequenza logica di istruzioni eseguibili. Si usa per scomporre problemi di grandi dimensioni in sotto-problemi più semplici, garantendo che il software finale sia logico, efficiente e privo di errori di progettazione.\n\nNella pratica, questo approccio richiede di definire chiaramente l'input, l'output e i passaggi intermedi necessari per elaborare i dati. Utilizzando strutture come cicli `for`/`while` e condizioni logiche, lo sviluppatore costruisce una soluzione robusta che rispetta i requisiti funzionali, trasformando un'idea astratta in un programma solido e manutenibile."
     },
     "en": {
-      "body": "Knowing how loops and data structures work is like knowing grammar rules; now we must learn to write stories by turning a problem into a working program through problem-solving steps."
+      "body": "Problem solving applied to programming is the methodological process that transforms a complex requirement into a logical sequence of executable instructions. It is used to break down large problems into smaller, more manageable sub-problems, ensuring that the final software is logical, efficient, and free from design errors.\n\nIn practice, this approach requires clearly defining the input, output, and intermediate steps needed to process data. By using structures like `for`/`while` loops and logical conditions, developers build a robust solution that meets functional requirements, transforming an abstract idea into a solid and maintainable program."
     },
     "links": [],
-    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/02_Dall_Idea_al_Codice_Problem_Solving.md",
-    "diagram": "graph TD\n    A[Problem<br>Solving] --> B[Scomporre<br>il Problema];\n    A --> C[Scegliere la<br>Struttura Dati];\n    C --> C1[Lista];\n    C --> C2[Dizionario];\n\n    B --> D[Pattern di<br>Manipolazione Dati];\n\n    D --> E[Pattern<br>su Liste];\n    E --> E1[Ricerca];\n    E --> E2[Filtraggio];\n    E --> E3[Trasformazione<br>Mapping];\n    E --> E4[Aggregazione<br>Reducing];\n\n    D --> F[Pattern<br>su Dizionari];\n    F --> F1[Conteggio<br>Frequenze];\n    F --> F2[Raggruppamento<br>Dati];\n    F --> F3[Indicizzazione];\n\n    D --> G[Applicazione su<br>Dati Reali];\n    G --> G1[Lettura da File<br>CSV/JSON];\n    G --> G2[Creazione di<br>Report];"
+    "diagram": "graph TD\n    A[Problem<br>Solving] --> B[Scomporre<br>il Problema];\n    A --> C[Scegliere la<br>Struttura Dati];\n    C --> C1[Lista];\n    C --> C2[Dizionario];\n\n    B --> D[Pattern di<br>Manipolazione Dati];\n\n    D --> E[Pattern<br>su Liste];\n    E --> E1[Ricerca];\n    E --> E2[Filtraggio];\n    E --> E3[Trasformazione<br>Mapping];\n    E --> E4[Aggregazione<br>Reducing];\n\n    D --> F[Pattern<br>su Dizionari];\n    F --> F1[Conteggio<br>Frequenze];\n    F --> F2[Raggruppamento<br>Dati];\n    F --> F3[Indicizzazione];\n\n    D --> G[Applicazione su<br>Dati Reali];\n    G --> G1[Lettura da File<br>CSV/JSON];\n    G --> G2[Creazione di<br>Report];",
+    "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/02_Dall_Idea_al_Codice_Problem_Solving.md"
   },
   "05-logica-e-manipolazione-dati-03-pattern-comuni-su-liste": {
     "it": {
-      "body": "Quando lavoriamo con i dati, ci troviamo spesso a ripetere le stesse operazioni logiche. Imparare a riconoscere e implementare questi pattern ci rende programmatori più veloci ed efficaci."
+      "body": "I pattern comuni di manipolazione delle liste sono schemi logici ricorrenti utilizzati per elaborare collezioni di dati in modo efficiente. Si usano per eseguire operazioni standard come la ricerca, il filtraggio, la trasformazione o l'aggregazione di elementi all'interno di array o liste, rendendo il codice più leggibile e meno propenso a bug.\n\nNel lavoro reale, questi pattern includono operazioni fondamentali come `map`, `filter` e `reduce`, che permettono di trasformare i dati in modo dichiarativo. Padroneggiare queste tecniche consente di scrivere algoritmi concisi e performanti, evitando cicli annidati inutili e migliorando drasticamente la manutenibilità del codice in progetti di qualsiasi dimensione."
     },
     "en": {
-      "body": "When working with data, we often find ourselves repeating the same logical operations. Learning to recognize and implement these patterns makes us faster and more effective programmers."
+      "body": "Common list manipulation patterns are recurring logical schemas used to process collections of data efficiently. They are used to perform standard operations such as searching, filtering, transforming, or aggregating elements within arrays or lists, making the code more readable and less prone to bugs.\n\nIn real-world development, these patterns include fundamental operations like `map`, `filter`, and `reduce`, which allow for declarative data transformation. Mastering these techniques enables you to write concise and performant algorithms, avoiding unnecessary nested loops and significantly improving code maintainability in projects of any size."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/03_Pattern_Comuni_su_Liste.md"
   },
   "05-logica-e-manipolazione-dati-04-pattern-comuni-su-dizionari": {
     "it": {
-      "body": "Le liste sono ottime per collezioni di dati, ma i dizionari brillano quando dobbiamo organizzarli, contarli o accedervi in modo più strutturato. Questo è uno dei pattern più potenti."
+      "body": "I pattern comuni di manipolazione con i dizionari sono tecniche algoritmiche utilizzate per gestire collezioni di dati basate su coppie chiave-valore. Si usano per organizzare, contare o accedere a informazioni complesse in modo rapido, superando i limiti delle liste tradizionali quando è necessaria una ricerca efficiente.\n\nNella pratica, questi pattern permettono di ottimizzare il codice tramite operazioni come il conteggio delle frequenze o il raggruppamento di elementi. Utilizzando metodi come `.get()`, `.items()` o le `dict comprehension`, è possibile trasformare dati grezzi in strutture dati altamente performanti e leggibili."
     },
     "en": {
-      "body": "Lists are great for data collections, but dictionaries shine when we need to organize, count, or access them in a more structured way. This is one of the most powerful patterns."
+      "body": "Common dictionary manipulation patterns are algorithmic techniques used to manage data collections based on key-value pairs. They are used to organize, count, or access complex information quickly, overcoming the limitations of traditional lists when efficient lookup is required.\n\nIn practice, these patterns allow for code optimization through operations like frequency counting or grouping elements. By using methods such as `.get()`, `.items()`, or `dict comprehensions`, you can transform raw data into highly performant and readable data structures."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/04_Pattern_Comuni_su_Dizionari.md"
   },
   "05-logica-e-manipolazione-dati-05-lavorare-con-dati-strutturati": {
     "it": {
-      "body": "Abbiamo imparato i pattern di problem-solving e manipolazione dei dati. Ora applichiamoli a uno scenario realistico analizzando dati provenienti da un file esterno come CSV o JSON."
+      "body": "Lavorare con dati strutturati è il processo di analisi, trasformazione e manipolazione di informazioni provenienti da formati standardizzati come CSV, JSON o XML. Si usa per integrare sorgenti esterne in un'applicazione, permettendo al software di elaborare grandi volumi di dati in modo coerente e automatizzato.\n\nNel lavoro reale, questo richiede l'uso di librerie specifiche per il parsing e la serializzazione, applicando logiche di filtraggio e trasformazione. È fondamentale saper gestire correttamente le eccezioni durante la lettura dei file e mappare i dati in oggetti o strutture interne per facilitarne l'elaborazione."
     },
     "en": {
-      "body": "We have learned problem-solving and data manipulation patterns. Now let us apply them to a realistic scenario by analyzing data from an external file such as CSV or JSON."
+      "body": "Working with structured data is the process of analyzing, transforming, and manipulating information from standardized formats like CSV, JSON, or XML. It is used to integrate external sources into an application, allowing software to process large volumes of data in a consistent and automated way.\n\nIn real-world work, this requires using specific libraries for parsing and serialization, applying filtering and transformation logic. It is essential to correctly handle exceptions during file reading and map data into objects or internal structures to facilitate processing."
     },
     "links": [],
     "notePath": "01_Fondamenti_di_Programmazione/05_Logica_e_Manipolazione_Dati/05_Lavorare_con_Dati_Strutturati.md"
   },
   "architettura-fondamenti-della-programmazione-fa": {
     "it": {
-      "body": "Approfondimento sui fondamenti di informatica nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "I fondamenti di informatica (Computer Science) sono l'insieme di principi teorici e pratici che governano il funzionamento dei calcolatori e il calcolo computazionale. Si usano per comprendere come l'hardware e il software interagiscono per risolvere problemi complessi attraverso l'astrazione e la logica formale.\n\nQuesti concetti includono lo studio dei sistemi di numerazione, la teoria dell'informazione e le basi della computazione. Padroneggiare questi pilastri permette di scrivere codice più efficiente e di comprendere profondamente come le istruzioni ad alto livello vengano tradotte in esecuzioni macchina."
     },
     "en": {
-      "body": "In-depth study of computer science fundamentals within the Architecture and Programming Fundamentals module."
+      "body": "Fundamentals of Computer Science are the set of theoretical and practical principles that govern the operation of computers and computational calculation. They are used to understand how hardware and software interact to solve complex problems through abstraction and formal logic.\n\nThese concepts include the study of number systems, information theory, and the foundations of computation. Mastering these pillars allows you to write more efficient code and deeply understand how high-level instructions are translated into machine execution."
     },
     "links": [],
     "diagram": "graph TD\n    FA[Fondamenti di Informatica] --> LO[Logica & Algoritmi] \n    FA --> DA[Sistemi di Dati]\n    FA --> HW[Architettura & Memory]\n    \n    LO --> AL[Complessità - Big O]\n    LO --> RE[Ricorsione]\n    \n    DA --> VA[Variabili & Scope]\n    DA --> TI[Tipi di Dato Primitive]\n    DA --> EN[Encodings - ASCII/UTF-8]\n    \n    HW --> ME[RAM & Stack/Heap]\n    HW --> CP[CPU & Registri]"
   },
   "architettura-fondamenti-della-programmazione-lo": {
     "it": {
-      "body": "Approfondimento su logica e algoritmi nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "La logica e gli algoritmi rappresentano il cuore del problem solving computazionale, definendo la sequenza precisa di passi necessari per completare un compito. Si usano per tradurre requisiti astratti in procedure eseguibili, garantendo che il software produca risultati corretti e prevedibili in ogni scenario.\n\nNella pratica, questo implica l'uso di strutture di controllo come `if-else`, cicli `for` o `while` e la scomposizione di problemi complessi in sotto-problemi più semplici. Sviluppare una solida mentalità algoritmica è essenziale per scrivere programmi scalabili e manutenibili nel tempo."
     },
     "en": {
-      "body": "In-depth study of logic and algorithms within the Architecture and Programming Fundamentals module."
+      "body": "Logic and algorithms represent the heart of computational problem solving, defining the precise sequence of steps needed to complete a task. They are used to translate abstract requirements into executable procedures, ensuring that software produces correct and predictable results in every scenario.\n\nIn practice, this involves using control structures like `if-else`, `for` or `while` loops, and breaking down complex problems into simpler sub-problems. Developing a solid algorithmic mindset is essential for writing scalable and maintainable programs over time."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-da": {
     "it": {
-      "body": "Approfondimento sui sistemi di dati nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "I sistemi di dati sono le architetture e le metodologie utilizzate per archiviare, recuperare e gestire informazioni in modo persistente e sicuro. Si usano per garantire che le applicazioni possano mantenere lo stato, gestire grandi volumi di informazioni e permettere l'accesso concorrente agli utenti.\n\nQuesti sistemi spaziano dai database relazionali (RDBMS) che usano `SQL` a soluzioni NoSQL o file system distribuiti. Comprendere come i dati vengono modellati, indicizzati e interrogati è fondamentale per costruire applicazioni robuste che garantiscano l'integrità e la disponibilità delle informazioni."
     },
     "en": {
-      "body": "In-depth study of data systems within the Architecture and Programming Fundamentals module."
+      "body": "Data systems are the architectures and methodologies used to store, retrieve, and manage information in a persistent and secure manner. They are used to ensure that applications can maintain state, handle large volumes of information, and allow concurrent access to users.\n\nThese systems range from relational databases (RDBMS) that use `SQL` to NoSQL solutions or distributed file systems. Understanding how data is modeled, indexed, and queried is fundamental to building robust applications that ensure the integrity and availability of information."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-hw": {
     "it": {
-      "body": "Approfondimento su architettura e memoria nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "L'architettura e la memoria definiscono il modo in cui i componenti hardware, come CPU e RAM, gestiscono ed eseguono le istruzioni del software. Si usano per ottimizzare le prestazioni, garantendo che il programma utilizzi le risorse di sistema in modo efficiente senza causare colli di bottiglia o crash.\n\nNella pratica, questo significa comprendere concetti come lo stack, l'heap, i registri e la gestione dei puntatori. Conoscere come i dati risiedono fisicamente nella memoria permette di scrivere codice che minimizza l'uso di risorse e massimizza la velocità di esecuzione su diverse piattaforme."
     },
     "en": {
-      "body": "In-depth study of architecture and memory within the Architecture and Programming Fundamentals module."
+      "body": "Architecture and memory define how hardware components, such as CPU and RAM, manage and execute software instructions. They are used to optimize performance, ensuring that the program uses system resources efficiently without causing bottlenecks or crashes.\n\nIn practice, this means understanding concepts like the stack, the heap, registers, and pointer management. Knowing how data physically resides in memory allows you to write code that minimizes resource usage and maximizes execution speed across different platforms."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-al": {
     "it": {
-      "body": "Insieme di passi logici per risolvere un problema, misurati per efficienza tramite la notazione Big O."
+      "body": "Gli algoritmi e la notazione Big O sono strumenti per definire passi logici di risoluzione e misurarne l'efficienza computazionale. Si usano per valutare come il tempo di esecuzione o l'uso di memoria crescano all'aumentare dell'input, permettendo di scegliere la soluzione più performante.\n\nNella pratica, la notazione Big O come `O(n)` o `O(log n)` aiuta a confrontare diversi approcci, come la ricerca lineare rispetto a quella binaria. Analizzare la complessità temporale e spaziale è un passaggio critico per garantire che il software rimanga veloce anche con enormi quantità di dati."
     },
     "en": {
-      "body": "Set of logical steps to solve a problem, measured for efficiency using Big O notation."
+      "body": "Algorithms and Big O notation are tools for defining logical problem-solving steps and measuring their computational efficiency. They are used to evaluate how execution time or memory usage grows as input increases, allowing you to choose the most performant solution.\n\nIn practice, Big O notation such as `O(n)` or `O(log n)` helps compare different approaches, such as linear versus binary search. Analyzing time and space complexity is a critical step to ensure that software remains fast even with enormous amounts of data."
     },
     "links": [
       {
@@ -284,442 +284,442 @@
   },
   "architettura-fondamenti-della-programmazione-re": {
     "it": {
-      "body": "Approfondimento sulla ricorsione nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "La ricorsione è una tecnica di programmazione in cui una funzione chiama se stessa per risolvere una versione più piccola dello stesso problema. Si usa per semplificare algoritmi complessi che presentano una struttura auto-simile, come la navigazione in alberi o il calcolo di sequenze matematiche.\n\nPer funzionare correttamente, ogni funzione ricorsiva deve includere un caso base che interrompe la catena di chiamate, evitando stack overflow. È un concetto potente che permette di scrivere codice estremamente elegante e conciso, sebbene richieda attenzione nella gestione della memoria e della profondità dello stack."
     },
     "en": {
-      "body": "In-depth study of recursion within the Architecture and Programming Fundamentals module."
+      "body": "Recursion is a programming technique where a function calls itself to solve a smaller version of the same problem. It is used to simplify complex algorithms that have a self-similar structure, such as navigating trees or calculating mathematical sequences.\n\nTo function correctly, every recursive function must include a base case that stops the chain of calls, avoiding stack overflow. It is a powerful concept that allows you to write extremely elegant and concise code, although it requires careful attention to memory management and stack depth."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-va": {
     "it": {
-      "body": "Approfondimento su variabili e visibilità nel modulo Architettura e Fondamenti della Programmazione."
+      "body": "Le variabili e lo scope definiscono come i dati vengono memorizzati, etichettati e resi accessibili all'interno di un programma. Si usano per mantenere lo stato dell'applicazione e garantire che i dati siano visibili solo dove necessario, prevenendo conflitti e bug legati all'accesso non autorizzato.\n\nNella pratica, lo scope determina la durata e la visibilità di una variabile, distinguendo tra ambito globale, locale o di blocco. Gestire correttamente `let`, `const` o variabili di classe è fondamentale per scrivere codice modulare, sicuro e facile da sottoporre a debug in progetti di grandi dimensioni."
     },
     "en": {
-      "body": "In-depth study of variables and scope within the Architecture and Programming Fundamentals module."
+      "body": "Variables and scope define how data is stored, labeled, and made accessible within a program. They are used to maintain application state and ensure that data is visible only where necessary, preventing conflicts and bugs related to unauthorized access.\n\nIn practice, scope determines the lifetime and visibility of a variable, distinguishing between global, local, or block scope. Correctly managing `let`, `const`, or class variables is fundamental to writing modular, secure, and easy-to-debug code in large-scale projects."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-ti": {
     "it": {
-      "body": "Classificazione dei dati che determina la memoria allocata e le operazioni possibili."
+      "body": "I tipi di dato sono una classificazione che definisce il tipo di valore che una variabile può contenere e le operazioni consentite su di essa. Si usano per ottimizzare l'allocazione della memoria e prevenire errori logici, garantendo che il compilatore o l'interprete sappia come trattare ogni informazione.\n\nI linguaggi possono essere a tipizzazione statica o dinamica, influenzando come vengono gestiti tipi come `int`, `string`, `boolean` o strutture complesse. Comprendere la differenza tra tipi primitivi e oggetti è essenziale per gestire correttamente la memoria e garantire la coerenza dei dati durante l'esecuzione."
     },
     "en": {
-      "body": "Classification of data that determines allocated memory and possible operations."
+      "body": "Data types are a classification that defines the kind of value a variable can hold and the operations permitted on it. They are used to optimize memory allocation and prevent logical errors, ensuring that the compiler or interpreter knows how to treat each piece of information.\n\nLanguages can be statically or dynamically typed, influencing how types like `int`, `string`, `boolean`, or complex structures are handled. Understanding the difference between primitive types and objects is essential to correctly manage memory and ensure data consistency during execution."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-en": {
     "it": {
-      "body": "Standard come UTF-8 che mappano i byte ai caratteri, essenziale per gestire testi internazionali."
+      "body": "Character Encodings è un sistema di codifica che mappa sequenze di byte a caratteri grafici specifici, permettendo ai computer di interpretare correttamente i testi. Si usa per garantire che i dati testuali siano rappresentati in modo coerente tra diversi sistemi, risolvendo problemi di visualizzazione internazionale.\n\nNella pratica, standard moderni come `UTF-8` sono essenziali per gestire l'intero spettro di caratteri Unicode. Gli sviluppatori devono sempre specificare la codifica corretta durante la lettura o scrittura di file e flussi di dati per evitare errori di decodifica o corruzione dei caratteri speciali."
     },
     "en": {
-      "body": "Standards like UTF-8 that map bytes to characters, essential for managing international texts."
+      "body": "Character Encodings is a standardized system that maps sequences of bytes to specific graphical characters, allowing computers to interpret and display text correctly. It is used to ensure that textual data is represented consistently across different platforms, effectively solving issues related to internationalization and character rendering.\n\nIn practice, modern standards like `UTF-8` are essential for handling the full spectrum of Unicode characters. Developers must always specify the correct encoding when reading or writing files and data streams to prevent decoding errors or the corruption of special characters."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-me": {
     "it": {
-      "body": "Gestione della RAM tramite Stack (per variabili locali veloci) e Heap (per oggetti dinamici a lungo termine)."
+      "body": "Memory Management è il processo di allocazione e deallocazione della memoria RAM durante l'esecuzione di un programma. Si usa per ottimizzare l'uso delle risorse di sistema, garantendo che le applicazioni abbiano spazio sufficiente per operare senza causare crash o rallentamenti.\n\nIl sistema gestisce la memoria tramite lo `Stack`, ideale per variabili locali veloci, e l'`Heap`, destinato ad oggetti dinamici a lungo termine. Una gestione inefficiente può portare a memory leak, rendendo cruciale l'uso di tecniche come il garbage collection o la gestione manuale in linguaggi come C."
     },
     "en": {
-      "body": "RAM management using the Stack for fast local variables and the Heap for long-term dynamic objects."
+      "body": "Memory Management is the process of allocating and deallocating RAM during the execution of a program. It is used to optimize system resource usage, ensuring that applications have sufficient space to operate correctly without causing crashes or performance bottlenecks.\n\nThe system manages memory via the `Stack`, ideal for fast local variables, and the `Heap`, intended for long-term dynamic objects. Inefficient management can lead to memory leaks, making techniques like garbage collection or manual memory handling in languages such as C absolutely critical."
     },
     "links": []
   },
   "architettura-fondamenti-della-programmazione-cp": {
     "it": {
-      "body": "L'unità centrale di elaborazione che esegue le istruzioni caricate in memoria tramite registri e cicli di clock."
+      "body": "CPU (Central Processing Unit) è il componente hardware principale che esegue le istruzioni dei programmi informatici attraverso operazioni logiche e aritmetiche. Si usa per elaborare i dati in tempo reale, fungendo da vero e proprio cervello del sistema durante ogni operazione eseguita.\n\nIl funzionamento si basa su cicli di clock che governano il recupero e l'esecuzione delle istruzioni caricate in memoria tramite i registri interni. Comprendere come la CPU interagisce con la cache e la memoria principale è fondamentale per scrivere codice performante e ottimizzato."
     },
     "en": {
-      "body": "The central processing unit executes instructions loaded into memory via registers and clock cycles."
+      "body": "The CPU (Central Processing Unit) is the primary hardware component that executes computer program instructions through logical and arithmetic operations. It is used to process data in real-time, acting as the core brain of the system during every single operation performed by the software.\n\nIts operation is based on clock cycles that govern the fetching and execution of instructions loaded into memory via internal registers. Understanding how the CPU interacts with the cache and main memory is fundamental for writing high-performance and optimized code."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-v": {
     "it": {
-      "body": "Le variabili sono spazi di memoria nominati utilizzati per memorizzare dati che possono essere modificati durante l'esecuzione del programma."
+      "body": "Le variabili sono spazi di memoria nominati utilizzati per memorizzare dati che possono essere letti o modificati durante l'esecuzione del programma. Si usano per mantenere lo stato dell'applicazione e gestire le informazioni necessarie per completare i calcoli o le logiche richieste.\n\nOgni variabile è definita da un identificatore univoco e, a seconda del linguaggio, da un tipo di dato specifico. Nel lavoro quotidiano, l'assegnazione corretta e l'uso di nomi descrittivi sono pratiche essenziali per mantenere il codice leggibile, manutenibile e privo di bug logici complessi."
     },
     "en": {
-      "body": "Variables are named memory spaces used to store data that can be modified during program execution."
+      "body": "Variables are named memory locations used to store data that can be read or modified during the execution of a program. They are used to maintain the application state and manage the information required to complete calculations or the specific business logic requested by the software.\n\nEach variable is defined by a unique identifier and, depending on the language, a specific data type. In daily development, proper assignment and the use of descriptive names are essential practices to keep the code readable, maintainable, and free of complex logic bugs."
     },
     "links": [],
     "diagram": "graph TD\n    V[Variabili] --> T[Tipizzazione]\n    V --> S[Scope]\n    T --> TD[Dinamica]\n    T --> TS[Statica]\n    S --> SL[Locale]\n    S --> SG[Globale]"
   },
   "variabili-tipi-di-dato-e-memoria-t": {
     "it": {
-      "body": "La tipizzazione definisce la classificazione dei dati, determinando quali operazioni possono essere eseguite su di essi."
+      "body": "La tipizzazione è il sistema di classificazione che definisce quali tipi di dati una variabile può contenere e quali operazioni sono permesse su di essi. Si usa per prevenire errori di programmazione, garantendo che il compilatore o l'interprete sappiano come manipolare correttamente i valori in memoria.\n\nQuesto concetto influenza direttamente la sicurezza e la flessibilità del codice, determinando se i controlli avvengono durante la compilazione o l'esecuzione. Una corretta gestione dei tipi permette di evitare comportamenti imprevisti e facilita l'integrazione tra diversi moduli software."
     },
     "en": {
-      "body": "Typing defines the classification of data, determining which operations can be performed on them."
+      "body": "Typing is the classification system that defines what types of data a variable can hold and which operations are permitted on them. It is used to prevent programming errors, ensuring that the compiler or interpreter knows how to correctly manipulate the values stored in memory.\n\nThis concept directly influences the safety and flexibility of the code, determining whether checks occur during compilation or execution. Proper type management allows developers to avoid unexpected behaviors and facilitates seamless integration between different software modules."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-s": {
     "it": {
-      "body": "Lo scope determina la visibilità e la durata di una variabile all'interno dei diversi blocchi di codice."
+      "body": "Lo scope (o ambito) definisce la visibilità e la durata di una variabile all'interno dei diversi blocchi di codice di un'applicazione. Si usa per limitare l'accesso ai dati, garantendo che le variabili siano accessibili solo dove necessario e prevenendo conflitti di nomi indesiderati.\n\nGestire correttamente lo scope è fondamentale per scrivere codice modulare e sicuro. Comprendere la differenza tra scope locale e globale aiuta a prevenire effetti collaterali, migliorando la leggibilità e facilitando il debug in progetti di grandi dimensioni o complessi."
     },
     "en": {
-      "body": "Scope determines the visibility and lifetime of a variable within different blocks of code."
+      "body": "Scope defines the visibility and lifetime of a variable within the different code blocks of an application. It is used to restrict data access, ensuring that variables are only accessible where necessary and preventing unwanted name collisions throughout the codebase.\n\nManaging scope correctly is fundamental for writing modular and secure code. Understanding the difference between local and global scope helps prevent side effects, improving overall readability and facilitating easier debugging in large or complex software projects."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-td": {
     "it": {
-      "body": "Il tipo della variabile viene determinato a runtime (es. Python, JS)."
+      "body": "La tipizzazione dinamica è un paradigma in cui il tipo di una variabile viene determinato automaticamente durante l'esecuzione del programma (runtime). Si usa per aumentare la velocità di sviluppo e la flessibilità, permettendo di riutilizzare le variabili con tipi di dati differenti senza dichiarazioni esplicite.\n\nLinguaggi come `Python` o `JavaScript` adottano questo approccio, rendendo il codice più conciso. Tuttavia, richiede maggiore attenzione durante i test, poiché errori di tipo possono emergere solo quando il codice viene effettivamente eseguito, rendendo cruciale una buona copertura di unit test."
     },
     "en": {
-      "body": "The variable type is determined at runtime, as seen in languages like Python and JavaScript."
+      "body": "Dynamic typing is a paradigm where the type of a variable is determined automatically during the execution of the program (runtime). It is used to increase development speed and flexibility, allowing developers to reuse variables with different data types without needing explicit declarations.\n\nLanguages like `Python` or `JavaScript` adopt this approach, making the code more concise. However, it requires greater attention during testing, as type errors may only emerge when the code is actually executed, making robust unit test coverage absolutely crucial."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-ts": {
     "it": {
-      "body": "Il tipo deve essere dichiarato esplicitamente o inferito a compile-time (es. Java, Rust)."
+      "body": "La tipizzazione statica è un sistema in cui il tipo di ogni variabile deve essere dichiarato esplicitamente o inferito dal compilatore prima dell'esecuzione. Si usa per garantire una maggiore sicurezza e stabilità, individuando errori di tipo già durante la fase di compilazione del codice.\n\nLinguaggi come `Java` o `Rust` utilizzano questo modello per ottimizzare le prestazioni e facilitare il refactoring. Grazie ai controlli rigidi, il compilatore può prevenire molti bug comuni, rendendo il software più robusto e facile da gestire in ambienti di produzione su larga scala."
     },
     "en": {
-      "body": "The type must be explicitly declared or inferred at compile-time, such as in Java and Rust."
+      "body": "Static typing is a system where the type of every variable must be explicitly declared or inferred by the compiler before execution. It is used to ensure greater safety and stability, catching type-related errors during the compilation phase rather than at runtime.\n\nLanguages like `Java` or `Rust` use this model to optimize performance and facilitate code refactoring. Thanks to strict checks, the compiler can prevent many common bugs, making the software more robust and easier to maintain in large-scale production environments."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-sl": {
     "it": {
-      "body": "Le variabili locali sono accessibili esclusivamente all'interno del blocco o della funzione in cui sono state definite."
+      "body": "Lo scope locale si riferisce a variabili che sono accessibili esclusivamente all'interno del blocco di codice o della funzione in cui sono state definite. Si usa per isolare i dati, evitando che le variabili interferiscano con altre parti del programma e riducendo il rischio di effetti collaterali.\n\nQueste variabili vengono solitamente create all'inizio della funzione e distrutte al termine della sua esecuzione, liberando memoria. L'uso corretto dello scope locale è una pratica di programmazione fondamentale per mantenere il codice pulito, modulare e facilmente testabile in ogni contesto."
     },
     "en": {
-      "body": "Local variables are accessible exclusively within the block or function where they were defined."
+      "body": "Local scope refers to variables that are accessible exclusively within the specific code block or function where they were defined. It is used to isolate data, preventing variables from interfering with other parts of the program and significantly reducing the risk of side effects.\n\nThese variables are typically created at the start of the function and destroyed upon its completion, freeing up memory. Proper use of local scope is a fundamental programming practice to keep the code clean, modular, and easily testable in any development context."
     },
     "links": []
   },
   "variabili-tipi-di-dato-e-memoria-sg": {
     "it": {
-      "body": "Variabili accessibili da qualsiasi parte del codice, spesso sconsigliate se usate eccessivamente."
+      "body": "Lo scope globale definisce variabili accessibili da qualsiasi parte del codice sorgente, indipendentemente dal blocco o dalla funzione in cui ci si trova. Si usa raramente per condividere configurazioni o stati comuni, ma il suo utilizzo eccessivo è generalmente sconsigliato per evitare dipendenze occulte.\n\nSebbene offrano comodità immediata, le variabili globali rendono il debug complesso perché il loro valore può essere alterato da qualsiasi modulo. È preferibile limitarne l'uso, preferendo il passaggio di parametri o l'iniezione di dipendenze per mantenere il codice più prevedibile e sicuro."
     },
     "en": {
-      "body": "Variables accessible from any part of the codebase, often discouraged if used excessively."
+      "body": "Global scope defines variables that are accessible from any part of the source code, regardless of the specific block or function being executed. It is rarely used to share common configurations or states, but its excessive use is generally discouraged to avoid hidden dependencies.\n\nAlthough they offer immediate convenience, global variables make debugging complex because their value can be altered by any module. It is preferable to limit their use, favoring parameter passing or dependency injection to keep the code more predictable and secure."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-c": {
     "it": {
-      "body": "Il controllo del flusso gestisce l'ordine di esecuzione delle istruzioni in base a condizioni e cicli."
+      "body": "Il controllo del flusso è il meccanismo fondamentale che determina l'ordine di esecuzione delle istruzioni all'interno di un programma. Si usa per gestire la logica applicativa, permettendo al software di deviare il percorso di esecuzione in base a condizioni dinamiche o di ripetere operazioni specifiche.\n\nNella pratica, questo concetto si traduce nell'uso di istruzioni condizionali e costrutti iterativi che governano il runtime. Gli sviluppatori utilizzano queste strutture per implementare algoritmi complessi, garantendo che il codice risponda correttamente agli input dell'utente e gestisca i dati in modo efficiente durante l'intero ciclo di vita dell'applicazione."
     },
     "en": {
-      "body": "Flow control manages the execution order of instructions based on conditions and loops."
+      "body": "Flow control is the fundamental mechanism that determines the execution order of instructions within a program. It is used to manage application logic, allowing software to deviate from the default execution path based on dynamic conditions or to repeat specific operations as needed throughout the program lifecycle.\n\nIn practice, this concept translates into the use of conditional statements and iterative constructs that govern runtime behavior. Developers use these structures to implement complex algorithms, ensuring that code responds correctly to user inputs and processes data efficiently."
     },
     "links": [],
     "diagram": "graph TD\n    C[Controllo Flusso] --> S[Selezione]\n    C --> I[Iterazione]\n    S --> IF[If / Else]\n    S --> SW[Switch / Match]\n    I --> WL[While]\n    I --> FL[For]"
   },
   "strutture-di-controllo-cicli-if-switch-for-while-s": {
     "it": {
-      "body": "La selezione permette al programma di prendere decisioni ed eseguire percorsi di codice differenti."
+      "body": "La selezione è una struttura di controllo che permette al programma di prendere decisioni logiche ed eseguire percorsi di codice differenti in base a specifiche condizioni. Si usa per implementare rami decisionali, garantendo che il software reagisca in modo appropriato a diversi stati o valori di input.\n\nOperativamente, la selezione si basa sulla valutazione di espressioni booleane che determinano quale blocco di codice deve essere eseguito. Utilizzando costrutti come `if`, `else` o `switch`, gli sviluppatori possono creare flussi di esecuzione flessibili che gestiscono casi limite e logiche di business complesse in modo strutturato."
     },
     "en": {
-      "body": "Selection allows the program to make decisions and execute different paths of code."
+      "body": "Selection is a control structure that allows a program to make logical decisions and execute different code paths based on specific conditions. It is used to implement decision branches, ensuring that software reacts appropriately to different states or input values during its execution.\n\nOperationally, selection relies on evaluating boolean expressions that determine which code block should run. By using constructs like `if`, `else`, or `switch`, developers can create flexible execution flows that handle edge cases and complex business logic in a highly structured and readable manner."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-i": {
     "it": {
-      "body": "L'iterazione consente di ripetere un blocco di codice finché una determinata condizione rimane vera."
+      "body": "L'iterazione è un costrutto di programmazione che consente di ripetere un blocco di istruzioni finché una determinata condizione rimane vera. Si usa per automatizzare compiti ripetitivi, come l'elaborazione di liste di dati o l'esecuzione di calcoli ciclici su grandi volumi di informazioni.\n\nNella pratica, l'iterazione viene implementata tramite cicli che verificano continuamente lo stato di una condizione di terminazione. Utilizzando comandi come `for`, `while` o `do-while`, il programmatore può processare collezioni di elementi in modo efficiente, evitando la duplicazione manuale del codice e riducendo drasticamente il rischio di errori logici."
     },
     "en": {
-      "body": "Iteration allows a block of code to be repeated as long as a certain condition remains true."
+      "body": "Iteration is a programming construct that allows a block of instructions to be repeated as long as a specific condition remains true. It is used to automate repetitive tasks, such as processing lists of data or performing cyclic calculations on large volumes of information within an application.\n\nIn practice, iteration is implemented through loops that continuously check the state of a termination condition. By using commands like `for`, `while`, or `do-while`, programmers can process collections of elements efficiently, avoiding manual code duplication and reducing the risk of logic errors."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-if": {
     "it": {
-      "body": "Permette di eseguire rami di codice diversi in base a una condizione booleana."
+      "body": "L'istruzione `if` / `else` è il costrutto di base utilizzato per eseguire rami di codice alternativi in base alla valutazione di una condizione booleana. Si usa per implementare la logica condizionale, permettendo al programma di reagire in modo diverso a seconda che un test logico risulti vero o falso.\n\nNel lavoro quotidiano, questa struttura è essenziale per gestire validazioni di input, permessi di accesso o stati dell'interfaccia utente. Gli sviluppatori concatenano spesso queste istruzioni tramite `else if` per gestire scenari con molteplici possibilità, garantendo che ogni caso specifico venga intercettato e gestito correttamente dal flusso logico."
     },
     "en": {
-      "body": "Allows different branches of code to be executed based on a boolean condition."
+      "body": "The `if` / `else` statement is the basic construct used to execute alternative code branches based on the evaluation of a boolean condition. It is used to implement conditional logic, allowing the program to react differently depending on whether a logical test evaluates to true or false.\n\nIn daily work, this structure is essential for handling input validation, access permissions, or UI states. Developers often chain these statements using `else if` to manage scenarios with multiple possibilities, ensuring that every specific case is captured and handled correctly by the logical flow."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-sw": {
     "it": {
-      "body": "Selezione basata su pattern matching o valori discreti (JS switch / Python 3.10 match)."
+      "body": "Lo `switch` o `match` è una struttura di controllo che permette la selezione di un blocco di codice basandosi sul valore di una variabile o su pattern matching avanzati. Si usa per sostituire lunghe catene di `if` / `else if` quando si deve confrontare una singola espressione con molti valori discreti possibili.\n\nQuesto costrutto rende il codice più leggibile e manutenibile, specialmente quando si gestiscono stati di macchine a stati o comandi utente. Linguaggi moderni hanno evoluto il classico `switch` in `match` espansivi, capaci di destrutturare dati complessi e rendere la logica di selezione estremamente potente e dichiarativa."
     },
     "en": {
-      "body": "Selection based on pattern matching or discrete values like JavaScript switch or Python match."
+      "body": "The `switch` or `match` statement is a control structure that allows for selecting a code block based on the value of a variable or advanced pattern matching. It is used to replace long chains of `if` / `else if` statements when comparing a single expression against many possible discrete values.\n\nThis construct makes code more readable and maintainable, especially when handling state machines or user commands. Modern languages have evolved the classic `switch` into expansive `match` statements, capable of destructuring complex data and making selection logic extremely powerful and declarative."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-wl": {
     "it": {
-      "body": "Il ciclo while ripete un blocco di istruzioni finché la condizione associata risulta vera."
+      "body": "Il ciclo `while` è una struttura iterativa che ripete un blocco di istruzioni finché la condizione associata risulta vera. Si usa quando il numero di iterazioni non è noto a priori e dipende dall'evoluzione dinamica dello stato del programma durante l'esecuzione.\n\nNella pratica, è fondamentale prestare attenzione alla condizione di uscita per evitare loop infiniti che bloccherebbero l'applicazione. Gli sviluppatori utilizzano il `while` per gestire attese, monitoraggio di risorse o processi che devono continuare finché non si verifica un evento specifico, garantendo un controllo preciso sul flusso di esecuzione."
     },
     "en": {
-      "body": "The while loop repeats a block of instructions as long as the associated condition is true."
+      "body": "The `while` loop is an iterative structure that repeats a block of instructions as long as the associated condition remains true. It is used when the number of iterations is not known in advance and depends on the dynamic evolution of the program state during execution.\n\nIn practice, it is crucial to pay attention to the exit condition to avoid infinite loops that would hang the application. Developers use `while` to handle waiting, resource monitoring, or processes that must continue until a specific event occurs, ensuring precise control over the execution flow."
     },
     "links": []
   },
   "strutture-di-controllo-cicli-if-switch-for-while-fl": {
     "it": {
-      "body": "Iterazione su una sequenza (range, lista, array) con un numero di passi spesso predefinito."
+      "body": "Il ciclo `for` è un costrutto di iterazione utilizzato per ripetere un blocco di codice su una sequenza definita, come un range, una lista o un array. Si usa quando il numero di iterazioni è noto o quando si deve attraversare una collezione di elementi in modo sequenziale.\n\nQuesto ciclo è lo standard per l'elaborazione di dati strutturati, permettendo di accedere a ogni elemento tramite un indice o un iteratore. Grazie alla sua sintassi compatta, il `for` riduce la verbosità del codice e facilita operazioni comuni come la trasformazione di array o la generazione di sequenze numeriche in modo pulito e performante."
     },
     "en": {
-      "body": "Iteration over a sequence (range, list, array) with a number of steps that is often predefined."
+      "body": "The `for` loop is an iteration construct used to repeat a block of code over a defined sequence, such as a range, list, or array. It is used when the number of iterations is known or when one needs to traverse a collection of elements in a sequential manner.\n\nThis loop is the standard for processing structured data, allowing access to each element via an index or an iterator. Thanks to its compact syntax, the `for` loop reduces code verbosity and facilitates common operations like array transformation or generating numeric sequences in a clean and performant way."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-f": {
     "it": {
-      "body": "Approfondimento su \"Funzioni\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+      "body": "Le funzioni sono blocchi di codice riutilizzabili progettati per eseguire un compito specifico all'interno di un'applicazione. Si usano per promuovere la modularità, ridurre la duplicazione del codice e migliorare la leggibilità, permettendo di isolare logiche complesse in unità gestibili.\n\nNella pratica, una funzione accetta input tramite parametri e può restituire un risultato dopo l'elaborazione. Gli sviluppatori le utilizzano per costruire architetture software scalabili, dove ogni funzione ha una responsabilità singola e ben definita, facilitando il testing unitario e la manutenzione del sistema nel lungo periodo."
     },
     "en": {
-      "body": "In-depth look at \"Functions\" within the Functions, Scope, Call Stack, and Recursion module."
+      "body": "Functions are reusable blocks of code designed to perform a specific task within an application. They are used to promote modularity, reduce code duplication, and improve readability, allowing developers to isolate complex logic into manageable and testable units.\n\nIn practice, a function accepts input via parameters and can return a result after processing. Developers use them to build scalable software architectures, where each function has a single, well-defined responsibility, facilitating unit testing and long-term system maintenance."
     },
     "links": [],
     "diagram": "graph LR\n    F[Funzioni] --> D[Dichiarazione]\n    F --> S[Scope]\n    F --> R[Ritorno]\n    F --> RE[Ricorsione]\n    RE --> BA[Caso Base]\n    RE --> RI[Passo Ricorsivo]"
   },
   "funzioni-scope-call-stack-e-ricorsione-d": {
     "it": {
-      "body": "Definizione della logica riutilizzabile con nome e parametri."
+      "body": "La dichiarazione di una funzione è l'atto di definire la logica riutilizzabile, assegnandole un nome e specificando i parametri necessari per il suo funzionamento. Si usa per creare componenti software che possono essere invocati in punti diversi del programma, centralizzando la logica di business.\n\nDurante la dichiarazione, il programmatore stabilisce l'interfaccia della funzione, definendo cosa essa riceve in input e cosa produce in output. Questo processo è fondamentale per l'astrazione, poiché permette di nascondere i dettagli implementativi dietro un nome significativo, rendendo il codice più espressivo e facile da comprendere per altri membri del team."
     },
     "en": {
-      "body": "Definition of reusable logic with a name and parameters."
+      "body": "Function declaration is the act of defining reusable logic, assigning it a name, and specifying the parameters necessary for its operation. It is used to create software components that can be invoked at different points in the program, centralizing business logic.\n\nDuring declaration, the programmer establishes the function's interface, defining what it receives as input and what it produces as output. This process is fundamental for abstraction, as it allows hiding implementation details behind a meaningful name, making the code more expressive and easier for other team members to understand."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-s": {
     "it": {
-      "body": "Regole che determinano dove una variabile è visibile (locale vs globale)."
+      "body": "Lo scope (ambito) è l'insieme di regole che determina la visibilità e l'accessibilità delle variabili all'interno di diverse parti di un programma. Si usa per gestire il ciclo di vita dei dati, evitando conflitti di nomi e garantendo che le variabili siano accessibili solo dove strettamente necessario.\n\nEsistono principalmente lo scope globale, dove le variabili sono visibili ovunque, e lo scope locale, limitato a funzioni o blocchi specifici. Comprendere come le variabili vengono risolte all'interno di questi ambiti è cruciale per prevenire bug subdoli e scrivere codice sicuro, specialmente in linguaggi che utilizzano chiusure o scope lessicali complessi."
     },
     "en": {
-      "body": "Rules that determine where a variable is visible (local vs global)."
+      "body": "Scope is the set of rules that determines the visibility and accessibility of variables within different parts of a program. It is used to manage the lifecycle of data, preventing naming conflicts and ensuring that variables are accessible only where they are strictly needed.\n\nThere are primarily global scope, where variables are visible everywhere, and local scope, limited to specific functions or blocks. Understanding how variables are resolved within these scopes is crucial for preventing subtle bugs and writing secure code, especially in languages that utilize closures or complex lexical scoping."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-r": {
     "it": {
-      "body": "Approfondimento su \"Ritorno\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+      "body": "Il 'return' è l'istruzione fondamentale che permette a una funzione di terminare la propria esecuzione e restituire un valore specifico al chiamante. Si usa per passare il risultato di un calcolo o di un'elaborazione logica al contesto che ha invocato la funzione stessa.\n\nNella pratica, l'uso della parola chiave `return` interrompe immediatamente il flusso di esecuzione della funzione corrente. Se non viene specificato alcun valore, la funzione restituisce `undefined` o `null` a seconda del linguaggio, rendendo il controllo del flusso essenziale per la modularità del codice."
     },
     "en": {
-      "body": "In-depth look at \"Return\" within the Functions, Scope, Call Stack, and Recursion module."
+      "body": "The 'return' statement is the fundamental instruction that allows a function to terminate its execution and pass a specific value back to the caller. It is used to provide the result of a calculation or logical processing back to the context that invoked the function.\n\nIn practice, using the `return` keyword immediately halts the execution flow of the current function. If no value is specified, the function returns `undefined` or `null` depending on the language, making flow control essential for maintaining clean and modular code."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-re": {
     "it": {
-      "body": "Una funzione che chiama se stessa per risolvere una versione più piccola dello stesso problema."
+      "body": "La ricorsione è una tecnica di programmazione in cui una funzione chiama se stessa per risolvere una versione più piccola e gestibile dello stesso problema. Si usa per semplificare algoritmi complessi che presentano una struttura auto-simile, evitando cicli iterativi espliciti.\n\nNella pratica, ogni chiamata ricorsiva aggiunge un nuovo frame al call stack, riducendo progressivamente l'input fino a raggiungere una condizione di terminazione. È fondamentale gestire correttamente la profondità dello stack per evitare errori di tipo `stack overflow` durante l'esecuzione."
     },
     "en": {
-      "body": "A function that calls itself to solve a smaller version of the same problem."
+      "body": "Recursion is a programming technique where a function calls itself to solve a smaller and more manageable version of the same problem. It is used to simplify complex algorithms that exhibit a self-similar structure, effectively avoiding the need for explicit iterative loops.\n\nIn practice, each recursive call adds a new frame to the call stack, progressively reducing the input until a base condition is met. It is crucial to manage stack depth correctly to prevent `stack overflow` errors during the execution of the recursive logic."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-ba": {
     "it": {
-      "body": "La condizione di terminazione in una funzione ricorsiva per evitare loop infiniti."
+      "body": "Il caso base (base case) è la condizione di terminazione obbligatoria all'interno di una funzione ricorsiva per interrompere la catena di chiamate. Si usa per definire il punto in cui il problema è diventato così semplice da poter essere risolto direttamente senza ulteriori ricorsioni.\n\nNella pratica, senza un caso base ben definito, la funzione continuerebbe a chiamare se stessa all'infinito, causando un esaurimento della memoria del call stack. Implementare correttamente questa condizione è vitale per garantire che l'algoritmo termini in modo sicuro e prevedibile."
     },
     "en": {
-      "body": "The termination condition in a recursive function to prevent infinite loops."
+      "body": "The base case is the mandatory termination condition within a recursive function used to break the chain of self-invocations. It is used to define the point where the problem becomes simple enough to be solved directly without requiring any further recursion.\n\nIn practice, without a properly defined base case, the function would continue to call itself indefinitely, eventually causing a stack memory exhaustion. Implementing this condition correctly is vital to ensure that the algorithm terminates in a safe and predictable manner."
     },
     "links": []
   },
   "funzioni-scope-call-stack-e-ricorsione-ri": {
     "it": {
-      "body": "Approfondimento su \"Passo Ricorsivo\" nel modulo Funzioni, Scope, Call Stack e Ricorsione."
+      "body": "Il passo ricorsivo è la parte dell'algoritmo in cui la funzione richiama se stessa con un input modificato, avvicinandosi progressivamente al caso base. Si usa per scomporre un problema complesso in sottoproblemi più piccoli, mantenendo la logica coerente attraverso ogni iterazione.\n\nNella pratica, il passo ricorsivo deve garantire che l'input cambi a ogni chiamata, riducendo la complessità del compito. È essenziale che ogni passaggio elabori una porzione del problema, accumulando i risultati parziali che verranno poi combinati al termine della ricorsione."
     },
     "en": {
-      "body": "In-depth look at \"Recursive Step\" within the Functions, Scope, Call Stack, and Recursion module."
+      "body": "The recursive step is the part of the algorithm where the function calls itself with a modified input, progressively moving closer to the base case. It is used to break down a complex problem into smaller sub-problems, maintaining consistent logic through each iteration.\n\nIn practice, the recursive step must ensure that the input changes with every call, reducing the complexity of the task. It is essential that each step processes a portion of the problem, accumulating partial results that will eventually be combined once the recursion concludes."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-ds": {
     "it": {
-      "body": "Approfondimento su \"Strutture Dati\" nel modulo Strutture Dati Lineari e Non-Lineari."
+      "body": "Le strutture dati sono formati organizzati per archiviare, gestire e manipolare i dati in modo efficiente all'interno di un programma. Si usano per ottimizzare le prestazioni delle applicazioni, garantendo che le operazioni di lettura, scrittura e ricerca siano eseguite nel minor tempo possibile.\n\nNella pratica, la scelta della struttura dati corretta, come `array`, `linked list` o `hash table`, dipende dal caso d'uso specifico e dalla complessità computazionale richiesta. Una buona progettazione delle strutture dati è il pilastro fondamentale per scrivere software scalabile e performante."
     },
     "en": {
-      "body": "In-depth look at \"Data Structures\" within the Linear and Non-Linear Data Structures module."
+      "body": "Data structures are organized formats used to store, manage, and manipulate data efficiently within a software program. They are used to optimize application performance, ensuring that read, write, and search operations are executed in the shortest possible time.\n\nIn practice, choosing the correct data structure, such as `arrays`, `linked lists`, or `hash tables`, depends on the specific use case and the required computational complexity. Proper design of data structures is the fundamental pillar for writing scalable and high-performance software."
     },
     "links": [],
     "diagram": "graph TD\n    DS[Strutture Dati] --> AR[Array]\n    DS --> LL[Linked List]\n    DS --> ST[Stack]\n    DS --> QU[Queue]\n    DS --> HT[Hash Table]\n    DS --> GR[Graph]\n    DS --> TR[Tree]"
   },
   "strutture-dati-lineari-e-non-lineari-ar": {
     "it": {
-      "body": "Memorizzano gli elementi in posizioni di memoria contigue, permettendo un accesso rapido tramite indice (O(1))."
+      "body": "Un array è una struttura dati lineare che memorizza gli elementi in posizioni di memoria contigue, permettendo un accesso rapido tramite indice. Si usa quando è necessario gestire collezioni di dati di dimensione fissa o variabile con accesso casuale immediato.\n\nNella pratica, gli array offrono una complessità temporale di `O(1)` per l'accesso agli elementi, rendendoli estremamente efficienti per operazioni di lettura. Tuttavia, l'inserimento o la rimozione di elementi in posizioni centrali può essere costoso poiché richiede lo spostamento dei dati successivi."
     },
     "en": {
-      "body": "They store elements in contiguous memory locations, allowing fast access via index (O(1))."
+      "body": "An array is a linear data structure that stores elements in contiguous memory locations, allowing for fast access via index. It is used when you need to manage collections of data of fixed or variable size that require immediate random access.\n\nIn practice, arrays offer `O(1)` time complexity for element access, making them extremely efficient for read operations. However, inserting or removing elements in the middle of the structure can be costly, as it requires shifting the subsequent data elements in memory."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-ll": {
     "it": {
-      "body": "Nodi non contigui collegati tramite puntatori. Permette inserimenti e cancellazioni efficienti."
+      "body": "Una linked list (lista concatenata) è una struttura dati lineare composta da nodi non contigui collegati tra loro tramite puntatori. Si usa per gestire collezioni di dati dove le operazioni di inserimento e cancellazione frequenti sono necessarie, superando i limiti degli array.\n\nNella pratica, ogni nodo contiene il dato e un riferimento al nodo successivo, permettendo una gestione dinamica della memoria senza dover ridimensionare l'intera struttura. Sebbene l'accesso agli elementi sia `O(n)`, la manipolazione dei puntatori rende le modifiche molto rapide."
     },
     "en": {
-      "body": "Non-contiguous nodes connected via pointers. It allows efficient insertions and deletions."
+      "body": "A linked list is a linear data structure composed of non-contiguous nodes connected to each other via pointers. It is used to manage collections of data where frequent insertion and deletion operations are required, effectively overcoming the limitations of static arrays.\n\nIn practice, each node contains the data and a reference to the next node, allowing for dynamic memory management without needing to resize the entire structure. Although element access is `O(n)`, pointer manipulation makes modifications very fast and efficient."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-st": {
     "it": {
-      "body": "Struttura 'Last In First Out'. L'ultimo elemento inserito è il primo a essere rimosso. Usato per la gestione delle chiamate a funzione."
+      "body": "Uno stack è una struttura dati lineare basata sul principio LIFO (Last In First Out), dove l'ultimo elemento inserito è il primo a essere rimosso. Si usa per gestire flussi di esecuzione, come la gestione delle chiamate a funzione o il meccanismo di 'undo' negli editor.\n\nNella pratica, le operazioni principali sono `push` per aggiungere un elemento e `pop` per rimuovere l'ultimo inserito. È una struttura fondamentale per il call stack del sistema, che tiene traccia dei contesti di esecuzione attivi durante l'esecuzione di un programma complesso."
     },
     "en": {
-      "body": "'Last In First Out' structure. The last element inserted is the first to be removed, used for function call management."
+      "body": "A stack is a linear data structure based on the LIFO (Last In First Out) principle, where the last element added is the first one to be removed. It is used to manage execution flows, such as handling function calls or the 'undo' mechanism in text editors.\n\nIn practice, the primary operations are `push` to add an element and `pop` to remove the most recently added one. It is a fundamental structure for the system's call stack, which tracks active execution contexts during the runtime of a complex software program."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-qu": {
     "it": {
-      "body": "Struttura 'First In First Out'. Il primo elemento inserito è il primo a uscire. Tipico delle code di stampa o task scheduling."
+      "body": "Una queue è una struttura dati lineare basata sul principio FIFO (First In First Out), dove il primo elemento inserito è il primo a uscire. Si usa per gestire code di stampa, task scheduling o qualsiasi scenario in cui l'ordine di arrivo deve essere rigorosamente rispettato.\n\nNella pratica, le operazioni chiave includono `enqueue` per aggiungere in coda e `dequeue` per rimuovere dalla testa. Questa struttura garantisce che i processi vengano elaborati in modo equo, evitando che le richieste più vecchie vengano ignorate dal sistema di gestione dei task."
     },
     "en": {
-      "body": "'First In First Out' structure. The first element inserted is the first to exit, typical of print queues or task scheduling."
+      "body": "A queue is a linear data structure based on the FIFO (First In First Out) principle, where the first element added is the first one to be removed. It is used to manage print queues, task scheduling, or any scenario where the order of arrival must be strictly respected.\n\nIn practice, key operations include `enqueue` to add to the back and `dequeue` to remove from the front. This structure ensures that processes are handled fairly, preventing older requests from being ignored by the task management system during high-load scenarios."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-ht": {
     "it": {
-      "body": "Mappa chiavi a valori tramite una funzione di hash, garantendo ricerche estremamente veloci."
+      "body": "Una hash table è una struttura dati non lineare che mappa chiavi a valori tramite una funzione di hash, garantendo ricerche estremamente veloci. Si usa per implementare dizionari, cache e database in memoria dove la velocità di recupero dei dati è la priorità assoluta.\n\nNella pratica, la funzione di hash calcola un indice basato sulla chiave, permettendo un accesso quasi istantaneo ai dati con una complessità media di `O(1)`. È fondamentale gestire le collisioni, ovvero quando chiavi diverse generano lo stesso hash, utilizzando tecniche come il concatenamento."
     },
     "en": {
-      "body": "Maps keys to values using a hash function, ensuring extremely fast lookups."
+      "body": "A hash table is a non-linear data structure that maps keys to values using a hash function, ensuring extremely fast search operations. It is used to implement dictionaries, caches, and in-memory databases where data retrieval speed is the absolute priority.\n\nIn practice, the hash function calculates an index based on the key, allowing for near-instant data access with an average complexity of `O(1)`. It is crucial to handle collisions, which occur when different keys generate the same hash, typically by using techniques like chaining."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-gr": {
     "it": {
-      "body": "Insieme di nodi (vertici) e archi che li collegano. Usato per modellare reti sociali, mappe stradali, ecc."
+      "body": "Un Grafo (Graph) è una struttura dati non lineare composta da un insieme di nodi, chiamati vertici, collegati tra loro da archi che rappresentano le relazioni. Si usa per modellare sistemi complessi come reti sociali, mappe stradali o topologie di rete, permettendo di analizzare le connessioni tra entità.\n\nNella pratica, i grafi vengono implementati tramite liste di adiacenza o matrici di adiacenza per gestire le relazioni. Algoritmi fondamentali come `BFS` (Breadth-First Search) e `DFS` (Depth-First Search) sono essenziali per attraversare il grafo, trovare percorsi minimi o rilevare cicli all'interno della struttura."
     },
     "en": {
-      "body": "Set of nodes (vertices) and edges connecting them. Used to model social networks, road maps, etc."
+      "body": "A Graph is a non-linear data structure consisting of a set of nodes, called vertices, connected by edges that represent relationships between them. It is used to model complex systems such as social networks, road maps, or network topologies, allowing developers to analyze and traverse the intricate connections between various entities.\n\nIn practice, graphs are implemented using adjacency lists or adjacency matrices to manage these relationships efficiently. Fundamental algorithms like `BFS` (Breadth-First Search) and `DFS` (Depth-First Search) are essential for traversing the graph, finding the shortest paths, or detecting cycles within the structure."
     },
     "links": []
   },
   "strutture-dati-lineari-e-non-lineari-tr": {
     "it": {
-      "body": "Struttura gerarchica con un nodo radice e nodi figli. I Binary Search Trees (BST) sono fondamentali per ricerche rapide."
+      "body": "Un Albero (Tree) è una struttura dati gerarchica composta da un nodo radice e diversi nodi figli disposti su più livelli. Si usa per organizzare dati in modo gerarchico, facilitando operazioni di ricerca, inserimento e cancellazione che risultano molto più efficienti rispetto a strutture lineari.\n\nI Binary Search Trees (BST) sono una variante fondamentale dove ogni nodo ha al massimo due figli, garantendo ricerche rapide grazie all'ordinamento intrinseco. Tecniche di attraversamento come `in-order`, `pre-order` e `post-order` permettono di esplorare sistematicamente tutti i nodi della struttura durante l'elaborazione."
     },
     "en": {
-      "body": "Hierarchical structure featuring a root node and child nodes. Binary Search Trees (BST) are fundamental for performing rapid searches."
+      "body": "A Tree is a hierarchical data structure consisting of a root node and several child nodes arranged across multiple levels. It is used to organize data in a hierarchical manner, facilitating search, insertion, and deletion operations that are significantly more efficient compared to linear data structures like arrays or linked lists.\n\nBinary Search Trees (BST) are a fundamental variant where each node has at most two children, ensuring fast searches due to their intrinsic ordering. Traversal techniques such as `in-order`, `pre-order`, and `post-order` allow developers to systematically explore all nodes within the structure during processing."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-al": {
     "it": {
-      "body": "Approfondimento dettagliato sugli algoritmi all'interno del modulo dedicato alla ricerca, all'ordinamento e alla complessità computazionale."
+      "body": "Un algoritmo è una sequenza finita e ben definita di istruzioni logiche utilizzate per risolvere un problema specifico o eseguire un calcolo. Si usa per automatizzare processi decisionali e manipolare dati in modo deterministico, garantendo che il software produca risultati corretti partendo da input definiti.\n\nNel lavoro quotidiano, la scelta dell'algoritmo giusto dipende dal contesto e dai vincoli di memoria o tempo di esecuzione. Gli sviluppatori valutano l'efficienza analizzando il comportamento del codice con grandi volumi di dati, ottimizzando cicli e condizioni per evitare colli di bottiglia nelle prestazioni complessive dell'applicazione."
     },
     "en": {
-      "body": "Detailed exploration of algorithms within the module dedicated to searching, sorting, and computational complexity."
+      "body": "An algorithm is a finite and well-defined sequence of logical instructions used to solve a specific problem or perform a computation. It is used to automate decision-making processes and manipulate data in a deterministic way, ensuring that software produces correct results starting from well-defined inputs.\n\nIn daily development, choosing the right algorithm depends on the context and specific memory or execution time constraints. Developers evaluate efficiency by analyzing code behavior with large datasets, optimizing loops and conditional logic to prevent performance bottlenecks within the overall application architecture."
     },
     "links": [],
     "diagram": "graph TD\n    AL[Algoritmi] --> AN[Asymptotic Notation]\n    AL --> SO[Sorting]\n    AL --> SE[Searching]\n    AL --> RE[Recursion]\n    AN --> BO[Big O / Theta / Omega]\n    SO --> BU[Bubble / Insertion / Selection]\n    SO --> AD[Merge / Quick / Heap Sort]\n    SE --> LS[Linear Search]\n    SE --> BS[Binary Search]\n    AL --> GR[Graph Algorithms]\n    GR --> BFS[BFS / DFS]\n    GR --> DI[Dijkstra / A*]"
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-an": {
     "it": {
-      "body": "Analisi formale del comportamento degli algoritmi in termini di efficienza asintotica e consumo di risorse."
+      "body": "La notazione asintotica è un linguaggio matematico formale utilizzato per descrivere il comportamento di un algoritmo quando la dimensione dell'input tende all'infinito. Si usa per confrontare l'efficienza teorica di diverse soluzioni, permettendo di prevedere come cresceranno i tempi di esecuzione o il consumo di memoria.\n\nQuesta analisi si concentra sul caso peggiore, medio o migliore, utilizzando simboli come `O`, `Ω` e `Θ` per definire i limiti superiori e inferiori. Comprendere questi concetti è cruciale per scrivere codice scalabile, poiché aiuta a identificare quali algoritmi diventeranno inaccettabilmente lenti all'aumentare del carico di lavoro."
     },
     "en": {
-      "body": "Formal analysis of algorithmic behavior in terms of asymptotic efficiency and resource consumption."
+      "body": "Asymptotic notation is a formal mathematical language used to describe the behavior of an algorithm as the input size tends toward infinity. It is used to compare the theoretical efficiency of different solutions, allowing developers to predict how execution times or memory consumption will grow as the dataset scales.\n\nThis analysis focuses on worst, average, or best-case scenarios, using symbols like `O`, `Ω`, and `Θ` to define upper and lower bounds. Understanding these concepts is crucial for writing scalable code, as it helps identify which algorithms will become unacceptably slow as the workload increases significantly."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-so": {
     "it": {
-      "body": "Studio delle tecniche e delle strategie per organizzare gli elementi di una collezione in un ordine specifico."
+      "body": "L'ordinamento (Sorting) è il processo di organizzazione degli elementi di una collezione in una sequenza specifica, solitamente numerica o alfabetica. Si usa per facilitare la ricerca di informazioni, migliorare la leggibilità dei dati e ottimizzare le prestazioni di altri algoritmi che richiedono input pre-ordinati.\n\nEsistono numerosi algoritmi di ordinamento, ognuno con caratteristiche diverse in termini di complessità temporale e spaziale. La scelta tra un approccio semplice come `Bubble Sort` o uno avanzato come `Quick Sort` dipende dalla dimensione del set di dati e dalla necessità di mantenere la stabilità dell'ordine originale tra elementi uguali."
     },
     "en": {
-      "body": "Study of techniques and strategies used to organize elements of a collection into a specific order."
+      "body": "Sorting is the process of organizing elements within a collection into a specific sequence, typically numerical or alphabetical. It is used to facilitate information retrieval, improve data readability, and optimize the performance of other algorithms that rely on pre-sorted input to function correctly.\n\nThere are numerous sorting algorithms, each with different characteristics regarding time and space complexity. The choice between a simple approach like `Bubble Sort` or an advanced one like `Quick Sort` depends on the dataset size and the requirement to maintain the stability of the original order among equal elements."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-se": {
     "it": {
-      "body": "Metodologie fondamentali per individuare la presenza e la posizione di elementi specifici all'interno di strutture dati."
+      "body": "La ricerca (Searching) è l'insieme di metodologie algoritmiche utilizzate per individuare la presenza o la posizione di un elemento specifico all'interno di una struttura dati. Si usa per interrogare database, trovare record in liste o navigare tra i nodi di un albero, garantendo un accesso rapido alle informazioni necessarie.\n\nGli algoritmi variano dalla semplice ricerca lineare, che controlla ogni elemento uno per uno, alla ricerca binaria, molto più veloce su insiemi ordinati. La scelta della tecnica corretta è fondamentale per mantenere l'applicazione reattiva, specialmente quando si lavora con grandi volumi di dati che richiedono tempi di risposta minimi."
     },
     "en": {
-      "body": "Fundamental methodologies for locating the presence and position of specific elements within data structures."
+      "body": "Searching is the set of algorithmic methodologies used to determine the presence or position of a specific element within a data structure. It is used to query databases, find records in lists, or navigate through tree nodes, ensuring quick access to the necessary information required by the application.\n\nAlgorithms range from simple linear search, which checks every element one by one, to binary search, which is significantly faster on sorted sets. Choosing the correct technique is critical for keeping the application responsive, especially when dealing with large volumes of data that require minimal response times."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-re": {
     "it": {
-      "body": "Tecnica in cui una funzione chiama se stessa per risolvere sottoproblemi più piccoli."
+      "body": "La ricorsione è una tecnica di programmazione in cui una funzione risolve un problema richiamando se stessa con un input ridotto. Si usa per semplificare la risoluzione di problemi complessi che possono essere suddivisi in sottoproblemi identici, rendendo il codice più leggibile e conciso rispetto a soluzioni iterative.\n\nOgni funzione ricorsiva deve includere un caso base per terminare l'esecuzione ed evitare stack overflow infiniti. È ampiamente utilizzata in strutture dati come alberi e grafi, dove l'esplorazione dei nodi segue naturalmente una logica di auto-richiamo, facilitando l'implementazione di algoritmi di attraversamento profondi."
     },
     "en": {
-      "body": "Technique in which a function calls itself in order to solve smaller subproblems."
+      "body": "Recursion is a programming technique where a function solves a problem by calling itself with a smaller input. It is used to simplify the resolution of complex problems that can be broken down into identical subproblems, making the code more readable and concise compared to traditional iterative solutions.\n\nEvery recursive function must include a base case to terminate execution and prevent infinite stack overflows. It is widely used in data structures like trees and graphs, where node exploration naturally follows a self-calling logic, facilitating the implementation of deep traversal algorithms."
     },
     "links": [],
     "notePath": "01_Fondamenti_Programmazione/Algoritmi/Ricorsione.md"
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bo": {
     "it": {
-      "body": "Linguaggio matematico per descrivere l'efficienza nel tempo e nello spazio di un algoritmo all'aumentare dell'input."
+      "body": "La Big O Notation è un linguaggio matematico utilizzato per descrivere l'efficienza di un algoritmo in termini di tempo di esecuzione o spazio di memoria richiesto. Si usa per valutare come le prestazioni di un programma peggiorano all'aumentare della quantità di dati in input, permettendo confronti oggettivi tra soluzioni.\n\nQuesta notazione definisce il limite superiore del tempo di esecuzione, identificando classi di complessità come `O(1)`, `O(n)` o `O(n log n)`. Gli ingegneri la utilizzano per identificare colli di bottiglia nel codice e garantire che le applicazioni rimangano performanti anche quando il volume di dati cresce esponenzialmente."
     },
     "en": {
-      "body": "Mathematical language used to describe the time and space efficiency of an algorithm as the input grows."
+      "body": "Big O Notation is a mathematical language used to describe the efficiency of an algorithm in terms of execution time or memory space required. It is used to evaluate how a program's performance degrades as the amount of input data increases, allowing for objective comparisons between different technical solutions.\n\nThis notation defines the upper bound of execution time, identifying complexity classes such as `O(1)`, `O(n)`, or `O(n log n)`. Engineers use it to identify bottlenecks in the code and ensure that applications remain performant even when the volume of data grows exponentially over time."
     },
     "links": [],
     "notePath": "01_Fondamenti_Programmazione/Algoritmi/Big_O_Notation.md"
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bu": {
     "it": {
-      "body": "Analisi dei metodi di ordinamento elementari basati su confronti iterativi e scambi successivi."
+      "body": "Gli algoritmi di ordinamento elementari come Bubble, Insertion e Selection Sort sono metodi base per organizzare sequenze di dati tramite confronti e scambi iterativi. Si usano principalmente a scopo didattico o per gestire dataset estremamente piccoli dove la semplicità di implementazione prevale sull'efficienza computazionale.\n\nQuesti algoritmi hanno solitamente una complessità quadratica `O(n^2)`, il che li rende inadatti per grandi volumi di dati. Nel lavoro reale, vengono spesso sostituiti da algoritmi più avanzati, ma comprendere il loro funzionamento è essenziale per afferrare i concetti fondamentali di manipolazione degli array e gestione dei cicli nidificati."
     },
     "en": {
-      "body": "Analysis of elementary sorting methods based on iterative comparisons and successive swaps."
+      "body": "Elementary sorting algorithms like Bubble, Insertion, and Selection Sort are basic methods for organizing data sequences through iterative comparisons and swaps. They are primarily used for educational purposes or for handling extremely small datasets where implementation simplicity outweighs the need for computational efficiency.\n\nThese algorithms typically have a quadratic complexity of `O(n^2)`, making them unsuitable for large volumes of data. In real-world scenarios, they are often replaced by more advanced algorithms, but understanding their mechanics is essential for grasping the fundamental concepts of array manipulation and nested loop management."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ad": {
     "it": {
-      "body": "Algoritmi tipo Merge Sort o Quick Sort che usano il paradigma 'Divide et Impera' per efficienza O(n log n)."
+      "body": "L'ordinamento avanzato comprende algoritmi come Merge Sort e Quick Sort che utilizzano il paradigma 'Divide et Impera' per ottenere prestazioni superiori. Si usano per gestire grandi moli di dati in modo efficiente, riducendo drasticamente il numero di operazioni necessarie rispetto agli algoritmi di base.\n\nQuesti metodi raggiungono una complessità temporale ottimale di `O(n log n)`, rendendoli lo standard industriale per librerie di sistema e applicazioni ad alte prestazioni. Sfruttando la ricorsione per suddividere il problema in parti più piccole, garantiscono una scalabilità eccellente anche quando il numero di elementi da ordinare diventa molto elevato."
     },
     "en": {
-      "body": "Algorithms such as Merge Sort or Quick Sort that utilize the 'Divide and Conquer' paradigm to achieve O(n log n) efficiency."
+      "body": "Advanced sorting includes algorithms like Merge Sort and Quick Sort that utilize the 'Divide and Conquer' paradigm to achieve superior performance. They are used to handle large volumes of data efficiently, drastically reducing the number of operations required compared to basic sorting algorithms.\n\nThese methods achieve an optimal time complexity of `O(n log n)`, making them the industry standard for system libraries and high-performance applications. By leveraging recursion to break down the problem into smaller parts, they ensure excellent scalability even when the number of elements to sort becomes very large."
     },
     "links": [],
     "notePath": "01_Fondamenti_Programmazione/Algoritmi/Ordinamento_Avanzato.md"
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-ls": {
     "it": {
-      "body": "Esame sequenziale di ogni elemento della collezione fino a trovare il valore desiderato o a fine lista."
+      "body": "Linear Search è un algoritmo di ricerca fondamentale che esamina sequenzialmente ogni elemento di una collezione fino a trovare il valore desiderato o raggiungere la fine della lista. Si usa per individuare dati in strutture non ordinate dove non è possibile applicare tecniche più sofisticate, garantendo sempre il controllo di ogni singolo elemento presente.\n\nNella pratica, questo approccio ha una complessità temporale di O(n), il che significa che il tempo di esecuzione cresce linearmente con la dimensione dell'input. È utile per piccoli dataset o liste non indicizzate, ma diventa inefficiente su grandi volumi di dati, dove operazioni come `find` o cicli `for` estesi potrebbero causare colli di bottiglia significativi nelle prestazioni."
     },
     "en": {
-      "body": "Sequential examination of each element in the collection until the target value is found or the list ends."
+      "body": "Linear Search is a fundamental search algorithm that sequentially examines every element in a collection until the target value is found or the end of the list is reached. It is used to locate data in unordered structures where more sophisticated techniques cannot be applied, ensuring that every single element is checked against the search criteria during the execution process.\n\nIn practice, this approach has a time complexity of O(n), meaning execution time grows linearly with input size. It is suitable for small datasets or non-indexed lists, but it becomes inefficient on large volumes of data, where operations like `find` or extensive `for` loops could cause significant performance bottlenecks in production systems."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bs": {
     "it": {
-      "body": "Ricerca efficiente in array ordinati dimezzando lo spazio di ricerca ogni volta (O(log n))."
+      "body": "Binary Search è un algoritmo di ricerca altamente efficiente progettato per operare esclusivamente su array già ordinati, dimezzando ripetutamente lo spazio di ricerca. Si usa per individuare rapidamente un elemento specifico all'interno di grandi dataset, riducendo drasticamente il numero di confronti necessari rispetto a una scansione lineare tradizionale.\n\nIl funzionamento si basa sul principio del divide et impera, raggiungendo una complessità temporale di O(log n). Durante lo sviluppo, si implementa spesso calcolando l'indice centrale e confrontandolo con il target, restringendo il campo di ricerca alla metà sinistra o destra, un concetto essenziale per ottimizzare le performance di sistemi che gestiscono milioni di record."
     },
     "en": {
-      "body": "Efficient search in sorted arrays by halving the search space at each step (O(log n))."
+      "body": "Binary Search is a highly efficient search algorithm designed to operate exclusively on sorted arrays by repeatedly halving the search space. It is used to quickly locate a specific element within large datasets, drastically reducing the number of comparisons required compared to a traditional linear scan of the entire collection during the search process.\n\nIts operation is based on the divide and conquer principle, achieving a time complexity of O(log n). In development, it is often implemented by calculating the middle index and comparing it with the target, narrowing the search field to the left or right half, which is an essential concept for optimizing performance in systems handling millions of records."
     },
     "links": [],
     "notePath": "01_Fondamenti_Programmazione/Algoritmi/Binary_Search.md"
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-gr": {
     "it": {
-      "body": "Studio di algoritmi specializzati per la navigazione e l'elaborazione di strutture dati complesse basate su grafi."
+      "body": "Graph Algorithms sono un insieme di procedure specializzate per la navigazione, l'analisi e l'elaborazione di strutture dati complesse basate su grafi, composte da nodi e archi. Si usano per risolvere problemi di connettività, ottimizzazione dei percorsi e analisi delle relazioni in contesti come reti sociali, mappe stradali o dipendenze tra pacchetti software.\n\nQuesti algoritmi gestiscono strutture dati come liste di adiacenza o matrici per rappresentare le connessioni tra entità. Concetti chiave includono la rilevazione di cicli, il calcolo della connettività e la ricerca di percorsi ottimali, fondamentali per implementare sistemi di routing o analisi di dati interconnessi in modo scalabile ed efficiente."
     },
     "en": {
-      "body": "Study of specialized algorithms for navigating and processing complex graph-based data structures."
+      "body": "Graph Algorithms are a set of specialized procedures for navigating, analyzing, and processing complex data structures based on graphs, which consist of nodes and edges. They are used to solve connectivity problems, path optimization, and relationship analysis in contexts such as social networks, road maps, or dependencies between various software packages.\n\nThese algorithms handle data structures like adjacency lists or matrices to represent connections between entities. Key concepts include cycle detection, connectivity calculation, and finding optimal paths, which are fundamental for implementing routing systems or analyzing interconnected data in a scalable and efficient manner."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-bfs": {
     "it": {
-      "body": "Strategie fondamentali per l'attraversamento sistematico dei nodi in alberi e grafi, rispettivamente in ampiezza e in profondità."
+      "body": "BFS (Breadth-First Search) e DFS (Depth-First Search) sono strategie fondamentali per l'attraversamento sistematico dei nodi in alberi e grafi, rispettivamente in ampiezza e in profondità. Si usano per esplorare gerarchie di dati, cercare percorsi minimi in grafi non pesati o analizzare la struttura interna di sistemi complessi in modo ordinato.\n\nLa BFS utilizza solitamente una coda per esplorare i vicini di un nodo prima di scendere di livello, mentre la DFS sfrutta lo stack o la ricorsione per approfondire ogni ramo fino alla fine. Entrambi sono essenziali per risolvere problemi di ricerca, garantendo che ogni nodo venga visitato correttamente senza incorrere in cicli infiniti o perdite di dati."
     },
     "en": {
-      "body": "Fundamental strategies for the systematic traversal of nodes in trees and graphs, using breadth-first and depth-first approaches respectively."
+      "body": "BFS (Breadth-First Search) and DFS (Depth-First Search) are fundamental strategies for the systematic traversal of nodes in trees and graphs, exploring in breadth and depth respectively. They are used to navigate data hierarchies, search for shortest paths in unweighted graphs, or analyze the internal structure of complex systems in a highly organized manner.\n\nBFS typically uses a queue to explore a node's neighbors before moving down a level, while DFS leverages a stack or recursion to explore each branch as deeply as possible. Both are essential for solving search problems, ensuring that every node is visited correctly without encountering infinite cycles or data loss."
     },
     "links": []
   },
   "algoritmi-di-ricerca-ordinamento-e-complessita-big-o-di": {
     "it": {
-      "body": "Algoritmi per trovare il percorso minimo tra nodi in un grafo pesato."
+      "body": "Dijkstra e A* sono algoritmi avanzati utilizzati per trovare il percorso minimo tra due nodi all'interno di un grafo pesato, dove ogni arco ha un costo associato. Si usano in sistemi di navigazione, logistica e routing di rete per determinare la rotta più efficiente, bilanciando precisione e velocità di calcolo in ambienti dinamici.\n\nMentre Dijkstra esplora tutti i percorsi possibili garantendo l'ottimalità, A* introduce una funzione euristica per guidare la ricerca verso l'obiettivo, riducendo drasticamente i tempi di esecuzione. Questi algoritmi sono pilastri fondamentali per chiunque debba gestire ottimizzazione di percorsi, garantendo prestazioni elevate anche in grafi estremamente densi."
     },
     "en": {
-      "body": "Algorithms designed to find the shortest path between nodes within a weighted graph."
+      "body": "Dijkstra and A* are advanced algorithms used to find the shortest path between two nodes within a weighted graph, where each edge has an associated cost. They are used in navigation systems, logistics, and network routing to determine the most efficient route, balancing precision and computational speed in highly dynamic environments.\n\nWhile Dijkstra explores all possible paths guaranteeing optimality, A* introduces a heuristic function to guide the search toward the target, drastically reducing execution times. These algorithms are fundamental pillars for anyone managing path optimization, ensuring high performance even when dealing with extremely dense and complex graphs."
     },
     "links": [],
     "notePath": "01_Fondamenti_Programmazione/Algoritmi/Dijkstra_AStar.md"

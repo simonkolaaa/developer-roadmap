@@ -128,19 +128,19 @@
   },
   "workspace-locale-ordinato": {
     "it": {
-      "body": "Tieni tutti i progetti in una cartella corta senza spazi né accenti (es. `C:/dev/mio-progetto` o `~/dev/mio-progetto`). Evita Desktop e cartelle sincronizzate su OneDrive/iCloud perché `node_modules` e `.venv` rallentano la sincronizzazione e generano errori di file lock."
+      "body": "Un workspace locale ordinato è l'organizzazione strutturata della cartella di lavoro sul proprio computer. Si usa per mantenere i progetti isolati, evitare conflitti di percorso e garantire che gli strumenti di sviluppo operino in un ambiente pulito e prevedibile.\n\nPer lavorare correttamente, tieni tutti i tuoi progetti in una directory breve senza spazi né accenti, come `C:/dev/mio-progetto` o `~/dev/mio-progetto`. Evita assolutamente il Desktop o cartelle sincronizzate via cloud come OneDrive o iCloud, poiché la sincronizzazione costante di cartelle pesanti come `node_modules` o `.venv` causa rallentamenti e fastidiosi errori di file lock."
     },
     "en": {
-      "body": "Store every repository under a short path without spaces or accents (e.g. `C:/dev/my-project` or `~/dev/my-project`). Avoid Desktop or cloud-synced folders like OneDrive/iCloud, where `node_modules` and `.venv` trigger sync stalls and file-lock errors."
+      "body": "A clean local workspace is the structured organization of your project directories on your local machine. It is used to keep projects isolated, prevent path conflicts, and ensure that development tools operate within a clean and predictable environment.\n\nTo work effectively, keep all your projects in a short path without spaces or special characters, such as `C:/dev/my-project` or `~/dev/my-project`. Avoid using the Desktop or cloud-synced folders like OneDrive or iCloud, as the constant synchronization of heavy directories like `node_modules` or `.venv` causes significant performance lag and file lock errors."
     },
     "links": []
   },
   "ide-ed-estensioni": {
     "it": {
-      "body": "Installa solo le estensioni davvero utili al tuo stack (formatter automatico, linter, supporto TypeScript/Python, anteprima Markdown). Meno estensioni significa editor più reattivo e formattazione identica ad ogni salvataggio tramite configurazione `.vscode/extensions.json`."
+      "body": "Un IDE (Integrated Development Environment) con estensioni mirate è un ambiente di sviluppo potenziato da plugin specifici per il proprio stack tecnologico. Si usa per automatizzare compiti ripetitivi, migliorare la qualità del codice e mantenere una formattazione coerente tra i vari collaboratori.\n\nInstalla solo le estensioni strettamente necessarie, come formatter automatici, linter, supporto per TypeScript o Python e anteprime Markdown. Un editor leggero è più reattivo, e puoi garantire che ogni salvataggio applichi le regole di stile corrette utilizzando un file di configurazione condiviso `.vscode/extensions.json` all'interno del progetto."
     },
     "en": {
-      "body": "Install only extensions that actively serve your stack (formatter, linter, TypeScript/Python tooling, Markdown preview). Fewer extensions mean a snappier editor and consistent format-on-save across machines via `.vscode/extensions.json`."
+      "body": "An IDE (Integrated Development Environment) with curated extensions is a development environment enhanced by plugins tailored to your specific technology stack. It is used to automate repetitive tasks, improve code quality, and maintain consistent formatting across different contributors.\n\nInstall only the extensions that are strictly necessary, such as automatic formatters, linters, language support for TypeScript or Python, and Markdown previews. A lean editor is more responsive, and you can ensure that every save applies the correct style rules by using a shared `.vscode/extensions.json` configuration file within your project."
     },
     "links": []
   },
@@ -193,10 +193,10 @@
   },
   "repo-gitignore-primo-commit": {
     "it": {
-      "body": "Inizializza Git **il giorno 1** con `git init`, aggiungi subito un `.gitignore` adeguato (`node_modules/`, `.venv/`, `.env`, `dist/`, `instance/*.sqlite`) e fai un primo commit pulito che fotografa la struttura di partenza."
+      "body": "Un repository Git con un file `.gitignore` configurato è la base fondamentale per il controllo di versione di qualsiasi progetto software. Si usa per tracciare le modifiche al codice sorgente evitando di includere file temporanei, dipendenze pesanti o dati sensibili che non devono finire nel repository.\n\nInizializza il progetto il primo giorno con `git init` e crea subito un `.gitignore` per escludere cartelle come `node_modules/`, `.venv/`, `dist/` o file come `.env` e database locali. Esegui un primo commit pulito che fotografa la struttura iniziale, garantendo una base solida per tutto il lavoro di sviluppo che seguirà in futuro."
     },
     "en": {
-      "body": "Initialize Git on **day 1** with `git init`, immediately add a clean `.gitignore` (`node_modules/`, `.venv/`, `.env`, `dist/`, `instance/*.sqlite`), and create an initial commit capturing your baseline structure."
+      "body": "A Git repository with a properly configured `.gitignore` file is the fundamental foundation for version control in any software project. It is used to track source code changes while preventing the inclusion of temporary files, heavy dependencies, or sensitive data that should not be pushed to the repository.\n\nInitialize your project on day one with `git init` and immediately create a `.gitignore` to exclude directories like `node_modules/`, `.venv/`, `dist/` or files like `.env` and local databases. Perform a clean first commit that captures the initial structure, ensuring a solid foundation for all the development work that will follow."
     },
     "links": [
       {
@@ -213,10 +213,10 @@
   },
   "branching-main-feature": {
     "it": {
-      "body": "Mantieni **`main` sempre funzionante e pronta al deploy**. Sviluppa ogni nuova funzionalità o bugfix in un branch dedicato (`feat/login`, `fix/mobile-nav`), verifica build e test, poi fai il merge su `main`."
+      "body": "Il branching main/feature è una strategia di gestione del codice che separa lo sviluppo di nuove funzionalità dal ramo principale. Si usa per garantire che il ramo `main` sia sempre stabile, testato e pronto per il deploy, permettendo al contempo di lavorare su più task in parallelo senza creare conflitti.\n\nSviluppa ogni nuova funzionalità o correzione di bug in un branch dedicato, utilizzando nomi descrittivi come `feat/login` o `fix/mobile-nav`. Una volta terminato il lavoro, verifica che la build e i test passino correttamente prima di eseguire il merge su `main`, mantenendo così una cronologia pulita e un prodotto sempre funzionante."
     },
     "en": {
-      "body": "Keep **`main` always working and deployable**. Build every new feature or bugfix on a dedicated branch (`feat/login`, `fix/mobile-nav`), verify build and tests, then merge back into `main`."
+      "body": "Main/feature branching is a code management strategy that separates the development of new features from the main branch. It is used to ensure that the `main` branch is always stable, tested, and ready for deployment, while allowing you to work on multiple tasks in parallel without creating conflicts.\n\nDevelop every new feature or bug fix in a dedicated branch, using descriptive names like `feat/login` or `fix/mobile-nav`. Once the work is complete, verify that the build and tests pass correctly before merging into `main`, thereby maintaining a clean history and a product that is always in a working state."
     },
     "links": [
       {
@@ -229,19 +229,19 @@
   },
   "commit-atomici-rollback": {
     "it": {
-      "body": "Fai **commit piccoli che rappresentano una sola modifica logica** con messaggi chiari (`feat:`, `fix:`, `refactor:`, `docs:`). Quando qualcosa si rompe puoi usare `git diff`, `git restore` o `git revert <hash>` per tornare indietro in sicurezza senza perdere ore di lavoro."
+      "body": "I commit atomici sono unità di lavoro minime e logiche che rappresentano una singola modifica all'interno di un repository. Si usano per rendere la cronologia del progetto leggibile e per facilitare il ripristino del codice in caso di errori critici o bug imprevisti.\n\nCrea commit piccoli con messaggi chiari seguendo convenzioni come `feat:`, `fix:`, o `refactor:`. Se qualcosa dovesse rompersi, potrai utilizzare strumenti come `git diff`, `git restore` o `git revert <hash>` per tornare a uno stato precedente in totale sicurezza, evitando di perdere ore di lavoro prezioso a causa di modifiche troppo ampie e confuse."
     },
     "en": {
-      "body": "Make **small commits representing one logical change** with clear prefixes (`feat:`, `fix:`, `refactor:`, `docs:`). When something breaks, `git diff`, `git restore`, or `git revert <hash>` rolls back safely without wiping hours of progress."
+      "body": "Atomic commits are minimal, logical units of work that represent a single change within a repository. They are used to make the project history readable and to facilitate code restoration in the event of critical errors or unexpected bugs.\n\nCreate small commits with clear messages following conventions like `feat:`, `fix:`, or `refactor:`. If something breaks, you can use tools like `git diff`, `git restore`, or `git revert <hash>` to return to a previous state safely, avoiding the loss of hours of valuable work due to overly broad and confusing changes."
     },
     "links": []
   },
   "readme-chiaro": {
     "it": {
-      "body": "Un buon `README.md` risponde in 30 secondi a tre domande **cosa fa il progetto**, **come si avvia in locale** e **come è organizzato**. Aggiornalo ad ogni modifica rilevante: è la prima pagina che leggono recruiter, collaboratori e tu stesso tra sei mesi."
+      "body": "Un README chiaro è il documento di presentazione principale che descrive le finalità e le modalità di utilizzo di un progetto software. Si usa per fornire una guida rapida a chiunque acceda al repository, inclusi recruiter, collaboratori o te stesso dopo diversi mesi di inattività.\n\nIl file `README.md` deve rispondere in trenta secondi a tre domande fondamentali: cosa fa il progetto, come si avvia in locale e come è strutturato. Aggiornalo costantemente ad ogni modifica rilevante del codice, poiché rappresenta il biglietto da visita del tuo lavoro e la documentazione essenziale per la manutenibilità a lungo termine."
     },
     "en": {
-      "body": "A strong `README.md` answers three questions in 30 seconds **what the project does**, **how to run it locally**, and **how it is organized**. Keep it updated with every meaningful change — it is the first thing recruiters, collaborators, and future-you read."
+      "body": "A clear README is the primary presentation document that describes the purpose and usage instructions of a software project. It is used to provide a quick guide to anyone accessing the repository, including recruiters, collaborators, or yourself after several months of inactivity.\n\nYour `README.md` file should answer three fundamental questions in thirty seconds: what the project does, how to run it locally, and how it is organized. Update it constantly with every relevant code change, as it represents the business card of your work and the essential documentation for long-term maintainability."
     },
     "links": []
   },
@@ -260,29 +260,29 @@
   },
   "separare-ui-logica-dati": {
     "it": {
-      "body": "Non mischiare query SQL, chiamate `fetch` e markup HTML nello stesso file. Dividere in **3 strati netti** ti permette di testare la logica pura senza browser e sostituire il database senza riscrivere la UI."
+      "body": "La separazione tra UI, logica e dati è un principio di architettura software che suddivide l'applicazione in strati indipendenti. Si usa per migliorare la manutenibilità del codice, permettendo di modificare l'interfaccia o il database senza dover riscrivere l'intera logica di business.\n\nEvita di mischiare query SQL, chiamate `fetch` e markup HTML all'interno dello stesso file. Dividendo il progetto in tre strati netti, potrai testare la logica pura in isolamento, senza dipendere dal browser, e sostituire facilmente i componenti tecnologici sottostanti quando le esigenze del progetto evolvono nel tempo."
     },
     "en": {
-      "body": "Never mix SQL queries, `fetch` calls, and UI markup inside the same file. Splitting into **3 clear layers** lets you unit-test pure logic without a browser and swap databases without rewriting your interface."
+      "body": "Separating UI, logic, and data is a software architecture principle that divides an application into independent layers. It is used to improve code maintainability, allowing you to modify the interface or the database without having to rewrite the entire business logic.\n\nAvoid mixing SQL queries, `fetch` calls, and HTML markup within the same file. By dividing the project into three distinct layers, you can test the pure logic in isolation, without depending on the browser, and easily replace the underlying technological components as project requirements evolve over time."
     },
     "links": [],
     "diagram": "flowchart TB\n  subgraph Root[\"mio-progetto/\"]\n    UI[\"UI / Template / Componenti<br/>(src/components, pages)\"]\n    Logic[\"Logica di Dominio Pura<br/>(src/lib, core)\"]\n    Data[\"Accesso Dati / Repository<br/>(SQL, JSON, API)\"]\n  end\n  UI --> Logic\n  Logic --> Data"
   },
   "naming-configurazioni-condivise": {
     "it": {
-      "body": "Scegli una convenzione coerente e rispettala ovunque (`kebab-case` per file web e URL, `PascalCase` per componenti/classi, `camelCase` o `snake_case` per variabili e funzioni). Centralizza costanti e configurazioni (`config.ts` / `config.py`) invece di ripetere stringhe sparse."
+      "body": "Il naming e le configurazioni condivise rappresentano l'insieme di convenzioni e file di impostazioni utilizzati per mantenere la coerenza in tutto il progetto. Si usano per evitare ambiguità, facilitare la lettura del codice e centralizzare i parametri critici dell'applicazione.\n\nAdotta una convenzione coerente come `kebab-case` per file e URL, `PascalCase` per i componenti e `camelCase` per variabili e funzioni. Centralizza costanti e configurazioni in file dedicati come `config.ts` o `config.py` invece di spargere stringhe e valori magici in tutto il codice, rendendo il sistema più facile da gestire e aggiornare."
     },
     "en": {
-      "body": "Pick one consistent naming convention and stick to it (`kebab-case` for web files and URLs, `PascalCase` for components/classes, `camelCase` or `snake_case` for variables and functions). Centralize shared constants (`config.ts` / `config.py`) instead of scattering magic strings."
+      "body": "Naming and shared configurations represent the set of conventions and settings files used to maintain consistency throughout the project. They are used to avoid ambiguity, facilitate code readability, and centralize critical application parameters.\n\nAdopt a consistent convention such as `kebab-case` for files and URLs, `PascalCase` for components, and `camelCase` for variables and functions. Centralize constants and configurations in dedicated files like `config.ts` or `config.py` instead of scattering strings and magic values throughout the code, making the system easier to manage and update."
     },
     "links": []
   },
   "dividere-moduli-servizi": {
     "it": {
-      "body": "Parti sempre da un **monolite modulare ordinato** (un solo repository, cartelle pulite). Spezza in microservizi separati solo quando hai team diversi, carichi molto asimmetrici o un worker davvero indipendente (es. bot Telegram o scraper in Docker)."
+      "body": "La divisione in moduli o servizi è una strategia di organizzazione del codice che determina quando scalare l'architettura di un'applicazione. Si usa per gestire la complessità crescente, permettendo di isolare funzionalità specifiche che richiedono cicli di vita o risorse differenti.\n\nParti sempre da un monolite modulare ben organizzato in un unico repository con cartelle pulite. Valuta di spezzare il sistema in microservizi separati solo quando hai team di sviluppo distinti, carichi di lavoro molto asimmetrici o componenti che devono girare in modo totalmente indipendente, come worker in background o scraper basati su Docker."
     },
     "en": {
-      "body": "Always start with a **clean modular monolith** (one repo, clear folder boundaries). Split into separate services only when you have independent teams, drastically different scaling profiles, or an isolated background worker (e.g. Telegram bot or Docker scraper)."
+      "body": "Splitting into modules or services is a code organization strategy that determines when to scale an application's architecture. It is used to manage increasing complexity, allowing you to isolate specific features that require different lifecycles or resources.\n\nAlways start with a well-organized modular monolith in a single repository with clean folders. Consider splitting the system into separate microservices only when you have distinct development teams, highly asymmetric workloads, or components that must run completely independently, such as background workers or Docker-based scrapers."
     },
     "links": []
   },
@@ -306,10 +306,10 @@
   },
   "componenti-riutilizzabili": {
     "it": {
-      "body": "Estrai un componente condiviso (es. `Button`, `Card`, `PageHeader`) **la seconda o terza volta** che copi lo stesso blocco UI, non in anticipo per ipotesi future. Mantiene il design coerente senza sovra-ingegneria."
+      "body": "I componenti riutilizzabili sono blocchi di codice UI modulari progettati per essere impiegati in più parti di un'applicazione. Si usano per ridurre la duplicazione del codice, garantire un design coerente e velocizzare lo sviluppo di nuove interfacce.\n\nEstrai un componente condiviso, come `Button`, `Card` o `PageHeader`, solo quando ti accorgi di dover copiare lo stesso blocco per la seconda o terza volta. Evita di creare astrazioni premature basate su ipotesi future, poiché questo approccio mantiene il design semplice e previene l'eccessiva complessità ingegneristica non necessaria."
     },
     "en": {
-      "body": "Extract a shared component (e.g. `Button`, `Card`, `PageHeader`) the **second or third time** you repeat the same UI block — not speculatively on day one. That keeps your design consistent without over-engineering."
+      "body": "Reusable components are modular UI code blocks designed to be used in multiple parts of an application. They are used to reduce code duplication, ensure a consistent design, and speed up the development of new interfaces.\n\nExtract a shared component, such as a `Button`, `Card`, or `PageHeader`, only when you find yourself copying the same block for the second or third time. Avoid creating premature abstractions based on future assumptions, as this approach keeps the design simple and prevents unnecessary engineering complexity."
     },
     "links": []
   },
@@ -333,10 +333,10 @@
   },
   "revisionare-codice-generato": {
     "it": {
-      "body": "Tratta ogni risposta AI come una **Pull Request di un collega junior**. Controlla `git diff`, verifica che non introduca dipendenze inutili, chiavi hardcodate, `innerHTML` pericolosi o loop non protetti e assicurati di saper spiegare ogni riga."
+      "body": "La revisione del codice generato è il processo critico di analisi e validazione di ogni snippet prodotto da un'intelligenza artificiale. Si usa per garantire che il software sia sicuro, manutenibile e privo di errori logici prima di integrarlo nel progetto.\n\nTratta ogni output come una Pull Request di un collega junior analizzando il `git diff` per identificare dipendenze superflue, chiavi hardcodate o vulnerabilità come `innerHTML` non sanificato. Assicurati di comprendere profondamente ogni riga di codice per evitare di introdurre loop infiniti o bug nascosti che comprometterebbero la stabilità del sistema."
     },
     "en": {
-      "body": "Treat every AI output like a **Pull Request from a junior teammate**. Inspect `git diff`, check for unneeded packages, hardcoded secrets, unsafe HTML injection, or unbounded loops, and make sure you can explain every line."
+      "body": "Generated code review is the critical process of analyzing and validating every snippet produced by an artificial intelligence. It is used to ensure that the software is secure, maintainable, and free of logical errors before integrating it into the project.\n\nTreat every output as a Pull Request from a junior colleague by analyzing the `git diff` to identify unnecessary dependencies, hardcoded keys, or vulnerabilities like unsanitized `innerHTML`. Ensure you deeply understand every line of code to avoid introducing infinite loops or hidden bugs that would compromise system stability."
     },
     "links": [],
     "personalTip": {
@@ -346,28 +346,28 @@
   },
   "interventi-piccoli": {
     "it": {
-      "body": "Chiedi **un solo cambiamento alla volta** (es. prima lo schema dati, poi il repository, poi la UI) e lancia test/build tra un passo e l’altro. Se qualcosa va storto capisci subito quale modifica l’ha causato."
+      "body": "Il lavoro per interventi piccoli è una metodologia di sviluppo incrementale che suddivide compiti complessi in unità atomiche e gestibili. Si usa per mantenere il controllo totale sul flusso di lavoro e facilitare l'individuazione immediata di eventuali regressioni o errori.\n\nRichiedi all'AI un solo cambiamento alla volta, procedendo per fasi come lo schema dati, il repository e infine la UI. Esegui test e build tra ogni passaggio per isolare rapidamente la causa di qualsiasi malfunzionamento, garantendo così un'architettura solida e un processo di debug estremamente semplificato."
     },
     "en": {
-      "body": "Ask for **one scoped change at a time** (schema first, then repository, then UI) and run tests/build between steps. If anything breaks, you immediately know which edit caused it."
+      "body": "Working in small scoped steps is an incremental development methodology that breaks down complex tasks into atomic and manageable units. It is used to maintain total control over the workflow and facilitate the immediate identification of any regressions or errors.\n\nRequest only one change at a time from the AI, proceeding in phases such as data schema, repository, and finally the UI. Run tests and builds between each step to quickly isolate the cause of any malfunction, thus ensuring a solid architecture and an extremely simplified debugging process."
     },
     "links": []
   },
   "evitare-copia-incolla-cieco": {
     "it": {
-      "body": "Incollare codice che non comprendi crea **debito tecnico invisibile**: al primo bug in produzione non saprai dove guardare. Verifica sempre i casi limite, la gestione degli errori e il comportamento reale nel browser."
+      "body": "Evitare il copia-incolla cieco è una pratica di ingegneria del software volta a prevenire l'inserimento di codice non compreso all'interno della propria base di codice. Si usa per eliminare il debito tecnico invisibile e garantire che ogni componente sia pienamente controllato dallo sviluppatore.\n\nAnalizza sempre i casi limite, la gestione degli errori e il comportamento reale nel browser prima di integrare qualsiasi soluzione. Copiare codice senza comprenderlo rende impossibile risolvere bug in produzione, quindi verifica ogni logica per assicurarti che rispetti gli standard di sicurezza e le specifiche del tuo progetto."
     },
     "en": {
-      "body": "Pasting code you do not understand creates **invisible technical debt**: when the first production bug hits, you will not know where to look. Always verify edge cases, error paths, and live browser behavior."
+      "body": "Avoiding blind copy-paste is a software engineering practice aimed at preventing the insertion of ununderstood code into your codebase. It is used to eliminate invisible technical debt and ensure that every component is fully controlled by the developer.\n\nAlways analyze edge cases, error handling, and actual browser behavior before integrating any solution. Copying code without understanding it makes it impossible to resolve production bugs, so verify every logic to ensure it meets security standards and your project specifications."
     },
     "links": []
   },
   "devtools-debug": {
     "it": {
-      "body": "Quando qualcosa non funziona, non tirare a indovinare. Apri i **DevTools del browser (`F12`)** e segui in ordine **Console** (errori JS/idratazione), **Network** (status 4xx/5xx, payload e tempi), **Elements** (CSS, overflow, `z-index`)."
+      "body": "I DevTools (Developer Tools) sono un insieme di strumenti integrati nei browser moderni per l'ispezione e il debug delle applicazioni web. Si usano per analizzare il comportamento in tempo reale del codice, risolvere problemi di rete e ottimizzare il rendering grafico.\n\nQuando riscontri un errore, apri i DevTools con `F12` e consulta la Console per errori JS o problemi di idratazione. Controlla la scheda Network per verificare status code come 4xx o 5xx e payload, infine usa Elements per ispezionare CSS, overflow e il corretto posizionamento tramite `z-index` per risolvere anomalie visive."
     },
     "en": {
-      "body": "When something breaks, stop guessing. Open **browser DevTools (`F12`)** and inspect in order **Console** (JS/hydration errors), **Network** (4xx/5xx status, payloads, latency), and **Elements** (CSS, overflow, `z-index`)."
+      "body": "DevTools (Developer Tools) are a set of tools integrated into modern browsers for inspecting and debugging web applications. They are used to analyze the real-time behavior of code, resolve network issues, and optimize graphical rendering.\n\nWhen you encounter an error, open the DevTools with `F12` and consult the Console for JS errors or hydration issues. Check the Network tab to verify status codes like 4xx or 5xx and payloads, and finally use Elements to inspect CSS, overflow, and correct positioning via `z-index` to resolve visual anomalies."
     },
     "links": [
       {
@@ -380,10 +380,10 @@
   },
   "test-unit-e-smoke-e2e": {
     "it": {
-      "body": "Non serve arrivare subito al 100% di coverage. Scrivi **unit test** (`Vitest` / `pytest`) sulla logica pura che calcola o valida dati e **smoke test E2E** (`Playwright`) sui 3–5 flussi critici (apertura pagine, form, errori Console zero)."
+      "body": "I test essenziali combinano unit test e smoke test E2E (End-to-End) per validare la qualità del software senza eccessiva complessità. Si usano per garantire che le funzioni critiche del sistema rimangano stabili durante l'evoluzione del progetto.\n\nImplementa unit test con strumenti come `Vitest` o `pytest` per la logica pura di calcolo e validazione dei dati. Affianca smoke test E2E tramite `Playwright` sui flussi fondamentali, come l'apertura delle pagine e l'invio dei form, assicurandoti che non vi siano errori nella console durante l'esecuzione."
     },
     "en": {
-      "body": "You do not need 100% coverage on day one. Write **unit tests** (`Vitest` / `pytest`) for pure calculation/validation logic and **smoke E2E tests** (`Playwright`) for the 3–5 critical flows (pages load, forms work, zero console errors)."
+      "body": "Essential tests combine unit tests and smoke E2E (End-to-End) tests to validate software quality without excessive complexity. They are used to ensure that critical system functions remain stable during project evolution.\n\nImplement unit tests with tools like `Vitest` or `pytest` for pure calculation and data validation logic. Complement them with E2E smoke tests via `Playwright` on fundamental flows, such as opening pages and submitting forms, ensuring there are no console errors during execution."
     },
     "links": [
       {
@@ -395,10 +395,10 @@
   },
   "validazione-input-chiavi-api": {
     "it": {
-      "body": "Valida **sempre lato server** ogni dato in ingresso (Zod, Pydantic o controlli espliciti), usa **query SQL parametrizzate (`?`)**, limita i tentativi sugli endpoint pubblici (rate-limit) e tieni ogni chiave AI/DB solo sul server."
+      "body": "La validazione dell'input e la protezione delle chiavi API sono misure di sicurezza fondamentali per prevenire attacchi e accessi non autorizzati. Si usano per garantire l'integrità dei dati inviati al server e per nascondere credenziali sensibili agli utenti finali.\n\nValida sempre ogni dato in ingresso lato server usando librerie come `Zod` o `Pydantic` e utilizza query SQL parametrizzate con `?` per prevenire SQL injection. Implementa rate-limit sugli endpoint pubblici e mantieni le chiavi API esclusivamente sul server per evitare l'esposizione accidentale nel codice client."
     },
     "en": {
-      "body": "Validate **every input server-side** (Zod, Pydantic, or explicit guards), use **parameterized SQL queries (`?`)**, add rate limits on public endpoints, and keep AI/database keys strictly server-side."
+      "body": "Input validation and API key protection are fundamental security measures to prevent attacks and unauthorized access. They are used to ensure the integrity of data sent to the server and to hide sensitive credentials from end users.\n\nAlways validate every incoming data on the server side using libraries like `Zod` or `Pydantic` and use parameterized SQL queries with `?` to prevent SQL injection. Implement rate-limiting on public endpoints and keep API keys exclusively on the server to avoid accidental exposure in client code."
     },
     "links": [
       {
@@ -410,28 +410,28 @@
   },
   "linter-e-formatter": {
     "it": {
-      "body": "Configura un formatter automatico (`Prettier`, `Ruff`) e un linter (`ESLint`, `Ruff`). Eliminano errori banali di sintassi, import inutilizzati e discussioni sullo stile lasciandoti concentrato sulla logica."
+      "body": "I linter e i formatter sono strumenti di analisi statica del codice che automatizzano la formattazione e il controllo della sintassi. Si usano per mantenere uno stile coerente in tutto il progetto e per individuare errori banali prima che diventino problemi complessi.\n\nConfigura un formatter come `Prettier` o `Ruff` insieme a un linter come `ESLint` per eliminare import inutilizzati e discrepanze stilistiche. Questi strumenti permettono di ridurre il carico cognitivo, lasciandoti concentrare esclusivamente sulla logica applicativa e migliorando significativamente la leggibilità del codice."
     },
     "en": {
-      "body": "Enable an automated formatter (`Prettier`, `Ruff`) and linter (`ESLint`, `Ruff`). They catch typos, unused imports, and formatting drift automatically so you stay focused on logic."
+      "body": "Linters and formatters are static code analysis tools that automate formatting and syntax checking. They are used to maintain a consistent style throughout the project and to identify trivial errors before they become complex problems.\n\nConfigure a formatter like `Prettier` or `Ruff` along with a linter like `ESLint` to eliminate unused imports and stylistic discrepancies. These tools reduce cognitive load, allowing you to focus exclusively on application logic and significantly improving code readability."
     },
     "links": []
   },
   "test-reale-mobile-touch": {
     "it": {
-      "body": "Controlla il sito almeno a **390×844px** (e su un telefono vero se puoi). Verifica **zero overflow orizzontale**, aree cliccabili comode (`>= 44×44px`), input con `font-size >= 16px` (evita auto-zoom iOS) e navigazione menu hamburger fluida."
+      "body": "Il test reale su mobile e touch è una pratica di verifica dell'interfaccia utente su dispositivi con schermi ridotti e input tattile. Si usa per garantire che l'applicazione sia pienamente fruibile e accessibile in contesti di navigazione mobile.\n\nVerifica il layout a una risoluzione di `390×844px`, assicurandoti che non vi sia overflow orizzontale e che le aree cliccabili siano almeno `44×44px`. Imposta una `font-size` minima di `16px` per evitare l'auto-zoom su iOS e testa la fluidità del menu hamburger per un'esperienza utente ottimale."
     },
     "en": {
-      "body": "Check every key route at **390×844px** (and on a real phone when possible). Confirm **zero horizontal overflow**, comfortable touch targets (`>= 44×44px`), `>= 16px` input text (prevents iOS auto-zoom), and smooth mobile drawer navigation."
+      "body": "Real mobile and touch testing is a practice of verifying the user interface on devices with small screens and touch input. It is used to ensure that the application is fully usable and accessible in mobile browsing contexts.\n\nVerify the layout at a resolution of `390×844px`, ensuring there is no horizontal overflow and that clickable areas are at least `44×44px`. Set a minimum `font-size` of `16px` to avoid auto-zoom on iOS and test the fluidity of the hamburger menu for an optimal user experience."
     },
     "links": []
   },
   "performance-asset-leggeri": {
     "it": {
-      "body": "Comprimi immagini in `.webp`, imposta sempre `width`/`height` per evitare salti di layout (CLS), usa `loading=\"lazy\"` sotto la piega, carica librerie pesanti (grafici, diagrammi, PDF) solo **on-demand** e rispetta `prefers-reduced-motion`."
+      "body": "L'ottimizzazione delle performance e degli asset leggeri consiste nel ridurre il peso dei file e migliorare i tempi di caricamento delle pagine. Si usa per offrire un'esperienza utente veloce e ridurre il consumo di banda, specialmente su connessioni mobili.\n\nComprimi le immagini in formato `.webp` e definisci sempre `width` e `height` per evitare il Cumulative Layout Shift (CLS). Carica librerie pesanti solo on-demand, utilizza `loading=\"lazy\"` per gli elementi sotto la piega e rispetta le preferenze di sistema tramite `prefers-reduced-motion` per un'interfaccia più accessibile."
     },
     "en": {
-      "body": "Serve images in `.webp`, declare explicit `width`/`height` to prevent layout shift (CLS), lazy-load media below the fold, dynamically import heavy libraries (charts, diagrams, PDFs) **on demand**, and respect `prefers-reduced-motion`."
+      "body": "Performance optimization and lightweight assets consist of reducing file weight and improving page load times. They are used to provide a fast user experience and reduce bandwidth consumption, especially on mobile connections.\n\nCompress images in `.webp` format and always define `width` and `height` to avoid Cumulative Layout Shift (CLS). Load heavy libraries only on-demand, use `loading=\"lazy\"` for elements below the fold, and respect system preferences via `prefers-reduced-motion` for a more accessible interface."
     },
     "links": [
       {
@@ -443,10 +443,10 @@
   },
   "accessibilita-base-contrasti": {
     "it": {
-      "body": "Garantisci contrasto leggibile, gerarchia titoli ordinata (`h1 → h2 → h3`), `aria-label` sui bottoni solo icona, navigazione da tastiera completa (`Tab`, `Esc`) e stati `:focus-visible` ben evidenti."
+      "body": "L'accessibilità base e i contrasti sono standard di progettazione che rendono il web fruibile a persone con disabilità visive o motorie. Si usano per garantire che ogni utente possa interagire con l'applicazione in modo equo e senza barriere.\n\nAssicura un contrasto cromatico elevato, una gerarchia di titoli corretta da `h1` a `h3` e l'uso di `aria-label` per bottoni basati solo su icone. Implementa una navigazione completa da tastiera tramite `Tab` ed `Esc`, assicurandoti che gli stati `:focus-visible` siano sempre ben visibili per chi non utilizza il mouse."
     },
     "en": {
-      "body": "Ensure readable color contrast, logical heading order (`h1 → h2 → h3`), `aria-label` on icon-only buttons, full keyboard support (`Tab`, `Esc`), and unmistakable `:focus-visible` outlines."
+      "body": "Baseline accessibility and contrast are design standards that make the web usable for people with visual or motor impairments. They are used to ensure that every user can interact with the application fairly and without barriers.\n\nEnsure high color contrast, a correct title hierarchy from `h1` to `h3`, and the use of `aria-label` for icon-only buttons. Implement full keyboard navigation via `Tab` and `Esc`, ensuring that `:focus-visible` states are always clearly visible for those who do not use a mouse."
     },
     "links": [
       {
@@ -458,10 +458,10 @@
   },
   "favicon-meta-seo": {
     "it": {
-      "body": "Prima di condividere il link aggiungi **favicon custom**, `<title>` e `<meta name=\"description\">` unici per pagina, `og:image`, `canonical`, `robots.txt`, `sitemap.xml` e una pagina `404` curata."
+      "body": "Le Favicon, i Meta tag e la SEO (Search Engine Optimization) sono elementi fondamentali per definire l'identità visiva e la reperibilità di un sito web nei motori di ricerca. Si usano per garantire che il progetto sia immediatamente riconoscibile nel browser e correttamente indicizzato dai crawler, migliorando drasticamente la qualità del traffico in entrata.\n\nNella pratica, è essenziale configurare correttamente il file `robots.txt` e la `sitemap.xml` per guidare i bot. Assicurati di inserire tag `<title>` e `<meta name=\"description\">` unici per ogni pagina, implementa gli `og:image` per i social media e definisci il tag `canonical` per evitare contenuti duplicati, senza dimenticare una pagina `404` personalizzata."
     },
     "en": {
-      "body": "Before sharing your URL, ship a **custom favicon**, unique `<title>` and `<meta name=\"description\">` per page, `og:image`, `canonical`, `robots.txt`, `sitemap.xml`, and a polished `404` page."
+      "body": "Favicons, Meta tags, and SEO (Search Engine Optimization) are essential elements for defining the visual identity and discoverability of a website within search engines. They are used to ensure that the project is immediately recognizable in the browser and properly indexed by crawlers, which significantly improves the quality of incoming traffic.\n\nIn practice, it is essential to configure the `robots.txt` file and `sitemap.xml` to guide bots effectively. Ensure you include unique `<title>` and `<meta name=\"description\">` tags for every page, implement `og:image` for social media sharing, and define the `canonical` tag to prevent duplicate content, while also providing a custom `404` error page."
     },
     "links": []
   },
@@ -544,28 +544,28 @@
   },
   "presentare-progetto-case-study": {
     "it": {
-      "body": "Un progetto diventa un vero pezzo da portfolio quando spieghi **problema**, **scelte tecniche**, **difficoltà risolte** e **risultato live**. Aggiungi 2–3 screenshot reali (desktop + mobile), il link alla demo online e una breve lista \"Cosa farei diversamente\"."
+      "body": "Il README, gli screenshot e il Case Study rappresentano la documentazione tecnica e narrativa necessaria per trasformare un semplice codice in un progetto di portfolio professionale. Si usano per comunicare chiaramente il valore del lavoro svolto, spiegando le sfide affrontate e le soluzioni architetturali adottate durante lo sviluppo.\n\nPer un impatto ottimale, includi 2-3 screenshot reali che mostrino il layout sia su desktop che su mobile, fornendo il link alla demo live. Struttura il documento descrivendo il problema iniziale, le scelte tecniche compiute e le difficoltà superate, concludendo con una riflessione onesta su cosa faresti diversamente in futuro."
     },
     "en": {
-      "body": "A project becomes a standout portfolio piece when you document **problem**, **technical tradeoffs**, **challenges solved**, and **live result**. Add 2–3 real screenshots (desktop + mobile), the live URL, and a short \"What I would do differently\" note."
+      "body": "The README, screenshots, and Case Study represent the technical and narrative documentation required to transform raw code into a professional portfolio project. They are used to clearly communicate the value of your work by explaining the challenges faced and the architectural solutions adopted during the development process.\n\nFor maximum impact, include 2-3 high-quality screenshots showcasing the layout on both desktop and mobile, and provide a link to the live demo. Structure your documentation by describing the initial problem, the technical choices made, and the difficulties resolved, concluding with an honest reflection on what you would do differently in the future."
     },
     "links": []
   },
   "feedback-monitoraggio-errori": {
     "it": {
-      "body": "Fai provare il link a 3–5 persone esterne guardando **dove esitano o si confondono** senza suggerire risposte. Controlla i log server/deploy nei primi giorni per correggere errori 404, 500 o timeout reali che in locale non apparivano."
+      "body": "Il feedback e il monitoraggio degli errori sono processi critici che permettono di validare l'usabilità di un'applicazione e di identificare bug invisibili in fase di sviluppo locale. Si usano per osservare il comportamento reale degli utenti e per intervenire tempestivamente su anomalie server-side che potrebbero compromettere l'esperienza finale.\n\nOsserva 3-5 persone esterne mentre interagiscono con il sito, annotando dove esitano o si confondono senza offrire suggerimenti. Monitora costantemente i log del server dopo il deploy per individuare errori `404`, `500` o problemi di timeout che emergono solo in ambienti di produzione, garantendo così una stabilità operativa costante."
     },
     "en": {
-      "body": "Share the live URL with 3–5 external testers and watch **where they hesitate** without coaching them. Check server and deployment logs during the first days to squash real 404, 500, or timeout errors that never showed up locally."
+      "body": "Feedback and error monitoring are critical processes that allow you to validate an application's usability and identify bugs that remain hidden during local development. They are used to observe real user behavior and to intervene promptly on server-side anomalies that could compromise the final experience.\n\nObserve 3-5 external users as they interact with your site, noting where they hesitate or get confused without offering guidance. Constantly monitor server logs after deployment to detect `404` errors, `500` status codes, or timeout issues that only appear in production environments, thereby ensuring consistent operational stability."
     },
     "links": []
   },
   "iterazione-v1-1-pulizia": {
     "it": {
-      "body": "Solo dopo aver stabilizzato la v1, scegli le **2–3 richieste più frequenti** per la `v1.1`. Elimina file orfani, dipendenze inutilizzate, log temporanei e `console.log` di debug così il progetto resta snello e facile da aggiornare nel tempo."
+      "body": "L'iterazione v1.1 e la pulizia del codice morto sono fasi essenziali del ciclo di vita del software per mantenere il progetto manutenibile e performante nel tempo. Si usano per consolidare la stabilità della versione iniziale, implementando miglioramenti mirati e rimuovendo tutto ciò che appesantisce inutilmente la base di codice.\n\nDopo aver stabilizzato la v1, seleziona le 2-3 richieste di funzionalità più frequenti per la v1.1. Procedi eliminando file orfani, dipendenze non più utilizzate e rimuovi accuratamente tutti i log temporanei o i `console.log` di debug, assicurandoti che il progetto rimanga snello, pulito e pronto per essere aggiornato con nuove funzionalità."
     },
     "en": {
-      "body": "Only after v1 is stable, pick the **top 2–3 requests** for `v1.1`. Delete orphan files, unused dependencies, temporary logs, and debug `console.log` calls so the codebase stays lean and easy to evolve."
+      "body": "The v1.1 iteration and dead-code cleanup are essential phases in the software lifecycle to keep a project maintainable and performant over time. They are used to consolidate the stability of the initial version by implementing targeted improvements and removing everything that unnecessarily bloats the codebase.\n\nAfter stabilizing v1, select the 2-3 most frequent feature requests for v1.1. Proceed by deleting orphaned files, removing unused dependencies, and carefully cleaning up all temporary logs or debug `console.log` statements, ensuring that the project remains lean, clean, and ready to be updated with new features."
     },
     "links": []
   }

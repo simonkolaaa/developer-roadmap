@@ -172,7 +172,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const { topic, level } = reqParsed.data;
+  const { topic, level, lang } = reqParsed.data;
   const apiKey =
     process.env.GEMINI_API_KEY || (import.meta.env as any).GEMINI_API_KEY;
 
@@ -189,15 +189,20 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const prompt = `Sei un Senior Software Architect bilingue (Italiano e Inglese).
-Crea una roadmap di studio strutturata e interattiva per: "${topic}" (livello target: ${level}).
+  const prompt = `Sei un Senior Software Architect e formatore tecnico bilingue (Italiano e Inglese).
+Crea una roadmap di studio strutturata e interattiva per: "${topic}" (livello target: ${level}, lingua prioritaria UI: ${lang === 'en' ? 'English' : 'Italiano'}).
 
-Regole:
+Regole strutturali:
 - 4-6 sezioni progressive (dalle basi alle competenze avanzate).
 - 3-4 topic per sezione, con eventuali 1-2 sotto-argomenti ("children").
-- "bodyIt" (con accenti italiani corretti: è, perché, qualità, più) e "bodyEn": spiegazioni sintetiche e chiare (2-3 frasi ciascuna, non prolisse).
 - Se conosci una URL ufficiale di documentazione reale (MAI portali roadmap esterni di terze parti), inseriscila in "docUrl" e "docTitle", altrimenti ometti.
-- Aggiungi 2 FAQ bilingue.`;
+- Aggiungi 2 FAQ bilingue.
+
+REGOLA EDITORIALE OBBLIGATORIA per OGNI "bodyIt" e "bodyEn" (tutti i nodi):
+Scrivi 3-6 frasi chiare, concrete e sostanziose (circa 240-480 caratteri), divise in 2-3 brevi paragrafi separati da "\\n\\n" (nessuna fuffa, mai terminare con ":"):
+1. Paragrafo 1 — Definizione immediata dal titolo + scopo: inizia SEMPRE spiegando esplicitamente cos'è l'argomento del titolo e sciogliendo eventuali acronimi (es. "SQL (Structured Query Language) è...", "Docker è..."; in EN "SQL (Structured Query Language) is...", "Docker is..."). Prosegui spiegando a cosa serve e quale problema concreto risolve ("Si usa per..." / "It is used to...").
+2. Paragrafo 2 — In pratica / Concetti chiave: spiega brevemente come funziona nel lavoro reale e quali concetti, comandi o strumenti fondamentali include.
+- Usa sempre accenti italiani corretti in "bodyIt" (è, perché, qualità, più, cos'è).`;
 
   const responseSchema = {
     type: 'object',
@@ -223,8 +228,16 @@ Regole:
                   titleIt: { type: 'string' },
                   titleEn: { type: 'string' },
                   optional: { type: 'boolean' },
-                  bodyIt: { type: 'string' },
-                  bodyEn: { type: 'string' },
+                  bodyIt: {
+                    type: 'string',
+                    description:
+                      '2-3 brevi paragrafi in italiano (3-6 frasi): definizione immediata dal titolo con acronimo sciolto, scopo ("Si usa per..."), e contesto pratico/concetti chiave.',
+                  },
+                  bodyEn: {
+                    type: 'string',
+                    description:
+                      '2-3 short English paragraphs (3-6 sentences): immediate title definition expanding acronyms, purpose ("It is used to..."), and practical real-world concepts/tools.',
+                  },
                   docUrl: { type: 'string' },
                   docTitle: { type: 'string' },
                   children: {

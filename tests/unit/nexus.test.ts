@@ -478,4 +478,58 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
     expect(map1?.frontmatter.title.it).toBe('Mappa Aggiornata');
     expect(map2?.frontmatter.title.it).toBe('Solo Locale');
   });
+
+  it('ensures every node across all 31 static roadmaps has substantive bilingual IT/EN descriptions (>= 180 chars) and valid IDs', () => {
+    const roadmapsDir = path.resolve(process.cwd(), 'src/data/roadmaps');
+    const slugs = fs
+      .readdirSync(roadmapsDir)
+      .filter((d) => fs.statSync(path.join(roadmapsDir, d)).isDirectory())
+      .sort();
+
+    expect(slugs).toHaveLength(31);
+
+    let checkedNodes = 0;
+    const violations: string[] = [];
+
+    for (const slug of slugs) {
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(
+          fs.readFileSync(path.join(roadmapsDir, slug, `${slug}.json`), 'utf8'),
+        ),
+      );
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(
+          fs.readFileSync(path.join(roadmapsDir, slug, 'content.json'), 'utf8'),
+        ),
+      );
+
+      for (const sec of tree.sections) {
+        for (const top of sec.topics) {
+          const allNodes = [top, ...(top.children || [])];
+          for (const node of allNodes) {
+            checkedNodes++;
+            const entry = content[node.id];
+            if (!entry) {
+              violations.push(`${slug}/${node.id}: missing content entry`);
+              continue;
+            }
+            const itBody = entry.it.body.trim();
+            const enBody = entry.en.body.trim();
+            if (itBody.length < 180) {
+              violations.push(`${slug}/${node.id}: IT too short (${itBody.length})`);
+            }
+            if (enBody.length < 180) {
+              violations.push(`${slug}/${node.id}: EN too short (${enBody.length})`);
+            }
+            if (itBody.endsWith(':') || enBody.endsWith(':')) {
+              violations.push(`${slug}/${node.id}: ends with trailing colon`);
+            }
+          }
+        }
+      }
+    }
+
+    expect(checkedNodes).toBeGreaterThanOrEqual(1000);
+    expect(violations).toEqual([]);
+  });
 });

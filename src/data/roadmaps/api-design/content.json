@@ -1,10 +1,10 @@
 {
   "http-basics": {
     "it": {
-      "body": "Comprendere i metodi, i codici di stato e la semantica dei verbi HTTP è essenziale per la comunicazione client-server. È la base su cui poggia l'intero web moderno."
+      "body": "HTTP (Hypertext Transfer Protocol) è il protocollo fondamentale per il trasferimento di dati sul web, definendo le regole di comunicazione tra client e server. Si usa per strutturare lo scambio di informazioni, permettendo ai browser di richiedere risorse e ai server di rispondere in modo standardizzato.\n\nNella pratica, la comunicazione si basa su metodi come `GET`, `POST`, `PUT` e `DELETE` che definiscono l'azione desiderata sulla risorsa. È essenziale padroneggiare i codici di stato, come `200 OK` o `404 Not Found`, per gestire correttamente il flusso di dati e risolvere tempestivamente eventuali problemi di integrazione."
     },
     "en": {
-      "body": "Understanding HTTP methods, status codes, and request semantics is essential for client-server communication. It is the foundation upon which the modern web is built."
+      "body": "HTTP (Hypertext Transfer Protocol) is the fundamental protocol for data transfer on the web, defining the rules of communication between clients and servers. It is used to structure information exchange, allowing browsers to request resources and servers to respond in a standardized manner.\n\nIn practice, communication relies on methods like `GET`, `POST`, `PUT`, and `DELETE` that define the desired action on a resource. Mastering status codes, such as `200 OK` or `404 Not Found`, is essential to correctly handle data flow and promptly resolve any integration issues."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "rest-principles": {
     "it": {
-      "body": "Apprendere lo stile architetturale REST, inclusa l'importanza dell'indipendenza dal client e dell'uso corretto delle risorse URI. È il paradigma standard per la maggior parte delle API."
+      "body": "REST (Representational State Transfer) è uno stile architetturale per sistemi ipermediali distribuiti che definisce un insieme di vincoli per la creazione di servizi web scalabili. Si usa per garantire che le API siano indipendenti dal client, stateless e facilmente integrabili tra diversi sistemi eterogenei.\n\nIl design si basa sull'identificazione univoca delle risorse tramite URI e sull'uso coerente dei verbi HTTP per manipolare tali risorse. L'adozione di questo paradigma assicura una struttura prevedibile che facilita lo sviluppo e la manutenzione di architetture complesse basate su microservizi."
     },
     "en": {
-      "body": "Learn the REST architectural style, including the importance of client independence and correct URI resource usage. It is the standard paradigm for most APIs."
+      "body": "REST (Representational State Transfer) is an architectural style for distributed hypermedia systems that defines a set of constraints for building scalable web services. It is used to ensure that APIs are client-independent, stateless, and easily integrable across various heterogeneous systems.\n\nDesign relies on the unique identification of resources via URIs and the consistent use of HTTP verbs to manipulate those resources. Adopting this paradigm ensures a predictable structure that facilitates the development and maintenance of complex architectures based on microservices."
     },
     "links": [
       {
@@ -61,10 +61,10 @@
   },
   "data-formats": {
     "it": {
-      "body": "Scegliere tra JSON, XML o Protocol Buffers in base alle esigenze di performance e interoperabilità. La serializzazione corretta dei dati garantisce efficienza nel payload."
+      "body": "I formati di dati sono standard utilizzati per codificare e trasmettere informazioni strutturate tra sistemi diversi in modo leggibile o compatto. Si usano per garantire che il client e il server interpretino correttamente il payload inviato, ottimizzando la velocità di elaborazione e la larghezza di banda.\n\nLa scelta tra `JSON` per la sua semplicità, `XML` per la sua verbosità strutturata o `Protocol Buffers` per prestazioni binarie elevate dipende dal contesto. Una serializzazione efficiente è cruciale per ridurre la latenza e migliorare l'interoperabilità tra microservizi moderni."
     },
     "en": {
-      "body": "Choose between JSON, XML, or Protocol Buffers based on performance and interoperability needs. Correct data serialization ensures payload efficiency."
+      "body": "Data formats are standards used to encode and transmit structured information between different systems in a readable or compact way. They are used to ensure that the client and server correctly interpret the sent payload, optimizing processing speed and bandwidth usage.\n\nThe choice between `JSON` for its simplicity, `XML` for its structured verbosity, or `Protocol Buffers` for high binary performance depends on the context. Efficient serialization is crucial to reduce latency and improve interoperability between modern microservices."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "naming-conventions": {
     "it": {
-      "body": "Definire convenzioni di nomenclatura coerenti per risorse ed endpoint, utilizzando nomi plurali e casing standard. Una nomenclatura chiara riduce drasticamente l'ambiguità per gli sviluppatori consumatori."
+      "body": "Le naming conventions sono regole condivise per la denominazione di risorse ed endpoint che rendono l'interfaccia API intuitiva e coerente per gli sviluppatori. Si usano per eliminare l'ambiguità, facilitando la scoperta delle funzionalità senza dover consultare costantemente la documentazione tecnica.\n\nÈ prassi comune utilizzare sostantivi plurali per identificare le risorse e mantenere uno stile `camelCase` o `kebab-case` coerente in tutto il progetto. Una nomenclatura chiara e prevedibile riduce drasticamente il carico cognitivo per chi consuma l'API, migliorando l'adozione del servizio."
     },
     "en": {
-      "body": "Define consistent naming conventions for resources and endpoints, using plural nouns and standard casing. Clear naming drastically reduces ambiguity for consuming developers."
+      "body": "Naming conventions are shared rules for naming resources and endpoints that make the API interface intuitive and consistent for developers. They are used to eliminate ambiguity, making it easier to discover features without constantly consulting technical documentation.\n\nIt is common practice to use plural nouns to identify resources and maintain a consistent `camelCase` or `kebab-case` style throughout the project. Clear and predictable naming drastically reduces the cognitive load for those consuming the API, improving service adoption."
     },
     "links": [
       {
@@ -116,10 +116,10 @@
   },
   "versioning": {
     "it": {
-      "body": "Implementare strategie di versionamento come URI, Query Parameter o Header-based per gestire i cambiamenti senza rompere le integrazioni esistenti."
+      "body": "Il versioning è una strategia di gestione del ciclo di vita delle API che permette di introdurre modifiche senza interrompere il funzionamento delle integrazioni esistenti. Si usa per garantire la retrocompatibilità, consentendo agli sviluppatori di migrare gradualmente verso nuove versioni del servizio.\n\nLe tecniche più diffuse includono l'inserimento della versione nell'URI, come `/v1/`, l'uso di parametri di query o l'impiego di header personalizzati. Scegliere un approccio solido fin dall'inizio è fondamentale per gestire l'evoluzione del software in ambienti di produzione dinamici."
     },
     "en": {
-      "body": "Implement versioning strategies like URI, Query Parameter, or Header-based to manage changes without breaking existing integrations."
+      "body": "Versioning is an API lifecycle management strategy that allows for introducing changes without breaking existing integrations. It is used to ensure backward compatibility, allowing developers to gradually migrate to new versions of the service.\n\nCommon techniques include placing the version in the URI, such as `/v1/`, using query parameters, or employing custom headers. Choosing a solid approach from the start is essential for managing software evolution in dynamic production environments."
     },
     "links": [
       {
@@ -146,10 +146,10 @@
   },
   "error-handling": {
     "it": {
-      "body": "Progettare risposte di errore standardizzate che includano messaggi leggibili e codici di stato HTTP appropriati. Una gestione errori robusta aiuta il debugging immediato."
+      "body": "La gestione degli errori è il processo di definizione di risposte standardizzate per segnalare anomalie durante l'esecuzione di una richiesta API. Si usa per fornire feedback chiari e azionabili al client, permettendo una diagnosi rapida dei problemi senza esporre dettagli sensibili del sistema.\n\nÈ essenziale utilizzare i corretti codici di stato HTTP, come `400 Bad Request` o `500 Internal Server Error`, accompagnati da un corpo di risposta strutturato. Un buon design include messaggi di errore leggibili e identificatori univoci per facilitare il debugging e il supporto tecnico."
     },
     "en": {
-      "body": "Design standardized error responses that include human-readable messages and appropriate HTTP status codes. Robust error handling aids immediate debugging."
+      "body": "Error handling is the process of defining standardized responses to signal anomalies during the execution of an API request. It is used to provide clear and actionable feedback to the client, allowing for rapid diagnosis of issues without exposing sensitive system details.\n\nIt is essential to use correct HTTP status codes, such as `400 Bad Request` or `500 Internal Server Error`, accompanied by a structured response body. Good design includes readable error messages and unique identifiers to facilitate debugging and technical support."
     },
     "links": [
       {
@@ -176,10 +176,10 @@
   },
   "auth-mechanisms": {
     "it": {
-      "body": "Studiare protocolli come OAuth2 e OpenID Connect per garantire accessi sicuri. È fondamentale proteggere le API da accessi non autorizzati."
+      "body": "L'autenticazione è il meccanismo di sicurezza che verifica l'identità di un utente o di un sistema che tenta di accedere alle risorse protette di un'API. Si usa per garantire che solo i soggetti autorizzati possano interagire con i dati, prevenendo accessi non autorizzati e potenziali violazioni.\n\nProtocolli moderni come `OAuth2` e `OpenID Connect` permettono di gestire l'accesso in modo granulare tramite token sicuri. Implementare questi standard protegge l'infrastruttura, assicurando che ogni richiesta sia autenticata e che i privilegi siano limitati secondo il principio del minor privilegio."
     },
     "en": {
-      "body": "Study protocols like OAuth2 and OpenID Connect to ensure secure access. It is crucial to protect APIs from unauthorized access."
+      "body": "Authentication is the security mechanism that verifies the identity of a user or system attempting to access protected API resources. It is used to ensure that only authorized subjects can interact with the data, preventing unauthorized access and potential breaches.\n\nModern protocols like `OAuth2` and `OpenID Connect` allow for granular access management via secure tokens. Implementing these standards protects the infrastructure, ensuring that every request is authenticated and that privileges are limited according to the principle of least privilege."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "rate-limiting": {
     "it": {
-      "body": "Implementare limitazioni per proteggere il sistema da abusi o attacchi DoS. Controllare il traffico garantisce la disponibilità costante per tutti gli utenti."
+      "body": "Il rate limiting è una tecnica di controllo del traffico che limita il numero di richieste che un client può inviare a un'API in un determinato intervallo di tempo. Si usa per proteggere le risorse del server da abusi, attacchi di tipo Denial of Service e per garantire una disponibilità costante.\n\nL'implementazione avviene solitamente tramite algoritmi come il `Token Bucket` o il `Leaky Bucket`, monitorando gli header delle risposte per informare il client sui limiti rimanenti. Questa pratica è fondamentale per mantenere le prestazioni del sistema stabili sotto carichi elevati e garantire equità tra gli utenti."
     },
     "en": {
-      "body": "Implement limitations to protect the system from abuse or DoS attacks. Controlling traffic ensures constant availability for all users."
+      "body": "Rate limiting is a traffic control technique that limits the number of requests a client can send to an API within a given time interval. It is used to protect server resources from abuse, Denial of Service attacks, and to ensure constant availability.\n\nImplementation usually occurs via algorithms like `Token Bucket` or `Leaky Bucket`, monitoring response headers to inform the client about remaining limits. This practice is fundamental to keeping system performance stable under high loads and ensuring fairness among users."
     },
     "links": [
       {
@@ -236,10 +236,10 @@
   },
   "api-spec": {
     "it": {
-      "body": "Utilizzare strumenti come OpenAPI o Swagger per documentare automaticamente l'interfaccia. La documentazione deve essere sempre sincronizzata con l'implementazione."
+      "body": "Le specifiche API sono documenti tecnici che definiscono in modo formale la struttura, gli endpoint e i formati di dati previsti per un'interfaccia di programmazione. Si usano per creare un contratto chiaro tra chi sviluppa l'API e chi la consuma, facilitando la generazione automatica di codice e documentazione.\n\nStrumenti come `OpenAPI` e `Swagger` permettono di descrivere l'intera interfaccia in formato `YAML` o `JSON`, mantenendo la documentazione sempre allineata all'implementazione. Questo approccio basato sul design-first migliora la collaborazione e riduce drasticamente i tempi di integrazione tra i team."
     },
     "en": {
-      "body": "Use tools like OpenAPI or Swagger to document the interface automatically. Documentation must always be in sync with the implementation."
+      "body": "API specifications are technical documents that formally define the structure, endpoints, and data formats expected for a programming interface. They are used to create a clear contract between those developing the API and those consuming it, facilitating automatic code and documentation generation.\n\nTools like `OpenAPI` and `Swagger` allow for describing the entire interface in `YAML` or `JSON` format, keeping documentation always aligned with the implementation. This design-first approach improves collaboration and drastically reduces integration times between teams."
     },
     "links": [
       {
@@ -266,10 +266,10 @@
   },
   "testing-api": {
     "it": {
-      "body": "Scrivere test di integrazione e unit test per verificare il contratto dell'API. Automatizzare i test riduce il rischio di regressioni durante lo sviluppo."
+      "body": "Il testing per API è il processo di verifica delle interfacce di programmazione per assicurare che rispettino le specifiche funzionali e di sicurezza. Si usa per validare che le risposte del server siano corrette, coerenti e conformi al contratto definito, prevenendo malfunzionamenti critici.\n\nNella pratica, si implementano unit test per isolare la logica dei singoli endpoint e test di integrazione per verificare il flusso tra i vari componenti. Automatizzare questi controlli tramite framework dedicati riduce drasticamente il rischio di regressioni durante il rilascio di nuove funzionalità."
     },
     "en": {
-      "body": "Write integration and unit tests to verify the API contract. Automating tests reduces the risk of regressions during development."
+      "body": "API testing is the process of verifying application programming interfaces to ensure they meet functional and security specifications. It is used to validate that server responses are accurate, consistent, and compliant with the defined contract, thereby preventing critical system failures.\n\nIn practice, developers implement unit tests to isolate endpoint logic and integration tests to verify data flow between components. Automating these checks with dedicated frameworks significantly reduces the risk of regressions during the deployment of new features."
     },
     "links": [
       {
@@ -286,10 +286,10 @@
   },
   "graphql": {
     "it": {
-      "body": "Comprendere quando utilizzare GraphQL per evitare over-fetching e under-fetching dei dati. È un'ottima alternativa a REST per interfacce frontend complesse."
+      "body": "GraphQL è un linguaggio di query per API e un runtime lato server che permette ai client di richiedere esattamente i dati di cui hanno bisogno. Si usa per ottimizzare la comunicazione tra frontend e backend, risolvendo i problemi di over-fetching e under-fetching tipici delle architetture tradizionali.\n\nIl suo funzionamento si basa su uno schema fortemente tipizzato che definisce le capacità dell'API, permettendo ai client di eseguire query precise. È un'alternativa eccellente a REST quando si gestiscono interfacce frontend complesse che richiedono dati provenienti da molteplici risorse correlate."
     },
     "en": {
-      "body": "Understand when to use GraphQL to avoid data over-fetching and under-fetching. It is a great alternative to REST for complex frontend interfaces."
+      "body": "GraphQL is a query language for APIs and a server-side runtime that allows clients to request exactly the data they need. It is used to optimize communication between frontend and backend systems, effectively solving the over-fetching and under-fetching issues common in traditional architectures.\n\nIts operation relies on a strongly typed schema that defines API capabilities, enabling clients to execute precise queries. It serves as an excellent alternative to REST when managing complex frontend interfaces that require data from multiple related resources."
     },
     "links": [
       {
@@ -316,10 +316,10 @@
   },
   "caching": {
     "it": {
-      "body": "Sfruttare le intestazioni HTTP per migliorare le performance. Il caching riduce la latenza e diminuisce il carico sul database di backend."
+      "body": "Le strategie di caching sono tecniche di archiviazione temporanea dei dati volte a migliorare la velocità di risposta e l'efficienza del sistema. Si usano per ridurre la latenza di rete e diminuire drasticamente il carico computazionale gravante sul database di backend durante i picchi di traffico.\n\nNella pratica, si sfruttano le intestazioni HTTP come `Cache-Control` o `ETag` per gestire la validità delle risorse memorizzate. Implementare una corretta strategia di cache permette di servire contenuti statici o semi-dinamici direttamente dalla memoria, ottimizzando l'esperienza utente finale."
     },
     "en": {
-      "body": "Leverage HTTP headers to improve performance. Caching reduces latency and decreases the load on the backend database."
+      "body": "Caching strategies are temporary data storage techniques designed to improve response speed and overall system efficiency. They are used to reduce network latency and significantly decrease the computational load on the backend database during periods of high traffic.\n\nIn practice, developers leverage HTTP headers like `Cache-Control` or `ETag` to manage the validity of stored resources. Implementing a robust caching strategy allows the system to serve static or semi-dynamic content directly from memory, thereby optimizing the end-user experience."
     },
     "links": [
       {
@@ -348,5 +348,14 @@
         "kind": "video"
       }
     ]
+  },
+  "rest-principles-idempotency": {
+    "it": {
+      "body": "L'idempotenza è una proprietà fondamentale nelle API che garantisce che l'esecuzione ripetuta di una richiesta produca lo stesso risultato finale sul server. Si usa per prevenire effetti collaterali indesiderati in caso di errori di rete o tentativi di invio multipli della stessa operazione.\n\nNella progettazione, metodi come `GET`, `PUT` e `DELETE` sono intrinsecamente idempotenti, mentre `POST` non lo è per definizione. Implementare correttamente questa logica, magari tramite token di idempotenza, protegge l'integrità dei dati durante transazioni critiche e sincronizzazioni asincrone."
+    },
+    "en": {
+      "body": "Idempotency is a fundamental property in APIs that ensures the repeated execution of a request produces the same final result on the server. It is used to prevent unwanted side effects in the event of network errors or multiple submission attempts of the same operation.\n\nIn design, methods like `GET`, `PUT`, and `DELETE` are inherently idempotent, while `POST` is not by definition. Correctly implementing this logic, perhaps via idempotency tokens, protects data integrity during critical transactions and asynchronous synchronizations."
+    },
+    "links": []
   }
 }

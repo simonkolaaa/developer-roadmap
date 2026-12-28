@@ -724,5 +724,31 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
       await expect(page.locator('body')).toContainText(/OAuth/i);
       await expect(page.locator('body')).toContainText(/Google (or|o) GitHub/i);
     }
+
+    // Enriched multi-paragraph node detail modal renders cleanly on desktop 1366x768 & mobile 390x844
+    for (const vp of [
+      { width: 1366, height: 768 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(vp);
+      await page.goto('/backend?topic=http-protocol', { waitUntil: 'domcontentloaded' });
+      const nodeModal = page.getByTestId('roadmap-node-modal');
+      await expect(nodeModal).toBeVisible({ timeout: 15_000 });
+      const bodyEl = page.getByTestId('modal-node-body');
+      await expect(bodyEl).toBeVisible({ timeout: 15_000 });
+      await expect
+        .poll(async () => await bodyEl.locator('p').count(), { timeout: 10_000 })
+        .toBeGreaterThanOrEqual(2);
+      const readability = await page.evaluate(() => {
+        const body = document.querySelector('[data-testid="modal-node-body"]') as HTMLElement | null;
+        const text = (body?.innerText || '').trim();
+        return {
+          len: text.length,
+          overflowX: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(readability.len).toBeGreaterThanOrEqual(180);
+      expect(readability.overflowX).toBeLessThanOrEqual(1);
+    }
   });
 });

@@ -1,10 +1,10 @@
 {
   "http": {
     "it": {
-      "body": "Comprendere come i client e i server comunicano. È essenziale conoscere i metodi di richiesta, i codici di stato e le intestazioni."
+      "body": "HTTP (HyperText Transfer Protocol) è il protocollo fondamentale utilizzato per lo scambio di documenti ipertestuali sul web. Si usa per stabilire una comunicazione standardizzata tra un client, come un browser, e un server, permettendo il trasferimento di risorse digitali in modo sicuro tramite la variante crittografata HTTPS.\n\nNella pratica, il protocollo si basa su un modello di richiesta-risposta che utilizza metodi specifici come `GET`, `POST`, `PUT` o `DELETE`. È fondamentale comprendere la struttura delle intestazioni (headers), la gestione dei codici di stato come `200` o `404` e l'importanza dei certificati SSL/TLS per garantire l'integrità e la riservatezza dei dati trasmessi."
     },
     "en": {
-      "body": "Understand how clients and servers communicate. It is essential to know request methods, status codes, and headers."
+      "body": "HTTP (HyperText Transfer Protocol) is the foundational protocol used for the exchange of hypertext documents across the web. It is used to establish a standardized communication channel between a client, such as a web browser, and a server, enabling the secure transfer of digital resources through the encrypted HTTPS variant.\n\nIn practice, the protocol relies on a request-response model using specific methods like `GET`, `POST`, `PUT`, or `DELETE`. It is essential to master the structure of headers, the handling of status codes such as `200` or `404`, and the critical role of SSL/TLS certificates to ensure the integrity and confidentiality of all transmitted data."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "htmlcss": {
     "it": {
-      "body": "Le tecnologie core per costruire l'interfaccia utente. Impara la semantica HTML e il layout responsivo con Flexbox e Grid."
+      "body": "HTML5 (HyperText Markup Language) e CSS3 (Cascading Style Sheets) sono le tecnologie core che definiscono rispettivamente la struttura e la presentazione visiva delle pagine web. Si usano per creare interfacce utente accessibili, ben organizzate e graficamente accattivanti che si adattano correttamente a qualsiasi dispositivo.\n\nIl lavoro moderno richiede una profonda conoscenza della semantica HTML per l'accessibilità e il SEO, unita a tecniche avanzate di layout responsivo. L'utilizzo di `Flexbox` e `CSS Grid` è diventato lo standard industriale per gestire il posizionamento degli elementi, permettendo di costruire interfacce complesse che rispondono fluidamente a diverse risoluzioni dello schermo."
     },
     "en": {
-      "body": "The core technologies for building the user interface. Learn HTML semantics and responsive layouts with Flexbox and Grid."
+      "body": "HTML5 (HyperText Markup Language) and CSS3 (Cascading Style Sheets) are the core technologies that define the structure and visual presentation of web pages, respectively. They are used to create accessible, well-organized, and visually appealing user interfaces that adapt correctly to any device.\n\nModern development requires a deep understanding of HTML semantics for accessibility and SEO, combined with advanced responsive layout techniques. The use of `Flexbox` and `CSS Grid` has become the industry standard for managing element positioning, allowing developers to build complex interfaces that respond fluidly to various screen resolutions."
     },
     "links": [
       {
@@ -61,10 +61,10 @@
   },
   "javascript": {
     "it": {
-      "body": "Il linguaggio fondamentale per il web dinamico. Focalizzati su funzioni asincrone, moduli, destrutturazione e manipolazione del DOM."
+      "body": "JavaScript Moderno (ES6+) è il linguaggio di programmazione essenziale che abilita l'interattività e la logica complessa all'interno dei browser web. Si usa per trasformare pagine statiche in applicazioni dinamiche, gestendo il comportamento dell'interfaccia utente e la comunicazione asincrona con i servizi remoti.\n\nLo sviluppo professionale oggi si concentra su concetti chiave come le funzioni `async/await` per la gestione delle promesse, la destrutturazione degli oggetti e l'uso dei moduli per organizzare il codice. La manipolazione efficiente del DOM e l'adozione di paradigmi di programmazione funzionale sono fondamentali per creare applicazioni performanti e facili da testare."
     },
     "en": {
-      "body": "The fundamental language for dynamic web. Focus on async functions, modules, destructuring, and DOM manipulation."
+      "body": "Modern JavaScript (ES6+) is the essential programming language that enables interactivity and complex logic within web browsers. It is used to transform static pages into dynamic applications, managing user interface behavior and asynchronous communication with remote services.\n\nProfessional development today focuses on key concepts such as `async/await` functions for promise handling, object destructuring, and the use of modules to organize code. Efficient DOM manipulation and the adoption of functional programming paradigms are fundamental for creating high-performance and testable applications."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "spa": {
     "it": {
-      "body": "Gestione dello stato e creazione di interfacce a componenti. Scegli un framework principale per gestire la complessità delle Single Page Application."
+      "body": "I framework frontend come React o Vue sono librerie e strumenti progettati per facilitare la creazione di interfacce utente complesse basate su componenti. Si usano per sviluppare Single Page Application (SPA) efficienti, dove lo stato dell'applicazione viene gestito in modo reattivo senza dover ricaricare l'intera pagina.\n\nQuesti strumenti permettono di incapsulare la logica e la vista in componenti riutilizzabili, semplificando la manutenzione del codice. Attraverso l'uso di hook, gestione dello stato globale e un sistema di routing avanzato, gli sviluppatori possono costruire esperienze utente fluide e altamente interattive che comunicano costantemente con le API di backend."
     },
     "en": {
-      "body": "State management and component-based UI creation. Choose a main framework to handle the complexity of Single Page Applications."
+      "body": "Frontend frameworks like React or Vue are libraries and tools designed to facilitate the creation of complex component-based user interfaces. They are used to develop efficient Single Page Applications (SPAs), where the application state is managed reactively without the need to reload the entire page.\n\nThese tools allow developers to encapsulate logic and views into reusable components, simplifying code maintenance. Through the use of hooks, global state management, and advanced routing systems, developers can build fluid and highly interactive user experiences that communicate seamlessly with backend APIs."
     },
     "links": [
       {
@@ -121,10 +121,10 @@
   },
   "testing-fe": {
     "it": {
-      "body": "Garantire la qualità del codice tramite test unitari e di integrazione. Strumenti come Jest o Cypress sono standard industriali."
+      "body": "Il testing frontend è la pratica di verificare il corretto funzionamento dell'interfaccia utente e della logica client-side attraverso test automatizzati. Si usa per garantire la qualità del software, prevenire regressioni durante le modifiche al codice e assicurare che le funzionalità critiche siano sempre operative.\n\nNell'ecosistema attuale, strumenti come `Jest` per i test unitari e `Cypress` per i test end-to-end rappresentano lo standard industriale. Implementare una strategia di test solida permette di simulare le interazioni dell'utente, validare il comportamento dei componenti e automatizzare il controllo qualità prima di ogni rilascio in produzione."
     },
     "en": {
-      "body": "Ensuring code quality through unit and integration testing. Tools like Jest or Cypress are industry standards."
+      "body": "Frontend testing is the practice of verifying the correct functionality of the user interface and client-side logic through automated tests. It is used to ensure software quality, prevent regressions during code changes, and guarantee that critical features remain operational at all times.\n\nIn the current ecosystem, tools like `Jest` for unit testing and `Cypress` for end-to-end testing represent the industry standard. Implementing a robust testing strategy allows developers to simulate user interactions, validate component behavior, and automate quality assurance before every production release."
     },
     "links": [
       {
@@ -151,10 +151,10 @@
   },
   "runtime": {
     "it": {
-      "body": "Comprendere come eseguire codice lato server. Node.js è la scelta tipica, ma considera anche Python o Go per scalabilità."
+      "body": "Un ambiente di esecuzione (runtime) è il software che fornisce le risorse necessarie per far girare il codice lato server in modo isolato dal browser. Si usa per gestire operazioni critiche come l'accesso al file system, la connessione ai database e l'elaborazione delle richieste HTTP in entrata.\n\n`Node.js` è la scelta tipica per chi proviene dal mondo JavaScript, offrendo un modello basato su eventi altamente scalabile. Tuttavia, per progetti che richiedono calcoli intensivi o prestazioni specifiche, è comune valutare alternative come Python o Go, che offrono ecosistemi diversi per gestire la logica di business e l'infrastruttura di backend."
     },
     "en": {
-      "body": "Understanding how to run server-side code. Node.js is the standard choice, but consider Python or Go for scalability."
+      "body": "A runtime environment is the software that provides the necessary resources to execute server-side code in isolation from the browser. It is used to handle critical operations such as file system access, database connectivity, and the processing of incoming HTTP requests.\n\n`Node.js` is the typical choice for developers coming from the JavaScript ecosystem, offering a highly scalable event-driven model. However, for projects requiring intensive computation or specific performance needs, it is common to consider alternatives like Python or Go, which provide different ecosystems for managing business logic and backend infrastructure."
     },
     "links": [
       {
@@ -181,10 +181,10 @@
   },
   "api": {
     "it": {
-      "body": "Progettare interfacce di comunicazione tra frontend e backend. REST rimane lo standard, mentre GraphQL offre flessibilità nelle query."
+      "body": "Il design di API (Application Programming Interface) definisce le regole e i protocolli con cui il frontend comunica con il backend per scambiare dati. Si usa per creare interfacce di comunicazione stabili e sicure, permettendo a diverse parti del sistema di interagire in modo disaccoppiato.\n\nREST rimane lo standard di fatto grazie alla sua semplicità basata sulle risorse, mentre GraphQL sta guadagnando terreno offrendo una maggiore flessibilità nel recupero dei dati. Progettare API ben documentate, che gestiscono correttamente l'autenticazione e i formati di risposta come JSON, è fondamentale per garantire la scalabilità e l'integrazione tra i vari servizi."
     },
     "en": {
-      "body": "Designing communication interfaces between frontend and backend. REST remains the standard, while GraphQL offers query flexibility."
+      "body": "API (Application Programming Interface) design defines the rules and protocols through which the frontend communicates with the backend to exchange data. It is used to create stable and secure communication interfaces, allowing different parts of the system to interact in a decoupled manner.\n\nREST remains the de facto standard due to its resource-based simplicity, while GraphQL is gaining traction by offering greater flexibility in data retrieval. Designing well-documented APIs that correctly handle authentication and response formats like JSON is crucial to ensure scalability and integration between various services."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "sql": {
     "it": {
-      "body": "Fondamentali per gestire dati strutturati e relazioni complesse. PostgreSQL è la scelta più solida per la maggior parte delle applicazioni."
+      "body": "I database relazionali (SQL - Structured Query Language) sono sistemi progettati per archiviare e gestire dati strutturati organizzati in tabelle correlate. Si usano per garantire l'integrità referenziale e la coerenza delle informazioni, rendendoli ideali per applicazioni che richiedono transazioni complesse e affidabili.\n\n`PostgreSQL` è ampiamente considerato la scelta più solida e versatile per la maggior parte delle applicazioni moderne grazie alla sua conformità agli standard e alle potenti funzionalità. L'uso di query `SELECT`, `JOIN` e vincoli di integrità permette di interrogare e manipolare i dati in modo preciso, assicurando che le relazioni tra le entità siano sempre mantenute correttamente."
     },
     "en": {
-      "body": "Fundamental for handling structured data and complex relationships. PostgreSQL is the most solid choice for most applications."
+      "body": "Relational databases (SQL - Structured Query Language) are systems designed to store and manage structured data organized in related tables. They are used to ensure referential integrity and data consistency, making them ideal for applications that require complex and reliable transactions.\n\n`PostgreSQL` is widely considered the most robust and versatile choice for most modern applications due to its standards compliance and powerful features. The use of `SELECT` queries, `JOIN` operations, and integrity constraints allows for precise data manipulation, ensuring that relationships between entities are always maintained correctly."
     },
     "links": [
       {
@@ -241,10 +241,10 @@
   },
   "nosql": {
     "it": {
-      "body": "Utili quando la struttura dei dati non è fissa o richiede scalabilità orizzontale. MongoDB è molto usato in ecosistemi JavaScript."
+      "body": "I database NoSQL sono sistemi di gestione dati non relazionali progettati per offrire flessibilità e scalabilità orizzontale. Si usano quando la struttura dei dati non è fissa, cambia frequentemente o richiede una gestione efficiente di grandi volumi di informazioni non strutturate o semi-strutturate.\n\n`MongoDB` è uno dei database NoSQL più diffusi, specialmente negli ecosistemi JavaScript, grazie al suo formato di archiviazione simile a JSON. Questi database permettono di scalare facilmente su più server e sono ideali per scenari come la gestione di contenuti dinamici, analisi in tempo reale o applicazioni che richiedono una prototipazione rapida e flessibile."
     },
     "en": {
-      "body": "Useful when the data structure is not fixed or requires horizontal scaling. MongoDB is widely used in JavaScript ecosystems."
+      "body": "NoSQL databases are non-relational data management systems designed to offer flexibility and horizontal scalability. They are used when the data structure is not fixed, changes frequently, or requires efficient handling of large volumes of unstructured or semi-structured information.\n\n`MongoDB` is one of the most popular NoSQL databases, especially in JavaScript ecosystems, thanks to its JSON-like storage format. These databases allow for easy scaling across multiple servers and are ideal for scenarios such as managing dynamic content, real-time analytics, or applications that require rapid and flexible prototyping."
     },
     "links": [
       {
@@ -271,10 +271,10 @@
   },
   "docker": {
     "it": {
-      "body": "Isolare le applicazioni per garantire coerenza tra ambiente di sviluppo e produzione. Docker è lo standard di fatto."
+      "body": "Docker è una piattaforma software open source che permette di creare, distribuire ed eseguire applicazioni all'interno di contenitori isolati. Si usa per garantire la massima coerenza tra l'ambiente di sviluppo locale e quello di produzione, eliminando il classico problema del 'funziona solo sulla mia macchina'.\n\nIl funzionamento si basa sull'utilizzo di `Dockerfile` per definire l'ambiente e le dipendenze, creando immagini leggere che vengono poi eseguite come container. Docker è diventato lo standard di fatto nel settore, permettendo di gestire l'intero ciclo di vita dell'applicazione in modo portabile, scalabile e sicuro su qualsiasi infrastruttura."
     },
     "en": {
-      "body": "Isolating applications to ensure consistency between development and production environments. Docker is the de facto standard."
+      "body": "Docker is an open-source software platform that allows you to create, deploy, and run applications within isolated containers. It is used to ensure maximum consistency between the local development environment and production, eliminating the classic 'it works on my machine' problem.\n\nIts operation is based on using `Dockerfile` to define the environment and dependencies, creating lightweight images that are then executed as containers. Docker has become the industry standard, allowing developers to manage the entire application lifecycle in a portable, scalable, and secure way across any infrastructure."
     },
     "links": [
       {
@@ -301,10 +301,10 @@
   },
   "ci-cd": {
     "it": {
-      "body": "Automatizzare test e deployment per accelerare il rilascio. GitHub Actions è un ottimo punto di partenza."
+      "body": "CI/CD (Continuous Integration and Continuous Deployment) è un metodo per distribuire frequentemente le applicazioni ai clienti introducendo l'automazione nelle fasi di sviluppo. Si usa per automatizzare i test e il rilascio del codice, riducendo drasticamente gli errori umani e accelerando il ciclo di vita del software.\n\nUna pipeline CI/CD integra strumenti come GitHub Actions per eseguire automaticamente test unitari, analisi statica e deployment ogni volta che viene effettuato un `push` sul repository. Questo approccio garantisce che ogni modifica sia validata e pronta per la produzione, migliorando la qualità complessiva del software e la velocità di rilascio delle nuove funzionalità."
     },
     "en": {
-      "body": "Automating tests and deployment to speed up releases. GitHub Actions is a great starting point."
+      "body": "CI/CD (Continuous Integration and Continuous Deployment) is a method to frequently deliver applications to customers by introducing automation into the development stages. It is used to automate testing and code deployment, drastically reducing human errors and accelerating the software development lifecycle.\n\nA CI/CD pipeline integrates tools like GitHub Actions to automatically run unit tests, static analysis, and deployments whenever a `push` is made to the repository. This approach ensures that every change is validated and ready for production, improving overall software quality and the speed of releasing new features."
     },
     "links": [
       {
@@ -318,5 +318,23 @@
         "kind": "wiki"
       }
     ]
+  },
+  "htmlcss-sass": {
+    "it": {
+      "body": "SASS (Syntactically Awesome Style Sheets) è un potente preprocessore CSS che estende le funzionalità del linguaggio standard introducendo logica di programmazione nel foglio di stile. Si usa per scrivere codice CSS più modulare, manutenibile e organizzato, riducendo drasticamente la ripetitività nelle applicazioni di grandi dimensioni.\n\nGrazie a SASS, gli sviluppatori possono utilizzare variabili, annidamento di selettori, mixin e funzioni per automatizzare compiti ripetitivi. Durante la fase di build, il codice viene compilato in file CSS standard, garantendo compatibilità totale con tutti i browser moderni e semplificando enormemente la gestione di temi complessi o sistemi di design scalabili."
+    },
+    "en": {
+      "body": "SASS (Syntactically Awesome Style Sheets) is a powerful CSS preprocessor that extends the standard language by introducing programming logic into stylesheets. It is used to write more modular, maintainable, and organized CSS code, drastically reducing redundancy in large-scale web applications.\n\nWith SASS, developers can leverage variables, nested selectors, mixins, and functions to automate repetitive tasks. During the build process, the code is compiled into standard CSS files, ensuring full compatibility with all modern browsers while significantly simplifying the management of complex themes or scalable design systems."
+    },
+    "links": []
+  },
+  "nosql-redis": {
+    "it": {
+      "body": "Redis (Remote Dictionary Server) è un sistema di archiviazione in memoria open source, utilizzato principalmente come database NoSQL, cache e message broker. Si usa per ridurre drasticamente la latenza di accesso ai dati, memorizzando le informazioni più richieste direttamente nella RAM invece di interpellare continuamente il database principale.\n\nNella pratica, Redis gestisce strutture dati complesse come stringhe, hash, liste e set, offrendo prestazioni di lettura e scrittura estremamente elevate. Gli sviluppatori lo integrano spesso per gestire sessioni utente, code di messaggi o per implementare pattern di caching avanzati tramite comandi come `SET` e `GET` per ottimizzare le performance delle applicazioni web."
+    },
+    "en": {
+      "body": "Redis (Remote Dictionary Server) is an open-source, in-memory data store used primarily as a NoSQL database, cache, and message broker. It is used to drastically reduce data access latency by storing frequently requested information directly in RAM instead of repeatedly querying the primary database.\n\nIn practice, Redis handles complex data structures like strings, hashes, lists, and sets, offering extremely high read and write performance. Developers often integrate it to manage user sessions, message queues, or to implement advanced caching patterns using commands like `SET` and `GET` to optimize web application performance."
+    },
+    "links": []
   }
 }

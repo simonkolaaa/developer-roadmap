@@ -32,10 +32,10 @@
   },
   "pervasive-edge": {
     "it": {
-      "body": "I **sistemi pervasivi (IoT)** e l’**Edge Computing** spostano elaborazione e raccolta dati vicino ai sensori e agli utenti invece di inviare ogni dato grezzo al cloud centrale, abbattendo latenza e consumo di banda."
+      "body": "I sistemi pervasivi (IoT) e l'Edge Computing sono paradigmi tecnologici che spostano l'elaborazione e la raccolta dei dati vicino ai sensori e agli utenti finali. Si usano per ridurre drasticamente la latenza e il consumo di banda, evitando di inviare ogni singolo dato grezzo verso un cloud centrale remoto.\n\nNella pratica, questo approccio permette di eseguire logiche di filtraggio e analisi in tempo reale direttamente sui dispositivi locali o gateway di prossimità. Grazie all'Edge Computing, le architetture moderne garantiscono una maggiore reattività dei servizi, ottimizzando il traffico di rete e migliorando la resilienza complessiva del sistema distribuito."
     },
     "en": {
-      "body": "**Pervasive (IoT) systems** and **Edge Computing** process data close to sensors and end users instead of shipping every raw payload to a central cloud, cutting latency and bandwidth overhead."
+      "body": "Pervasive systems (IoT) and Edge Computing are technological paradigms that shift data processing and collection closer to sensors and end-users. They are used to drastically reduce latency and bandwidth consumption by avoiding the need to send every piece of raw data to a centralized remote cloud infrastructure.\n\nIn practice, this approach allows for real-time filtering and analysis logic to be executed directly on local devices or proximity gateways. Thanks to Edge Computing, modern architectures ensure greater service responsiveness, optimizing network traffic and improving the overall resilience of the distributed system."
     },
     "links": [
       {
@@ -78,10 +78,10 @@
   },
   "deadlock-async": {
     "it": {
-      "body": "Un **Deadlock** blocca permanentemente due o più thread che aspettano ciascuno una risorsa detenuta dall’altro (4 condizioni di Coffman: mutua esclusione, hold & wait, no preemption, attesa circolare). Nei server web moderni (Node.js, Python `asyncio`) spesso si usa un **Event Loop asincrono single-thread** per gestire migliaia di connessioni I/O senza il peso dei lock."
+      "body": "Un Deadlock è una condizione di stallo in cui due o più thread rimangono bloccati permanentemente, poiché ciascuno attende una risorsa detenuta dall'altro. Si usa per identificare criticità nella sincronizzazione, basandosi sulle quattro condizioni di Coffman: mutua esclusione, hold & wait, no preemption e attesa circolare.\n\nNei server web moderni, per evitare blocchi, si preferisce spesso un Event Loop asincrono single-thread, tipico di ambienti come Node.js o Python `asyncio`. Questo modello gestisce le operazioni I/O senza sospendere l'intero processo, permettendo al server di continuare a elaborare altre richieste mentre attende il completamento di compiti asincroni."
     },
     "en": {
-      "body": "A **Deadlock** permanently freezes threads waiting in a cycle for locks held by one another (Coffman’s 4 conditions: mutual exclusion, hold & wait, no preemption, circular wait). Modern I/O-heavy web servers (Node.js, Python `asyncio`) often use a **single-threaded async Event Loop** to handle thousands of connections without lock contention."
+      "body": "A Deadlock is a stall condition where two or more threads remain permanently blocked, as each waits for a resource held by the other. It is used to identify synchronization criticalities, based on the four Coffman conditions: mutual exclusion, hold & wait, no preemption, and circular wait.\n\nIn modern web servers, to avoid blocking, developers often prefer a single-thread asynchronous Event Loop, typical of environments like Node.js or Python `asyncio`. This model handles I/O operations without suspending the entire process, allowing the server to continue processing other requests while waiting for asynchronous tasks to complete."
     },
     "links": [
       {
@@ -123,10 +123,10 @@
   },
   "p2p-hybrid": {
     "it": {
-      "body": "Nell’architettura **Peer-to-Peer (P2P)** ogni nodo è contemporaneamente client e server (es. BitTorrent, sincronizzazione decentralizzata). Le architetture **ibride** usano un server centrale solo per discovery/coordinamento lasciando lo scambio dati diretto tra peer."
+      "body": "L'architettura Peer-to-Peer (P2P) è un modello di rete in cui ogni nodo agisce contemporaneamente come client e come server. Si usa per creare sistemi decentralizzati, come BitTorrent o reti di sincronizzazione, dove la condivisione delle risorse avviene direttamente tra i partecipanti senza un'autorità centrale.\n\nLe architetture ibride migliorano questo concetto utilizzando un server centrale esclusivamente per le fasi di discovery o coordinamento iniziale. Una volta stabilita la connessione, lo scambio dati avviene in modo diretto tra i peer, garantendo un equilibrio ottimale tra scalabilità decentralizzata e facilità di gestione delle sessioni."
     },
     "en": {
-      "body": "In **Peer-to-Peer (P2P)** architectures each node acts as both client and server (e.g. BitTorrent). **Hybrid** systems use a central directory for discovery while peers exchange bulk data directly."
+      "body": "The Peer-to-Peer (P2P) architecture is a network model where each node acts simultaneously as both a client and a server. It is used to create decentralized systems, such as BitTorrent or synchronization networks, where resource sharing occurs directly between participants without the need for a central authority.\n\nHybrid architectures improve upon this concept by using a central server exclusively for discovery or initial coordination phases. Once the connection is established, data exchange occurs directly between peers, ensuring an optimal balance between decentralized scalability and ease of session management."
     },
     "links": [
       {
@@ -169,10 +169,10 @@
   },
   "socket-multithread": {
     "it": {
-      "body": "Un server iterativo gestisce un solo client alla volta bloccando tutti gli altri. Un **server concorrente** appena `accept()` restituisce un nuovo socket client lo affida a un **thread worker** dedicato (o a un thread pool / `asyncio`), tornando subito in ascolto per nuove connessioni."
+      "body": "Un server concorrente multi-thread è un'architettura progettata per gestire molteplici connessioni simultanee senza bloccare il flusso principale. Si usa per superare i limiti dei server iterativi, che gestiscono un solo client alla volta, impedendo l'accesso ad altri utenti fino al termine della comunicazione.\n\nQuando la funzione `accept()` riceve una nuova connessione, il server delega la gestione del socket a un thread worker dedicato o a un thread pool. Questo permette al thread principale di tornare immediatamente in ascolto, garantendo che il servizio rimanga sempre disponibile per accogliere nuove richieste in ingresso in modo fluido."
     },
     "en": {
-      "body": "An iterative server handles one client at a time, blocking everyone else. A **concurrent server** immediately hands each socket returned by `accept()` to a **worker thread** (or thread pool / `asyncio` task) and returns to listening."
+      "body": "A concurrent multi-thread server is an architecture designed to handle multiple simultaneous connections without blocking the main flow. It is used to overcome the limitations of iterative servers, which handle only one client at a time, preventing other users from accessing the service until the communication is finished.\n\nWhen the `accept()` function receives a new connection, the server delegates the socket management to a dedicated worker thread or a thread pool. This allows the main thread to immediately return to listening, ensuring that the service remains available to accept new incoming requests in a fluid manner."
     },
     "links": [
       {
@@ -218,10 +218,10 @@
   },
   "xml-namespaces-cdata": {
     "it": {
-      "body": "I **Namespace (`xmlns:xs=\"...\"`)** evitano conflitti tra tag con lo stesso nome provenienti da vocabolari diversi. Le sezioni **`<![CDATA[ ... ]]>`** racchiudono testo grezzo contenente `<` o `&` senza costringere a fare escape manuale delle entità."
+      "body": "I Namespace (spazi dei nomi) in XML sono identificatori univoci utilizzati per evitare conflitti tra tag che condividono lo stesso nome ma appartengono a vocabolari diversi. Si usano per strutturare documenti complessi in cui è necessario integrare elementi provenienti da schemi differenti, garantendo l'integrità dei dati.\n\nLe sezioni `<![CDATA[ ... ]]>` sono fondamentali per includere testo grezzo, come codice o script, che contiene caratteri speciali come `<` o `&`. Utilizzando `CDATA`, si evita di dover eseguire l'escape manuale di ogni entità, mantenendo il contenuto del documento leggibile e facilmente processabile dai parser XML."
     },
     "en": {
-      "body": "**Namespaces (`xmlns:xs=\"...\"`)** prevent tag name collisions across merged vocabularies. **`<![CDATA[ ... ]]>`** blocks embed raw text containing `<` or `&` without manually escaping entities."
+      "body": "XML Namespaces are unique identifiers used to avoid conflicts between tags that share the same name but belong to different vocabularies. They are used to structure complex documents where it is necessary to integrate elements from different schemas, ensuring data integrity.\n\n`<![CDATA[ ... ]]>` sections are essential for including raw text, such as code or scripts, that contains special characters like `<` or `&`. By using `CDATA`, one avoids the need to manually escape every entity, keeping the document content readable and easily processable by XML parsers."
     },
     "links": [
       {
@@ -268,10 +268,10 @@
   },
   "soap-vs-rest-openapi": {
     "it": {
-      "body": "**SOAP** è un protocollo rigido basato su XML e contratti WSDL (diffuso in ambito bancario/PA), mentre **REST** sfrutta direttamente HTTP e JSON risultando più snello per web e mobile. **OpenAPI (Swagger)** documenta in YAML/JSON gli endpoint REST generando test interattivi e SDK."
+      "body": "SOAP (Simple Object Access Protocol) è un protocollo rigido basato su XML e contratti WSDL, mentre REST (Representational State Transfer) è uno stile architetturale che sfrutta HTTP e JSON. Si usano per definire come i sistemi comunicano, con SOAP preferito in contesti bancari e REST per la sua leggerezza nel web.\n\nOpenAPI, noto anche come Swagger, è lo standard industriale per documentare le API REST. Attraverso file in formato YAML o JSON, permette di descrivere gli endpoint in modo preciso, facilitando la generazione automatica di test interattivi, documentazione leggibile e SDK per diversi linguaggi di programmazione."
     },
     "en": {
-      "body": "**SOAP** is a strict XML protocol backed by WSDL contracts (common in banking and government), whereas **REST** leverages HTTP and JSON directly for lean web/mobile APIs. **OpenAPI (Swagger)** documents REST contracts in YAML/JSON with interactive docs."
+      "body": "SOAP (Simple Object Access Protocol) is a rigid protocol based on XML and WSDL contracts, while REST (Representational State Transfer) is an architectural style that leverages HTTP and JSON. They are used to define how systems communicate, with SOAP preferred in banking contexts and REST for its lightweight nature on the web.\n\nOpenAPI, also known as Swagger, is the industry standard for documenting REST APIs. Through YAML or JSON files, it allows for the precise description of endpoints, facilitating the automatic generation of interactive tests, readable documentation, and SDKs for various programming languages."
     },
     "links": [
       {
@@ -317,10 +317,10 @@
   },
   "flask-m2m-queries": {
     "it": {
-      "body": "Le relazioni **Molti-a-Molti (N:N)** (es. Utenti ↔ Post Preferiti) si traducono sempre in una **tabella ponte** con due Foreign Key e vincolo `UNIQUE(user_id, post_id)`. Per statistiche e conteggi usa `LEFT JOIN` abbinato a `GROUP BY` e `COUNT(...)`."
+      "body": "Le relazioni Molti-a-Molti (N:N) sono associazioni tra entità in cui ogni record di una tabella può essere collegato a molteplici record di un'altra. Si usano per gestire scenari come Utenti e Post Preferiti, implementando una tabella ponte che contiene le Foreign Key e un vincolo `UNIQUE` per garantire l'integrità.\n\nPer estrarre dati significativi da queste relazioni, si utilizzano query avanzate che combinano `LEFT JOIN` con clausole `GROUP BY`. Questo approccio permette di eseguire conteggi precisi, come `COUNT(...)`, per generare statistiche o report aggregati direttamente dal database relazionale in modo efficiente."
     },
     "en": {
-      "body": "**Many-to-Many (N:N)** relationships (e.g. Users ↔ Bookmarked Posts) map to a **join table** holding two Foreign Keys and a `UNIQUE(user_id, post_id)` constraint. For counts and dashboards combine `LEFT JOIN`, `GROUP BY`, and `COUNT(...)`."
+      "body": "Many-to-Many (N:N) relationships are associations between entities where each record in a table can be linked to multiple records in another. They are used to manage scenarios like Users and Favorite Posts, implementing a join table that contains Foreign Keys and a `UNIQUE` constraint to ensure integrity.\n\nTo extract meaningful data from these relationships, advanced queries are used, combining `LEFT JOIN` with `GROUP BY` clauses. This approach allows for precise calculations, such as `COUNT(...)`, to generate statistics or aggregated reports directly from the relational database in an efficient manner."
     },
     "links": [
       {
@@ -362,10 +362,10 @@
   },
   "git-branches-pr": {
     "it": {
-      "body": "I **Branch** permettono di isolare nuove feature o fix senza sporcare `main`. Al termine, una **Pull Request (PR)** su GitHub consente Code Review, controlli CI automatici e merge pulito."
+      "body": "I Branch in Git sono puntatori mobili che permettono di isolare lo sviluppo di nuove funzionalità o correzioni di bug dal ramo principale `main`. Si usano per lavorare in parallelo su diverse parti del progetto senza compromettere la stabilità del codice già funzionante e testato.\n\nAl termine del lavoro, una Pull Request (PR) su piattaforme come GitHub funge da punto di incontro per la revisione del codice. Questo processo abilita controlli CI (Continuous Integration) automatici e discussioni tra sviluppatori, garantendo che solo il codice approvato e verificato venga infine integrato nel ramo principale."
     },
     "en": {
-      "body": "**Branches** isolate new features and bug fixes without destabilizing `main`. When ready, a GitHub **Pull Request (PR)** runs automated CI checks, enables code review, and merges cleanly."
+      "body": "Git branches are mobile pointers that allow for isolating the development of new features or bug fixes from the main `main` branch. They are used to work in parallel on different parts of the project without compromising the stability of the code that is already functional and tested.\n\nAt the end of the work, a Pull Request (PR) on platforms like GitHub acts as a meeting point for code review. This process enables automated CI (Continuous Integration) checks and discussions among developers, ensuring that only approved and verified code is finally merged into the main branch."
     },
     "links": [
       {
@@ -378,10 +378,10 @@
   },
   "devops-culture": {
     "it": {
-      "body": "**DevOps** supera la separazione tra chi scrive il codice (Dev) e chi gestisce server e rilasci (Ops) puntando su automazione, infrastruttura riproducibile (Docker/IaC), rilasci piccoli e frequenti e feedback continuo."
+      "body": "La cultura DevOps è una metodologia che supera la separazione tradizionale tra chi scrive il codice (Dev) e chi gestisce l'infrastruttura (Ops). Si usa per accelerare il ciclo di vita dello sviluppo software, promuovendo la collaborazione costante e l'automazione dei processi di rilascio.\n\nAttraverso l'uso di strumenti come Docker e tecniche di Infrastructure as Code (IaC), i team DevOps creano ambienti riproducibili e stabili. L'obiettivo è favorire rilasci piccoli e frequenti, supportati da un sistema di feedback continuo che permette di identificare e risolvere rapidamente eventuali problemi in produzione."
     },
     "en": {
-      "body": "**DevOps** bridges Development and Operations through automation, reproducible infrastructure (Docker/IaC), small frequent releases, and rapid feedback loops."
+      "body": "DevOps culture is a methodology that overcomes the traditional separation between those who write code (Dev) and those who manage infrastructure (Ops). It is used to accelerate the software development lifecycle, promoting constant collaboration and the automation of release processes.\n\nThrough the use of tools like Docker and Infrastructure as Code (IaC) techniques, DevOps teams create reproducible and stable environments. The goal is to favor small and frequent releases, supported by a continuous feedback system that allows for the rapid identification and resolution of any issues in production."
     },
     "links": [
       {

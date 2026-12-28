@@ -1,410 +1,410 @@
 {
   "python-core-decorators-generators-asyncio-py": {
     "it": {
-      "body": "Esplorazione approfondita delle caratteristiche avanzate di Python per scrivere codice più efficiente e pulito. Vengono trattati costrutti di alto livello fondamentali per sviluppatori esperti."
+      "body": "Python Advanced rappresenta l'insieme di tecniche e costrutti linguistici che permettono di scrivere codice più efficiente, leggibile e manutenibile. Si usa per superare i limiti della programmazione procedurale base, sfruttando appieno le potenzialità del linguaggio per gestire logiche complesse.\n\nNella pratica, questo livello include l'uso sapiente di decoratori, generatori e programmazione asincrona per ottimizzare le performance. Gli sviluppatori utilizzano questi strumenti per creare architetture robuste, riducendo la duplicazione del codice e migliorando la gestione delle risorse di sistema durante l'esecuzione."
     },
     "en": {
-      "body": "Deep dive into advanced Python features to write more efficient and cleaner code. High-level constructs essential for experienced developers are covered."
+      "body": "Python Advanced represents the set of techniques and language constructs that allow for writing more efficient, readable, and maintainable code. It is used to go beyond basic procedural programming, fully leveraging the language's capabilities to handle complex logic.\n\nIn practice, this level includes the skillful use of decorators, generators, and asynchronous programming to optimize performance. Developers use these tools to create robust architectures, reducing code duplication and improving system resource management during execution."
     },
     "links": [],
     "diagram": "graph TD\n    PY[Python Advanced] --> BS[Core Advanced]\n    PY --> OOP[Advanced OOP]\n    PY --> CONC[Concurrency]\n    PY --> DV[Dev / Test]\n    \n    BS --> BS1[Decorators]\n    BS --> BS2[Generators & Iterators]\n    BS --> BS3[Context Managers - with]\n    BS --> BS4[Static Typing - Mypy]\n    \n    OOP --> OOP1[Metaclasses]\n    OOP --> OOP2[Mixins]\n    OOP --> OOP3[Inheritance & MRO]\n    \n    CONC --> C1[AsyncIO]\n    CONC --> C2[Threading vs Multiprocessing]\n    \n    DV --> DV1[Testing - Pytest]\n    DV --> DV2[Packaging - uv/Poetry]\n    DV --> DV3[Virtual Environments]"
   },
   "python-core-decorators-generators-asyncio-bs": {
     "it": {
-      "body": "Analisi avanzata del nucleo del linguaggio Python, concentrandosi sui meccanismi interni e sulle performance. Questa sezione migliora la comprensione profonda di come Python esegue le istruzioni."
+      "body": "Core Advanced è lo studio approfondito dei meccanismi interni di Python e del suo interprete per comprendere come vengono eseguite le istruzioni. Si usa per analizzare le performance del codice e ottimizzare il consumo di memoria in applicazioni critiche.\n\nQuesta analisi si concentra su come Python gestisce gli oggetti, il garbage collection e il bytecode. Comprendere questi aspetti permette di scrivere programmi più performanti, agendo direttamente sulle logiche di basso livello che governano l'esecuzione del software nel runtime."
     },
     "en": {
-      "body": "Advanced analysis of the Python core language, focusing on internal mechanisms and performance. This section enhances the deep understanding of how Python executes instructions."
+      "body": "Core Advanced is the in-depth study of Python's internal mechanisms and its interpreter to understand how instructions are executed. It is used to analyze code performance and optimize memory consumption in critical applications.\n\nThis analysis focuses on how Python manages objects, garbage collection, and bytecode. Understanding these aspects allows for writing higher-performance programs by acting directly on the low-level logic that governs software execution within the runtime environment."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-oop": {
     "it": {
-      "body": "Studio dei pattern orientati agli oggetti più complessi per una migliore modularità ed estensibilità. Si affrontano concetti avanzati di progettazione software in Python."
+      "body": "Advanced OOP (Object-Oriented Programming) è l'approccio avanzato alla programmazione orientata agli oggetti che permette di creare sistemi modulari ed estensibili. Si usa per progettare architetture software complesse dove la riusabilità e la manutenibilità sono requisiti fondamentali.\n\nSi affrontano concetti come le metaclassi, i mixin e la gestione avanzata dell'ereditarietà per definire gerarchie di classi pulite. Questi strumenti consentono di implementare pattern di progettazione sofisticati, garantendo che il codice sia facile da testare e scalare nel tempo."
     },
     "en": {
-      "body": "Study of more complex object-oriented patterns for better modularity and extensibility. Advanced software design concepts in Python are addressed."
+      "body": "Advanced OOP (Object-Oriented Programming) is the advanced approach to object-oriented programming that allows for creating modular and extensible systems. It is used to design complex software architectures where reusability and maintainability are fundamental requirements.\n\nIt covers concepts like metaclasses, mixins, and advanced inheritance management to define clean class hierarchies. These tools allow for the implementation of sophisticated design patterns, ensuring that the code is easy to test and scale over time."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-conc": {
     "it": {
-      "body": "Tecniche e librerie per gestire l'esecuzione parallela e concorrente di attività. Essenziale per ottimizzare applicazioni ad alto carico e operazioni di I/O."
+      "body": "Concurrency è l'insieme di tecniche e librerie progettate per gestire l'esecuzione parallela o concorrente di molteplici attività. Si usa per ottimizzare applicazioni ad alto carico, specialmente quando si devono gestire numerose operazioni di I/O senza bloccare il thread principale.\n\nNel lavoro reale, si utilizzano modelli come `asyncio`, `threading` o `multiprocessing` per distribuire il carico di lavoro in modo efficiente. Scegliere l'approccio corretto è essenziale per superare i limiti del GIL (Global Interpreter Lock) e garantire la massima reattività del software."
     },
     "en": {
-      "body": "Techniques and libraries to manage parallel and concurrent execution of tasks. Essential for optimizing high-load applications and I/O operations."
+      "body": "Concurrency is the set of techniques and libraries designed to handle the parallel or concurrent execution of multiple tasks. It is used to optimize high-load applications, especially when dealing with numerous I/O operations without blocking the main thread.\n\nIn real-world work, models like `asyncio`, `threading`, or `multiprocessing` are used to distribute workloads efficiently. Choosing the correct approach is essential to overcome the limitations of the GIL (Global Interpreter Lock) and ensure maximum software responsiveness."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-dv": {
     "it": {
-      "body": "Strumenti e metodologie di sviluppo e testing per garantire la qualità e l'affidabilità del codice. Vengono analizzate le migliori pratiche per la manutenzione continua."
+      "body": "Dev / Test definisce l'insieme di strumenti e metodologie necessarie per garantire la qualità, l'affidabilità e la manutenibilità del codice nel tempo. Si usa per automatizzare la verifica delle funzionalità e prevenire regressioni durante lo sviluppo continuo di un progetto.\n\nLe migliori pratiche includono l'adozione di framework come `pytest` e l'integrazione di analisi statica per monitorare la salute del software. Questi processi assicurano che ogni modifica sia validata, facilitando il lavoro di squadra e riducendo drasticamente il numero di bug in produzione."
     },
     "en": {
-      "body": "Development and testing tools and methodologies to ensure code quality and reliability. Best practices for continuous maintenance are analyzed."
+      "body": "Dev / Test defines the set of tools and methodologies necessary to ensure code quality, reliability, and maintainability over time. It is used to automate functional verification and prevent regressions during the continuous development of a project.\n\nBest practices include adopting frameworks like `pytest` and integrating static analysis to monitor software health. These processes ensure that every change is validated, facilitating teamwork and drastically reducing the number of bugs in production."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-bs1": {
     "it": {
-      "body": "Funzioni che modificano il comportamento di altre funzioni senza cambiarne il codice, ideali per logging e permessi. Permettono di applicare la programmazione orientata agli aspetti in modo semplice."
+      "body": "I Decorators sono funzioni speciali che modificano il comportamento di altre funzioni o metodi senza alterarne il codice sorgente. Si usano per implementare funzionalità trasversali come logging, autenticazione o caching in modo pulito e modulare.\n\nGrazie alla sintassi `@decorator`, è possibile avvolgere la logica di base con comportamenti aggiuntivi in modo dichiarativo. Questo approccio segue i principi della programmazione orientata agli aspetti, rendendo il codice più asciutto e facilitando la separazione delle responsabilità."
     },
     "en": {
-      "body": "Functions that modify the behavior of other functions without changing their code, ideal for logging and permissions. They allow applying aspect-oriented programming simply."
+      "body": "Decorators are special functions that modify the behavior of other functions or methods without altering their source code. They are used to implement cross-cutting concerns like logging, authentication, or caching in a clean and modular way.\n\nThanks to the `@decorator` syntax, it is possible to wrap base logic with additional behaviors declaratively. This approach follows aspect-oriented programming principles, keeping the code DRY and facilitating the separation of concerns."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-bs2": {
     "it": {
-      "body": "Funzioni che restituiscono un iteratore che produce valori uno alla volta tramite la parola chiave yield, ottimizzando notevolmente l'uso della memoria. Sono perfette per gestire flussi di dati molto grandi."
+      "body": "I Generators sono funzioni che restituiscono un iteratore capace di produrre valori uno alla volta tramite la parola chiave `yield`. Si usano per gestire flussi di dati molto grandi o infiniti senza saturare la memoria del sistema.\n\nA differenza delle liste tradizionali, i generatori calcolano i valori solo quando richiesti, offrendo un'efficienza superiore in termini di risorse. Sono fondamentali per elaborare file di grandi dimensioni o pipeline di dati dove l'esecuzione pigra è un vantaggio competitivo."
     },
     "en": {
-      "body": "Functions that return an iterator yielding values one at a time via the yield keyword, greatly optimizing memory usage. They are perfect for handling very large data streams."
+      "body": "Generators are functions that return an iterator capable of producing values one at a time using the `yield` keyword. They are used to handle very large or infinite data streams without saturating system memory.\n\nUnlike traditional lists, generators calculate values only when requested, offering superior efficiency in terms of resources. They are essential for processing large files or data pipelines where lazy evaluation provides a competitive advantage."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-bs3": {
     "it": {
-      "body": "Gestione sicura delle risorse tramite l'istruzione with, garantendo la corretta chiusura di file o connessioni. Semplifica la gestione delle eccezioni e la pulizia dello stato."
+      "body": "I Context Managers sono costrutti che permettono di gestire le risorse in modo sicuro tramite l'istruzione `with`. Si usano per garantire che file, connessioni di rete o lock vengano aperti e chiusi correttamente, anche in presenza di eccezioni.\n\nQuesto meccanismo automatizza la fase di pulizia, evitando perdite di memoria o file lasciati aperti accidentalmente. Implementare il protocollo di gestione del contesto rende il codice più robusto e leggibile, centralizzando la logica di setup e teardown delle risorse."
     },
     "en": {
-      "body": "Secure resource management via the with statement, ensuring proper closure of files or connections. It simplifies exception handling and state cleanup."
+      "body": "Context Managers are constructs that allow for safe resource management using the `with` statement. They are used to ensure that files, network connections, or locks are opened and closed correctly, even in the presence of exceptions.\n\nThis mechanism automates the cleanup phase, preventing memory leaks or accidentally left-open files. Implementing the context management protocol makes code more robust and readable by centralizing the setup and teardown logic for resources."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-bs4": {
     "it": {
-      "body": "L'uso di type hints tramite il modulo typing e tool come Mypy per aggiungere robustezza al codice Python tipicamente dinamico. Aiuta a prevenire errori a runtime tramite verifiche preventive."
+      "body": "Static Typing è l'approccio che utilizza i type hints per aggiungere informazioni sui tipi alle variabili e alle funzioni in Python. Si usa per migliorare la leggibilità del codice e prevenire errori comuni a runtime, rendendo lo sviluppo più sicuro.\n\nAttraverso l'uso del modulo `typing` e di strumenti di analisi statica come `mypy`, è possibile validare la coerenza dei tipi prima dell'esecuzione. Questo approccio è particolarmente utile in progetti di grandi dimensioni, dove la documentazione esplicita dei tipi facilita la manutenzione."
     },
     "en": {
-      "body": "The use of type hints through the typing module and tools like Mypy to add robustness to typically dynamic Python code. It helps prevent runtime errors via upfront checks."
+      "body": "Static Typing is the approach that uses type hints to add type information to variables and functions in Python. It is used to improve code readability and prevent common runtime errors, making development safer.\n\nThrough the use of the `typing` module and static analysis tools like `mypy`, it is possible to validate type consistency before execution. This approach is particularly useful in large-scale projects, where explicit type documentation facilitates long-term maintenance."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-oop1": {
     "it": {
-      "body": "Le classi delle classi che servono a definire come le classi stesse vengono create, permettendo manipolazioni avanzate. Rappresentano uno degli strumenti più potenti e avanzati della programmazione a oggetti in Python."
+      "body": "Le Metaclasses sono le classi che definiscono come vengono create altre classi, agendo come una sorta di fabbrica per la struttura degli oggetti. Si usano per manipolare dinamicamente la creazione delle classi, permettendo di iniettare logiche personalizzate o validazioni automatiche.\n\nSebbene siano uno strumento avanzato e potente, le metaclassi permettono di implementare pattern complessi in modo trasparente. Vengono utilizzate principalmente in framework e librerie per automatizzare la registrazione delle classi o l'applicazione di decoratori a tutti i metodi di una classe."
     },
     "en": {
-      "body": "The classes of classes used to define how classes themselves are created, allowing advanced manipulations. They represent one of the most powerful and advanced object-oriented tools in Python."
+      "body": "Metaclasses are the classes that define how other classes are created, acting as a factory for object structure. They are used to dynamically manipulate class creation, allowing for the injection of custom logic or automatic validations.\n\nAlthough they are an advanced and powerful tool, metaclasses allow for implementing complex patterns transparently. They are primarily used in frameworks and libraries to automate class registration or to apply decorators to all methods within a class."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-oop2": {
     "it": {
-      "body": "Classi progettate per fornire funzionalità aggiuntive ad altre classi tramite ereditarietà multipla senza essere istanziate da sole. Aiutano a riutilizzare il codice in modo pulito e modulare."
+      "body": "I Mixins sono classi progettate per fornire funzionalità specifiche ad altre classi tramite l'ereditarietà multipla senza essere istanziate autonomamente. Si usano per favorire la composizione del codice, permettendo di aggiungere comportamenti riutilizzabili a diverse gerarchie.\n\nQuesto approccio evita la duplicazione del codice e mantiene le classi pulite, separando le responsabilità in componenti modulari. I mixin sono ideali per aggiungere capacità come la serializzazione o la validazione a oggetti che altrimenti rimarrebbero semplici contenitori di dati."
     },
     "en": {
-      "body": "Classes designed to provide additional functionality to other classes via multiple inheritance without being instantiated on their own. They help reuse code in a clean and modular way."
+      "body": "Mixins are classes designed to provide specific functionality to other classes through multiple inheritance without being instantiated on their own. They are used to promote code composition, allowing for the addition of reusable behaviors to different hierarchies.\n\nThis approach avoids code duplication and keeps classes clean by separating responsibilities into modular components. Mixins are ideal for adding capabilities like serialization or validation to objects that would otherwise remain simple data containers."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-oop3": {
     "it": {
-      "body": "Comprensione del Method Resolution Order (MRO) per gestire correttamente l'ereditarietà multipla complessa. Fondamentale per evitare conflitti e ambiguità nella risoluzione dei metodi."
+      "body": "Inheritance & MRO (Method Resolution Order) riguarda la gestione dell'ereditarietà multipla e l'ordine con cui Python cerca i metodi nelle classi. Si usa per risolvere conflitti di nomi e garantire che il comportamento degli oggetti sia prevedibile in gerarchie complesse.\n\nComprendere l'algoritmo C3 Linearization è fondamentale per evitare bug sottili quando si ereditano funzionalità da più classi base. Una corretta gestione dell'MRO assicura che le chiamate ai metodi `super()` seguano il percorso corretto, mantenendo l'integrità del design orientato agli oggetti."
     },
     "en": {
-      "body": "Understanding the Method Resolution Order (MRO) to correctly manage complex multiple inheritance. Essential to avoid conflicts and ambiguities in method resolution."
+      "body": "Inheritance & MRO (Method Resolution Order) concerns the management of multiple inheritance and the order in which Python searches for methods within classes. It is used to resolve naming conflicts and ensure that object behavior is predictable in complex hierarchies.\n\nUnderstanding the C3 Linearization algorithm is fundamental to avoiding subtle bugs when inheriting functionality from multiple base classes. Proper MRO management ensures that `super()` method calls follow the correct path, maintaining the integrity of the object-oriented design."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-c1": {
     "it": {
-      "body": "Libreria fondamentale per scrivere codice asincrono ad alte prestazioni usando la sintassi async e await. Ottimizza le applicazioni che gestiscono molte operazioni di I/O in simultanea."
+      "body": "AsyncIO è la libreria standard di Python per scrivere codice concorrente utilizzando la sintassi `async` e `await`. Si usa per creare applicazioni ad alte prestazioni capaci di gestire migliaia di connessioni I/O simultanee senza la complessità del multithreading.\n\nIl modello si basa su un event loop che gestisce le attività in modo non bloccante, rendendolo perfetto per server web, client API e scraper. L'adozione di `asyncio` permette di scrivere codice che appare sequenziale ma che esegue operazioni in parallelo in modo efficiente."
     },
     "en": {
-      "body": "Fundamental library for writing high-performance asynchronous code using async and await syntax. It optimizes applications handling many I/O operations simultaneously."
+      "body": "AsyncIO is the standard Python library for writing concurrent code using the `async` and `await` syntax. It is used to create high-performance applications capable of handling thousands of simultaneous I/O connections without the complexity of multithreading.\n\nThe model is based on an event loop that manages tasks in a non-blocking way, making it perfect for web servers, API clients, and scrapers. Adopting `asyncio` allows for writing code that appears sequential but executes operations in parallel efficiently."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-c2": {
     "it": {
-      "body": "Analisi delle differenze tra i thread leggeri e i processi separati per superare i limiti del GIL in Python. Aiuta a scegliere il modello di concorrenza corretto in base al carico di lavoro."
+      "body": "Threading vs Multiprocessing è il confronto tra i due modelli principali per gestire la concorrenza in Python per superare i limiti del GIL. Si usa per scegliere la strategia migliore tra l'esecuzione di thread leggeri o processi separati in base al carico di lavoro.\n\nIl threading è ideale per operazioni I/O bound, mentre il multiprocessing è necessario per compiti CPU bound che richiedono calcoli intensivi. Comprendere quando usare l'uno o l'altro è cruciale per massimizzare le prestazioni del software ed evitare colli di bottiglia durante l'esecuzione."
     },
     "en": {
-      "body": "Analysis of differences between lightweight threads and separate processes to overcome the GIL limitations in Python. It helps choose the correct concurrency model based on workload."
+      "body": "Threading vs Multiprocessing is the comparison between the two main models for managing concurrency in Python to overcome GIL limitations. It is used to choose the best strategy between executing lightweight threads or separate processes based on the workload.\n\nThreading is ideal for I/O-bound operations, while multiprocessing is necessary for CPU-bound tasks that require intensive calculations. Understanding when to use one or the other is crucial for maximizing software performance and avoiding bottlenecks during execution."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-dv1": {
     "it": {
-      "body": "Utilizzo di Pytest per scrivere test automatici efficaci, puliti e facili da mantenere. Include fixture, parametri e gestione avanzata delle asserzioni per applicazioni robuste."
+      "body": "Testing con Pytest è l'utilizzo del framework di testing più diffuso per scrivere test automatici efficaci e manutenibili. Si usa per validare la logica del software, garantendo che ogni componente funzioni correttamente prima di ogni rilascio in produzione.\n\nGrazie a funzionalità avanzate come le fixture, la parametrizzazione e la gestione intelligente delle asserzioni, `pytest` semplifica enormemente la scrittura di suite di test complete. È uno strumento indispensabile per mantenere un'alta qualità del codice e facilitare il refactoring continuo."
     },
     "en": {
-      "body": "Using Pytest to write effective, clean, and maintainable automated tests. It includes fixtures, parameters, and advanced assertion handling for robust applications."
+      "body": "Testing with Pytest is the use of the most popular testing framework to write effective and maintainable automated tests. It is used to validate software logic, ensuring that every component functions correctly before any production release.\n\nThanks to advanced features like fixtures, parameterization, and intelligent assertion management, `pytest` greatly simplifies writing comprehensive test suites. It is an indispensable tool for maintaining high code quality and facilitating continuous refactoring."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-dv2": {
     "it": {
-      "body": "Strumenti moderni come uv o Poetry che gestiscono le dipendenze in modo più veloce e sicuro rispetto al classico pip."
+      "body": "Il Modern Packaging è l'insieme di strumenti e metodologie avanzate per la gestione delle dipendenze e del ciclo di vita dei pacchetti Python. Si usa per superare i limiti del classico pip, garantendo build più veloci, deterministiche e sicure in ogni ambiente.\n\nNella pratica, tool moderni come `uv` o `Poetry` automatizzano la risoluzione delle dipendenze e la creazione di file di lock. Questi strumenti permettono di gestire in modo centralizzato le versioni delle librerie, evitando il cosiddetto dependency hell e semplificando enormemente la pubblicazione o la distribuzione di software professionale."
     },
     "en": {
-      "body": "Modern tools like uv or Poetry that manage dependencies faster and more securely compared to classic pip."
+      "body": "Modern Packaging is the set of advanced tools and methodologies used to manage Python dependencies and the software lifecycle. It is used to overcome the limitations of the traditional pip tool, ensuring faster, deterministic, and secure builds across different development environments.\n\nIn practice, modern tools like `uv` or `Poetry` automate dependency resolution and the creation of lock files. These tools allow developers to manage library versions centrally, effectively avoiding dependency hell while significantly simplifying the process of publishing or distributing professional software applications."
     },
     "links": []
   },
   "python-core-decorators-generators-asyncio-dv3": {
     "it": {
-      "body": "Approfondimento fondamentale sui virtual environments nel modulo Python Core, per isolare le dipendenze di ogni singolo progetto. Questo approccio previene conflitti tra librerie e garantisce la riproducibilità dell'ambiente di sviluppo."
+      "body": "I Virtual Environments sono ambienti di esecuzione isolati che permettono di gestire le dipendenze di un progetto Python in modo indipendente dal sistema operativo. Si usano per prevenire conflitti tra librerie diverse e per garantire che ogni progetto abbia il suo set specifico di pacchetti.\n\nIl loro utilizzo è fondamentale per mantenere la riproducibilità dell'ambiente di sviluppo su macchine differenti. Attraverso comandi come `python -m venv` o l'attivazione tramite `source venv/bin/activate`, si crea una sandbox sicura dove installare librerie senza interferire con le installazioni globali del sistema."
     },
     "en": {
-      "body": "In-depth look at virtual environments in the Python Core module, used to isolate dependencies for every single project. This approach prevents library conflicts and ensures the reproducibility of the development environment."
+      "body": "Virtual Environments are isolated execution environments that allow you to manage Python project dependencies independently from the host operating system. They are used to prevent conflicts between different library versions and to ensure that each project maintains its own specific set of required packages.\n\nUsing them is essential for maintaining development environment reproducibility across different machines. By using commands like `python -m venv` or activating via `source venv/bin/activate`, you create a secure sandbox to install libraries without interfering with global system installations."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-web": {
     "it": {
-      "body": "Micro-framework per Python leggero e flessibile per costruire web app. Offre il controllo totale sullo stack tecnologico senza imposizioni strutturali rigide."
+      "body": "Flask è un micro-framework per Python progettato per essere leggero, modulare e altamente flessibile nella creazione di applicazioni web. Si usa per costruire servizi web e API offrendo il controllo totale sullo stack tecnologico senza imporre strutture rigide o complesse.\n\nNel lavoro quotidiano, Flask permette di definire rotte e gestire richieste HTTP in modo intuitivo tramite decoratori come `@app.route`. Grazie alla sua natura minimalista, è la scelta ideale per prototipazione rapida o per architetture a microservizi dove la semplicità e le prestazioni sono requisiti prioritari."
     },
     "en": {
-      "body": "A lightweight and flexible Python micro-framework for building web applications. It offers total control over the technology stack without rigid structural impositions."
+      "body": "Flask is a Python micro-framework designed to be lightweight, modular, and highly flexible for building web applications. It is used to build web services and APIs while offering total control over the technology stack without imposing rigid or overly complex project structures.\n\nIn daily work, Flask allows you to define routes and handle HTTP requests intuitively using decorators like `@app.route`. Due to its minimalist nature, it is the ideal choice for rapid prototyping or microservices architectures where simplicity and performance are top priorities."
     },
     "links": [],
     "diagram": "graph TD\n    WEB[Flask Web Dev] --> ARCH[Architettura App]\n    WEB --> ROUTE[Routing & Request]\n    WEB --> TEMP[Templating: Jinja2]\n    \n    TEMP --> T1[Inheritance base.html]\n    TEMP --> T2[Variables & Filters]\n    TEMP --> T3[Control Structures]"
   },
   "web-backend-con-flask-jinja2-rest-api-arch": {
     "it": {
-      "body": "Approfondimento sull'architettura delle applicazioni nel modulo Web Backend con Flask, Jinja2 & REST API. Vengono analizzati i pattern di progettazione per mantenere il codice modulare e scalabile nel tempo."
+      "body": "L'Architettura App definisce la struttura logica e organizzativa di un'applicazione web, stabilendo come i componenti comunicano tra loro. Si usa per garantire che il codice sia scalabile, manutenibile e facilmente testabile durante l'intero ciclo di vita del progetto.\n\nNella pratica, si implementano pattern come il Model-View-Controller (MVC) o la separazione in blueprint per organizzare le rotte e la logica di business. Una buona architettura prevede inoltre la gestione corretta delle configurazioni, del database e dei servizi esterni, assicurando che l'applicazione rimanga solida anche al crescere della complessità."
     },
     "en": {
-      "body": "In-depth study of application architecture in the Web Backend with Flask, Jinja2 & REST API module. Design patterns are analyzed to keep the code modular and scalable over time."
+      "body": "Application Architecture defines the logical and organizational structure of a web application, establishing how different components communicate with each other. It is used to ensure that the codebase remains scalable, maintainable, and easily testable throughout the entire project lifecycle.\n\nIn practice, developers implement patterns like Model-View-Controller (MVC) or use blueprints to organize routes and business logic. A robust architecture also involves proper management of configurations, database interactions, and external services, ensuring the application remains stable as complexity grows."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-route": {
     "it": {
-      "body": "Approfondimento su routing e gestione delle richieste nel modulo Web Backend con Flask, Jinja2 & REST API. Permette di mappare gli URL alle funzioni di visualizzazione e di elaborare i dati in arrivo."
+      "body": "Il Routing & Request Handling è il meccanismo che associa gli URL di una richiesta HTTP alle funzioni Python che devono elaborarla. Si usa per gestire il traffico in entrata, estrarre parametri dalla richiesta e restituire risposte appropriate al client.\n\nGli sviluppatori utilizzano metodi come `GET`, `POST`, `PUT` e `DELETE` per definire il comportamento dell'API o della pagina web. Attraverso l'oggetto `request` di Flask, è possibile accedere facilmente a dati inviati tramite form, JSON o parametri nell'URL, permettendo una gestione dinamica e sicura di ogni interazione utente."
     },
     "en": {
-      "body": "Detailed exploration of routing and request handling within the Web Backend with Flask, Jinja2 & REST API module. It allows mapping URLs to view functions and processing incoming data."
+      "body": "Routing & Request Handling is the mechanism that maps incoming HTTP request URLs to the specific Python functions that process them. It is used to manage incoming traffic, extract parameters from the request, and return appropriate responses back to the client.\n\nDevelopers use methods like `GET`, `POST`, `PUT`, and `DELETE` to define API or web page behavior. By using Flask's `request` object, you can easily access data sent via forms, JSON, or URL parameters, enabling dynamic and secure management of every user interaction."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-temp": {
     "it": {
-      "body": "Motore di template moderno e veloce che permette di inserire logica Python nell'HTML. Semplifica la generazione dinamica delle pagine web direttamente dal server."
+      "body": "Jinja2 è un motore di template moderno e performante che permette di integrare logica Python direttamente all'interno di file HTML. Si usa per generare dinamicamente pagine web lato server, separando la logica di presentazione dai dati grezzi.\n\nGrazie alla sua sintassi pulita, Jinja2 consente di inserire variabili, cicli e condizioni direttamente nei template. Questo approccio semplifica la creazione di interfacce complesse, permettendo di iniettare dati provenienti dal database o da API esterne in modo sicuro, grazie alla protezione automatica contro attacchi di tipo Cross-Site Scripting (XSS)."
     },
     "en": {
-      "body": "A modern and fast template engine that allows embedding Python logic into HTML. It simplifies the dynamic generation of web pages directly from the server."
+      "body": "Jinja2 is a modern and high-performance template engine that allows you to integrate Python logic directly within HTML files. It is used to dynamically generate web pages on the server side, effectively separating the presentation logic from the underlying raw data.\n\nThanks to its clean syntax, Jinja2 allows you to insert variables, loops, and conditional statements directly into your templates. This approach simplifies the creation of complex interfaces, allowing you to inject data from databases or external APIs securely, thanks to built-in protection against Cross-Site Scripting (XSS) attacks."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-t1": {
     "it": {
-      "body": "Pratica di definire uno scheletro base, come header e footer, e sovrascrivere solo i blocchi necessari nelle pagine figlie. Riduce la duplicazione del codice e uniforma il layout."
+      "body": "La Template Inheritance è una tecnica che permette di definire uno scheletro base per le pagine web, riutilizzabile in tutto il progetto. Si usa per centralizzare elementi comuni come header, footer e menu, riducendo drasticamente la duplicazione del codice.\n\nAttraverso l'uso di tag come `{% extends %}` e `{% block %}`, è possibile creare un layout principale e sovrascrivere solo le sezioni specifiche nelle pagine figlie. Questa pratica garantisce un design coerente su tutto il sito e facilita enormemente la manutenzione, poiché una modifica al layout base si riflette automaticamente su tutte le pagine ereditate."
     },
     "en": {
-      "body": "The practice of defining a base skeleton, such as header and footer, and overriding only the necessary blocks in child pages. It reduces code duplication and standardizes the layout."
+      "body": "Template Inheritance is a technique that allows you to define a base skeleton for web pages that can be reused throughout the entire project. It is used to centralize common elements like headers, footers, and navigation menus, drastically reducing code duplication.\n\nBy using tags like `{% extends %}` and `{% block %}`, you can create a master layout and override only the specific sections in child pages. This practice ensures a consistent design across the entire site and significantly simplifies maintenance, as any change to the base layout is automatically reflected across all inherited pages."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-t2": {
     "it": {
-      "body": "Approfondimento su variabili e filtri nel modulo Web Backend con Flask, Jinja2 & REST API. Consente di manipolare e formattare i dati direttamente all'interno dei template."
+      "body": "Le Variables & Filters sono strumenti di Jinja2 utilizzati per manipolare e visualizzare i dati all'interno dei template HTML. Si usano per trasformare dinamicamente il contenuto, come formattare date, convertire stringhe o eseguire calcoli semplici prima del rendering.\n\nLe variabili vengono passate dal backend al template tramite doppie parentesi graffe `{{ variable }}`, mentre i filtri vengono applicati usando il simbolo pipe `|`. Ad esempio, è possibile usare filtri come `| upper` per trasformare il testo in maiuscolo o `| default` per gestire valori mancanti, rendendo l'interfaccia utente più reattiva e pulita."
     },
     "en": {
-      "body": "In-depth look at variables and filters in the Web Backend with Flask, Jinja2 & REST API module. It enables manipulating and formatting data directly within templates."
+      "body": "Variables & Filters are Jinja2 tools used to manipulate and display data within HTML templates. They are used to dynamically transform content, such as formatting dates, converting strings, or performing simple calculations before the final rendering occurs.\n\nVariables are passed from the backend to the template using double curly braces `{{ variable }}`, while filters are applied using the pipe symbol `|`. For example, you can use filters like `| upper` to transform text to uppercase or `| default` to handle missing values, making the user interface more responsive and clean."
     },
     "links": []
   },
   "web-backend-con-flask-jinja2-rest-api-t3": {
     "it": {
-      "body": "Approfondimento sulle strutture di controllo nel modulo Web Backend con Flask, Jinja2 & REST API. Include l'uso di cicli e condizioni per gestire il rendering condizionale dei contenuti."
+      "body": "Le Control Structures sono costrutti logici di Jinja2 che permettono di gestire il flusso di esecuzione all'interno dei template HTML. Si usano per implementare logica condizionale e cicli, rendendo le pagine web dinamiche in base ai dati ricevuti dal server.\n\nAttraverso tag come `{% if %}` per le condizioni e `{% for %}` per iterare su liste o dizionari, è possibile generare tabelle, menu o liste di elementi in modo efficiente. Questo permette di mantenere la logica di presentazione separata dalla logica di business, garantendo che il template rimanga leggibile e facile da gestire anche in scenari complessi."
     },
     "en": {
-      "body": "In-depth study of control structures in the Web Backend with Flask, Jinja2 & REST API module. It includes using loops and conditionals to manage the conditional rendering of content."
+      "body": "Control Structures are Jinja2 logical constructs that allow you to manage the execution flow within HTML templates. They are used to implement conditional logic and loops, making web pages dynamic based on the data received from the backend server.\n\nUsing tags like `{% if %}` for conditionals and `{% for %}` to iterate over lists or dictionaries, you can generate tables, menus, or lists of items efficiently. This allows you to keep presentation logic separate from business logic, ensuring that the template remains readable and easy to manage even in complex scenarios."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-d": {
     "it": {
-      "body": "Approfondimento sull'analisi dei dati nel modulo Data Science, NumPy, Pandas & Machine Learning. Fornisce le competenze per estrarre valore informativo da dataset complessi."
+      "body": "La Data Science & Analysis è il campo interdisciplinare che utilizza metodi scientifici, algoritmi e sistemi per estrarre conoscenza e insight dai dati. Si usa per trasformare informazioni grezze in decisioni strategiche attraverso l'analisi statistica e la modellazione predittiva.\n\nNella pratica, il processo coinvolge la raccolta, la pulizia e l'esplorazione dei dati utilizzando librerie specializzate. Gli analisti utilizzano strumenti per identificare pattern nascosti, testare ipotesi e creare visualizzazioni che comunicano efficacemente i risultati ottenuti, supportando così le scelte di business basate su evidenze concrete."
     },
     "en": {
-      "body": "In-depth exploration of data analysis within the Data Science, NumPy, Pandas & Machine Learning module. It provides the skills to extract informational value from complex datasets."
+      "body": "Data Science & Analysis is the interdisciplinary field that uses scientific methods, algorithms, and systems to extract knowledge and insights from data. It is used to transform raw information into strategic decisions through statistical analysis and predictive modeling.\n\nIn practice, the process involves collecting, cleaning, and exploring data using specialized libraries. Analysts use these tools to identify hidden patterns, test hypotheses, and create visualizations that effectively communicate the results, thereby supporting business decisions based on concrete evidence."
     },
     "links": [],
     "diagram": "graph TD\n    D[Data Science & Analysis] --> P[Data Manipulation]\n    D --> ML[Machine Learning]\n    D --> V[Visualization]\n    D --> DE[Deployment]\n    \n    P --> P1[Pandas - DataFrames]\n    P --> P2[NumPy - Matrix Ops]\n    P --> P3[Polars - Performance]\n    \n    V --> V1[Matplotlib / Seaborn]\n    V --> V2[Plotly / Dash]\n    \n    ML --> ML1[Scikit-Learn]\n    ML --> ML2[TensorFlow / PyTorch]\n    \n    DE --> DE1[Model Persistence - Joblib]\n    DE --> DE2[API Deployment - FastAPI]"
   },
   "data-science-numpy-pandas-machine-learning-p": {
     "it": {
-      "body": "Approfondimento sulla manipolazione dei dati nel modulo Data Science, NumPy, Pandas & Machine Learning. Include tecniche di pulizia, filtraggio e trasformazione dei dataset."
+      "body": "La Data Manipulation è il processo di trasformazione, pulizia e organizzazione dei dati per renderli pronti all'analisi o all'addestramento di modelli. Si usa per gestire dataset eterogenei, correggere errori, gestire valori mancanti e strutturare le informazioni in formati leggibili.\n\nGli sviluppatori utilizzano librerie come `pandas` o `numpy` per eseguire operazioni vettoriali, filtri complessi e aggregazioni su larga scala. Questo passaggio è critico, poiché la qualità dei dati in ingresso determina direttamente l'accuratezza e l'affidabilità dei risultati finali ottenuti dai modelli di analisi o di machine learning."
     },
     "en": {
-      "body": "Detailed study of data manipulation in the Data Science, NumPy, Pandas & Machine Learning module. It includes cleaning, filtering, and dataset transformation techniques."
+      "body": "Data Manipulation is the process of transforming, cleaning, and organizing data to make it ready for analysis or machine learning model training. It is used to handle heterogeneous datasets, correct errors, manage missing values, and structure information into readable formats.\n\nDevelopers use libraries like `pandas` or `numpy` to perform vector operations, complex filtering, and large-scale aggregations. This step is critical, as the quality of the input data directly determines the accuracy and reliability of the final results obtained from analysis or machine learning models."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-ml": {
     "it": {
-      "body": "Approfondimento sul machine learning nel modulo Data Science, NumPy, Pandas & Machine Learning. Vengono introdotti algoritmi predittivi per l'addestramento dei modelli."
+      "body": "Il Machine Learning è una branca dell'intelligenza artificiale che sviluppa algoritmi capaci di apprendere dai dati per fare previsioni o decisioni autonome. Si usa per automatizzare compiti complessi, come il riconoscimento di immagini, la classificazione di testi o la previsione di serie temporali.\n\nNel lavoro reale, si utilizzano framework come `scikit-learn` per addestrare modelli su dataset storici, ottimizzando i parametri per minimizzare l'errore. Il processo include la suddivisione dei dati in training e test set, la selezione delle feature rilevanti e la valutazione costante delle performance del modello per garantirne l'efficacia."
     },
     "en": {
-      "body": "In-depth look at machine learning within the Data Science, NumPy, Pandas & Machine Learning module. Predictive algorithms are introduced for model training."
+      "body": "Machine Learning is a branch of artificial intelligence that develops algorithms capable of learning from data to make predictions or autonomous decisions. It is used to automate complex tasks, such as image recognition, text classification, or time series forecasting.\n\nIn real-world work, developers use frameworks like `scikit-learn` to train models on historical datasets, optimizing parameters to minimize error. The process includes splitting data into training and test sets, selecting relevant features, and constantly evaluating model performance to ensure its effectiveness."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-v": {
     "it": {
-      "body": "Approfondimento sulla visualizzazione dei dati nel modulo Data Science, NumPy, Pandas & Machine Learning. Utilizza grafici avanzati per comunicare i risultati dell'analisi."
+      "body": "La Data Visualization è la rappresentazione grafica di informazioni e dati per facilitarne la comprensione e l'interpretazione. Si usa per identificare trend, outlier e correlazioni che non sarebbero immediatamente evidenti analizzando solo tabelle di numeri.\n\nAttraverso librerie come `matplotlib`, `seaborn` o `plotly`, è possibile creare grafici interattivi, mappe di calore e dashboard informative. Una visualizzazione ben progettata permette di comunicare insight complessi in modo chiaro e immediato agli stakeholder, facilitando la comprensione dei risultati ottenuti durante il processo di analisi."
     },
     "en": {
-      "body": "In-depth study of data visualization in the Data Science, NumPy, Pandas & Machine Learning module. It uses advanced charts to communicate analysis results."
+      "body": "Data Visualization is the graphical representation of information and data to facilitate understanding and interpretation. It is used to identify trends, outliers, and correlations that would not be immediately obvious when analyzing raw tables of numbers.\n\nThrough libraries like `matplotlib`, `seaborn`, or `plotly`, you can create interactive charts, heatmaps, and informative dashboards. A well-designed visualization allows you to communicate complex insights clearly and immediately to stakeholders, facilitating the understanding of results obtained during the analysis process."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-de": {
     "it": {
-      "body": "Approfondimento sul deployment nel modulo Data Science, NumPy, Pandas & Machine Learning. Tratta il passaggio dei modelli predittivi da ambiente di sviluppo a produzione."
+      "body": "Il Model Deployment è la fase in cui un modello di machine learning addestrato viene integrato in un ambiente di produzione per essere utilizzato in applicazioni reali. Si usa per rendere le previsioni del modello accessibili agli utenti finali o ad altri sistemi software.\n\nQuesta fase prevede la creazione di API, spesso tramite framework come `Flask` o `FastAPI`, che espongono il modello per ricevere input e restituire predizioni in tempo reale. È fondamentale gestire il versionamento del modello, il monitoraggio delle performance e la scalabilità dell'infrastruttura per garantire un servizio costante e affidabile."
     },
     "en": {
-      "body": "Detailed exploration of deployment in the Data Science, NumPy, Pandas & Machine Learning module. It covers transitioning predictive models from development to production environments."
+      "body": "Model Deployment is the phase where a trained machine learning model is integrated into a production environment to be used in real-world applications. It is used to make the model's predictions accessible to end-users or other software systems.\n\nThis phase involves creating APIs, often using frameworks like `Flask` or `FastAPI`, which expose the model to receive inputs and return predictions in real-time. It is essential to manage model versioning, performance monitoring, and infrastructure scalability to ensure a consistent and reliable service."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-p1": {
     "it": {
-      "body": "Libreria leader per la manipolazione di dati tabellari tramite la potente struttura DataFrame. Semplifica operazioni complesse di aggregazione, join e pulizia."
+      "body": "Pandas è la libreria leader nell'ecosistema Python per la manipolazione e l'analisi di dati tabellari tramite la potente struttura DataFrame. Si usa per semplificare operazioni complesse di aggregazione, join, filtraggio e pulizia di dataset di grandi dimensioni.\n\nGrazie a un'interfaccia intuitiva, permette di caricare dati da vari formati come CSV, Excel o SQL e di manipolarli con estrema efficienza. È lo strumento fondamentale per ogni data scientist, poiché consente di trasformare dati grezzi in formati strutturati pronti per la visualizzazione o per l'addestramento di modelli di machine learning."
     },
     "en": {
-      "body": "The leading library for manipulating tabular data through the powerful DataFrame structure. It simplifies complex aggregation, joining, and cleaning operations."
+      "body": "Pandas is the leading library in the Python ecosystem for data manipulation and analysis using the powerful DataFrame structure. It is used to simplify complex operations such as aggregation, joining, filtering, and cleaning of large-scale datasets.\n\nThanks to an intuitive interface, it allows you to load data from various formats like CSV, Excel, or SQL and manipulate it with extreme efficiency. It is an essential tool for every data scientist, as it allows you to transform raw data into structured formats ready for visualization or machine learning model training."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-p2": {
     "it": {
-      "body": "Approfondimento sulle operazioni matriciali in NumPy per il calcolo scientifico ad alte prestazioni. Permette di manipolare array multidimensionali in modo efficiente senza l'uso di cicli espliciti."
+      "body": "NumPy (Numerical Python) è una libreria fondamentale per il calcolo scientifico che introduce il supporto per array multidimensionali e matrici di grandi dimensioni. Si usa per eseguire operazioni matematiche complesse, trasformazioni algebriche e manipolazioni di dati numerici con prestazioni elevate.\n\nNella pratica, NumPy ottimizza l'elaborazione dei dati grazie a funzioni vettorializzate che sostituiscono i cicli tradizionali. Gli sviluppatori utilizzano oggetti `ndarray` e metodi come `np.dot` o `np.reshape` per gestire calcoli lineari, rendendo il codice più efficiente e leggibile durante l'analisi statistica."
     },
     "en": {
-      "body": "Deep dive into NumPy matrix operations for high-performance scientific computing. It allows efficient manipulation of multi-dimensional arrays without explicit loops."
+      "body": "NumPy (Numerical Python) is a fundamental library for scientific computing that introduces support for large, multi-dimensional arrays and matrices. It is used to perform complex mathematical operations, algebraic transformations, and high-performance numerical data manipulations.\n\nIn practice, NumPy optimizes data processing through vectorized functions that replace traditional loops. Developers use `ndarray` objects and methods like `np.dot` or `np.reshape` to handle linear algebra calculations, making code more efficient and readable during statistical analysis."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-p3": {
     "it": {
-      "body": "Alternativa moderna e ultra-veloce a Pandas, scritta in Rust, ottimizzata per dataset enormi e multi-threading. Sfrutta al massimo i processori moderni per accelerare le pipeline di dati."
+      "body": "Polars è una libreria moderna e ultra-veloce per la manipolazione di dati, scritta in Rust e progettata per superare i limiti di Pandas. Si usa per gestire dataset enormi che richiedono un'elaborazione efficiente tramite multi-threading e ottimizzazione della memoria.\n\nSfruttando al massimo i processori moderni, Polars accelera le pipeline di dati grazie a un motore di esecuzione 'lazy' che ottimizza le query prima dell'esecuzione. Gli sviluppatori utilizzano `scan_csv` o `lazy()` per gestire carichi di lavoro pesanti, garantendo prestazioni superiori su hardware multi-core."
     },
     "en": {
-      "body": "A modern and ultra-fast alternative to Pandas, written in Rust, optimized for massive datasets and multi-threading. It maximizes modern processors to speed up data pipelines."
+      "body": "Polars is a modern, ultra-fast data manipulation library written in Rust and designed to overcome the limitations of Pandas. It is used to handle massive datasets that require efficient processing through multi-threading and memory optimization.\n\nBy leveraging modern processors, Polars accelerates data pipelines using a lazy execution engine that optimizes queries before execution. Developers use `scan_csv` or `lazy()` to handle heavy workloads, ensuring superior performance on multi-core hardware."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-v1": {
     "it": {
-      "body": "Matplotlib e Seaborn per creare grafici statici pronti per la pubblicazione e reportistica. Offrono un controllo completo su ogni aspetto visivo dei grafici."
+      "body": "Static Viz (Visualizzazione Statica) si riferisce all'uso di librerie come Matplotlib e Seaborn per generare grafici fissi pronti per la pubblicazione o reportistica. Si usa per creare rappresentazioni visive dettagliate che comunicano insight chiari senza richiedere interazione da parte dell'utente.\n\nQuesti strumenti offrono un controllo granulare su ogni aspetto visivo, dai colori alle etichette degli assi. Gli sviluppatori utilizzano comandi come `plt.plot` o `sns.heatmap` per costruire grafici statici di alta qualità, essenziali per la documentazione scientifica e le analisi esplorative dei dati."
     },
     "en": {
-      "body": "Matplotlib and Seaborn for creating publication-ready static charts and reporting. They offer complete control over every visual aspect of the plots."
+      "body": "Static Viz (Static Visualization) refers to using libraries like Matplotlib and Seaborn to generate fixed plots ready for publication or reporting. It is used to create detailed visual representations that communicate clear insights without requiring user interaction.\n\nThese tools offer granular control over every visual aspect, from colors to axis labels. Developers use commands like `plt.plot` or `sns.heatmap` to build high-quality static charts, which are essential for scientific documentation and exploratory data analysis."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-v2": {
     "it": {
-      "body": "Plotly permette di creare dashboard interattive che possono essere esplorate direttamente dal browser. Ideale per presentare i dati in modo dinamico e coinvolgente."
+      "body": "Interactive Viz (Visualizzazione Interattiva) identifica l'utilizzo di strumenti come Plotly per creare dashboard dinamiche esplorabili direttamente dal browser. Si usa per presentare dati complessi in modo coinvolgente, permettendo all'utente di filtrare, zoomare e analizzare i dettagli in tempo reale.\n\nGrazie a questa tecnologia, i grafici diventano componenti attivi di un'applicazione web. Gli sviluppatori integrano Plotly per trasformare dataset statici in esperienze interattive, utilizzando funzioni come `px.scatter` per abilitare tooltips e controlli dinamici che migliorano l'interpretazione dei dati."
     },
     "en": {
-      "body": "Plotly allows creating interactive dashboards that can be explored directly from the browser. Ideal for presenting data in a dynamic and engaging way."
+      "body": "Interactive Viz (Interactive Visualization) identifies the use of tools like Plotly to create dynamic dashboards that can be explored directly from the browser. It is used to present complex data in an engaging way, allowing the user to filter, zoom, and analyze details in real-time.\n\nThanks to this technology, charts become active components of a web application. Developers integrate Plotly to transform static datasets into interactive experiences, using functions like `px.scatter` to enable tooltips and dynamic controls that improve data interpretation."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-ml1": {
     "it": {
-      "body": "La libreria standard per il machine learning classico (regressioni, classificazione, clustering). Fornisce strumenti semplici ed efficienti per l'analisi predittiva dei dati."
+      "body": "Scikit-Learn è la libreria standard di Python dedicata al machine learning classico che include algoritmi per regressioni, classificazione e clustering. Si usa per implementare modelli predittivi in modo semplice ed efficiente, fornendo strumenti pronti all'uso per l'analisi dei dati.\n\nLa libreria offre un'interfaccia coerente per l'intero ciclo di vita del modello, dalla pre-elaborazione alla valutazione. Gli sviluppatori utilizzano classi come `LinearRegression` o `RandomForestClassifier` insieme al metodo `fit()` per addestrare modelli robusti su dataset strutturati in pochi passaggi."
     },
     "en": {
-      "body": "The standard library for classical machine learning (regressions, classification, clustering). It provides simple and efficient tools for predictive data analysis."
+      "body": "Scikit-Learn is the standard Python library dedicated to classical machine learning, including algorithms for regression, classification, and clustering. It is used to implement predictive models simply and efficiently, providing ready-to-use tools for data analysis.\n\nThe library offers a consistent interface for the entire model lifecycle, from pre-processing to evaluation. Developers use classes like `LinearRegression` or `RandomForestClassifier` along with the `fit()` method to train robust models on structured datasets in just a few steps."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-ml2": {
     "it": {
-      "body": "TensorFlow e PyTorch per lo sviluppo di reti neurali avanzate e intelligenza artificiale. Consentono di affrontare problemi complessi come la visione artificiale e l'elaborazione del linguaggio naturale."
+      "body": "Deep Learning è un sottoinsieme dell'intelligenza artificiale che utilizza framework come TensorFlow e PyTorch per sviluppare reti neurali avanzate. Si usa per affrontare problemi complessi e non lineari, come la visione artificiale e l'elaborazione del linguaggio naturale (NLP).\n\nQuesti framework permettono di definire architetture di rete complesse e gestire la differenziazione automatica per l'addestramento. Gli sviluppatori utilizzano tensori e grafi computazionali tramite comandi come `torch.nn` o `tf.keras.layers` per costruire modelli capaci di apprendere pattern gerarchici da enormi quantità di dati."
     },
     "en": {
-      "body": "TensorFlow and PyTorch for developing advanced neural networks and artificial intelligence. They enable tackling complex problems such as computer vision and natural language processing."
+      "body": "Deep Learning is a subset of artificial intelligence that uses frameworks like TensorFlow and PyTorch to develop advanced neural networks. It is used to tackle complex and non-linear problems, such as computer vision and natural language processing (NLP).\n\nThese frameworks allow for defining complex network architectures and managing automatic differentiation for training. Developers use tensors and computational graphs via commands like `torch.nn` or `tf.keras.layers` to build models capable of learning hierarchical patterns from massive amounts of data."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-de1": {
     "it": {
-      "body": "Approfondimento sulla persistenza dei modelli di machine learning tramite Joblib. Ottimizzato specificamente per salvare in modo efficiente oggetti Python che contengono grandi array NumPy."
+      "body": "Model Persistence con Joblib è una tecnica fondamentale per salvare e caricare modelli di machine learning addestrati su disco. Si usa per evitare di dover riaddestrare modelli computazionalmente costosi ogni volta che l'applicazione viene riavviata o distribuita in produzione.\n\nJoblib è ottimizzato specificamente per oggetti Python che contengono grandi array NumPy, rendendo la serializzazione estremamente veloce. Gli sviluppatori utilizzano `joblib.dump()` per salvare il modello in un file e `joblib.load()` per ripristinarlo istantaneamente in un ambiente di inferenza."
     },
     "en": {
-      "body": "Deep dive into machine learning model persistence using Joblib. Specifically optimized to efficiently save Python objects containing large NumPy arrays."
+      "body": "Model Persistence with Joblib is a fundamental technique for saving and loading trained machine learning models to disk. It is used to avoid having to retrain computationally expensive models every time the application is restarted or deployed into production.\n\nJoblib is specifically optimized for Python objects containing large NumPy arrays, making serialization extremely fast. Developers use `joblib.dump()` to save the model to a file and `joblib.load()` to instantly restore it in an inference environment."
     },
     "links": []
   },
   "data-science-numpy-pandas-machine-learning-de2": {
     "it": {
-      "body": "Approfondimento sul rilascio di modelli previsionali tramite API con FastAPI. Consente di esporre servizi di machine learning in modo rapido, sicuro e con documentazione automatica."
+      "body": "API Deployment con FastAPI è il processo di esposizione di modelli di machine learning tramite interfacce web ad alte prestazioni. Si usa per rendere i modelli accessibili ad altre applicazioni o servizi, permettendo l'invio di dati in input e la ricezione di predizioni in tempo reale.\n\nFastAPI sfrutta le funzionalità asincrone di Python per gestire un elevato numero di richieste simultanee. Gli sviluppatori definiscono endpoint con decoratori come `@app.post` e utilizzano la validazione automatica dei dati tramite Pydantic per garantire che le richieste API siano sempre conformi allo schema atteso."
     },
     "en": {
-      "body": "Deep dive into deploying predictive models via APIs using FastAPI. It allows exposing machine learning services quickly, securely, and with automatic documentation."
+      "body": "API Deployment with FastAPI is the process of exposing machine learning models through high-performance web interfaces. It is used to make models accessible to other applications or services, allowing for sending input data and receiving predictions in real-time.\n\nFastAPI leverages Python's asynchronous features to handle a high number of concurrent requests. Developers define endpoints with decorators like `@app.post` and use automatic data validation via Pydantic to ensure that API requests are always compliant with the expected schema."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-a": {
     "it": {
-      "body": "Approfondimento sull'automazione dei processi ripetitivi e dei flussi di lavoro tramite script Python. Riduce il lavoro manuale e minimizza gli errori umani nelle attività quotidiane."
+      "body": "Automation è la pratica di utilizzare script Python per eseguire compiti ripetitivi senza intervento umano. Si usa per ottimizzare i flussi di lavoro, gestire file, inviare email automatiche o sincronizzare dati tra diverse piattaforme, riducendo drasticamente il margine di errore.\n\nGli script di automazione trasformano processi manuali noiosi in operazioni eseguibili con un singolo comando. Gli sviluppatori utilizzano librerie come `schedule` o `pyautogui` per pianificare attività o interagire con l'interfaccia grafica, garantendo che le operazioni critiche vengano completate in modo affidabile e puntuale."
     },
     "en": {
-      "body": "Deep dive into automating repetitive processes and workflows using Python scripts. It reduces manual work and minimizes human error in daily tasks."
+      "body": "Automation is the practice of using Python scripts to perform repetitive tasks without human intervention. It is used to optimize workflows, manage files, send automated emails, or synchronize data between different platforms, drastically reducing the margin of error.\n\nAutomation scripts transform tedious manual processes into operations executable with a single command. Developers use libraries like `schedule` or `pyautogui` to schedule tasks or interact with the graphical interface, ensuring that critical operations are completed reliably and on time."
     },
     "links": [],
     "diagram": "graph TD\n    A[Automation] --> S[Scripting]\n    A --> W[Web Scraping]\n    A --> T[Testing]\n    W --> BS[Beautiful Soup]\n    W --> SE[Selenium]\n    S --> OS[os / subprocess]"
   },
   "automation-cli-scripting-web-scraping-s": {
     "it": {
-      "body": "Approfondimento sullo sviluppo di script efficaci per la gestione del sistema e delle attività di amministrazione. Sfrutta le librerie standard di Python per interagire con l'ambiente operativo."
+      "body": "Scripting in Python consiste nello scrivere programmi brevi e mirati per risolvere problemi operativi o di sistema. Si usa per automatizzare la gestione del file system, manipolare dati testuali o creare utility da riga di comando che semplificano la vita quotidiana dello sviluppatore.\n\nUno script efficace è modulare e facile da eseguire tramite il terminale. Gli sviluppatori sfruttano la libreria standard, inclusi moduli come `argparse` per gestire gli argomenti da riga di comando e `pathlib` per operazioni cross-platform sui file, rendendo gli script portabili e pronti all'uso immediato."
     },
     "en": {
-      "body": "Deep dive into developing effective scripts for system administration and management tasks. It leverages Python's standard libraries to interact with the operating environment."
+      "body": "Scripting in Python consists of writing short, focused programs to solve operational or system-level problems. It is used to automate file system management, manipulate text data, or create command-line utilities that simplify the developer's daily life.\n\nAn effective script is modular and easy to execute via the terminal. Developers leverage the standard library, including modules like `argparse` for handling command-line arguments and `pathlib` for cross-platform file operations, making scripts portable and ready for immediate use."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-w": {
     "it": {
-      "body": "Approfondimento sulle tecniche di estrazione automatica dei dati dal web. Permette di raccogliere informazioni da pagine internet per analisi e monitoraggio."
+      "body": "Web Scraping è la tecnica di estrazione automatizzata di dati da siti web tramite il parsing del codice HTML. Si usa per raccogliere informazioni su larga scala, monitorare prezzi, aggregare notizie o alimentare dataset di ricerca quando non sono disponibili API ufficiali.\n\nIl processo richiede la navigazione tra le pagine e l'identificazione dei selettori corretti per isolare i contenuti desiderati. Gli sviluppatori utilizzano strumenti come `requests` per scaricare le pagine e librerie di parsing per estrarre le informazioni, rispettando sempre il file `robots.txt` e le policy di utilizzo del sito."
     },
     "en": {
-      "body": "Deep dive into automated web data extraction techniques. It allows gathering information from web pages for analysis and monitoring."
+      "body": "Web Scraping is the technique of automated data extraction from websites through HTML code parsing. It is used to collect information on a large scale, monitor prices, aggregate news, or feed research datasets when official APIs are not available.\n\nThe process requires navigating through pages and identifying the correct selectors to isolate the desired content. Developers use tools like `requests` to download pages and parsing libraries to extract information, always respecting the `robots.txt` file and the site's usage policies."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-t": {
     "it": {
-      "body": "Approfondimento sulle pratiche di testing automatizzato per il codice Python. Utilizza framework come pytest per garantire l'affidabilità e la manutenibilità del software."
+      "body": "Testing è il processo di verifica del codice per garantire che funzioni come previsto e che non contenga bug critici. Si usa per validare la logica delle funzioni, testare l'integrazione tra moduli e assicurare che le modifiche future non rompano le funzionalità esistenti.\n\nUn buon set di test aumenta la fiducia nel codice durante il refactoring. Gli sviluppatori utilizzano framework come `pytest` o `unittest` per definire casi di test, asserzioni e fixture, automatizzando l'esecuzione dei test ogni volta che viene apportata una modifica al repository tramite pipeline CI/CD."
     },
     "en": {
-      "body": "Deep dive into automated testing practices for Python code. It uses frameworks like pytest to ensure software reliability and maintainability."
+      "body": "Testing is the process of verifying code to ensure it works as expected and does not contain critical bugs. It is used to validate function logic, test integration between modules, and ensure that future changes do not break existing functionality.\n\nA good test suite increases confidence in the code during refactoring. Developers use frameworks like `pytest` or `unittest` to define test cases, assertions, and fixtures, automating test execution whenever a change is made to the repository via CI/CD pipelines."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-bs": {
     "it": {
-      "body": "Libreria per estrarre dati da file HTML e XML, ideale per scraper semplici. Semplifica la navigazione e la ricerca all'interno del DOM delle pagine web."
+      "body": "Beautiful Soup è una libreria Python progettata per estrarre dati da file HTML e XML, rendendola ideale per scraper semplici. Si usa per navigare, cercare e modificare il DOM (Document Object Model) di una pagina web in modo intuitivo e veloce.\n\nLa libreria gestisce automaticamente le imperfezioni del codice HTML, permettendo di estrarre facilmente tag, attributi e testo. Gli sviluppatori utilizzano metodi come `find()` o `find_all()` per isolare elementi specifici, trasformando pagine web complesse in strutture dati Python facilmente manipolabili."
     },
     "en": {
-      "body": "Library for extracting data from HTML and XML files, ideal for simple scrapers. It simplifies navigation and searching within the DOM of web pages."
+      "body": "Beautiful Soup is a Python library designed to extract data from HTML and XML files, making it ideal for simple scrapers. It is used to navigate, search, and modify the DOM (Document Object Model) of a web page in an intuitive and fast way.\n\nThe library automatically handles malformed HTML code, allowing for easy extraction of tags, attributes, and text. Developers use methods like `find()` or `find_all()` to isolate specific elements, transforming complex web pages into easily manipulable Python data structures."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-se": {
     "it": {
-      "body": "Tool per automatizzare i browser web, permette di interagire con siti JS dinamici. Utile per test end-to-end e per scraping di pagine che richiedono autenticazione o interazione complessa."
+      "body": "Selenium è un potente strumento per l'automazione dei browser web che permette di interagire con siti basati su JavaScript dinamico. Si usa per test end-to-end e per lo scraping di pagine che richiedono autenticazione, clic su pulsanti o caricamento asincrono di contenuti.\n\nSelenium simula il comportamento di un utente reale all'interno del browser. Gli sviluppatori utilizzano il `WebDriver` per controllare il browser, eseguire script JS e attendere il caricamento degli elementi, superando le limitazioni dei parser statici che non leggono il contenuto dinamico."
     },
     "en": {
-      "body": "Tool for automating web browsers, allowing interaction with dynamic JS sites. Useful for end-to-end testing and scraping pages that require authentication or complex interaction."
+      "body": "Selenium is a powerful tool for web browser automation that allows for interaction with sites based on dynamic JavaScript. It is used for end-to-end testing and for scraping pages that require authentication, button clicks, or asynchronous content loading.\n\nSelenium simulates the behavior of a real user within the browser. Developers use the `WebDriver` to control the browser, execute JS scripts, and wait for elements to load, overcoming the limitations of static parsers that do not read dynamic content."
     },
     "links": []
   },
   "automation-cli-scripting-web-scraping-os": {
     "it": {
-      "body": "Moduli della standard library per interagire con il file system e i comandi di sistema. Fondamentali per gestire percorsi, file, directory ed eseguire processi esterni da Python."
+      "body": "os / subprocess sono moduli della libreria standard di Python fondamentali per interagire con il sistema operativo e i processi esterni. Si usano per gestire percorsi di file, creare directory, leggere variabili d'ambiente ed eseguire comandi di sistema direttamente dal codice.\n\nQuesti moduli sono essenziali per creare script di automazione robusti e cross-platform. Gli sviluppatori utilizzano `os.path` per la gestione dei percorsi e `subprocess.run()` per invocare programmi esterni, catturando l'output e gestendo i codici di uscita per monitorare l'esecuzione dei comandi."
     },
     "en": {
-      "body": "Standard library modules for interacting with the file system and system commands. Essential for managing paths, files, directories, and executing external processes from Python."
+      "body": "os / subprocess are Python standard library modules essential for interacting with the operating system and external processes. They are used to manage file paths, create directories, read environment variables, and execute system commands directly from the code.\n\nThese modules are essential for creating robust and cross-platform automation scripts. Developers use `os.path` for path management and `subprocess.run()` to invoke external programs, capturing output and handling exit codes to monitor command execution."
     },
     "links": []
   }

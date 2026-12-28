@@ -1,10 +1,10 @@
 {
   "primitive-types": {
     "it": {
-      "body": "Comprendere l'uso corretto di string, number, boolean e null/undefined. È il punto di partenza per eliminare errori di runtime comuni."
+      "body": "I tipi primitivi sono i mattoni fondamentali del sistema di tipi di TypeScript, che includono `string`, `number`, `boolean`, `null` e `undefined`. Si usano per definire la natura dei dati di base, permettendo al compilatore di verificare la correttezza dei valori assegnati alle variabili.\n\nL'uso corretto di questi tipi è il punto di partenza essenziale per eliminare errori di runtime comuni e migliorare la stabilità del codice. Sfruttando il controllo statico, puoi garantire che ogni operazione sia eseguita solo sui dati appropriati, prevenendo crash improvvisi."
     },
     "en": {
-      "body": "Understand the correct usage of string, number, boolean and null/undefined. This is the starting point to eliminate common runtime errors."
+      "body": "Primitive types are the fundamental building blocks of the TypeScript type system, encompassing `string`, `number`, `boolean`, `null`, and `undefined`. They are used to define the nature of basic data, allowing the compiler to verify the correctness of values assigned to variables.\n\nProper use of these types is the essential starting point to eliminate common runtime errors and improve code stability. By leveraging static checking, you ensure that every operation is performed only on appropriate data, preventing unexpected crashes."
     },
     "links": [
       {
@@ -31,10 +31,10 @@
   },
   "interfaces-vs-types": {
     "it": {
-      "body": "Analizzare le differenze strutturali tra interfacce e alias di tipo. Capire quando privilegiare l'una o l'altra definisce la qualità del codice."
+      "body": "Le interfacce e i tipi (type aliases) sono costrutti di TypeScript utilizzati per definire la struttura di oggetti e modelli dati complessi. Si usano per stabilire contratti chiari tra le diverse parti di un'applicazione, garantendo coerenza e leggibilità in tutto il progetto.\n\nAnalizzare le differenze strutturali tra `interface` e `type` è cruciale perché capire quando privilegiare l'una o l'altra definisce la qualità del codice. Mentre le interfacce supportano l'estensione tramite `extends`, i tipi offrono una maggiore flessibilità con unioni e intersezioni."
     },
     "en": {
-      "body": "Analyze the structural differences between interfaces and type aliases. Understanding when to prefer one over the other defines code quality."
+      "body": "Interfaces and type aliases are TypeScript constructs used to define the structure of objects and complex data models. They are used to establish clear contracts between different parts of an application, ensuring consistency and readability throughout the entire project.\n\nAnalyzing the structural differences between `interface` and `type` is crucial because understanding when to favor one over the other defines code quality. While interfaces support extension via `extends`, types offer greater flexibility with unions and intersections."
     },
     "links": [
       {
@@ -61,10 +61,10 @@
   },
   "union-intersection": {
     "it": {
-      "body": "Combinare tipi diversi per creare modelli di dati flessibili. Essenziale per gestire risposte API eterogenee in sicurezza."
+      "body": "I tipi unione e intersezione sono strumenti avanzati di TypeScript che permettono di combinare più tipi per creare modelli di dati flessibili e dinamici. Si usano per gestire risposte API eterogenee o strutture dati complesse che possono variare in base al contesto operativo.\n\nL'operatore `|` permette di definire un valore che può essere di diversi tipi, mentre `&` fonde più definizioni in una sola. Questa tecnica è essenziale per scrivere codice robusto capace di gestire scenari reali in sicurezza, riducendo drasticamente la necessità di ricorrere a `any`."
     },
     "en": {
-      "body": "Combine different types to create flexible data models. Essential for handling heterogeneous API responses safely."
+      "body": "Union and intersection types are advanced TypeScript tools that allow you to combine multiple types to create flexible and dynamic data models. They are used to handle heterogeneous API responses or complex data structures that may vary based on the operational context.\n\nThe `|` operator allows you to define a value that can be one of several types, while `&` merges multiple definitions into one. This technique is essential for writing robust code capable of handling real-world scenarios safely, drastically reducing the need to rely on `any`."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "generics": {
     "it": {
-      "body": "Creare componenti riutilizzabili che mantengono la sicurezza dei tipi. È il pilastro fondamentale per scrivere librerie robuste."
+      "body": "I Generics sono una funzionalità di TypeScript che permette di creare componenti, funzioni e classi riutilizzabili mantenendo la massima sicurezza dei tipi. Si usano per scrivere codice generico che si adatta a diversi tipi di dati senza perdere il controllo sulle definizioni.\n\nQuesta tecnica rappresenta il pilastro fondamentale per lo sviluppo di librerie robuste e scalabili. Utilizzando parametri di tipo come `<T>`, puoi definire interfacce flessibili che garantiscono il rispetto dei vincoli di tipo in ogni parte dell'applicazione, migliorando drasticamente la manutenibilità."
     },
     "en": {
-      "body": "Create reusable components that maintain type safety. It is the fundamental pillar for writing robust libraries."
+      "body": "Generics are a TypeScript feature that allows you to create reusable components, functions, and classes while maintaining maximum type safety. They are used to write generic code that adapts to different data types without losing control over the definitions.\n\nThis technique represents the fundamental pillar for developing robust and scalable libraries. By using type parameters like `<T>`, you can define flexible interfaces that ensure type constraints are respected throughout the application, drastically improving maintainability."
     },
     "links": [
       {
@@ -121,10 +121,10 @@
   },
   "utility-types": {
     "it": {
-      "body": "Sfruttare i tipi incorporati come Pick, Omit o Partial. Rendono le trasformazioni di dati molto più rapide e leggibili."
+      "body": "Gli Utility Types sono tipi incorporati in TypeScript che permettono di trasformare facilmente le definizioni esistenti in nuove strutture. Si usano per manipolare le proprietà degli oggetti in modo rapido, evitando la duplicazione di codice e mantenendo le definizioni sincronizzate.\n\nSfruttare strumenti come `Pick`, `Omit`, `Partial` o `Readonly` rende le trasformazioni di dati molto più leggibili e concise. Questi tipi sono indispensabili per gestire variazioni di modelli di dati, come nel caso di form di aggiornamento o risposte parziali da database."
     },
     "en": {
-      "body": "Leverage built-in types like Pick, Omit or Partial. They make data transformations much faster and more readable."
+      "body": "Utility types are built-in TypeScript types that allow you to easily transform existing definitions into new structures. They are used to manipulate object properties quickly, avoiding code duplication and keeping definitions synchronized.\n\nLeveraging tools like `Pick`, `Omit`, `Partial`, or `Readonly` makes data transformations much more readable and concise. These types are indispensable for managing variations of data models, such as in the case of update forms or partial database responses."
     },
     "links": [
       {
@@ -151,10 +151,10 @@
   },
   "mapped-types": {
     "it": {
-      "body": "Tecnica per creare nuovi tipi partendo da quelli esistenti, iterando sulle proprietà. Utile per validazioni o trasformazioni di form."
+      "body": "I Mapped Types sono una tecnica avanzata di TypeScript che permette di creare nuovi tipi iterando sulle proprietà di un tipo esistente. Si usano per trasformare dinamicamente le interfacce, rendendo le proprietà opzionali, in sola lettura o modificandone il tipo in modo sistematico.\n\nQuesta funzionalità è estremamente potente per la validazione dei dati o per la generazione automatica di trasformazioni di form. Attraverso la sintassi `[K in keyof T]`, puoi applicare modifiche a ogni chiave di un oggetto, garantendo che il sistema rimanga coerente anche al variare della struttura originale."
     },
     "en": {
-      "body": "A technique to create new types from existing ones by iterating over properties. Useful for form validations or transformations."
+      "body": "Mapped types are an advanced TypeScript technique that allows you to create new types by iterating over the properties of an existing type. They are used to dynamically transform interfaces, making properties optional, read-only, or changing their type systematically.\n\nThis feature is extremely powerful for data validation or for the automatic generation of form transformations. Through the `[K in keyof T]` syntax, you can apply changes to every key of an object, ensuring the system remains consistent even as the original structure changes."
     },
     "links": [
       {
@@ -181,10 +181,10 @@
   },
   "tsconfig": {
     "it": {
-      "body": "Imparare a configurare il compilatore per bilanciare rigore e velocità. Fondamentale per progetti su larga scala."
+      "body": "Il file `tsconfig.json` è il file di configurazione principale che definisce come il compilatore TypeScript deve elaborare il codice sorgente. Si usa per impostare le regole di compilazione, includere o escludere file e definire il livello di rigore del sistema di tipi.\n\nImparare a configurare correttamente il compilatore è fondamentale per progetti su larga scala, permettendo di bilanciare rigore e velocità. Opzioni come `strict`, `target` e `module` determinano il comportamento finale del progetto, garantendo che il codice generato sia compatibile con l'ambiente di destinazione."
     },
     "en": {
-      "body": "Learn how to configure the compiler to balance strictness and speed. Crucial for large-scale projects."
+      "body": "The `tsconfig.json` file is the primary configuration file that defines how the TypeScript compiler should process source code. It is used to set compilation rules, include or exclude files, and define the strictness level of the type system.\n\nLearning how to correctly configure the compiler is fundamental for large-scale projects, allowing you to balance strictness and speed. Options like `strict`, `target`, and `module` determine the final behavior of the project, ensuring the generated code is compatible with the target environment."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "eslint-prettier": {
     "it": {
-      "body": "Integrare ESLint e Prettier per mantenere standard qualitativi elevati. Previene errori banali durante lo sviluppo."
+      "body": "Il linting e la formattazione sono processi automatizzati che analizzano il codice per individuare errori di stile e potenziali bug logici. Si usano per mantenere standard qualitativi elevati in team di sviluppo, garantendo che il codice sia leggibile e coerente.\n\nIntegrare `ESLint` e `Prettier` nel flusso di lavoro previene errori banali e riduce il debito tecnico durante lo sviluppo. Configurando correttamente le regole di analisi statica, puoi automatizzare la correzione del formato e individuare violazioni delle best practice prima ancora di eseguire il codice."
     },
     "en": {
-      "body": "Integrate ESLint and Prettier to maintain high quality standards. Prevents trivial errors during development."
+      "body": "Linting and formatting are automated processes that analyze code to identify style errors and potential logical bugs. They are used to maintain high quality standards in development teams, ensuring that the code is readable and consistent.\n\nIntegrating `ESLint` and `Prettier` into the workflow prevents trivial errors and reduces technical debt during development. By correctly configuring static analysis rules, you can automate format correction and identify best practice violations before even running the code."
     },
     "links": [
       {
@@ -241,10 +241,10 @@
   },
   "declaration-files": {
     "it": {
-      "body": "Capire come descrivere librerie JavaScript esterne per TypeScript. Fondamentale per l'interoperabilità nell'ecosistema npm."
+      "body": "I file di dichiarazione (`.d.ts`) sono file di TypeScript che descrivono la forma e i tipi di librerie JavaScript esterne. Si usano per fornire informazioni di tipizzazione a librerie che non sono state scritte nativamente in TypeScript, garantendo l'interoperabilità.\n\nCapire come scrivere o installare queste definizioni è fondamentale per l'ecosistema npm, poiché permette di sfruttare l'autocompletamento e la sicurezza dei tipi anche con pacchetti legacy. Senza questi file, TypeScript non sarebbe in grado di comprendere le API esterne, limitando l'efficacia del controllo statico."
     },
     "en": {
-      "body": "Understand how to describe external JavaScript libraries for TypeScript. Essential for interoperability in the npm ecosystem."
+      "body": "Declaration files (`.d.ts`) are TypeScript files that describe the shape and types of external JavaScript libraries. They are used to provide typing information for libraries that were not natively written in TypeScript, ensuring interoperability.\n\nUnderstanding how to write or install these definitions is fundamental for the npm ecosystem, as it allows you to leverage autocompletion and type safety even with legacy packages. Without these files, TypeScript would not be able to understand external APIs, limiting the effectiveness of static checking."
     },
     "links": [
       {
@@ -271,10 +271,10 @@
   },
   "dependency-injection": {
     "it": {
-      "body": "Implementare pattern di iniezione delle dipendenze per testabilità e modularità. Essenziale in applicazioni backend complesse."
+      "body": "La Dependency Injection (DI) è un pattern architetturale che permette di passare le dipendenze di un oggetto dall'esterno invece di crearle internamente. Si usa per migliorare la modularità, la manutenibilità e la testabilità del codice in applicazioni backend complesse.\n\nImplementare la DI in TypeScript consente di gestire facilmente le istanze dei servizi e le configurazioni, facilitando l'uso di mock durante i test unitari. Attraverso l'uso di interfacce e decoratori, è possibile disaccoppiare i componenti, rendendo l'intera architettura più flessibile e semplice da estendere."
     },
     "en": {
-      "body": "Implement dependency injection patterns for testability and modularity. Essential in complex backend applications."
+      "body": "Dependency Injection (DI) is an architectural pattern that allows you to pass an object's dependencies from the outside instead of creating them internally. It is used to improve modularity, maintainability, and testability of code in complex backend applications.\n\nImplementing DI in TypeScript allows you to easily manage service instances and configurations, facilitating the use of mocks during unit tests. Through the use of interfaces and decorators, it is possible to decouple components, making the entire architecture more flexible and easier to extend."
     },
     "links": [
       {
@@ -301,10 +301,10 @@
   },
   "error-handling": {
     "it": {
-      "body": "Strategie di tipizzazione per gestire eccezioni e stati di fallimento. Garantisce che il sistema sia prevedibile sotto sforzo."
+      "body": "La gestione degli errori è l'insieme di strategie di tipizzazione e controllo utilizzate per gestire eccezioni e stati di fallimento in modo prevedibile. Si usa per garantire che il sistema rimanga stabile e comunicativo anche quando si verificano condizioni impreviste durante l'esecuzione.\n\nUtilizzare tipi specifici per rappresentare i risultati delle operazioni, come `Result<T, E>`, permette di gestire i fallimenti come parte del flusso di controllo. Questo approccio garantisce che ogni potenziale errore sia considerato, rendendo l'applicazione più resiliente e facile da debuggare sotto sforzo."
     },
     "en": {
-      "body": "Typing strategies to handle exceptions and failure states. Ensures the system is predictable under stress."
+      "body": "Error handling is the set of typing and control strategies used to manage exceptions and failure states in a predictable way. It is used to ensure that the system remains stable and communicative even when unexpected conditions occur during execution.\n\nUsing specific types to represent operation results, such as `Result<T, E>`, allows you to handle failures as part of the control flow. This approach ensures that every potential error is accounted for, making the application more resilient and easier to debug under stress."
     },
     "links": [
       {

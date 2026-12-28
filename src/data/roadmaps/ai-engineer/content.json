@@ -1,10 +1,10 @@
 {
   "python-stack": {
     "it": {
-      "body": "Python è il linguaggio standard. È necessario padroneggiare strutture dati, librerie di manipolazione come NumPy e Pandas, e l'ambiente di sviluppo."
+      "body": "Python per Data Science è il linguaggio di programmazione di riferimento utilizzato per l'analisi dei dati e lo sviluppo di modelli di intelligenza artificiale. Si usa per automatizzare flussi di lavoro complessi, manipolare grandi dataset e implementare algoritmi di apprendimento automatico in modo efficiente.\n\nNella pratica, è fondamentale padroneggiare le strutture dati native e le librerie specializzate come `NumPy` per il calcolo numerico e `Pandas` per la gestione di tabelle e serie temporali. Gli ingegneri devono inoltre saper configurare ambienti di sviluppo isolati tramite `venv` o `conda` per garantire la riproducibilità del codice."
     },
     "en": {
-      "body": "Python is the industry standard. Mastery of data structures, manipulation libraries like NumPy and Pandas, and development environment setup is essential."
+      "body": "Python for Data Science is the standard programming language used for data analysis and the development of artificial intelligence models. It is used to automate complex workflows, manipulate large datasets, and implement machine learning algorithms efficiently across various domains.\n\nIn practice, it is essential to master native data structures and specialized libraries such as `NumPy` for numerical computing and `Pandas` for managing tables and time series. Engineers must also know how to configure isolated development environments using `venv` or `conda` to ensure code reproducibility."
     },
     "links": [
       {
@@ -21,10 +21,10 @@
   },
   "math-essentials": {
     "it": {
-      "body": "Comprendere l'algebra lineare, il calcolo infinitesimale e la statistica di base è fondamentale per capire come funzionano gli algoritmi di apprendimento."
+      "body": "La matematica per l'AI è l'insieme dei concetti teorici derivanti dall'algebra lineare, dal calcolo infinitesimale e dalla statistica necessari per modellare fenomeni complessi. Si usa per comprendere il funzionamento interno degli algoritmi di apprendimento e per ottimizzare le prestazioni dei modelli durante la fase di addestramento.\n\nL'applicazione pratica richiede la conoscenza di operazioni su matrici e vettori, la gestione di derivate e gradienti per la discesa del gradiente, e l'uso di distribuzioni di probabilità. Questi strumenti permettono di interpretare correttamente i pesi delle reti neurali e le funzioni di costo."
     },
     "en": {
-      "body": "Understanding linear algebra, calculus, and basic statistics is fundamental to grasp how machine learning algorithms operate under the hood."
+      "body": "Mathematics for AI is the set of theoretical concepts derived from linear algebra, calculus, and statistics required to model complex phenomena. It is used to understand the inner workings of learning algorithms and to optimize model performance during the training phase.\n\nPractical application requires knowledge of matrix and vector operations, handling derivatives and gradients for gradient descent, and using probability distributions. These tools allow engineers to correctly interpret neural network weights and loss functions."
     },
     "links": [
       {
@@ -41,10 +41,10 @@
   },
   "git-basics": {
     "it": {
-      "body": "Il controllo di versione con Git permette di gestire esperimenti e collaborazioni in team in modo professionale."
+      "body": "Il versionamento del codice (Version Control) è un sistema di gestione che tiene traccia di tutte le modifiche apportate ai file di un progetto nel corso del tempo. Si usa per facilitare la collaborazione tra più sviluppatori e per mantenere uno storico sicuro che permetta di tornare a versioni precedenti in caso di errori.\n\nNel lavoro quotidiano, si utilizzano comandi come `git commit`, `git branch` e `git merge` per gestire diverse funzionalità in parallelo. L'adozione di flussi di lavoro basati su `pull request` garantisce che il codice venga revisionato e testato prima di essere integrato nel ramo principale del progetto."
     },
     "en": {
-      "body": "Version control with Git allows for managing experiments and team collaboration in a professional environment."
+      "body": "Version Control is a management system that tracks all changes made to project files over time. It is used to facilitate collaboration among multiple developers and to maintain a secure history that allows reverting to previous versions in case of errors.\n\nIn daily work, commands like `git commit`, `git branch`, and `git merge` are used to manage different features in parallel. Adopting workflows based on `pull requests` ensures that code is reviewed and tested before being integrated into the main project branch."
     },
     "links": [
       {
@@ -71,10 +71,10 @@
   },
   "supervised-learning": {
     "it": {
-      "body": "Imparare algoritmi di regressione e classificazione utilizzando librerie come Scikit-Learn per risolvere problemi predittivi standard."
+      "body": "L'apprendimento supervisionato (Supervised Learning) è una branca del machine learning in cui un modello viene addestrato su un dataset etichettato per mappare input a output noti. Si usa per risolvere problemi predittivi come la classificazione di immagini o la regressione di valori numerici basata su dati storici.\n\nNella pratica, si utilizzano librerie come `Scikit-Learn` per implementare algoritmi classici come la regressione lineare, le macchine a vettori di supporto o le foreste casuali. Il processo prevede la suddivisione dei dati in set di training e test per validare la capacità di generalizzazione del modello."
     },
     "en": {
-      "body": "Learn regression and classification algorithms using libraries like Scikit-Learn to solve standard predictive modeling problems."
+      "body": "Supervised Learning is a branch of machine learning where a model is trained on a labeled dataset to map inputs to known outputs. It is used to solve predictive problems such as image classification or the regression of numerical values based on historical data.\n\nIn practice, libraries like `Scikit-Learn` are used to implement classic algorithms such as linear regression, support vector machines, or random forests. The process involves splitting data into training and test sets to validate the model's generalization capability."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "unsupervised-learning": {
     "it": {
-      "body": "Tecniche di clustering e riduzione della dimensionalità per estrarre pattern significativi da dati non etichettati."
+      "body": "L'apprendimento non supervisionato (Unsupervised Learning) è un paradigma di machine learning che identifica pattern nascosti o strutture intrinseche in dati privi di etichette. Si usa per raggruppare elementi simili o per ridurre la complessità dei dati mantenendo le informazioni più rilevanti per l'analisi.\n\nGli ingegneri applicano tecniche come il clustering, ad esempio tramite `K-Means`, o la riduzione della dimensionalità con `PCA` (Principal Component Analysis). Questi strumenti sono fondamentali per l'esplorazione preliminare dei dati e per scoprire segmentazioni di mercato o anomalie non previste inizialmente."
     },
     "en": {
-      "body": "Clustering and dimensionality reduction techniques to extract meaningful patterns from unlabeled data."
+      "body": "Unsupervised Learning is a machine learning paradigm that identifies hidden patterns or intrinsic structures in unlabeled data. It is used to group similar items or to reduce data complexity while retaining the most relevant information for analysis.\n\nEngineers apply techniques such as clustering, for example via `K-Means`, or dimensionality reduction with `PCA` (Principal Component Analysis). These tools are essential for preliminary data exploration and for discovering market segmentations or anomalies not initially anticipated."
     },
     "links": [
       {
@@ -111,10 +111,10 @@
   },
   "eval-metrics": {
     "it": {
-      "body": "È essenziale saper misurare la bontà di un modello tramite metriche come precision, recall, F1-score e curve ROC."
+      "body": "Le metriche di valutazione sono strumenti quantitativi utilizzati per misurare le prestazioni e l'affidabilità di un modello di machine learning. Si usano per confrontare diversi algoritmi e determinare se un modello è pronto per la produzione o se necessita di ulteriori fasi di addestramento.\n\nNella pratica, si utilizzano indicatori come `precision`, `recall` e `F1-score` per valutare la qualità delle classificazioni. Inoltre, l'analisi delle curve `ROC` e dell'area sottesa `AUC` permette di comprendere il compromesso tra veri positivi e falsi positivi in diversi contesti operativi."
     },
     "en": {
-      "body": "It is crucial to measure model performance using metrics such as precision, recall, F1-score, and ROC curves."
+      "body": "Evaluation metrics are quantitative tools used to measure the performance and reliability of a machine learning model. They are used to compare different algorithms and determine if a model is ready for production or if it requires further training phases.\n\nIn practice, indicators like `precision`, `recall`, and `F1-score` are used to evaluate the quality of classifications. Additionally, analyzing `ROC` curves and the area under the curve `AUC` allows one to understand the trade-off between true positives and false positives in various operational contexts."
     },
     "links": [
       {
@@ -131,10 +131,10 @@
   },
   "neural-nets": {
     "it": {
-      "body": "Studiare il funzionamento dei perceptron, backpropagation e le principali architetture (CNN, RNN, Transformers)."
+      "body": "Le architetture di reti neurali sono modelli computazionali ispirati al funzionamento del cervello umano, composti da strati di neuroni artificiali interconnessi. Si usano per risolvere compiti complessi come il riconoscimento vocale, la visione artificiale e la traduzione automatica di testi.\n\nIl funzionamento si basa sull'algoritmo di `backpropagation` per aggiornare i pesi tramite il gradiente. Gli ingegneri progettano strutture specifiche come le `CNN` per le immagini o le `RNN` per le sequenze, ottimizzando gli iperparametri per migliorare la capacità di apprendimento profondo del modello."
     },
     "en": {
-      "body": "Study the mechanisms of perceptrons, backpropagation, and core architectures like CNNs, RNNs, and Transformers."
+      "body": "Neural network architectures are computational models inspired by the human brain, composed of layers of interconnected artificial neurons. They are used to solve complex tasks such as speech recognition, computer vision, and automatic text translation.\n\nOperation is based on the `backpropagation` algorithm to update weights via the gradient. Engineers design specific structures such as `CNNs` for images or `RNNs` for sequences, optimizing hyperparameters to improve the model's deep learning capability."
     },
     "links": [
       {
@@ -151,10 +151,10 @@
   },
   "frameworks": {
     "it": {
-      "body": "Scegliere tra PyTorch o TensorFlow per costruire, addestrare e ottimizzare modelli di rete neurale profondi."
+      "body": "I framework per il Deep Learning sono librerie software che forniscono le astrazioni necessarie per costruire, addestrare e distribuire reti neurali complesse. Si usano per semplificare la gestione dei calcoli tensoriali e per sfruttare l'accelerazione hardware offerta dalle GPU durante l'addestramento dei modelli.\n\nGli ingegneri scelgono principalmente tra `PyTorch`, apprezzato per la sua flessibilità e il grafo di calcolo dinamico, e `TensorFlow`, noto per la sua robustezza nell'ecosistema di produzione. Entrambi offrono strumenti avanzati per il monitoraggio della perdita e l'ottimizzazione automatica dei pesi tramite `autograd`."
     },
     "en": {
-      "body": "Choose between PyTorch or TensorFlow to build, train, and optimize deep neural network models."
+      "body": "Deep Learning frameworks are software libraries that provide the necessary abstractions to build, train, and deploy complex neural networks. They are used to simplify the management of tensor calculations and to leverage hardware acceleration offered by GPUs during model training.\n\nEngineers primarily choose between `PyTorch`, valued for its flexibility and dynamic computation graph, and `TensorFlow`, known for its robustness in the production ecosystem. Both offer advanced tools for loss monitoring and automatic weight optimization via `autograd`."
     },
     "links": [
       {
@@ -171,10 +171,10 @@
   },
   "model-deployment": {
     "it": {
-      "body": "Trasformare un modello in un microservizio tramite API REST o gRPC utilizzando Docker e Kubernetes."
+      "body": "Il Model Deployment è il processo di messa in produzione di un modello di machine learning affinché sia accessibile per inferenze in tempo reale. Si usa per trasformare un modello statico in un microservizio scalabile, garantendo che le applicazioni esterne possano interrogare il sistema in modo affidabile.\n\nNella pratica, il modello viene incapsulato in un container tramite `Docker` e orchestrato con `Kubernetes` per gestire il carico. L'esposizione avviene solitamente tramite API `REST` o `gRPC`, permettendo una comunicazione efficiente e standardizzata tra il modello e i client che richiedono predizioni."
     },
     "en": {
-      "body": "Serving models as microservices via REST or gRPC APIs using Docker and Kubernetes."
+      "body": "Model Deployment is the process of putting a machine learning model into production so that it becomes accessible for real-time inference. It is used to transform a static model into a scalable microservice, ensuring that external applications can query the system reliably and efficiently.\n\nIn practice, the model is encapsulated in a container using `Docker` and orchestrated with `Kubernetes` to handle traffic loads. Exposure is typically achieved through `REST` or `gRPC` APIs, enabling standardized and high-performance communication between the model and the client applications requesting predictions."
     },
     "links": [
       {
@@ -196,10 +196,10 @@
   },
   "model-monitoring": {
     "it": {
-      "body": "Utilizzare strumenti per tracciare gli esperimenti e monitorare la deriva (drift) del modello una volta in produzione."
+      "body": "Il Monitoraggio e Tracking è l'insieme di pratiche e strumenti utilizzati per osservare le performance di un modello durante l'intero ciclo di vita. Si usa per tracciare gli esperimenti durante lo sviluppo e per rilevare tempestivamente il degrado delle prestazioni o la deriva dei dati (data drift) una volta che il sistema è operativo.\n\nOperativamente, si integrano strumenti per loggare metriche e parametri, utilizzando librerie come `MLflow` o `Weights & Biases` per il versionamento. In produzione, il monitoraggio continuo permette di analizzare le distribuzioni in input e output, attivando alert automatici se il modello devia dai comportamenti attesi."
     },
     "en": {
-      "body": "Using tools to track experiments and monitor model performance drift once in production."
+      "body": "Monitoring and Tracking is the set of practices and tools used to observe model performance throughout its entire lifecycle. It is used to log experiments during the development phase and to detect performance degradation or data drift in a timely manner once the system is deployed in a production environment.\n\nOperationally, teams integrate tools to log metrics and parameters, often using platforms like `MLflow` or `Weights & Biases` for experiment versioning. In production, continuous monitoring allows for the analysis of input and output distributions, triggering automated alerts if the model deviates from expected behavior."
     },
     "links": [
       {
@@ -213,5 +213,23 @@
         "kind": "wiki"
       }
     ]
+  },
+  "neural-nets-cnn": {
+    "it": {
+      "body": "Le reti convoluzionali (CNN - Convolutional Neural Networks) sono una classe di reti neurali specializzate nell'elaborazione di dati con una struttura a griglia, come le immagini. Si usano per estrarre automaticamente caratteristiche spaziali gerarchiche, rendendole ideali per la classificazione e il rilevamento di oggetti.\n\nQueste reti utilizzano strati di convoluzione per applicare filtri che identificano bordi, texture e forme complesse. L'integrazione di strati di `pooling` riduce la dimensionalità dei dati, migliorando l'efficienza computazionale e rendendo il modello più robusto rispetto a piccole variazioni spaziali."
+    },
+    "en": {
+      "body": "Convolutional Neural Networks (CNNs) are a class of neural networks specialized in processing data with a grid-like structure, such as images. They are used to automatically extract hierarchical spatial features, making them ideal for image classification and object detection tasks.\n\nThese networks use convolution layers to apply filters that identify edges, textures, and complex shapes. The integration of `pooling` layers reduces data dimensionality, improving computational efficiency and making the model more robust to small spatial variations."
+    },
+    "links": []
+  },
+  "neural-nets-transformers": {
+    "it": {
+      "body": "L'architettura Transformer è un modello di deep learning basato sul meccanismo di attenzione che permette di elaborare sequenze di dati in parallelo. Si usa per gestire compiti di elaborazione del linguaggio naturale, superando i limiti delle precedenti architetture sequenziali come le reti ricorrenti.\n\nIl cuore del sistema è il meccanismo di `self-attention`, che permette al modello di pesare l'importanza di diverse parti dell'input in modo dinamico. Questa tecnologia è alla base dei moderni modelli linguistici di grandi dimensioni, garantendo prestazioni superiori nella comprensione del contesto e nella generazione di testo."
+    },
+    "en": {
+      "body": "The Transformer architecture is a deep learning model based on the attention mechanism that allows for processing data sequences in parallel. It is used to handle natural language processing tasks, overcoming the limitations of previous sequential architectures like recurrent neural networks.\n\nAt the core of the system is the `self-attention` mechanism, which allows the model to weigh the importance of different parts of the input dynamically. This technology is the foundation of modern large language models, ensuring superior performance in context understanding and text generation."
+    },
+    "links": []
   }
 }

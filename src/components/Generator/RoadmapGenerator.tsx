@@ -241,8 +241,13 @@ export function RoadmapGenerator({
     setErrorMsg(null);
     try {
       const clean = ollamaUrl.replace(/\/$/, '');
-      const prompt = `Create a structured bilingual (Italian and English) developer roadmap for "${topicInput.trim()}" (level: ${level}).
-Return ONLY valid JSON matching the schema with 4-5 sections, 3 topics each, concise 2-sentence explanations in bodyIt and bodyEn.`;
+      const prompt = `Create a structured bilingual (Italian and English) developer roadmap for "${topicInput.trim()}" (level: ${level}, primary UI language: ${lang === 'en' ? 'English' : 'Italian'}).
+Return ONLY valid JSON matching the schema with 4-5 sections and 3 topics each.
+
+MANDATORY EDITORIAL FORMAT for every topic's "bodyIt" and "bodyEn" (3-6 clear sentences split into 2-3 short paragraphs separated by "\\n\\n", no fluff, never ending with ":"):
+1. First sentence (Immediate definition from title): always start by explicitly defining the topic title and expanding any acronym (e.g. "SQL (Structured Query Language) è...", "Docker è..."; in EN "SQL (Structured Query Language) is...", "Docker is...").
+2. Next 1-2 sentences (Purpose & problem solved): clearly state what it is used for ("Si usa per..." / "It is used to...").
+3. Final short paragraph (In practice / Key concepts): explain how it works in real-world engineering and which core concepts or tools it involves.`;
 
       const res = await fetch(`${clean}/api/chat`, {
         method: 'POST',

@@ -1,10 +1,10 @@
 {
   "network-security-owasp-top-10-crypto-pentesting-cs": {
     "it": {
-      "body": "Studio dei pilastri fondamentali della sicurezza informatica, inclusa la triade CIA (Confidenzialità, Integrità, Disponibilità). Analisi delle minacce moderne e dei framework di protezione delle infrastrutture digitali."
+      "body": "La Cybersecurity Core è l'insieme dei pilastri fondamentali che garantiscono la protezione dei sistemi informativi, basandosi sulla triade CIA (Confidenzialità, Integrità, Disponibilità). Si usa per definire le strategie di difesa necessarie a proteggere le risorse digitali dalle minacce informatiche sempre più sofisticate.\n\nNella pratica, questo ambito richiede l'analisi dei vettori di attacco moderni e l'applicazione di framework di sicurezza standardizzati per blindare le infrastrutture. I professionisti valutano costantemente il rischio operativo per implementare controlli tecnici e organizzativi che garantiscano la resilienza del business contro ogni possibile violazione."
     },
     "en": {
-      "body": "Study of the fundamental pillars of cybersecurity, including the CIA triad (Confidentiality, Integrity, Availability). Analysis of modern threats and protection frameworks for digital infrastructures."
+      "body": "Cybersecurity Core is the set of fundamental pillars that ensure the protection of information systems, based on the CIA triad (Confidentiality, Integrity, Availability). It is used to define the defense strategies necessary to protect digital assets from increasingly sophisticated cyber threats.\n\nIn practice, this field requires the analysis of modern attack vectors and the application of standardized security frameworks to harden digital infrastructures. Professionals constantly assess operational risk to implement technical and organizational controls that ensure business resilience against any potential breach."
     },
     "links": [
       {
@@ -27,10 +27,10 @@
   },
   "network-security-owasp-top-10-crypto-pentesting-net": {
     "it": {
-      "body": "Analisi del traffico di rete, handshake crittografici TLS 1.3, segmentazione VLAN, configurazione WAF e mitigazione DDoS."
+      "body": "La Network Security è la disciplina che protegge l'integrità e l'usabilità delle reti informatiche, integrando protocolli avanzati come TLS 1.3 per la comunicazione sicura. Si usa per prevenire accessi non autorizzati e intercettazioni malevole, garantendo che il traffico dati rimanga protetto durante il transito.\n\nIl lavoro quotidiano include l'analisi del traffico di rete, la gestione di handshake crittografici, la segmentazione tramite `VLAN` e la configurazione di `WAF` per mitigare attacchi `DDoS`. L'obiettivo è creare perimetri robusti che isolino i segmenti critici e monitorino costantemente ogni anomalia nel flusso dei pacchetti."
     },
     "en": {
-      "body": "Analysis of network traffic, TLS 1.3 cryptographic handshakes, VLAN segmentation, WAF configuration, and DDoS mitigation."
+      "body": "Network Security is the discipline that protects the integrity and usability of computer networks, integrating advanced protocols like TLS 1.3 for secure communication. It is used to prevent unauthorized access and malicious interception, ensuring that data traffic remains protected during transit.\n\nDaily work includes network traffic analysis, managing cryptographic handshakes, segmentation via `VLAN`s, and configuring `WAF`s to mitigate `DDoS` attacks. The goal is to create robust perimeters that isolate critical segments and constantly monitor every anomaly in the packet flow."
     },
     "links": [
       {
@@ -42,73 +42,73 @@
   },
   "network-security-owasp-top-10-crypto-pentesting-web": {
     "it": {
-      "body": "Prevenzione delle vulnerabilità critiche nelle applicazioni web: Broken Access Control, Injection (SQLi/XSS), SSRF e configurazioni insicure."
+      "body": "L'Application Security, focalizzata sulle linee guida OWASP (Open Web Application Security Project) Top 10, è l'insieme di pratiche volte a proteggere il software da vulnerabilità critiche. Si usa per identificare e correggere falle di sicurezza che potrebbero esporre dati sensibili o compromettere l'intero sistema applicativo.\n\nGli esperti si concentrano sulla mitigazione di minacce come `Broken Access Control`, `Injection` (tra cui `SQLi` e `XSS`), `SSRF` e configurazioni errate. Attraverso l'adozione di cicli di sviluppo sicuri, si implementano controlli rigorosi per validare ogni input utente e prevenire l'esecuzione di codice non autorizzato."
     },
     "en": {
-      "body": "Prevention of critical vulnerabilities in web applications: Broken Access Control, Injection (SQLi/XSS), SSRF, and insecure configurations."
+      "body": "Application Security, focused on the OWASP (Open Web Application Security Project) Top 10 guidelines, is the set of practices aimed at protecting software from critical vulnerabilities. It is used to identify and fix security flaws that could expose sensitive data or compromise the entire application system.\n\nExperts focus on mitigating threats such as `Broken Access Control`, `Injection` (including `SQLi` and `XSS`), `SSRF`, and misconfigurations. Through the adoption of secure development lifecycles, rigorous controls are implemented to validate every user input and prevent the execution of unauthorized code."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-crypto": {
     "it": {
-      "body": "Cifrari autenticati (AES-GCM), scambio chiavi Diffie-Hellman su curve ellittiche (ECDHE), firme digitali e password hashing (Argon2id)."
+      "body": "La crittografia è la scienza che utilizza algoritmi matematici per proteggere le informazioni, includendo tecniche simmetriche, asimmetriche e funzioni di hashing. Si usa per garantire la riservatezza, l'autenticità e l'integrità dei dati scambiati tra sistemi o archiviati in database sicuri.\n\nNella pratica, si implementano cifrari autenticati come `AES-GCM`, scambi di chiavi sicuri tramite `ECDHE` e firme digitali per validare l'origine dei messaggi. È fondamentale utilizzare algoritmi moderni come `Argon2id` per l'hashing delle password, assicurando che ogni dato critico sia protetto contro tentativi di decodifica o attacchi a forza bruta."
     },
     "en": {
-      "body": "Authenticated ciphers (AES-GCM), Elliptic Curve Diffie-Hellman key exchange (ECDHE), digital signatures, and password hashing (Argon2id)."
+      "body": "Cryptography is the science that uses mathematical algorithms to protect information, including symmetric, asymmetric techniques, and hashing functions. It is used to ensure the confidentiality, authenticity, and integrity of data exchanged between systems or stored in secure databases.\n\nIn practice, authenticated ciphers like `AES-GCM`, secure key exchanges via `ECDHE`, and digital signatures are implemented to validate message origins. It is crucial to use modern algorithms like `Argon2id` for password hashing, ensuring that every critical piece of data is protected against decoding attempts or brute-force attacks."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-off": {
     "it": {
-      "body": "Metodologie di test offensivo etico (PTES): OSINT, enumerazione servizi, Web Proxy inspection con Burp Suite e privilege escalation."
+      "body": "Il Penetration Testing è la pratica di simulare attacchi informatici per identificare debolezze nei sistemi prima che vengano sfruttate da malintenzionati. Si usa per valutare la postura di sicurezza di un'organizzazione attraverso test offensivi etici che seguono metodologie rigorose come il PTES.\n\nIl processo include fasi di `OSINT`, enumerazione dei servizi, ispezione tramite `Burp Suite` e tecniche di `privilege escalation`. Gli analisti documentano ogni vulnerabilità scoperta, fornendo indicazioni precise per la rimedio e il rafforzamento delle difese, trasformando le debolezze in opportunità di miglioramento continuo della sicurezza."
     },
     "en": {
-      "body": "Ethical offensive testing methodologies (PTES): OSINT, service enumeration, Web Proxy inspection with Burp Suite, and privilege escalation."
+      "body": "Penetration Testing is the practice of simulating cyberattacks to identify weaknesses in systems before they are exploited by malicious actors. It is used to assess an organization's security posture through ethical offensive tests that follow rigorous methodologies like the PTES.\n\nThe process includes phases of `OSINT`, service enumeration, inspection via `Burp Suite`, and `privilege escalation` techniques. Analysts document every discovered vulnerability, providing precise guidance for remediation and hardening of defenses, turning weaknesses into opportunities for continuous security improvement."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-def": {
     "it": {
-      "body": "Principio 'Never Trust, Always Verify', autenticazione multifattore, monitoraggio continuo dei log tramite SIEM e risposta agli incidenti."
+      "body": "La Zero Trust Architecture è un modello di sicurezza che segue il principio 'Never Trust, Always Verify', richiedendo una verifica continua per ogni accesso. Si usa per eliminare la fiducia implicita all'interno della rete, proteggendo le risorse aziendali indipendentemente dalla loro posizione fisica o logica.\n\nLe operazioni di `SOC` (Security Operations Center) completano questo approccio tramite l'autenticazione multifattore, il monitoraggio costante dei log su piattaforme `SIEM` e la risposta rapida agli incidenti. Questo ecosistema garantisce che ogni tentativo di accesso sia autenticato, autorizzato e costantemente analizzato per rilevare comportamenti anomali."
     },
     "en": {
-      "body": "Principle of 'Never Trust, Always Verify', multi-factor authentication, continuous log monitoring via SIEM, and incident response."
+      "body": "Zero Trust Architecture is a security model that follows the 'Never Trust, Always Verify' principle, requiring continuous verification for every access request. It is used to eliminate implicit trust within the network, protecting corporate resources regardless of their physical or logical location.\n\n`SOC` (Security Operations Center) operations complement this approach through multi-factor authentication, constant log monitoring on `SIEM` platforms, and rapid incident response. This ecosystem ensures that every access attempt is authenticated, authorized, and constantly analyzed to detect anomalous behavior."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-n1": {
     "it": {
-      "body": "Studio approfondito dei protocolli di comunicazione sicuri, inclusa la sicurezza dei trasporti, le estensioni DNS e le soluzioni di tunneling crittografato."
+      "body": "Lo studio dei protocolli TCP/IP e delle tecnologie di sicurezza correlate è essenziale per comprendere come i dati viaggiano protetti attraverso le reti. Si usa per implementare soluzioni di trasporto sicuro, come TLS 1.3, e garantire l'affidabilità delle comunicazioni tramite DNSSEC e tunnel crittografati.\n\nGli ingegneri analizzano in profondità lo stack di rete, configurando `VPN` per accessi remoti sicuri e validando l'integrità delle risposte DNS. L'obiettivo è prevenire attacchi di tipo man-in-the-middle e garantire che ogni pacchetto sia cifrato e autenticato correttamente lungo tutto il percorso di comunicazione tra client e server."
     },
     "en": {
-      "body": "In-depth study of secure communication protocols, including transport security, DNS extensions, and encrypted tunneling solutions."
+      "body": "The study of TCP/IP protocols and related security technologies is essential to understand how data travels securely across networks. It is used to implement secure transport solutions, such as TLS 1.3, and ensure communication reliability through DNSSEC and encrypted tunnels.\n\nEngineers analyze the network stack in depth, configuring `VPN`s for secure remote access and validating the integrity of DNS responses. The goal is to prevent man-in-the-middle attacks and ensure that every packet is correctly encrypted and authenticated throughout the entire communication path between client and server."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-n2": {
     "it": {
-      "body": "Implementazione di sistemi di difesa perimetrale e di rilevamento delle intrusioni. Configurazione delle policy per il filtraggio avanzato del traffico applicativo."
+      "body": "I sistemi di difesa perimetrale come Firewall, WAF (Web Application Firewall) e IDS/IPS (Intrusion Detection/Prevention Systems) sono strumenti critici per la protezione delle infrastrutture. Si usano per filtrare il traffico in entrata e in uscita, bloccando tentativi di intrusione e attività malevole basate su firme o comportamenti.\n\nLa configurazione prevede l'implementazione di policy granulari per il filtraggio del traffico applicativo, garantendo che solo le richieste legittime raggiungano i server. Attraverso l'uso di `IDS/IPS`, gli amministratori rilevano in tempo reale minacce note, isolando i segmenti di rete compromessi e mantenendo l'integrità del perimetro digitale."
     },
     "en": {
-      "body": "Implementation of perimeter defense and intrusion detection systems. Configuration of policies for advanced application traffic filtering."
+      "body": "Perimeter defense systems such as Firewalls, WAFs (Web Application Firewalls), and IDS/IPS (Intrusion Detection/Prevention Systems) are critical tools for infrastructure protection. They are used to filter inbound and outbound traffic, blocking intrusion attempts and malicious activities based on signatures or behaviors.\n\nConfiguration involves implementing granular policies for application traffic filtering, ensuring that only legitimate requests reach the servers. Through the use of `IDS/IPS`, administrators detect known threats in real-time, isolating compromised network segments and maintaining the integrity of the digital perimeter."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-w1": {
     "it": {
-      "body": "Analisi dettagliata delle principali vulnerabilità web lato server e client. Implementazione di tecniche di sanitizzazione e output encoding per mitigarne l'impatto."
+      "body": "Le vulnerabilità web come SQLi, XSS, CSRF e SSRF rappresentano i rischi più comuni e pericolosi per le applicazioni moderne. Si studiano per comprendere come gli attaccanti manipolano gli input per eseguire codice malevolo o sottrarre dati sensibili, compromettendo la logica di business dell'applicazione.\n\nLa difesa si basa sull'implementazione rigorosa di tecniche di sanitizzazione degli input e di output encoding, essenziali per neutralizzare i payload malevoli. Gli sviluppatori utilizzano librerie di sicurezza per prevenire l'esecuzione di script non autorizzati, garantendo che ogni interazione utente sia validata e protetta contro tentativi di iniezione."
     },
     "en": {
-      "body": "Detailed analysis of major server-side and client-side web vulnerabilities. Implementation of sanitization and output encoding techniques to mitigate their impact."
+      "body": "Web vulnerabilities such as SQLi, XSS, CSRF, and SSRF represent the most common and dangerous risks for modern applications. They are studied to understand how attackers manipulate inputs to execute malicious code or steal sensitive data, compromising the application's business logic.\n\nDefense is based on the rigorous implementation of input sanitization and output encoding techniques, which are essential to neutralize malicious payloads. Developers use security libraries to prevent the execution of unauthorized scripts, ensuring that every user interaction is validated and protected against injection attempts."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-w2": {
     "it": {
-      "body": "Best practice per l'implementazione di flussi di autorizzazione sicuri e protezione del ciclo di vita delle sessioni utente tramite token JWT firmati."
+      "body": "OAuth2 e OIDC (OpenID Connect) sono protocolli standard per l'autorizzazione e l'autenticazione delegata in ambienti distribuiti. Si usano per gestire in modo sicuro l'accesso alle risorse, permettendo agli utenti di autenticarsi tramite provider terzi senza condividere le proprie credenziali primarie.\n\nIl rafforzamento delle sessioni è cruciale, includendo l'uso di token `JWT` firmati crittograficamente e la gestione corretta della scadenza dei token. Gli ingegneri implementano best practice per proteggere il ciclo di vita delle sessioni, prevenendo attacchi di furto di token e garantendo che ogni richiesta sia autorizzata in modo univoco e sicuro."
     },
     "en": {
-      "body": "Best practices for implementing secure authorization flows and protecting user session lifecycles using signed JWT tokens."
+      "body": "OAuth2 and OIDC (OpenID Connect) are standard protocols for authorization and delegated authentication in distributed environments. They are used to securely manage resource access, allowing users to authenticate via third-party providers without sharing their primary credentials.\n\nSession hardening is crucial, including the use of cryptographically signed `JWT` tokens and proper token expiration management. Engineers implement best practices to protect the session lifecycle, preventing token theft attacks and ensuring that every request is uniquely and securely authorized."
     },
     "links": [
       {
@@ -120,237 +120,237 @@
   },
   "network-security-owasp-top-10-crypto-pentesting-c1": {
     "it": {
-      "body": "Utilizzo di algoritmi di crittografia moderna per la protezione dei dati a riposo e in transito, con focus sull'efficienza e la resistenza agli attacchi."
+      "body": "AES-GCM (Advanced Encryption Standard - Galois/Counter Mode), ChaCha20 e l'hashing sono primitive crittografiche essenziali per la protezione dei dati. Si usano per garantire la riservatezza e l'integrità delle informazioni sia a riposo che in transito, offrendo prestazioni elevate e robustezza contro le minacce moderne.\n\nNel lavoro quotidiano, questi algoritmi vengono implementati tramite librerie come `OpenSSL` o `libsodium` per cifrare flussi di rete o database. È fondamentale scegliere correttamente il `nonce` e gestire le chiavi con algoritmi di hashing come `SHA-256` o `Argon2` per prevenire attacchi a forza bruta e garantire la massima sicurezza del sistema."
     },
     "en": {
-      "body": "Use of modern encryption algorithms for data protection at rest and in transit, focusing on efficiency and resistance to attacks."
+      "body": "AES-GCM (Advanced Encryption Standard - Galois/Counter Mode), ChaCha20, and hashing are essential cryptographic primitives for data protection. They are used to ensure the confidentiality and integrity of information both at rest and in transit, providing high performance and robustness against modern security threats.\n\nIn real-world scenarios, these algorithms are implemented using libraries like `OpenSSL` or `libsodium` to encrypt network streams or databases. It is critical to correctly manage the `nonce` and use strong hashing algorithms like `SHA-256` or `Argon2` to prevent brute-force attacks and ensure the highest system security."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-c2": {
     "it": {
-      "body": "Fondamenti della crittografia a chiave pubblica, gestione dei certificati digitali e infrastrutture PKI per garantire l'autenticità dei messaggi."
+      "body": "RSA (Rivest-Shamir-Adleman), ECC (Elliptic Curve Cryptography) e la PKI (Public Key Infrastructure) costituiscono le fondamenta della crittografia asimmetrica. Si usano per stabilire canali sicuri, autenticare le identità digitali e garantire l'integrità dei messaggi tramite firme digitali.\n\nQuesti protocolli gestiscono il ciclo di vita dei certificati digitali tramite standard come `X.509`. Gli ingegneri utilizzano strumenti come `OpenSSL` per generare coppie di chiavi, creare `CSR` (Certificate Signing Requests) e validare le catene di fiducia, assicurando che ogni comunicazione sia crittograficamente firmata e verificata."
     },
     "en": {
-      "body": "Fundamentals of public-key cryptography, digital certificate management, and PKI infrastructures to ensure message authenticity."
+      "body": "RSA (Rivest-Shamir-Adleman), ECC (Elliptic Curve Cryptography), and PKI (Public Key Infrastructure) form the foundation of asymmetric cryptography. They are used to establish secure channels, authenticate digital identities, and ensure message integrity through digital signatures.\n\nThese protocols manage the digital certificate lifecycle using standards like `X.509`. Engineers use tools such as `OpenSSL` to generate key pairs, create `CSR` (Certificate Signing Requests), and validate trust chains, ensuring that every communication is cryptographically signed and verified."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-o1": {
     "it": {
-      "body": "Tecniche per la fase di raccolta informazioni durante un audit di sicurezza. Uso di strumenti standard per la mappatura dei servizi e l'analisi dei pacchetti."
+      "body": "La Reconnaissance (ricognizione) è la fase iniziale di un audit di sicurezza volta alla raccolta sistematica di informazioni su un target. Si usa per mappare la superficie di attacco, identificare servizi esposti e individuare potenziali vulnerabilità prima di procedere con test più approfonditi.\n\nGli esperti utilizzano `Nmap` per lo scanning delle porte e l'identificazione dei servizi, mentre `Burp Suite` è lo standard de facto per l'analisi e l'intercettazione del traffico HTTP/HTTPS. Questi strumenti permettono di analizzare pacchetti, manipolare richieste e scoprire falle logiche nelle applicazioni web in modo strutturato."
     },
     "en": {
-      "body": "Techniques for the information gathering phase during a security audit. Use of industry-standard tools for service mapping and packet analysis."
+      "body": "Reconnaissance is the initial phase of a security audit aimed at the systematic collection of information about a target. It is used to map the attack surface, identify exposed services, and uncover potential vulnerabilities before proceeding with more in-depth testing.\n\nExperts use `Nmap` for port scanning and service identification, while `Burp Suite` is the de facto standard for analyzing and intercepting HTTP/HTTPS traffic. These tools allow professionals to analyze packets, manipulate requests, and discover logical flaws in web applications in a structured manner."
     },
     "links": []
   },
   "network-security-owasp-top-10-crypto-pentesting-d1": {
     "it": {
-      "body": "Gestione centralizzata degli eventi di sicurezza e procedure di contenimento in caso di attacco. Strategie di hardening per ridurre la superficie di esposizione."
+      "body": "Il SIEM (Security Information and Event Management), l'Incident Response e l'Hardening sono pilastri della difesa proattiva. Si usano per monitorare centralmente gli eventi di sicurezza, gestire le risposte alle violazioni e ridurre la superficie di attacco complessiva dei sistemi aziendali.\n\nL'hardening prevede la configurazione sicura di server e reti, disabilitando servizi inutilizzati e applicando patch costanti. Contemporaneamente, il SIEM aggrega log tramite `syslog` o `ELK stack` per rilevare anomalie, permettendo al team di sicurezza di isolare i sistemi compromessi durante un incidente reale."
     },
     "en": {
-      "body": "Centralized security event management and containment procedures during an attack. Hardening strategies to reduce the attack surface."
+      "body": "SIEM (Security Information and Event Management), Incident Response, and Hardening are pillars of proactive defense. They are used to centrally monitor security events, manage breach responses, and reduce the overall attack surface of enterprise systems.\n\nHardening involves securely configuring servers and networks by disabling unused services and applying constant patches. Simultaneously, the SIEM aggregates logs via `syslog` or the `ELK stack` to detect anomalies, allowing the security team to isolate compromised systems during a real incident."
     },
     "links": []
   },
   "web-authentication-oauth2-jwt-session-security-au": {
     "it": {
-      "body": "Analisi dei meccanismi di autenticazione moderna, inclusi i sistemi basati su credenziali, MFA e l'integrazione di Identity Provider esterni."
+      "body": "L'autenticazione è il processo di verifica dell'identità di un utente o di un sistema all'interno di un'infrastruttura digitale. Si usa per garantire che solo i soggetti autorizzati possano accedere a risorse protette, integrando spesso sistemi di MFA (Multi-Factor Authentication) per elevare il livello di sicurezza.\n\nLe implementazioni moderne si basano su protocolli come `OIDC` (OpenID Connect) e l'integrazione con Identity Provider esterni. Gli sviluppatori gestiscono il flusso di login validando le credenziali e creando contesti di sessione sicuri, assicurando che ogni richiesta sia associata a un'identità verificata e univoca."
     },
     "en": {
-      "body": "Analysis of modern authentication mechanisms, including credential-based systems, MFA, and the integration of third-party Identity Providers."
+      "body": "Authentication is the process of verifying the identity of a user or system within a digital infrastructure. It is used to ensure that only authorized subjects can access protected resources, often integrating MFA (Multi-Factor Authentication) systems to raise the security level.\n\nModern implementations rely on protocols like `OIDC` (OpenID Connect) and integration with external Identity Providers. Developers manage the login flow by validating credentials and creating secure session contexts, ensuring that every request is associated with a verified and unique identity."
     },
     "links": [],
     "diagram": "graph LR\n    AU[Authentication] --> JW[JWT]\n    AU --> SE[Sessions]\n    AU --> OA[OAuth2 / OIDC]\n    JW --> ST[Stateless]\n    SE --> HT[HTTP Only Cookies]"
   },
   "web-authentication-oauth2-jwt-session-security-jw": {
     "it": {
-      "body": "Standard compatto per scambiare informazioni in modo sicuro tra le parti come oggetto JSON. È spesso utilizzato per l'autenticazione stateless in architetture distribuite."
+      "body": "Il JWT (JSON Web Token) è uno standard aperto (RFC 7519) per la trasmissione sicura di informazioni tra le parti come oggetto JSON. Si usa principalmente per l'autenticazione stateless in architetture distribuite, permettendo al server di verificare l'identità senza consultare il database a ogni richiesta.\n\nIl token è composto da tre parti: header, payload e signature, codificate in `Base64URL`. Gli sviluppatori utilizzano librerie come `jsonwebtoken` per firmare i token con algoritmi come `RS256` o `HS256`, garantendo che le informazioni contenute non siano state manomesse durante il transito."
     },
     "en": {
-      "body": "A compact standard for securely exchanging information between parties as a JSON object. It is frequently used for stateless authentication in distributed architectures."
+      "body": "JWT (JSON Web Token) is an open standard (RFC 7519) for securely transmitting information between parties as a JSON object. It is primarily used for stateless authentication in distributed architectures, allowing the server to verify identity without querying the database for every request.\n\nThe token consists of three parts: header, payload, and signature, encoded in `Base64URL`. Developers use libraries like `jsonwebtoken` to sign tokens with algorithms such as `RS256` or `HS256`, ensuring that the contained information has not been tampered with during transit."
     },
     "links": []
   },
   "web-authentication-oauth2-jwt-session-security-se": {
     "it": {
-      "body": "Gestione dello stato lato server per mantenere l'autenticazione dell'utente tra diverse richieste HTTP. È fondamentale per tracciare le sessioni attive in modo sicuro."
+      "body": "Le sessioni rappresentano la gestione dello stato lato server per mantenere l'autenticazione di un utente durante la navigazione tra diverse richieste HTTP. Si usano per tracciare le attività dell'utente e garantire che le risorse riservate siano accessibili solo dopo un login avvenuto con successo.\n\nIl server solitamente invia un identificativo univoco tramite un cookie, che il client include in ogni richiesta successiva. È fondamentale proteggere queste sessioni utilizzando attributi come `Secure`, `HttpOnly` e `SameSite` per prevenire attacchi di session hijacking o furto di cookie da parte di terzi."
     },
     "en": {
-      "body": "Server-side state management to maintain user authentication across multiple HTTP requests. It is essential for tracking active sessions securely."
+      "body": "Sessions represent server-side state management used to maintain user authentication while navigating across different HTTP requests. They are used to track user activity and ensure that sensitive resources are only accessible after a successful login has occurred.\n\nThe server typically sends a unique identifier via a cookie, which the client includes in every subsequent request. It is critical to protect these sessions by using attributes like `Secure`, `HttpOnly`, and `SameSite` to prevent session hijacking or cookie theft by third parties."
     },
     "links": []
   },
   "web-authentication-oauth2-jwt-session-security-oa": {
     "it": {
-      "body": "Protocollo standard di settore per l'autorizzazione delegata. Consente a terze parti di accedere alle risorse senza condividere le credenziali dell'utente."
+      "body": "OAuth2 è il protocollo standard di settore per l'autorizzazione delegata che permette a un'applicazione di accedere alle risorse di un utente senza conoscerne le credenziali. Si usa per consentire l'integrazione sicura tra servizi diversi, come ad esempio l'accesso a Google Drive tramite un'applicazione esterna.\n\nIl protocollo definisce diversi flussi, chiamati `grant types`, come `Authorization Code` o `Client Credentials`. Gli sviluppatori utilizzano `Access Tokens` per autorizzare le chiamate API, assicurando che il principio del minimo privilegio sia rispettato durante tutto il ciclo di vita dell'autorizzazione."
     },
     "en": {
-      "body": "The industry-standard protocol for delegated authorization. It allows third-party applications to access resources without sharing user credentials."
+      "body": "OAuth2 is the industry-standard protocol for delegated authorization that allows an application to access a user's resources without knowing their credentials. It is used to enable secure integration between different services, such as accessing Google Drive through a third-party application.\n\nThe protocol defines several flows, called `grant types`, such as `Authorization Code` or `Client Credentials`. Developers use `Access Tokens` to authorize API calls, ensuring that the principle of least privilege is respected throughout the entire authorization lifecycle."
     },
     "links": []
   },
   "web-authentication-oauth2-jwt-session-security-st": {
     "it": {
-      "body": "Approccio architetturale in cui il server non memorizza alcun contesto di sessione tra le richieste. Ogni richiesta deve contenere tutte le informazioni necessarie per l'autenticazione."
+      "body": "Stateless è un approccio architetturale in cui il server non memorizza alcun contesto di sessione tra le richieste HTTP. Si usa per migliorare la scalabilità delle applicazioni, poiché ogni richiesta contiene tutte le informazioni necessarie per l'autenticazione, rendendo il sistema indipendente dallo stato locale.\n\nIn questo modello, il client invia solitamente un token, come un `JWT`, nell'header `Authorization` di ogni chiamata. Questo elimina la necessità di gestire sessioni lato server, permettendo ai microservizi di scalare orizzontalmente senza dover sincronizzare lo stato tra diverse istanze del backend."
     },
     "en": {
-      "body": "An architectural approach where the server does not store session context between requests. Each request must carry all the necessary information for authentication."
+      "body": "Stateless is an architectural approach where the server does not store any session context between HTTP requests. It is used to improve application scalability, as each request contains all the information necessary for authentication, making the system independent of local state.\n\nIn this model, the client typically sends a token, such as a `JWT`, in the `Authorization` header of every call. This eliminates the need to manage server-side sessions, allowing microservices to scale horizontally without having to synchronize state between different backend instances."
     },
     "links": []
   },
   "web-authentication-oauth2-jwt-session-security-ht": {
     "it": {
-      "body": "Meccanismo di sicurezza che impedisce ai client-side script di accedere al cookie. È un presidio fondamentale contro gli attacchi di tipo Cross-Site Scripting (XSS)."
+      "body": "Gli HTTP Only Cookies sono un meccanismo di sicurezza che impedisce ai client-side script di accedere al contenuto del cookie. Si usano per proteggere le informazioni sensibili, come i token di sessione, rendendole inaccessibili a script malevoli iniettati tramite attacchi di tipo Cross-Site Scripting (XSS).\n\nQuando un cookie viene impostato con il flag `HttpOnly`, il browser ne impedisce la lettura tramite `document.cookie`. Questa configurazione è una best practice fondamentale per mitigare il rischio di furto di sessione, garantendo che solo il server possa leggere o modificare il cookie durante il processo di autenticazione."
     },
     "en": {
-      "body": "A security mechanism that prevents client-side scripts from accessing the cookie. It is a fundamental defense against Cross-Site Scripting (XSS) attacks."
+      "body": "HTTP Only Cookies are a security mechanism that prevents client-side scripts from accessing the cookie's content. They are used to protect sensitive information, such as session tokens, by making them inaccessible to malicious scripts injected via Cross-Site Scripting (XSS) attacks.\n\nWhen a cookie is set with the `HttpOnly` flag, the browser prevents it from being read via `document.cookie`. This configuration is a fundamental best practice to mitigate the risk of session theft, ensuring that only the server can read or modify the cookie during the authentication process."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-api": {
     "it": {
-      "body": "Progettazione di sistemi API resilienti tramite gateway e bilanciamento del carico. L'obiettivo è garantire una sicurezza multilivello e prestazioni elevate."
+      "body": "L'Advanced Architecture (Architettura Avanzata) è la progettazione strutturata di sistemi API resilienti che integrano gateway e bilanciamento del carico. Si usa per garantire una sicurezza multilivello e prestazioni elevate, proteggendo l'infrastruttura da accessi non autorizzati.\n\nNella pratica, si implementano gateway per gestire l'autenticazione centralizzata e il rate limiting. Tecniche come il load balancing e l'uso di `reverse proxy` permettono di distribuire il traffico in modo sicuro, isolando i servizi critici e riducendo la superficie di attacco complessiva del sistema."
     },
     "en": {
-      "body": "Designing resilient API systems using gateways and load balancing. The goal is to ensure multi-layered security and high performance."
+      "body": "Advanced Architecture is the structured design of resilient API systems that integrate gateways and load balancing. It is used to ensure multi-layered security and high performance, effectively protecting the underlying infrastructure from unauthorized access attempts.\n\nIn practice, engineers implement gateways to handle centralized authentication and rate limiting. Techniques such as load balancing and the use of `reverse proxy` allow for secure traffic distribution, isolating critical services and reducing the overall attack surface of the system."
     },
     "links": [],
     "diagram": "graph TD\n    API[Advanced Architecture] --> COMM[Communication Protocols]\n    API --> EV[Event-Driven]\n    API --> SCALE[Scalability & Performance]\n    API --> SEARCH[Specialized Search]\n    \n    COMM --> C1[REST - Stateless]\n    COMM --> C2[GraphQL - Selective Fetching]\n    COMM --> C3[gRPC - High Binary Perf]\n    COMM --> C4[WebSockets / SSE - Real-time]\n    \n    EV --> EV1[Message Brokers - RabbitMQ/Kafka]\n    EV --> EV2[Pub/Sub Patterns]\n    \n    SCALE --> S1[Caching - Redis/Memcached]\n    SCALE --> S2[Load Balancing]\n    SCALE --> S3[N+1 Problem Handling]\n    \n    SEARCH --> SE1[Elasticsearch]\n    SEARCH --> SE2[Meilisearch]"
   },
   "api-hardening-cors-csrf-gateway-protection-comm": {
     "it": {
-      "body": "Analisi dei protocolli di comunicazione sicuri come HTTPS, TLS e mTLS per proteggere il traffico dati. La scelta del protocollo influenza direttamente la postura di sicurezza."
+      "body": "I Communication Protocols (Protocolli di Comunicazione) sono le regole standardizzate come HTTPS, TLS e mTLS che definiscono lo scambio di dati tra client e server. Si usano per proteggere il traffico dati da intercettazioni, garantendo l'integrità e la riservatezza delle informazioni trasmesse.\n\nLa scelta del protocollo influenza direttamente la postura di sicurezza, specialmente con `mTLS` che richiede l'autenticazione reciproca tra le parti. L'uso corretto di `TLS 1.3` e la gestione sicura dei certificati sono essenziali per prevenire attacchi di tipo man-in-the-middle durante le comunicazioni."
     },
     "en": {
-      "body": "Analysis of secure communication protocols such as HTTPS, TLS, and mTLS to protect data traffic. The choice of protocol directly influences the security posture."
+      "body": "Communication Protocols are standardized rules such as HTTPS, TLS, and mTLS that define how data is exchanged between clients and servers. They are used to protect data traffic from interception, ensuring the integrity and confidentiality of all transmitted information.\n\nThe choice of protocol directly influences the security posture, especially with `mTLS` which requires mutual authentication between parties. The correct use of `TLS 1.3` and secure certificate management are essential to prevent man-in-the-middle attacks during sensitive communications."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-ev": {
     "it": {
-      "body": "Modello architetturale basato sulla produzione e il consumo di eventi. Offre maggiore scalabilità ma richiede rigorosi controlli di sicurezza sui messaggi inviati."
+      "body": "L'Event-Driven Architecture è un modello di progettazione basato sulla produzione e il consumo asincrono di eventi tra componenti di sistema. Si usa per offrire una maggiore scalabilità e disaccoppiamento, permettendo ai servizi di reagire istantaneamente a cambiamenti di stato.\n\nQuesto modello richiede rigorosi controlli di sicurezza sui messaggi inviati per evitare iniezioni o manipolazioni. L'implementazione prevede l'uso di `event bus` e broker, dove la validazione dello schema dei messaggi è fondamentale per prevenire l'elaborazione di dati malevoli o non autorizzati."
     },
     "en": {
-      "body": "An architectural model based on the production and consumption of events. It offers greater scalability but requires rigorous security controls on exchanged messages."
+      "body": "Event-Driven Architecture is a design model based on the asynchronous production and consumption of events between system components. It is used to offer greater scalability and decoupling, allowing services to react instantly to state changes across the entire distributed system.\n\nThis model requires rigorous security checks on sent messages to avoid injections or tampering. Implementation involves the use of `event bus` and brokers, where strict message schema validation is fundamental to prevent the processing of malicious or unauthorized data."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-scale": {
     "it": {
-      "body": "Ottimizzazione delle API per gestire carichi elevati senza compromettere la sicurezza. È necessario bilanciare la velocità di risposta con i controlli di validazione."
+      "body": "La Scalability & Performance (Scalabilità e Prestazioni) è l'insieme di tecniche volte a ottimizzare le API per gestire carichi elevati senza compromettere la sicurezza. Si usa per bilanciare la velocità di risposta con controlli di validazione necessari a mantenere l'integrità del sistema.\n\nNel lavoro reale, si utilizzano strategie di `caching` e `rate limiting` per proteggere le risorse da abusi. È cruciale implementare meccanismi di monitoraggio per identificare colli di bottiglia, assicurando che la validazione degli input non diventi un punto di degrado delle prestazioni."
     },
     "en": {
-      "body": "Optimizing APIs to handle heavy loads without compromising security. It is necessary to balance response speed with robust validation checks."
+      "body": "Scalability & Performance is the set of techniques aimed at optimizing APIs to handle high loads without compromising security. It is used to balance response speed with the validation checks necessary to maintain the integrity and stability of the entire system.\n\nIn real-world scenarios, engineers use `caching` and `rate limiting` strategies to protect resources from abuse. It is crucial to implement monitoring mechanisms to identify bottlenecks, ensuring that input validation does not become a point of performance degradation."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-search": {
     "it": {
-      "body": "Implementazione di motori di ricerca ottimizzati per API ad alte prestazioni. Assicura che le query siano sicure e protette da iniezioni o accessi non autorizzati."
+      "body": "La Specialized Search (Ricerca Specializzata) è l'implementazione di motori di ricerca ottimizzati per interrogare API ad alte prestazioni in modo efficiente. Si usa per garantire che le query siano eseguite rapidamente, mantenendo al contempo una protezione rigorosa contro accessi non autorizzati.\n\nÈ fondamentale assicurare che le query siano protette da iniezioni, utilizzando `parameterized queries` o filtri di validazione. L'integrazione di motori come `Elasticsearch` richiede una configurazione sicura per evitare l'esposizione accidentale di dati sensibili tramite endpoint di ricerca."
     },
     "en": {
-      "body": "Implementing optimized search engines for high-performance APIs. It ensures queries are secure and protected against injections or unauthorized access."
+      "body": "Specialized Search is the implementation of search engines optimized to query high-performance APIs efficiently. It is used to ensure that queries are executed rapidly while maintaining rigorous protection against unauthorized access or data leakage through search interfaces.\n\nIt is fundamental to ensure that queries are protected from injections by using `parameterized queries` or validation filters. Integrating engines like `Elasticsearch` requires secure configuration to avoid the accidental exposure of sensitive data via search endpoints."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-c1": {
     "it": {
-      "body": "Implementazione REST che rispetta il vincolo di assenza di stato. Ogni interazione è autonoma e semplifica la scalabilità orizzontale dei servizi."
+      "body": "Il REST (Representational State Transfer) Stateless è un vincolo architetturale in cui ogni richiesta client-server deve contenere tutte le informazioni necessarie. Si usa per semplificare la scalabilità orizzontale dei servizi, poiché il server non deve mantenere alcuna sessione attiva.\n\nOgni interazione è autonoma e richiede l'invio di token di autenticazione come `JWT` in ogni chiamata. Questa natura stateless facilita la distribuzione su più nodi, ma impone una gestione sicura dei token per evitare rischi di session hijacking o replay attacks durante la comunicazione."
     },
     "en": {
-      "body": "A REST implementation that adheres to the stateless constraint. Each interaction is self-contained, simplifying horizontal scalability of services."
+      "body": "REST (Representational State Transfer) Stateless is an architectural constraint where every client-server request must contain all necessary information. It is used to simplify the horizontal scalability of services, as the server does not need to maintain any active session state.\n\nEach interaction is autonomous and requires the transmission of authentication tokens like `JWT` in every call. This stateless nature facilitates distribution across multiple nodes, but imposes secure token management to avoid risks of session hijacking or replay attacks."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-c2": {
     "it": {
-      "body": "Permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching. Richiede un'attenta validazione degli schemi per prevenire abusi."
+      "body": "GraphQL è un linguaggio di query per API che permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching. Si usa per ottimizzare il trasferimento dati, ma richiede un'attenta validazione degli schemi per prevenire abusi e attacchi.\n\nLa sicurezza in GraphQL si basa sulla definizione di `query depth limiting` e sulla validazione rigorosa dei tipi. È essenziale implementare controlli per evitare che query complesse causino un consumo eccessivo di risorse, proteggendo il server da attacchi di tipo Denial of Service."
     },
     "en": {
-      "body": "Allows the client to request exactly the necessary fields, eliminating over-fetching issues. It requires careful schema validation to prevent potential abuse."
+      "body": "GraphQL is a query language for APIs that allows the client to request exactly the fields needed, eliminating over-fetching issues. It is used to optimize data transfer, but it requires careful schema validation to prevent abuse and potential security attacks.\n\nSecurity in GraphQL relies on defining `query depth limiting` and rigorous type validation. It is essential to implement controls to prevent complex queries from causing excessive resource consumption, protecting the server from Denial of Service attacks."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-c3": {
     "it": {
-      "body": "Framework ad alte prestazioni che utilizza protocol buffers per la serializzazione. È ideale per la comunicazione tra microservizi in ambienti sicuri."
+      "body": "gRPC (gRPC Remote Procedure Calls) è un framework ad alte prestazioni che utilizza protocol buffers per la serializzazione dei dati. Si usa per la comunicazione tra microservizi in ambienti sicuri, offrendo una latenza ridotta e una struttura di messaggi fortemente tipizzata.\n\nGrazie all'uso di `HTTP/2` e alla serializzazione binaria, gRPC è ideale per sistemi distribuiti. La sicurezza viene garantita tramite l'integrazione nativa di `TLS`, che assicura che il traffico tra i servizi sia criptato e autenticato in modo efficiente e performante."
     },
     "en": {
-      "body": "A high-performance framework that uses protocol buffers for serialization. It is ideal for microservices communication in secure environments."
+      "body": "gRPC (gRPC Remote Procedure Calls) is a high-performance framework that uses protocol buffers for data serialization. It is used for communication between microservices in secure environments, offering reduced latency and a strongly typed message structure.\n\nThanks to the use of `HTTP/2` and binary serialization, gRPC is ideal for distributed systems. Security is guaranteed through native `TLS` integration, which ensures that traffic between services is encrypted and authenticated in an efficient and performant manner."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-c4": {
     "it": {
-      "body": "Uso di WebSockets o Server-Sent Events per permettere al server di inviare dati istantaneamente. Richiede monitoraggio costante per mitigare rischi di DOS."
+      "body": "La Real-time Communication è l'uso di tecnologie come WebSockets o Server-Sent Events per permettere al server di inviare dati istantaneamente ai client. Si usa per applicazioni interattive, ma richiede un monitoraggio costante per mitigare i rischi di saturazione.\n\nQuesti canali persistenti devono essere protetti tramite `handshake` autenticati e validazione dei messaggi in tempo reale. È fondamentale gestire correttamente le connessioni aperte per prevenire attacchi di tipo Denial of Service (DoS) che potrebbero esaurire le risorse del server."
     },
     "en": {
-      "body": "The use of WebSockets or Server-Sent Events to enable instant server-to-client data updates. Requires constant monitoring to mitigate DOS risks."
+      "body": "Real-time Communication is the use of technologies like WebSockets or Server-Sent Events to allow the server to send data instantly to clients. It is used for interactive applications, but it requires constant monitoring to mitigate the risks of resource exhaustion.\n\nThese persistent channels must be protected through authenticated `handshake` processes and real-time message validation. It is fundamental to correctly manage open connections to prevent Denial of Service (DoS) attacks that could deplete server resources."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-ev1": {
     "it": {
-      "body": "Sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare asincronamente. Aumentano la resilienza globale isolando i componenti del sistema."
+      "body": "I Message Brokers sono sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare in modo asincrono tramite lo scambio di messaggi. Si usano per aumentare la resilienza globale del sistema, isolando i componenti e gestendo i picchi di carico in modo fluido.\n\nL'integrazione di un broker richiede una configurazione sicura, inclusa l'autenticazione dei produttori e dei consumatori. L'uso di `TLS` per la cifratura dei messaggi in transito e il controllo degli accessi ai `topic` sono essenziali per mantenere l'integrità dei dati scambiati tra i servizi."
     },
     "en": {
-      "body": "Systems like RabbitMQ or Kafka that allow services to communicate asynchronously. They increase global resilience by isolating system components."
+      "body": "Message Brokers are systems like RabbitMQ or Kafka that allow services to communicate asynchronously by exchanging messages. They are used to increase the overall resilience of the system, isolating components and handling traffic spikes in a smooth manner.\n\nIntegrating a broker requires secure configuration, including the authentication of producers and consumers. The use of `TLS` for encrypting messages in transit and access control for `topics` are essential to maintain the integrity of data exchanged between services."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-ev2": {
     "it": {
-      "body": "I pattern Publish/Subscribe consentono il disaccoppiamento della comunicazione asincrona tra componenti, riducendo la superficie di attacco diretta. È essenziale garantire l'autenticazione e la cifratura dei messaggi scambiati sul broker."
+      "body": "Il pattern Pub/Sub (Publish/Subscribe) è un modello di messaggistica asincrona che permette il disaccoppiamento tra i componenti di un sistema distribuito. Si usa per gestire flussi di dati complessi in modo scalabile, riducendo la superficie di attacco diretta tra i vari microservizi.\n\nNella pratica, questo approccio richiede l'implementazione di robusti meccanismi di autenticazione e cifratura dei messaggi transitanti sul broker. È fondamentale proteggere i topic da accessi non autorizzati utilizzando protocolli sicuri come `TLS` e configurando correttamente le `ACL` (Access Control Lists) per limitare chi può pubblicare o sottoscrivere dati."
     },
     "en": {
-      "body": "Publish/Subscribe patterns enable asynchronous communication decoupling between components, reducing the direct attack surface. It is essential to enforce authentication and message encryption across the broker."
+      "body": "The Pub/Sub (Publish/Subscribe) pattern is an asynchronous messaging model that enables decoupling between components in a distributed system. It is used to manage complex data flows in a scalable manner, effectively reducing the direct attack surface between various microservices.\n\nIn practice, this approach requires implementing robust authentication and encryption mechanisms for messages passing through the broker. It is critical to protect topics from unauthorized access by using secure protocols like `TLS` and properly configuring `ACL` (Access Control Lists) to restrict who can publish or subscribe to data."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-s1": {
     "it": {
-      "body": "La memorizzazione temporanea di dati calcolati o query frequenti in RAM tramite Redis riduce drasticamente i tempi di risposta. Tuttavia, è necessario prestare attenzione alla sicurezza per evitare la fuga di dati sensibili o l'avvelenamento della cache."
+      "body": "Il Caching è una tecnica di archiviazione temporanea di dati calcolati o query frequenti in memoria RAM, solitamente tramite strumenti come Redis. Si usa per ridurre drasticamente i tempi di risposta delle applicazioni, migliorando l'esperienza utente e alleggerendo il carico sul database principale.\n\nDal punto di vista della sicurezza, è essenziale evitare la fuga di dati sensibili o l'avvelenamento della cache tramite input malevoli. Bisogna implementare politiche di `TTL` (Time To Live) rigorose e cifrare i dati memorizzati per prevenire l'esposizione di informazioni critiche in caso di accesso non autorizzato al server di cache."
     },
     "en": {
-      "body": "Temporarily storing calculated data or frequent queries in RAM using Redis drastically reduces response times. However, security measures must be implemented to prevent sensitive data leaks or cache poisoning."
+      "body": "Caching is a temporary storage technique for computed data or frequent queries in RAM, typically implemented using tools like Redis. It is used to drastically reduce application response times, improving user experience and alleviating the load on the primary database.\n\nFrom a security perspective, it is essential to avoid sensitive data leakage or cache poisoning via malicious input. One must implement strict `TTL` (Time To Live) policies and encrypt stored data to prevent the exposure of critical information in the event of unauthorized access to the cache server."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-s2": {
     "it": {
-      "body": "I bilanciatori di carico distribuiscono il traffico in ingresso su più istanze di server per garantire l'alta disponibilità e la tolleranza ai guasti. Inoltre, fungono da primo livello di difesa contro attacchi DDoS e sovraccarichi di rete."
+      "body": "Il Load Balancing è una tecnologia che distribuisce il traffico in ingresso su più istanze di server per garantire l'alta disponibilità e la tolleranza ai guasti. Si usa per assicurare che nessun singolo nodo diventi un collo di bottiglia, mantenendo il sistema operativo anche in caso di picchi improvvisi di traffico.\n\nQuesti bilanciatori fungono spesso da primo livello di difesa contro attacchi DDoS e sovraccarichi di rete, filtrando le richieste malevole prima che raggiungano i server backend. È comune configurare `SSL termination` e regole di `rate limiting` direttamente sul bilanciatore per proteggere l'infrastruttura sottostante."
     },
     "en": {
-      "body": "Load balancers distribute incoming traffic across multiple server instances to ensure high availability and fault tolerance. Additionally, they serve as a first line of defense against DDoS attacks and network overloads."
+      "body": "Load Balancing is a technology that distributes incoming traffic across multiple server instances to ensure high availability and fault tolerance. It is used to ensure that no single node becomes a bottleneck, keeping the system operational even during sudden traffic spikes.\n\nThese balancers often act as the first line of defense against DDoS attacks and network overloads, filtering malicious requests before they reach backend servers. It is common to configure `SSL termination` and `rate limiting` rules directly on the balancer to protect the underlying infrastructure."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-s3": {
     "it": {
-      "body": "Uno dei problemi di performance più comuni si verifica quando un'applicazione esegue troppe query al database per recuperare dati correlati. Questa inefficienza può facilitare attacchi DoS e si risolve con l'Eager Loading."
+      "body": "Il problema N+1 è una criticità di performance che si verifica quando un'applicazione esegue una query iniziale seguita da N query aggiuntive per recuperare dati correlati. Si usa l'ottimizzazione per evitare che questa inefficienza degradi le prestazioni, facilitando potenzialmente attacchi di tipo DoS (Denial of Service).\n\nPer risolvere questo problema, si ricorre all'Eager Loading, una tecnica che permette di caricare i dati correlati in un'unica query ottimizzata invece di effettuarne molteplici. Strumenti come gli ORM (Object-Relational Mappers) offrono metodi specifici come `.include()` o `.with()` per prevenire questo comportamento inefficiente e proteggere la stabilità del database."
     },
     "en": {
-      "body": "One of the most common performance bottlenecks occurs when an application executes excessive database queries to fetch related data. This inefficiency can amplify DoS risks and is resolved with Eager Loading."
+      "body": "The N+1 problem is a performance bottleneck that occurs when an application executes an initial query followed by N additional queries to retrieve related data. Optimization is used to prevent this inefficiency from degrading performance, which could potentially facilitate DoS (Denial of Service) attacks.\n\nTo resolve this, developers use Eager Loading, a technique that allows related data to be loaded in a single optimized query instead of multiple ones. ORMs (Object-Relational Mappers) provide specific methods like `.include()` or `.with()` to prevent this inefficient behavior and protect database stability."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-se1": {
     "it": {
-      "body": "I motori di ricerca Full-Text come Elasticsearch permettono ricerche veloci e complesse su grandi volumi di dati non strutturati. È fondamentale proteggere le API dei motori di ricerca ed evitare l'esposizione diretta di indici riservati."
+      "body": "I motori di ricerca Full-Text, come Elasticsearch, sono sistemi progettati per eseguire ricerche veloci e complesse su grandi volumi di dati non strutturati. Si usano per offrire funzionalità di ricerca avanzata all'interno di applicazioni moderne, gestendo indici di grandi dimensioni con latenze estremamente ridotte.\n\nÈ fondamentale proteggere le API di questi motori di ricerca ed evitare l'esposizione diretta di indici riservati su internet. Bisogna implementare controlli di accesso granulari, disabilitare le API di amministrazione non necessarie e assicurarsi che le query inviate siano sanificate per prevenire attacchi di iniezione o estrazione dati."
     },
     "en": {
-      "body": "Full-Text search engines like Elasticsearch allow fast and complex queries over large volumes of unstructured data. Securing search engine APIs is critical to prevent direct exposure of confidential indexes."
+      "body": "Full-Text search engines, such as Elasticsearch, are systems designed to perform fast and complex searches across large volumes of unstructured data. They are used to provide advanced search capabilities within modern applications, managing large indices with extremely low latency.\n\nIt is critical to secure the APIs of these search engines and avoid direct exposure of sensitive indices to the internet. One must implement granular access controls, disable unnecessary administrative APIs, and ensure that submitted queries are sanitized to prevent injection or data extraction attacks."
     },
     "links": []
   },
   "api-hardening-cors-csrf-gateway-protection-se2": {
     "it": {
-      "body": "Meilisearch è un motore di ricerca ad alte prestazioni ottimizzato per query veloci e filtri avanzati. Per garantire la sicurezza delle API, occorre impostare correttamente le chiavi di autenticazione e limitare le policy CORS."
+      "body": "Meilisearch è un motore di ricerca ad alte prestazioni ottimizzato per query estremamente veloci e filtri avanzati in tempo reale. Si usa per integrare funzionalità di ricerca \"search-as-you-type\" nelle applicazioni, garantendo un'esperienza utente fluida e reattiva anche con dataset significativi.\n\nPer garantire la sicurezza delle API di Meilisearch, occorre impostare correttamente le chiavi di autenticazione (Master Key) e limitare le policy CORS per prevenire accessi non autorizzati da domini esterni. È inoltre consigliabile isolare l'istanza dietro un reverse proxy e monitorare costantemente i log di accesso per rilevare tentativi di scansione o abuso."
     },
     "en": {
-      "body": "Meilisearch is a high-performance search engine optimized for fast querying and advanced filtering. To ensure API security, proper authentication key configuration and restrictive CORS policies must be enforced."
+      "body": "Meilisearch is a high-performance search engine optimized for extremely fast queries and advanced real-time filtering. It is used to integrate \"search-as-you-type\" functionality into applications, ensuring a smooth and responsive user experience even with significant datasets.\n\nTo ensure the security of Meilisearch APIs, it is necessary to properly set authentication keys (Master Key) and restrict CORS policies to prevent unauthorized access from external domains. It is also advisable to isolate the instance behind a reverse proxy and constantly monitor access logs to detect scanning or abuse attempts."
     },
     "links": []
   }

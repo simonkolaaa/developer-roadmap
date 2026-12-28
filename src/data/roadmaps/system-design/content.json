@@ -1,10 +1,10 @@
 {
   "networking": {
     "it": {
-      "body": "Comprendere come i dati viaggiano in rete è cruciale. Analizza le differenze tra HTTP, TCP/IP e la comunicazione basata su socket."
+      "body": "Il networking è l'insieme delle tecnologie e dei protocolli che permettono la comunicazione tra diversi nodi in un sistema distribuito. Si usa per garantire che i dati viaggino in modo efficiente e sicuro tra client e server, risolvendo problemi di instradamento e connettività.\n\nNella pratica, è fondamentale comprendere la differenza tra protocolli come `TCP/IP` per la trasmissione affidabile e `UDP` per la velocità. Lo studio dei socket e del protocollo `HTTP` permette di gestire correttamente le sessioni di rete, ottimizzando la comunicazione tra i vari microservizi che compongono l'architettura."
     },
     "en": {
-      "body": "Understanding how data moves across networks is crucial. Analyze the differences between HTTP, TCP/IP, and socket-based communication."
+      "body": "Networking is the set of technologies and protocols that enable communication between different nodes in a distributed system. It is used to ensure that data travels efficiently and securely between clients and servers, solving complex routing and connectivity challenges.\n\nIn practice, it is crucial to understand the difference between protocols like `TCP/IP` for reliable transmission and `UDP` for speed. Mastering socket programming and the `HTTP` protocol allows engineers to correctly manage network sessions, optimizing communication between the various microservices within the architecture."
     },
     "links": [
       {
@@ -21,10 +21,10 @@
   },
   "latency-throughput": {
     "it": {
-      "body": "Distinguere questi due concetti è la base per ottimizzare le prestazioni. Impara a misurare i tempi di risposta rispetto alla capacità di carico totale."
+      "body": "La latenza e il throughput sono le due metriche fondamentali per misurare le prestazioni di un sistema informatico. Si usano per valutare rispettivamente il tempo di risposta di una singola richiesta e la capacità totale di elaborazione del sistema sotto carico.\n\nPer ottimizzare le performance, è necessario bilanciare questi parametri: mentre la latenza si riduce ottimizzando i percorsi critici del codice, il throughput si incrementa tramite il parallelismo e il `load balancing`. Misurare correttamente questi valori permette di identificare colli di bottiglia e scalare le risorse in modo efficiente."
     },
     "en": {
-      "body": "Distinguishing between these two concepts is key to optimizing performance. Learn to measure response times versus total load capacity."
+      "body": "Latency and throughput are the two fundamental metrics for measuring the performance of a computer system. They are used to evaluate the response time of a single request and the total processing capacity of the system under load, respectively.\n\nTo optimize performance, it is necessary to balance these parameters: while latency is reduced by optimizing critical code paths, throughput is increased through parallelism and `load balancing`. Measuring these values correctly allows engineers to identify bottlenecks and scale resources efficiently."
     },
     "links": [
       {
@@ -46,10 +46,10 @@
   },
   "dns-load-balancing": {
     "it": {
-      "body": "Scopri come il traffico viene distribuito tra più server. Il bilanciamento del carico è essenziale per garantire alta disponibilità."
+      "body": "Il DNS (Domain Name System) è il servizio che traduce i nomi di dominio in indirizzi IP, mentre il bilanciamento del carico è la tecnica per distribuire il traffico tra più server. Si usano per garantire che le applicazioni siano sempre raggiungibili e in grado di gestire un alto volume di richieste.\n\nNella pratica, si utilizzano strumenti di `load balancing` come `Nginx` o `HAProxy` per smistare le chiamate, evitando che un singolo server diventi un punto di fallimento. Il DNS agisce spesso come primo livello di distribuzione, indirizzando gli utenti verso il data center più vicino o disponibile."
     },
     "en": {
-      "body": "Discover how traffic is distributed among multiple servers. Load balancing is essential to ensure high availability."
+      "body": "DNS (Domain Name System) is the service that translates domain names into IP addresses, while load balancing is the technique used to distribute traffic across multiple servers. They are used to ensure that applications remain highly available and capable of handling a high volume of requests.\n\nIn practice, engineers use `load balancing` tools like `Nginx` or `HAProxy` to route traffic, preventing any single server from becoming a single point of failure. DNS often acts as the first layer of distribution, directing users to the nearest or most available data center."
     },
     "links": [
       {
@@ -71,10 +71,10 @@
   },
   "relational-databases": {
     "it": {
-      "body": "Comprendi quando utilizzare RDBMS per mantenere l'integrità dei dati tramite transazioni ACID. La normalizzazione è fondamentale."
+      "body": "I database relazionali (RDBMS) sono sistemi che organizzano i dati in tabelle correlate tra loro secondo uno schema predefinito. Si usano per garantire l'integrità dei dati e la coerenza transazionale, essenziali in contesti dove la precisione delle informazioni è prioritaria.\n\nQuesti sistemi utilizzano il linguaggio `SQL` per interrogare i dati e rispettano le proprietà `ACID` (Atomicità, Consistenza, Isolamento, Durabilità). La normalizzazione delle tabelle è una pratica chiave per eliminare la ridondanza e mantenere il database efficiente durante le operazioni di lettura e scrittura."
     },
     "en": {
-      "body": "Understand when to use RDBMS to maintain data integrity through ACID transactions. Database normalization is fundamental."
+      "body": "Relational databases (RDBMS) are systems that organize data into tables related to each other according to a predefined schema. They are used to ensure data integrity and transactional consistency, which are essential in contexts where information accuracy is the top priority.\n\nThese systems use the `SQL` language to query data and adhere to `ACID` properties (Atomicity, Consistency, Isolation, Durability). Table normalization is a key practice to eliminate redundancy and keep the database efficient during complex read and write operations."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "nosql-databases": {
     "it": {
-      "body": "Esplora i sistemi NoSQL per casi d'uso che richiedono alta scalabilità orizzontale o schemi flessibili. Confronta modelli documento, chiave-valore e grafi."
+      "body": "I database NoSQL (Not Only SQL) sono sistemi di archiviazione progettati per gestire dati non strutturati o semi-strutturati su larga scala. Si usano per scenari che richiedono un'elevata scalabilità orizzontale e flessibilità dello schema, superando i limiti dei database relazionali tradizionali.\n\nQuesti database includono modelli come `Document`, `Key-Value` e `Graph`, ideali per gestire grandi volumi di dati in tempo reale. Strumenti come `MongoDB` o `Redis` permettono di distribuire i dati su più nodi, garantendo prestazioni elevate anche quando il carico di lavoro aumenta drasticamente."
     },
     "en": {
-      "body": "Explore NoSQL systems for use cases requiring high horizontal scalability or flexible schemas. Compare document, key-value, and graph models."
+      "body": "NoSQL (Not Only SQL) databases are storage systems designed to handle unstructured or semi-structured data at scale. They are used for scenarios that require high horizontal scalability and schema flexibility, overcoming the limitations of traditional relational databases.\n\nThese databases include `Document`, `Key-Value`, and `Graph` models, which are ideal for handling large volumes of data in real-time. Tools like `MongoDB` or `Redis` allow for data distribution across multiple nodes, ensuring high performance even when the workload increases drastically."
     },
     "links": [
       {
@@ -111,10 +111,10 @@
   },
   "caching": {
     "it": {
-      "body": "Il caching riduce drasticamente la latenza. Approfondisci le tecniche come Write-through, Write-back e le strategie di invalidazione."
+      "body": "Il caching è una tecnica che consiste nel memorizzare copie temporanee di dati in uno strato di memoria veloce per ridurre i tempi di accesso. Si usa per migliorare drasticamente la latenza delle applicazioni, evitando di interrogare ripetutamente il database principale per dati letti frequentemente.\n\nLe strategie comuni includono `Write-through` e `Write-back`, che determinano come i dati vengono aggiornati nella cache e nel database. Una corretta politica di invalidazione è fondamentale per evitare che gli utenti visualizzino informazioni obsolete, mantenendo la coerenza dei dati nel tempo."
     },
     "en": {
-      "body": "Caching drastically reduces latency. Dive into techniques like Write-through, Write-back, and invalidation strategies."
+      "body": "Caching is a technique that involves storing temporary copies of data in a fast memory layer to reduce access times. It is used to drastically improve application latency by avoiding repeated queries to the primary database for frequently accessed data.\n\nCommon strategies include `Write-through` and `Write-back`, which determine how data is updated in both the cache and the database. A proper invalidation policy is essential to ensure users do not see stale information, maintaining data consistency over time."
     },
     "links": [
       {
@@ -151,10 +151,10 @@
   },
   "microservices": {
     "it": {
-      "body": "Valuta i pro e i contro della scomposizione di un sistema in servizi indipendenti. La gestione della comunicazione è la sfida principale."
+      "body": "I microservizi sono un approccio architetturale che scompone un'applicazione in una suite di piccoli servizi indipendenti e comunicanti tra loro. Si usano per aumentare la velocità di sviluppo e la resilienza, permettendo a ogni team di gestire il proprio ciclo di vita del software.\n\nRispetto al modello monolitico, questa architettura richiede una gestione complessa della comunicazione tramite `REST` o `gRPC`. La sfida principale risiede nel garantire la coerenza dei dati e il monitoraggio distribuito, poiché ogni servizio può essere sviluppato e distribuito in modo completamente autonomo."
     },
     "en": {
-      "body": "Evaluate the pros and cons of breaking down a system into independent services. Managing communication is the main challenge."
+      "body": "Microservices are an architectural approach that decomposes an application into a suite of small, independent, and communicating services. They are used to increase development speed and resilience, allowing each team to manage their own software lifecycle independently.\n\nCompared to the monolithic model, this architecture requires complex communication management using `REST` or `gRPC`. The main challenge lies in ensuring data consistency and distributed monitoring, as each service can be developed and deployed in a completely autonomous manner."
     },
     "links": [
       {
@@ -176,10 +176,10 @@
   },
   "event-driven": {
     "it": {
-      "body": "Sfrutta i messaggi asincroni per disaccoppiare i componenti del sistema. Utilizza code di messaggi per gestire picchi di traffico."
+      "body": "L'architettura event-driven è un modello basato sulla produzione, rilevamento e consumo di eventi all'interno di un sistema. Si usa per disaccoppiare i componenti, permettendo ai servizi di reagire asincronamente ai cambiamenti di stato senza dipendenze dirette.\n\nNella pratica, si utilizzano broker di messaggi come `Apache Kafka` o `RabbitMQ` per gestire il flusso di eventi. Questo approccio è ideale per gestire picchi di traffico elevati, poiché le code permettono di livellare il carico di lavoro e garantire che ogni messaggio venga processato correttamente dal consumatore."
     },
     "en": {
-      "body": "Leverage asynchronous messaging to decouple system components. Use message queues to handle traffic spikes."
+      "body": "Event-driven architecture is a model based on the production, detection, and consumption of events within a system. It is used to decouple components, allowing services to react asynchronously to state changes without direct dependencies.\n\nIn practice, message brokers like `Apache Kafka` or `RabbitMQ` are used to manage the flow of events. This approach is ideal for handling high traffic spikes, as queues allow for leveling the workload and ensuring that every message is processed correctly by the consumer."
     },
     "links": [
       {
@@ -201,10 +201,10 @@
   },
   "api-design": {
     "it": {
-      "body": "Progettare API RESTful o gRPC robuste richiede attenzione al versionamento e alla sicurezza. La coerenza è la chiave del successo."
+      "body": "La progettazione API definisce le interfacce attraverso cui i sistemi comunicano, stabilendo standard per lo scambio di dati. Si usa per creare contratti chiari e stabili tra client e server, facilitando l'integrazione e l'evoluzione del software nel tempo.\n\nUna buona progettazione richiede attenzione al versionamento, alla sicurezza tramite `OAuth2` o `JWT` e alla documentazione chiara. Che si tratti di `RESTful API` o di `gRPC`, la coerenza nei nomi delle risorse e nei codici di stato HTTP è essenziale per rendere le API intuitive e facili da utilizzare per gli sviluppatori."
     },
     "en": {
-      "body": "Designing robust RESTful or gRPC APIs requires attention to versioning and security. Consistency is key to success."
+      "body": "API design defines the interfaces through which systems communicate, establishing standards for data exchange. It is used to create clear and stable contracts between clients and servers, facilitating integration and software evolution over time.\n\nGood design requires attention to versioning, security via `OAuth2` or `JWT`, and clear documentation. Whether using `RESTful API` or `gRPC`, consistency in resource naming and HTTP status codes is essential to make APIs intuitive and easy for developers to consume."
     },
     "links": [
       {
@@ -231,10 +231,10 @@
   },
   "sharding": {
     "it": {
-      "body": "Distribuisci i dati su più database per evitare colli di bottiglia. È una tecnica avanzata per gestire enormi dataset."
+      "body": "Lo sharding è una tecnica di partizionamento dei dati che distribuisce le righe di un database su più server fisici o istanze. Si usa per superare i limiti di capacità di un singolo database, permettendo di gestire dataset enormi che non entrerebbero in una sola macchina.\n\nQuesta tecnica richiede una logica di routing intelligente per determinare su quale shard si trovino i dati richiesti. Sebbene aumenti la scalabilità, introduce complessità nella gestione delle query cross-shard e richiede una pianificazione accurata della chiave di partizionamento per evitare hot-spot nel sistema."
     },
     "en": {
-      "body": "Distribute data across multiple databases to avoid bottlenecks. It is an advanced technique to handle massive datasets."
+      "body": "Sharding is a data partitioning technique that distributes database rows across multiple physical servers or instances. It is used to overcome the capacity limits of a single database, allowing for the management of massive datasets that would not fit on a single machine.\n\nThis technique requires intelligent routing logic to determine which shard contains the requested data. Although it increases scalability, it introduces complexity in managing cross-shard queries and requires careful planning of the partition key to avoid hot-spots in the system."
     },
     "links": [
       {
@@ -246,10 +246,10 @@
   },
   "cap-theorem": {
     "it": {
-      "body": "Comprendi il compromesso tra Consistenza, Disponibilità e Tolleranza alle partizioni nei sistemi distribuiti. Nessun sistema può garantire tutti e tre."
+      "body": "Il teorema CAP afferma che in un sistema distribuito è possibile garantire solo due su tre proprietà tra Consistenza, Disponibilità e Tolleranza alle partizioni. Si usa come guida teorica per scegliere l'architettura di database più adatta alle esigenze specifiche del business.\n\nNella realtà, i sistemi devono spesso scegliere tra `CP` (Consistenza e Tolleranza) o `AP` (Disponibilità e Tolleranza) quando si verifica una partizione di rete. Comprendere questo compromesso è fondamentale per progettare sistemi resilienti che sappiano gestire correttamente i guasti senza compromettere l'integrità dei dati."
     },
     "en": {
-      "body": "Understand the tradeoff between Consistency, Availability, and Partition Tolerance in distributed systems. No system can guarantee all three."
+      "body": "The CAP theorem states that in a distributed system, it is possible to guarantee only two out of three properties among Consistency, Availability, and Partition tolerance. It is used as a theoretical guide to choose the database architecture best suited to specific business needs.\n\nIn reality, systems must often choose between `CP` (Consistency and Partition tolerance) or `AP` (Availability and Partition tolerance) when a network partition occurs. Understanding this trade-off is fundamental to designing resilient systems that can correctly handle failures without compromising data integrity."
     },
     "links": [
       {
@@ -271,10 +271,10 @@
   },
   "consistency": {
     "it": {
-      "body": "In sistemi distribuiti, la consistenza immediata non è sempre possibile. Impara come gestire l'aggiornamento asincrono tra repliche."
+      "body": "La consistenza eventuale è un modello di coerenza che garantisce che, in assenza di nuovi aggiornamenti, tutti i nodi di un sistema distribuito convergeranno verso lo stesso valore. Si usa per favorire la disponibilità e la latenza in sistemi che operano su larga scala geografica.\n\nQuesto approccio accetta che per un breve periodo i dati possano risultare non sincronizzati tra le repliche. Tecniche come il `Read-repair` o l'uso di `Vector Clocks` vengono implementate per gestire i conflitti e assicurare che il sistema torni in uno stato coerente nel minor tempo possibile."
     },
     "en": {
-      "body": "In distributed systems, immediate consistency is not always possible. Learn how to handle asynchronous updates between replicas."
+      "body": "Eventual consistency is a consistency model that guarantees that, in the absence of new updates, all nodes in a distributed system will eventually converge to the same value. It is used to favor availability and latency in systems operating at a large geographic scale.\n\nThis approach accepts that for a short period, data may be out of sync across replicas. Techniques like `Read-repair` or the use of `Vector Clocks` are implemented to manage conflicts and ensure that the system returns to a consistent state in the shortest possible time."
     },
     "links": [
       {
@@ -286,10 +286,10 @@
   },
   "monitoring": {
     "it": {
-      "body": "Osservare il sistema è vitale. Implementa log, metriche e tracing per identificare i problemi prima degli utenti."
+      "body": "Il monitoraggio e l'alerting sono processi essenziali per osservare lo stato di salute e le prestazioni di un sistema in produzione. Si usano per identificare proattivamente guasti, colli di bottiglia o comportamenti anomali prima che impattino negativamente sull'esperienza dell'utente finale.\n\nL'implementazione prevede la raccolta di log, metriche e `distributed tracing` tramite strumenti come `Prometheus` o `Grafana`. Configurare alert basati su soglie critiche permette ai team di intervenire tempestivamente, garantendo che il sistema rispetti gli SLA (Service Level Agreement) definiti per il business."
     },
     "en": {
-      "body": "Observing the system is vital. Implement logs, metrics, and tracing to identify issues before users do."
+      "body": "Monitoring and alerting are essential processes for observing the health and performance of a system in production. They are used to proactively identify failures, bottlenecks, or anomalous behaviors before they negatively impact the end-user experience.\n\nImplementation involves collecting logs, metrics, and `distributed tracing` using tools like `Prometheus` or `Grafana`. Configuring alerts based on critical thresholds allows teams to intervene promptly, ensuring that the system meets the SLAs (Service Level Agreements) defined for the business."
     },
     "links": [
       {
@@ -306,10 +306,10 @@
   },
   "security": {
     "it": {
-      "body": "La sicurezza deve essere integrata fin dall'inizio. Considera autenticazione, autorizzazione e protezione contro attacchi DDoS."
+      "body": "La sicurezza informatica è l'insieme di pratiche e tecnologie volte a proteggere i sistemi, i dati e le reti da accessi non autorizzati o attacchi malevoli. Si usa per garantire la riservatezza, l'integrità e la disponibilità delle risorse aziendali in un ambiente digitale sempre più minaccioso.\n\nLe strategie includono l'implementazione di autenticazione forte, autorizzazione basata su ruoli e protezione contro attacchi `DDoS` o `SQL Injection`. Integrare la sicurezza nel ciclo di vita dello sviluppo, seguendo il principio del `Least Privilege`, è fondamentale per ridurre la superficie di attacco e prevenire violazioni critiche."
     },
     "en": {
-      "body": "Security must be integrated from the start. Consider authentication, authorization, and protection against DDoS attacks."
+      "body": "Cybersecurity is the set of practices and technologies aimed at protecting systems, data, and networks from unauthorized access or malicious attacks. It is used to ensure the confidentiality, integrity, and availability of business resources in an increasingly threatening digital environment.\n\nStrategies include implementing strong authentication, role-based authorization, and protection against `DDoS` or `SQL Injection` attacks. Integrating security into the development lifecycle, following the `Least Privilege` principle, is fundamental to reducing the attack surface and preventing critical breaches."
     },
     "links": [
       {

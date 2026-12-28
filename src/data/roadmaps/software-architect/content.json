@@ -1,10 +1,10 @@
 {
   "design-principles": {
     "it": {
-      "body": "I principi fondamentali per scrivere codice manutenibile e modulare. Comprendere SOLID aiuta a ridurre il debito tecnico e facilita l'estensibilità."
+      "body": "I principi di design (come SOLID, DRY e KISS) sono linee guida fondamentali per la progettazione del software che mirano a migliorare la qualità del codice. Si usano per ridurre il debito tecnico, aumentare la manutenibilità e garantire che il sistema sia facilmente estensibile nel tempo.\n\nNella pratica, applicare questi concetti significa scrivere componenti modulari e disaccoppiati che seguono il principio di singola responsabilità. Utilizzare approcci come `DRY` (Don't Repeat Yourself) o `KISS` (Keep It Simple, Stupid) permette di evitare ridondanze inutili e semplificare la logica applicativa, facilitando notevolmente il lavoro di refactoring e manutenzione futura."
     },
     "en": {
-      "body": "The fundamental principles for writing maintainable and modular code. Understanding SOLID helps reduce technical debt and facilitates extensibility."
+      "body": "Design principles (such as SOLID, DRY, and KISS) are foundational software engineering guidelines aimed at improving overall code quality. They are used to reduce technical debt, increase maintainability, and ensure that a software system remains easily extensible as requirements evolve over time.\n\nIn practice, applying these concepts means building modular and decoupled components that adhere to the single responsibility principle. Using approaches like `DRY` (Don't Repeat Yourself) or `KISS` (Keep It Simple, Stupid) helps developers avoid unnecessary redundancies and simplify application logic, which significantly streamlines future refactoring efforts."
     },
     "links": [
       {
@@ -16,10 +16,10 @@
   },
   "data-structures": {
     "it": {
-      "body": "La base per prendere decisioni consapevoli sulle performance. Saper scegliere la struttura dati corretta ottimizza l'uso della memoria e la velocità di esecuzione."
+      "body": "Le strutture dati e gli algoritmi sono i componenti fondamentali per organizzare le informazioni e definire le procedure di elaborazione in un software. Si usano per prendere decisioni consapevoli sulle performance, ottimizzando l'uso della memoria e la velocità di esecuzione delle operazioni critiche.\n\nUn architetto deve saper scegliere la struttura corretta, come `HashMaps`, `Trees` o `Graphs`, in base al caso d'uso specifico. Comprendere la notazione `Big O` è essenziale per valutare la complessità computazionale e garantire che il sistema mantenga tempi di risposta stabili anche sotto carichi di lavoro elevati o con volumi di dati crescenti."
     },
     "en": {
-      "body": "The foundation for making informed performance decisions. Knowing how to choose the right data structure optimizes memory usage and execution speed."
+      "body": "Data structures and algorithms are the fundamental building blocks used to organize information and define processing procedures within software. They are used to make informed performance decisions, optimizing memory usage and the execution speed of critical operations throughout the application lifecycle.\n\nAn architect must know how to select the right structure, such as `HashMaps`, `Trees`, or `Graphs`, based on specific use cases. Understanding `Big O` notation is essential to evaluate computational complexity and ensure that the system maintains stable response times even under heavy workloads or with rapidly growing data volumes."
     },
     "links": [
       {
@@ -46,10 +46,10 @@
   },
   "testing": {
     "it": {
-      "body": "Oltre agli unit test, un architetto deve definire strategie di integrazione e end-to-end. La qualità del software dipende dalla copertura e dall'automazione dei test."
+      "body": "Le strategie di testing rappresentano l'insieme di metodologie e processi volti a verificare la correttezza e l'affidabilità di un sistema software. Si usano per garantire che le funzionalità rispettino i requisiti tecnici e per prevenire regressioni durante l'evoluzione continua del codice.\n\nOltre agli unit test, un architetto deve definire strategie di integrazione e `end-to-end` per coprire l'intero flusso applicativo. La qualità del software dipende strettamente dalla copertura dei test e dall'automazione dei processi di `CI/CD`, assicurando che ogni rilascio sia stabile e pronto per la produzione senza rischi imprevisti."
     },
     "en": {
-      "body": "Beyond unit tests, an architect must define integration and end-to-end strategies. Software quality depends on coverage and test automation."
+      "body": "Testing strategies represent the set of methodologies and processes aimed at verifying the correctness and reliability of a software system. They are used to ensure that functionalities meet technical requirements and to prevent regressions during the continuous evolution of the codebase.\n\nBeyond unit tests, an architect must define integration and `end-to-end` strategies to cover the entire application flow. Overall software quality depends heavily on test coverage and the automation of `CI/CD` pipelines, ensuring that every release is stable and ready for production without introducing unexpected risks or defects."
     },
     "links": [
       {
@@ -66,10 +66,10 @@
   },
   "cap-theorem": {
     "it": {
-      "body": "Capire il compromesso tra consistenza, disponibilità e tolleranza alle partizioni. Fondamentale per progettare sistemi che operano su più nodi."
+      "body": "Il teorema CAP (Consistency, Availability, Partition Tolerance) è un principio fondamentale che descrive i limiti teorici dei sistemi distribuiti. Si usa per comprendere il compromesso necessario tra consistenza dei dati, disponibilità del servizio e tolleranza alle partizioni di rete durante la progettazione.\n\nNella pratica, un architetto deve decidere quale proprietà sacrificare in base ai requisiti di business, poiché non è possibile garantirle tutte e tre simultaneamente. Questo concetto guida la scelta di database `NoSQL` o `RDBMS` e la configurazione dei cluster, assicurando che il sistema sia resiliente e coerente con le aspettative degli utenti finali."
     },
     "en": {
-      "body": "Understanding the trade-off between consistency, availability, and partition tolerance. Essential for designing systems that operate across multiple nodes."
+      "body": "The CAP (Consistency, Availability, Partition Tolerance) theorem is a fundamental principle that describes the theoretical limits of distributed systems. It is used to understand the necessary trade-offs between data consistency, service availability, and network partition tolerance when designing complex architectures.\n\nIn practice, an architect must decide which property to sacrifice based on business requirements, as it is impossible to guarantee all three simultaneously. This concept guides the selection of `NoSQL` or `RDBMS` databases and cluster configurations, ensuring the system remains resilient and aligned with end-user expectations."
     },
     "links": [
       {
@@ -86,10 +86,10 @@
   },
   "communication": {
     "it": {
-      "body": "Analisi delle differenze tra REST, gRPC e GraphQL. La scelta del protocollo influenza profondamente la latenza e la semplicità di integrazione."
+      "body": "I protocolli di comunicazione definiscono le regole e i formati utilizzati dai servizi per scambiarsi informazioni in un'architettura distribuita. Si usano per stabilire come i componenti software interagiscono tra loro, influenzando direttamente la latenza, la sicurezza e la semplicità di integrazione del sistema.\n\nUn architetto deve analizzare le differenze tra `REST`, `gRPC` e `GraphQL` per scegliere il protocollo più adatto al caso d'uso specifico. La scelta corretta bilancia la facilità di implementazione con le esigenze di performance, garantendo che lo scambio di messaggi sia efficiente, tipizzato e facilmente manutenibile nel tempo."
     },
     "en": {
-      "body": "Analysis of the differences between REST, gRPC, and GraphQL. The protocol choice deeply influences latency and integration simplicity."
+      "body": "Communication protocols define the rules and formats used by services to exchange information within a distributed architecture. They are used to establish how software components interact with each other, directly influencing the latency, security, and integration simplicity of the entire system.\n\nAn architect must analyze the differences between `REST`, `gRPC`, and `GraphQL` to choose the protocol best suited for specific use cases. The right choice balances implementation ease with performance requirements, ensuring that message exchange is efficient, strongly typed, and easily maintainable over time."
     },
     "links": [
       {
@@ -116,10 +116,10 @@
   },
   "microservices": {
     "it": {
-      "body": "Non sempre i microservizi sono la scelta migliore. Bisogna valutare quando la separazione porta valore rispetto alla complessità operativa."
+      "body": "I microservizi sono un approccio architetturale che suddivide un'applicazione in una suite di servizi piccoli, indipendenti e comunicanti tramite API. Si usano per migliorare la scalabilità, la velocità di rilascio e l'isolamento dei guasti rispetto a un'architettura monolitica tradizionale.\n\nNon sempre i microservizi sono la scelta migliore, poiché introducono una notevole complessità operativa nella gestione del deployment e della rete. L'architetto deve valutare attentamente quando la separazione porta valore reale, bilanciando i vantaggi della modularità con i costi di gestione di un ecosistema distribuito complesso."
     },
     "en": {
-      "body": "Microservices are not always the best choice. One must evaluate when separation adds value versus operational complexity."
+      "body": "Microservices are an architectural approach that structures an application as a suite of small, independent services communicating via APIs. They are used to improve scalability, deployment velocity, and fault isolation compared to a traditional monolithic architecture.\n\nMicroservices are not always the best choice, as they introduce significant operational complexity in managing deployments and networking. An architect must carefully evaluate when separation provides real value, balancing the benefits of modularity against the overhead of managing a complex distributed ecosystem."
     },
     "links": [
       {
@@ -146,10 +146,10 @@
   },
   "event-driven": {
     "it": {
-      "body": "Il disaccoppiamento tramite messaggistica asincrona. Gestire eventi è cruciale per scalare sistemi complessi in modo reattivo."
+      "body": "Le architetture event-driven sono modelli di progettazione basati sulla produzione, rilevamento e consumo di eventi all'interno di un sistema. Si usano per ottenere un forte disaccoppiamento tra i componenti, permettendo ai servizi di reagire in modo asincrono ai cambiamenti di stato.\n\nGestire il flusso di eventi tramite broker come `Kafka` o `RabbitMQ` è cruciale per scalare sistemi complessi in modo reattivo. Questo pattern permette di costruire applicazioni altamente resilienti, dove ogni servizio opera in autonomia, migliorando la capacità del sistema di gestire picchi di traffico senza colli di bottiglia."
     },
     "en": {
-      "body": "Decoupling through asynchronous messaging. Handling events is crucial for scaling complex systems in a reactive way."
+      "body": "Event-driven architectures are design patterns based on the production, detection, and consumption of events within a system. They are used to achieve strong decoupling between components, allowing services to react asynchronously to state changes without direct dependencies.\n\nManaging event flows via brokers like `Kafka` or `RabbitMQ` is crucial for scaling complex systems in a reactive manner. This pattern enables the construction of highly resilient applications, where each service operates independently, improving the system's ability to handle traffic spikes without creating bottlenecks."
     },
     "links": [
       {
@@ -171,10 +171,10 @@
   },
   "containerization": {
     "it": {
-      "body": "Docker e Kubernetes sono standard di industria per il deployment. L'architetto deve padroneggiare il ciclo di vita dei container."
+      "body": "La containerizzazione è una tecnologia di virtualizzazione a livello di sistema operativo che impacchetta il codice e le sue dipendenze in unità standardizzate. Si usa per garantire che le applicazioni vengano eseguite in modo coerente su qualsiasi ambiente, semplificando drasticamente il ciclo di vita del software.\n\n`Docker` e `Kubernetes` sono gli standard di industria per il deployment e l'orchestrazione dei container. L'architetto deve padroneggiare questi strumenti per gestire la scalabilità, il bilanciamento del carico e il ripristino automatico dei servizi, assicurando un'infrastruttura robusta e pronta per il cloud."
     },
     "en": {
-      "body": "Docker and Kubernetes are industry standards for deployment. The architect must master the container lifecycle."
+      "body": "Containerization is an operating-system-level virtualization technology that packages code and its dependencies into standardized units. It is used to ensure that applications run consistently across any environment, drastically simplifying the software lifecycle from development to production.\n\n`Docker` and `Kubernetes` are the industry standards for container deployment and orchestration. An architect must master these tools to manage scalability, load balancing, and automatic service recovery, ensuring a robust and cloud-ready infrastructure that can handle modern operational demands."
     },
     "links": [
       {
@@ -191,10 +191,10 @@
   },
   "infrastructure-as-code": {
     "it": {
-      "body": "Gestire l'infrastruttura tramite codice permette versionamento e riproducibilità. Terraform è lo strumento principale per ambienti cloud ibridi."
+      "body": "L'Infrastructure as Code (IaC) è la pratica di gestire e configurare l'infrastruttura IT tramite file di definizione leggibili da una macchina. Si usa per rendere l'infrastruttura versionabile, riproducibile e automatizzabile, eliminando le configurazioni manuali soggette a errori.\n\n`Terraform` è lo strumento principale utilizzato per definire ambienti cloud ibridi in modo dichiarativo. Adottare IaC permette agli architetti di trattare l'infrastruttura come codice sorgente, facilitando il testing, il rollback delle modifiche e la coerenza tra gli ambienti di sviluppo, staging e produzione."
     },
     "en": {
-      "body": "Managing infrastructure via code enables versioning and reproducibility. Terraform is the main tool for hybrid cloud environments."
+      "body": "Infrastructure as Code (IaC) is the practice of managing and provisioning IT infrastructure through machine-readable definition files. It is used to make infrastructure versionable, reproducible, and automatable, effectively eliminating manual configuration tasks that are prone to human error.\n\n`Terraform` is the primary tool used to define hybrid cloud environments in a declarative manner. Adopting IaC allows architects to treat infrastructure like source code, facilitating testing, rollback of changes, and consistency across development, staging, and production environments."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "technical-leadership": {
     "it": {
-      "body": "L'architetto deve saper comunicare con gli stakeholder non tecnici. Convincere il business tramite compromessi tecnologici è una competenza chiave."
+      "body": "La leadership tecnica è la capacità di guidare le decisioni architetturali e influenzare positivamente il team di sviluppo attraverso la competenza e la negoziazione. Si usa per allineare le scelte tecnologiche con gli obiettivi di business, mediando tra le esigenze tecniche e le priorità del mercato.\n\nUn architetto deve saper comunicare efficacemente con gli stakeholder non tecnici, spiegando i compromessi tecnologici in modo chiaro. Convincere il business tramite una visione strategica è una competenza chiave per ottenere supporto per il debito tecnico, l'innovazione e la crescita sostenibile del prodotto."
     },
     "en": {
-      "body": "The architect must know how to communicate with non-technical stakeholders. Convincing the business through trade-offs is a key skill."
+      "body": "Technical leadership is the ability to guide architectural decisions and positively influence the development team through expertise and negotiation. It is used to align technological choices with business goals, mediating between technical requirements and market priorities effectively.\n\nAn architect must know how to communicate with non-technical stakeholders, explaining technological trade-offs in a clear and concise manner. Persuading the business through a strategic vision is a key skill for gaining support for technical debt management, innovation, and sustainable product growth."
     },
     "links": [
       {
@@ -231,10 +231,10 @@
   },
   "documentation": {
     "it": {
-      "body": "Saper redigere ADR (Architecture Decision Records) è fondamentale per mantenere la storia delle scelte tecniche nel tempo."
+      "body": "La documentazione architetturale è l'insieme di artefatti che descrivono le decisioni, i pattern e la struttura di un sistema software. Si usa per mantenere la conoscenza tecnica nel tempo, facilitare l'onboarding di nuovi membri e garantire la coerenza delle scelte progettuali.\n\nSaper redigere `ADR` (Architecture Decision Records) è fondamentale per documentare il contesto e le motivazioni dietro ogni scelta critica. Questo approccio permette di mantenere una storia chiara delle decisioni tecniche, evitando che le ragioni dietro architetture complesse vengano dimenticate durante l'evoluzione del progetto."
     },
     "en": {
-      "body": "Knowing how to write ADRs (Architecture Decision Records) is essential for maintaining the history of technical choices over time."
+      "body": "Architectural documentation is the set of artifacts that describe the decisions, patterns, and structure of a software system. It is used to preserve technical knowledge over time, facilitate the onboarding of new team members, and ensure consistency in design choices across the organization.\n\nKnowing how to write `ADR` (Architecture Decision Records) is fundamental for documenting the context and motivations behind every critical choice. This approach allows teams to maintain a clear history of technical decisions, preventing the reasoning behind complex architectures from being lost as the project evolves."
     },
     "links": [
       {
@@ -248,5 +248,14 @@
         "kind": "wiki"
       }
     ]
+  },
+  "cap-theorem-eventual-consistency": {
+    "it": {
+      "body": "La consistenza eventuale è un modello di consistenza utilizzato nei sistemi distribuiti per garantire che, in assenza di aggiornamenti, tutti i nodi convergano verso lo stesso stato. Si usa per massimizzare la disponibilità e le performance in sistemi su larga scala dove la sincronizzazione immediata sarebbe troppo costosa.\n\nQuesto approccio permette al sistema di accettare scritture su diversi nodi e propagare le modifiche in modo asincrono nel tempo. È una tecnica comune in database distribuiti come `Cassandra` o `DynamoDB`, dove l'architetto accetta una temporanea divergenza dei dati per garantire che l'utente possa sempre leggere e scrivere informazioni senza blocchi."
+    },
+    "en": {
+      "body": "Eventual consistency is a consistency model used in distributed systems to ensure that, in the absence of updates, all nodes will eventually converge to the same state. It is used to maximize availability and performance in large-scale systems where immediate synchronization would be too costly.\n\nThis approach allows the system to accept writes on different nodes and propagate changes asynchronously over time. It is a common technique in distributed databases like `Cassandra` or `DynamoDB`, where the architect accepts temporary data divergence to ensure that the user can always read and write information without experiencing blocking latency."
+    },
+    "links": []
   }
 }

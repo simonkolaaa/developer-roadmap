@@ -1,20 +1,20 @@
 {
   "node-js-event-loop-nestjs-prisma-bullmq-node": {
     "it": {
-      "body": "Approfondimento tecnico sul motore V8 e sul runtime di Node.js per ottimizzare l'esecuzione del codice server-side. Vengono analizzate la gestione della memoria, la compilazione Just-In-Time e le performance generali dell'applicazione."
+      "body": "Node.js è un runtime JavaScript costruito sul motore V8 di Google, progettato per eseguire codice lato server in modo efficiente. Si usa per creare applicazioni scalabili gestendo la memoria e le risorse di sistema in modo ottimizzato per il traffico di rete.\n\nIl motore V8 esegue la compilazione Just-In-Time (JIT) per trasformare il codice in istruzioni macchina native ad alte prestazioni. Gli sviluppatori analizzano costantemente l'uso della memoria e le metriche di runtime per garantire che le applicazioni mantengano una latenza minima sotto carichi di lavoro intensi."
     },
     "en": {
-      "body": "Deep dive into the V8 engine and Node.js runtime to optimize server-side code execution. Memory management, Just-In-Time compilation, and overall application performance are analyzed."
+      "body": "Node.js is a JavaScript runtime built on Google's V8 engine, designed to execute server-side code with high efficiency. It is used to build scalable applications by managing system memory and resources in a way that is specifically optimized for high-volume network traffic.\n\nThe V8 engine performs Just-In-Time (JIT) compilation to transform code into high-performance native machine instructions. Developers continuously analyze memory usage and runtime metrics to ensure that applications maintain minimal latency under heavy production workloads."
     },
     "links": [],
     "diagram": "flowchart TD\n    NODE[Node.js Runtime & V8] --> LOOP[Event Loop & Libuv]\n    NODE --> FW[Enterprise Frameworks]\n    NODE --> DB[ORM & Data Layer]\n    NODE --> ASYNC[Queues & Event-Driven]\n    NODE --> SEC[Security & Observability]\n    LOOP --> L1[Non-Blocking I/O & Streams]\n    LOOP --> L2[Worker Threads & Clustering]\n    FW --> F1[NestJS & Dependency Injection]\n    FW --> F2[Fastify / Express Middleware]\n    DB --> D1[Prisma / Drizzle ORM]\n    DB --> D2[Redis Caching & Pub/Sub]\n    ASYNC --> A1[BullMQ / RabbitMQ / Kafka]\n    SEC --> S1[OpenTelemetry & Rate Limiting]"
   },
   "node-js-event-loop-nestjs-prisma-bullmq-loop": {
     "it": {
-      "body": "Il cuore asincrono di Node.js: gestione delle fasi (timers, poll, check), microtask queue (Promise.nextTick) e backpressure negli Stream. Questa architettura consente di gestire migliaia di connessioni concorrenti senza bloccare il thread principale."
+      "body": "L'Event Loop è il meccanismo asincrono fondamentale di Node.js, gestito dalla libreria Libuv, che permette di eseguire operazioni non bloccanti. Si usa per gestire migliaia di connessioni simultanee senza mai bloccare il thread principale dell'applicazione.\n\nIl sistema orchestra diverse fasi come 'timers', 'poll' e 'check', integrando la 'microtask queue' per gestire le Promise e le callback. La gestione corretta della 'backpressure' negli Stream è essenziale per evitare il sovraccarico della memoria durante il trasferimento di grandi volumi di dati."
     },
     "en": {
-      "body": "The asynchronous core of Node.js: management of phases (timers, poll, check), microtask queue (Promise.nextTick), and stream backpressure. This architecture allows handling thousands of concurrent connections without blocking the main thread."
+      "body": "The Event Loop is the fundamental asynchronous mechanism of Node.js, powered by the Libuv library, which enables non-blocking I/O operations. It is used to handle thousands of concurrent connections without ever blocking the main application thread during execution.\n\nThe system orchestrates phases like 'timers', 'poll', and 'check', while integrating the 'microtask queue' for Promises and callbacks. Proper management of 'backpressure' in Streams is essential to prevent memory overflow when processing large volumes of data."
     },
     "links": [
       {
@@ -26,436 +26,436 @@
   },
   "node-js-event-loop-nestjs-prisma-bullmq-fw": {
     "it": {
-      "body": "Framework progressivo basato su TypeScript, Dependency Injection, Decorators, Guards, Interceptors e architettura esagonale/DDD. Permette di costruire applicazioni scalabili, manutenibili e fortemente tipizzate per il backend moderno."
+      "body": "NestJS è un framework progressivo per Node.js basato su TypeScript che promuove un'architettura modulare e manutenibile. Si usa per costruire backend complessi sfruttando concetti avanzati come la Dependency Injection e i Decorators per una struttura solida.\n\nIl framework supporta l'architettura esagonale e il Domain-Driven Design (DDD) attraverso l'uso di 'Guards', 'Interceptors' e 'Pipes'. Questo approccio permette di mantenere il codice fortemente tipizzato e facilmente testabile, facilitando la collaborazione in team di sviluppo di grandi dimensioni."
     },
     "en": {
-      "body": "Progressive framework built on TypeScript, Dependency Injection, Decorators, Guards, Interceptors, and hexagonal/DDD architecture. It enables building scalable, maintainable, and strongly typed applications for modern backends."
+      "body": "NestJS is a progressive Node.js framework based on TypeScript that promotes a modular and maintainable architecture. It is used to build complex backend systems by leveraging advanced concepts like Dependency Injection and Decorators to ensure a robust structure.\n\nThe framework supports hexagonal architecture and Domain-Driven Design (DDD) through the use of 'Guards', 'Interceptors', and 'Pipes'. This approach allows developers to keep the codebase strongly typed and easily testable, facilitating collaboration in large-scale development teams."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-db": {
     "it": {
-      "body": "Gestione tipizzata della persistenza con Prisma/Drizzle, migrazioni transazionali, indicizzazione SQL e caching distribuito con Redis. Un approccio strutturato garantisce query efficienti e integrità dei dati."
+      "body": "Il Data Layer rappresenta l'interfaccia tra l'applicazione e il database, utilizzando ORM come Prisma o Drizzle per gestire la persistenza. Si usa per garantire l'integrità dei dati e semplificare le operazioni di lettura e scrittura tramite query tipizzate.\n\nL'implementazione include tecniche di 'connection pooling' per ottimizzare le risorse e l'uso di Redis per il caching distribuito. Le migrazioni transazionali assicurano che lo schema del database rimanga sincronizzato con il codice, migliorando la stabilità del sistema in produzione."
     },
     "en": {
-      "body": "Typed persistence management with Prisma/Drizzle, transactional migrations, SQL indexing, and distributed caching with Redis. A structured approach ensures efficient queries and data integrity."
+      "body": "The Data Layer represents the interface between the application and the database, utilizing ORMs like Prisma or Drizzle to manage data persistence. It is used to ensure data integrity and simplify read and write operations through highly typed database queries.\n\nThe implementation includes 'connection pooling' techniques to optimize resources and the use of Redis for distributed caching. Transactional migrations ensure that the database schema remains synchronized with the code, significantly improving system stability in production."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-async": {
     "it": {
-      "body": "Disaccoppiamento dei carichi pesanti tramite code persistenti (BullMQ su Redis, RabbitMQ) con retry esponenziali e Dead Letter Queues. Questo garantisce affidabilità e scalabilità nei processi di background."
+      "body": "Le Message Queues sono sistemi di accodamento che permettono di disaccoppiare i processi pesanti dall'esecuzione principale tramite worker asincroni. Si usano per gestire task in background, garantendo scalabilità e resilienza anche in caso di picchi improvvisi di traffico.\n\nUtilizzando strumenti come BullMQ su Redis o RabbitMQ, è possibile implementare logiche di 'retry' esponenziali e 'Dead Letter Queues' per gestire gli errori. Questo pattern trasforma operazioni sincrone lente in pipeline robuste che non impattano la reattività dell'API."
     },
     "en": {
-      "body": "Decoupling heavy workloads through persistent queues (BullMQ on Redis, RabbitMQ) with exponential retries and Dead Letter Queues. This ensures reliability and scalability in background processes."
+      "body": "Message Queues are queuing systems that allow decoupling heavy processes from the main execution flow using asynchronous workers. They are used to manage background tasks, ensuring scalability and resilience even during sudden spikes in application traffic.\n\nBy using tools like BullMQ on Redis or RabbitMQ, developers can implement exponential 'retry' logic and 'Dead Letter Queues' to handle errors. This pattern transforms slow synchronous operations into robust pipelines that do not impact the responsiveness of the API."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-sec": {
     "it": {
-      "body": "Protezione con JWT/OAuth2, Helmet, validazione rigorosa con Zod, rate limiting e distributed tracing in produzione. La sicurezza viene implementata a ogni livello dello stack applicativo."
+      "body": "La sicurezza delle API è l'insieme di pratiche e protocolli volti a proteggere gli endpoint da accessi non autorizzati e attacchi malevoli. Si usa per garantire che ogni richiesta sia autenticata, autorizzata e validata correttamente prima di accedere alle risorse.\n\nL'adozione di standard come JWT o OAuth2, unita a strumenti come 'Helmet' e la validazione rigorosa tramite 'Zod', crea una difesa solida. L'integrazione di 'distributed tracing' con OpenTelemetry permette di monitorare la sicurezza e le performance in tempo reale su architetture distribuite."
     },
     "en": {
-      "body": "Protection with JWT/OAuth2, Helmet, rigorous validation using Zod, rate limiting, and distributed tracing in production. Security is enforced at every layer of the application stack."
+      "body": "API security is the collection of practices and protocols designed to protect endpoints from unauthorized access and malicious attacks. It is used to ensure that every request is properly authenticated, authorized, and validated before accessing sensitive resources.\n\nThe adoption of standards like JWT or OAuth2, combined with tools like 'Helmet' and strict validation via 'Zod', creates a solid defense. Integrating 'distributed tracing' with OpenTelemetry allows for real-time monitoring of security and performance in distributed architectures."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-l1": {
     "it": {
-      "body": "Studio approfondito del modello di I/O non bloccante e dell'utilizzo avanzato degli Stream per gestire grandi flussi di dati in memoria. Riduce drasticamente l'impatto sul consumo di risorse server."
+      "body": "Il Non-Blocking I/O è un modello di esecuzione in cui le operazioni di input/output non interrompono il flusso principale del programma. Si usa per gestire grandi volumi di dati in modo efficiente, mantenendo l'applicazione reattiva anche durante operazioni pesanti.\n\nL'uso avanzato degli 'Streams' permette di elaborare flussi di dati in blocchi, riducendo drasticamente il consumo di memoria RAM. Questa tecnica è fondamentale per gestire file di grandi dimensioni o flussi di rete continui senza causare colli di bottiglia nel server."
     },
     "en": {
-      "body": "In-depth study of the non-blocking I/O model and advanced stream usage to handle large data flows in memory. It drastically reduces the impact on server resource consumption."
+      "body": "Non-Blocking I/O is an execution model where input/output operations do not interrupt the main program flow. It is used to handle large volumes of data efficiently, keeping the application responsive even during resource-intensive operations.\n\nAdvanced use of 'Streams' allows for processing data chunks, drastically reducing RAM consumption. This technique is fundamental for handling large files or continuous network streams without causing performance bottlenecks within the application server."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-l2": {
     "it": {
-      "body": "Utilizzo dei Worker Threads e del modulo Cluster per sfruttare i processori multi-core ed eseguire operazioni CPU-intensive senza bloccare l'Event Loop principale."
+      "body": "I Worker Threads e il modulo Cluster sono strumenti che permettono di parallelizzare l'esecuzione del codice su più core della CPU. Si usano per delegare operazioni computazionalmente costose fuori dall'Event Loop principale, evitando blocchi indesiderati.\n\nIl modulo 'cluster' facilita la creazione di istanze multiple dello stesso processo, mentre i 'worker_threads' permettono di eseguire calcoli complessi in thread separati. Questo approccio è essenziale per massimizzare le prestazioni su server multi-core in ambienti di produzione ad alto carico."
     },
     "en": {
-      "body": "Usage of Worker Threads and the Cluster module to leverage multi-core processors and execute CPU-intensive operations without blocking the main Event Loop."
+      "body": "Worker Threads and the Cluster module are tools that allow for parallelizing code execution across multiple CPU cores. They are used to delegate computationally expensive operations away from the main Event Loop, effectively preventing unwanted performance blocks.\n\nThe 'cluster' module facilitates the creation of multiple instances of the same process, while 'worker_threads' allow for complex calculations in separate threads. This approach is essential for maximizing performance on multi-core servers in high-load production environments."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-f1": {
     "it": {
-      "body": "Analisi avanzata del contenitore di Dependency Injection di NestJS, creazione di moduli dinamici e pattern di progettazione modulare riutilizzabili."
+      "body": "La Dependency Injection (DI) è un pattern di progettazione che permette di gestire le dipendenze tra i componenti in modo disaccoppiato. Si usa in NestJS per iniettare servizi, repository o configurazioni all'interno dei moduli in modo automatico e testabile.\n\nAttraverso l'uso di 'Dynamic Modules' e provider personalizzati, è possibile creare architetture altamente modulari e riutilizzabili. Questo sistema semplifica la manutenzione del codice, permettendo di sostituire facilmente le implementazioni dei servizi senza modificare la logica di business principale."
     },
     "en": {
-      "body": "Advanced analysis of the NestJS Dependency Injection container, creation of dynamic modules, and reusable modular design patterns."
+      "body": "Dependency Injection (DI) is a design pattern that allows for managing dependencies between components in a decoupled manner. It is used in NestJS to inject services, repositories, or configurations into modules in an automatic and testable way.\n\nThrough the use of 'Dynamic Modules' and custom providers, developers can create highly modular and reusable architectures. This system simplifies code maintenance, allowing for the easy replacement of service implementations without modifying the core business logic."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-f2": {
     "it": {
-      "body": "Confronto prestazionale tra Fastify ed Express, creazione di middleware personalizzati e gestione del ciclo di vita delle richieste HTTP."
+      "body": "I middleware di Fastify o Express sono funzioni che intercettano le richieste HTTP per eseguire logiche trasversali come autenticazione o logging. Si usano per gestire il ciclo di vita della richiesta, manipolando i dati in transito prima che raggiungano il controller finale.\n\nFastify offre prestazioni superiori grazie a un overhead ridotto, mentre Express rimane lo standard per la sua vasta ecosistema di plugin. La creazione di middleware personalizzati permette di standardizzare il comportamento dell'API, garantendo coerenza in ogni rotta definita nel progetto."
     },
     "en": {
-      "body": "Performance comparison between Fastify and Express, creation of custom middlewares, and HTTP request lifecycle management."
+      "body": "Fastify or Express middleware are functions that intercept HTTP requests to perform cross-cutting concerns like authentication or logging. They are used to manage the request lifecycle, manipulating data in transit before it reaches the final controller.\n\nFastify offers superior performance due to reduced overhead, while Express remains the standard due to its vast plugin ecosystem. Creating custom middleware allows for standardizing API behavior, ensuring consistency across every route defined in the project."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-d1": {
     "it": {
-      "body": "Confronto tra Prisma e Drizzle ORM per la scrittura di query ottimizzate, type-safe e la gestione delle relazioni complesse nel database."
+      "body": "Prisma e Drizzle ORM (Object-Relational Mapping) sono strumenti avanzati che facilitano l'interazione tra il codice applicativo e il database relazionale. Si usano per semplificare la scrittura di query complesse, garantendo al contempo una forte tipizzazione dei dati e una gestione sicura delle relazioni tra le entità.\n\nNella pratica, Prisma offre un approccio dichiarativo con uno schema centrale, mentre Drizzle si distingue per un design più leggero e vicino al linguaggio SQL puro. Entrambi permettono di ottimizzare le performance tramite `joins` efficienti e la generazione automatica di tipi TypeScript, riducendo drasticamente gli errori a runtime durante lo sviluppo di backend scalabili."
     },
     "en": {
-      "body": "Comparison between Prisma and Drizzle ORM for writing optimized, type-safe queries and managing complex database relationships."
+      "body": "Prisma and Drizzle ORM (Object-Relational Mapping) are advanced tools that facilitate the interaction between application code and relational databases. They are used to simplify writing complex queries while ensuring strong data typing and secure management of entity relationships across the entire application stack.\n\nIn practice, Prisma offers a declarative approach with a central schema, whereas Drizzle stands out for its lightweight design that stays close to raw SQL. Both allow developers to optimize performance via efficient `joins` and automatic TypeScript type generation, significantly reducing runtime errors when building scalable backend services."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-d2": {
     "it": {
-      "body": "Implementazione di strategie di caching avanzate e pattern Pub/Sub utilizzando Redis per migliorare le performance di lettura e la comunicazione in tempo reale."
+      "body": "Redis (Remote Dictionary Server) è un sistema di archiviazione in-memory ad alte prestazioni utilizzato come database, cache e message broker. Si usa per ridurre la latenza delle applicazioni backend, memorizzando temporaneamente dati ad accesso frequente o gestendo la comunicazione asincrona tra microservizi.\n\nL'implementazione prevede l'uso di strategie di caching come `SETEX` per gestire la scadenza dei dati e il pattern Pub/Sub per inviare messaggi tra componenti disaccoppiati. Sfruttando la velocità della RAM, Redis permette di gestire picchi di traffico elevati e migliorare drasticamente la reattività del sistema in tempo reale."
     },
     "en": {
-      "body": "Implementation of advanced caching strategies and Pub/Sub patterns using Redis to improve read performance and real-time communication."
+      "body": "Redis (Remote Dictionary Server) is a high-performance in-memory storage system used as a database, cache, and message broker. It is used to reduce backend application latency by temporarily storing frequently accessed data or by managing asynchronous communication between distributed microservices.\n\nImplementation involves using caching strategies like `SETEX` for data expiration and the Pub/Sub pattern to broadcast messages between decoupled components. By leveraging RAM speed, Redis enables systems to handle high traffic spikes and significantly improve overall system responsiveness in real-time."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-a1": {
     "it": {
-      "body": "Scelta e configurazione dei sistemi di messaggistica asincrona più adatti in base ai requisiti di throughput e affidabilità del sistema."
+      "body": "I sistemi di messaggistica asincrona come BullMQ, RabbitMQ e Kafka sono infrastrutture software progettate per gestire lo scambio di dati tra servizi in modo affidabile e scalabile. Si usano per disaccoppiare i processi, permettendo al sistema di elaborare task pesanti in background senza bloccare il thread principale.\n\nLa scelta dipende dai requisiti: BullMQ è ideale per code basate su Redis in Node.js, mentre RabbitMQ e Kafka offrono maggiore robustezza per sistemi distribuiti complessi. L'uso di `worker` e `producer` permette di gestire il throughput elevato e garantire che ogni messaggio venga processato correttamente anche in caso di guasti temporanei."
     },
     "en": {
-      "body": "Selection and configuration of the most suitable asynchronous messaging systems based on the system's throughput and reliability requirements."
+      "body": "Asynchronous messaging systems like BullMQ, RabbitMQ, and Kafka are software infrastructures designed to manage data exchange between services reliably and at scale. They are used to decouple processes, allowing the system to handle heavy background tasks without blocking the main execution thread or degrading user experience.\n\nThe choice depends on requirements: BullMQ is ideal for Redis-based queues in Node.js, while RabbitMQ and Kafka offer greater robustness for complex distributed systems. Using `worker` and `producer` patterns allows developers to manage high throughput and ensure every message is processed correctly even during temporary system failures."
     },
     "links": []
   },
   "node-js-event-loop-nestjs-prisma-bullmq-s1": {
     "it": {
-      "body": "Configurazione di metriche, log e trace con OpenTelemetry, uniti a politiche efficaci di rate limiting per prevenire abusi delle API."
+      "body": "OpenTelemetry è un framework open-source standardizzato per raccogliere metriche, log e trace necessari per monitorare le prestazioni delle applicazioni. Si usa per garantire l'osservabilità del sistema, mentre il rate limiting protegge le API limitando il numero di richieste consentite in un intervallo di tempo.\n\nConfigurando strumenti come `exporters` e `interceptors`, è possibile tracciare il percorso di una richiesta attraverso i microservizi. Parallelamente, l'implementazione di algoritmi di `token bucket` o `leaky bucket` permette di prevenire attacchi DoS e garantire che le risorse del server rimangano sempre disponibili per gli utenti legittimi."
     },
     "en": {
-      "body": "Configuration of metrics, logs, and traces with OpenTelemetry, combined with effective rate-limiting policies to prevent API abuse."
+      "body": "OpenTelemetry is a standardized open-source framework used to collect metrics, logs, and traces necessary for monitoring application performance. It is used to ensure system observability, while rate limiting protects APIs by restricting the number of requests allowed within a specific time window to prevent abuse.\n\nBy configuring `exporters` and `interceptors`, developers can trace request paths across microservices. Simultaneously, implementing `token bucket` or `leaky bucket` algorithms helps prevent DoS attacks and ensures that server resources remain consistently available for legitimate users and critical operations."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-api": {
     "it": {
-      "body": "Progettazione di architetture API avanzate, combinando pattern RESTful e GraphQL con una particolare attenzione al versionamento e alla protezione contro attacchi DoS tramite rate limiting."
+      "body": "L'architettura API avanzata consiste nella progettazione di interfacce software robuste che combinano i principi RESTful con la flessibilità di GraphQL. Si usa per creare sistemi scalabili, gestendo il versionamento delle risorse e proteggendo l'infrastruttura da abusi tramite politiche di rate limiting rigorose.\n\nNella progettazione reale, si utilizzano strategie come `API Gateway` per centralizzare il controllo del traffico e l'autenticazione. L'adozione di pattern come `schema stitching` per GraphQL o il versionamento tramite `URI` per REST assicura che le evoluzioni del backend non interrompano i client esistenti, mantenendo alta la sicurezza e la manutenibilità del codice."
     },
     "en": {
-      "body": "Design of advanced API architectures, combining RESTful and GraphQL patterns with a specific focus on versioning and protection against DoS attacks via rate limiting."
+      "body": "Advanced API architecture involves designing robust software interfaces that combine RESTful principles with the flexibility of GraphQL. It is used to create scalable systems by managing resource versioning effectively and protecting the underlying infrastructure from abuse through rigorous rate limiting policies.\n\nIn real-world design, developers use `API Gateway` patterns to centralize traffic control and authentication. Adopting techniques like `schema stitching` for GraphQL or `URI` versioning for REST ensures that backend evolutions do not break existing clients, maintaining high security and long-term code maintainability."
     },
     "links": [],
     "diagram": "graph TD\n    API[Advanced Architecture] --> COMM[Communication Protocols]\n    API --> EV[Event-Driven]\n    API --> SCALE[Scalability & Performance]\n    API --> SEARCH[Specialized Search]\n    \n    COMM --> C1[REST - Stateless]\n    COMM --> C2[GraphQL - Selective Fetching]\n    COMM --> C3[gRPC - High Binary Perf]\n    COMM --> C4[WebSockets / SSE - Real-time]\n    \n    EV --> EV1[Message Brokers - RabbitMQ/Kafka]\n    EV --> EV2[Pub/Sub Patterns]\n    \n    SCALE --> S1[Caching - Redis/Memcached]\n    SCALE --> S2[Load Balancing]\n    SCALE --> S3[N+1 Problem Handling]\n    \n    SEARCH --> SE1[Elasticsearch]\n    SEARCH --> SE2[Meilisearch]"
   },
   "rest-graphql-api-design-rate-limiting-comm": {
     "it": {
-      "body": "Definizione e implementazione dei principali protocolli di comunicazione tra client e server backend. Garantisce l'interoperabilità, la sicurezza e l'efficienza nel trasferimento dei dati attraverso la rete."
+      "body": "I protocolli di comunicazione sono set di regole standardizzate che definiscono come i dati vengono scambiati tra client e server in un'architettura distribuita. Si usano per garantire l'interoperabilità tra sistemi eterogenei, assicurando che le informazioni siano trasmesse in modo sicuro, efficiente e coerente.\n\nL'implementazione si basa su protocolli come `HTTP/2`, `gRPC` o `WebSockets` a seconda delle necessità di latenza e bidirezionalità. L'uso di formati come `JSON` o `Protocol Buffers` permette di serializzare i dati in modo compatto, ottimizzando l'ampiezza di banda e migliorando le performance complessive della rete tra i vari componenti del backend."
     },
     "en": {
-      "body": "Definition and implementation of key communication protocols between client and backend server. It ensures interoperability, security, and efficiency in network data transfer."
+      "body": "Communication protocols are sets of standardized rules that define how data is exchanged between clients and servers in a distributed architecture. They are used to guarantee interoperability between heterogeneous systems, ensuring that information is transmitted securely, efficiently, and consistently across the network.\n\nImplementation relies on protocols like `HTTP/2`, `gRPC`, or `WebSockets` depending on latency and bidirectionality requirements. Using formats such as `JSON` or `Protocol Buffers` allows for compact data serialization, optimizing bandwidth usage and improving overall network performance between various backend components."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-ev": {
     "it": {
-      "body": "Architettura software basata sulla produzione, rilevamento e consumo di eventi asincroni. Permette di disaccoppiare i componenti di un sistema backend scalabile ed estensibile."
+      "body": "L'architettura Event-Driven (EDA) è un modello di progettazione software basato sulla produzione, rilevamento e consumo di eventi asincroni. Si usa per disaccoppiare i componenti di un sistema, permettendo a diverse parti del backend di comunicare senza dipendenze dirette e migliorando la scalabilità complessiva.\n\nIl funzionamento si basa su `event brokers` come Kafka o RabbitMQ, dove i `producers` inviano messaggi e i `consumers` reagiscono in modo indipendente. Questo approccio permette di gestire flussi di lavoro complessi, garantendo che il sistema rimanga reattivo e resiliente anche quando il carico di lavoro aumenta drasticamente su specifici moduli."
     },
     "en": {
-      "body": "Software architecture based on the production, detection, and consumption of asynchronous events. It allows decoupling components within a scalable and extensible backend system."
+      "body": "Event-Driven Architecture (EDA) is a software design model based on the production, detection, and consumption of asynchronous events. It is used to decouple system components, allowing different parts of the backend to communicate without direct dependencies, thereby improving overall system scalability and flexibility.\n\nOperation relies on `event brokers` like Kafka or RabbitMQ, where `producers` send messages and `consumers` react independently. This approach enables the management of complex workflows, ensuring that the system remains responsive and resilient even when the workload increases drastically across specific modules."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-scale": {
     "it": {
-      "body": "Strategie ed euristiche per gestire volumi di traffico crescenti mantenendo tempi di risposta ridotti. Coinvolge l'ottimizzazione delle risorse di sistema, delle query e dell'infrastruttura."
+      "body": "La scalabilità e le performance rappresentano la capacità di un sistema di gestire volumi di traffico crescenti mantenendo tempi di risposta ottimali. Si usano per garantire che l'infrastruttura backend rimanga stabile e veloce, ottimizzando l'uso delle risorse di calcolo e la gestione dei dati.\n\nLe strategie includono il `load balancing` per distribuire il carico, l'ottimizzazione delle query tramite `indexing` e l'uso di `caching` per ridurre il carico sul database. Monitorare costantemente i tempi di esecuzione e implementare tecniche di `horizontal scaling` permette di supportare milioni di utenti senza degradare la qualità del servizio offerto."
     },
     "en": {
-      "body": "Strategies and heuristics to handle increasing traffic volumes while maintaining low response times. It involves optimizing system resources, queries, and infrastructure."
+      "body": "Scalability and performance represent a system's ability to handle increasing traffic volumes while maintaining optimal response times. They are used to ensure that the backend infrastructure remains stable and fast, optimizing the use of computing resources and data management processes.\n\nStrategies include `load balancing` to distribute traffic, query optimization via `indexing`, and the use of `caching` to reduce database load. Constantly monitoring execution times and implementing `horizontal scaling` techniques allows systems to support millions of users without degrading the quality of service."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-search": {
     "it": {
-      "body": "Integrazione di soluzioni dedicate per l'indicizzazione e la ricerca avanzata full-text nei sistemi backend. Migliora drasticamente le prestazioni di ricerca rispetto alle query tradizionali sui database relazionali."
+      "body": "La ricerca specializzata è l'integrazione di motori dedicati per l'indicizzazione e il recupero di informazioni complesse su larga scala. Si usa per superare i limiti dei database relazionali tradizionali, offrendo funzionalità avanzate come la ricerca full-text, il supporto multilingua e l'analisi semantica.\n\nL'uso di strumenti come `Elasticsearch` o `Meilisearch` permette di eseguire query complesse in millisecondi. Attraverso l'indicizzazione asincrona dei dati, il sistema mantiene le performance elevate anche con milioni di record, garantendo un'esperienza utente fluida e risultati pertinenti in contesti di ricerca avanzata."
     },
     "en": {
-      "body": "Integration of dedicated solutions for advanced full-text indexing and search in backend systems. It dramatically improves search performance compared to traditional relational database queries."
+      "body": "Specialized search is the integration of dedicated engines for indexing and retrieving complex information at scale. It is used to overcome the limitations of traditional relational databases, offering advanced features such as full-text search, multi-language support, and semantic analysis.\n\nUsing tools like `Elasticsearch` or `Meilisearch` allows for executing complex queries in milliseconds. Through asynchronous data indexing, the system maintains high performance even with millions of records, ensuring a fluid user experience and relevant results in advanced search contexts."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-c1": {
     "it": {
-      "body": "Stile architetturale in cui ogni richiesta dal client al server deve contenere tutte le informazioni necessarie per essere elaborata. Il server non memorizza alcuna sessione del client tra le varie richieste, garantendo un'elevata scalabilità."
+      "body": "Il concetto di statelessness in REST (Representational State Transfer) definisce uno stile architetturale in cui ogni richiesta deve contenere tutte le informazioni necessarie per essere elaborata. Si usa per eliminare la dipendenza dal server riguardo allo stato della sessione, facilitando la scalabilità orizzontale.\n\nIn pratica, il server non memorizza dati del client tra una chiamata e l'altra, delegando la gestione dello stato al client stesso tramite `tokens` come JWT (JSON Web Tokens). Questo approccio permette di aggiungere o rimuovere istanze del server in modo dinamico, garantendo che il sistema sia sempre pronto a gestire nuove richieste in modo indipendente."
     },
     "en": {
-      "body": "Architectural style where each client request to the server must contain all necessary information to be processed. The server stores no client session context between requests, enabling high scalability."
+      "body": "The concept of statelessness in REST (Representational State Transfer) defines an architectural style where every request must contain all the information necessary for it to be processed. It is used to eliminate server-side session state dependencies, significantly facilitating horizontal scalability.\n\nIn practice, the server does not store client data between calls, delegating state management to the client via `tokens` such as JWT (JSON Web Tokens). This approach allows for dynamically adding or removing server instances, ensuring the system is always ready to handle new requests independently."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-c2": {
     "it": {
-      "body": "GraphQL permette al client di richiedere esattamente i campi necessari, eliminando i problemi di over-fetching tipici di REST. Attraverso uno schema fortemente tipizzato, ottimizza l'accesso ai dati in una singola richiesta."
+      "body": "GraphQL è un linguaggio di query per API e un runtime lato server sviluppato per gestire i dati in modo flessibile. Si usa per permettere al client di richiedere esattamente i campi necessari, eliminando definitivamente i problemi di over-fetching tipici delle architetture REST.\n\nNella pratica, definisce uno schema fortemente tipizzato che funge da contratto tra client e server. Grazie a questo approccio, è possibile ottimizzare l'accesso ai dati in una singola richiesta, riducendo drasticamente il traffico di rete e semplificando l'evoluzione delle API nel tempo."
     },
     "en": {
-      "body": "GraphQL allows the client to request exactly the needed fields, eliminating over-fetching issues typical of REST. Through a strongly typed schema, it optimizes data fetching in a single request."
+      "body": "GraphQL is a query language for APIs and a server-side runtime developed to handle data in a flexible manner. It is used to allow the client to request exactly the fields it needs, effectively eliminating the over-fetching problems common in traditional REST architectures.\n\nIn practice, it defines a strongly typed schema that acts as a contract between the client and the server. Through this approach, developers can optimize data access within a single request, significantly reducing network traffic and simplifying API evolution over time."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-c3": {
     "it": {
-      "body": "Framework RPC ad alte prestazioni basato su Protocol Buffers e HTTP/2 per la comunicazione tra microservizi. Utilizza una serializzazione binaria estremamente rapida ed efficiente che riduce la banda occupata."
+      "body": "gRPC (gRPC Remote Procedure Call) è un framework RPC ad alte prestazioni sviluppato da Google che utilizza il protocollo HTTP/2 per la comunicazione tra microservizi. Si usa per creare sistemi distribuiti veloci e scalabili, garantendo una comunicazione efficiente tra componenti eterogenei.\n\nIl sistema sfrutta i Protocol Buffers per una serializzazione binaria estremamente rapida, che riduce sensibilmente la banda occupata rispetto al formato JSON. Questo approccio permette di definire servizi robusti tramite file `.proto`, facilitando la generazione automatica di codice client e server in molteplici linguaggi."
     },
     "en": {
-      "body": "High-performance RPC framework based on Protocol Buffers and HTTP/2 for microservices communication. It uses extremely fast and efficient binary serialization that minimizes bandwidth usage."
+      "body": "gRPC (gRPC Remote Procedure Call) is a high-performance RPC framework developed by Google that leverages the HTTP/2 protocol for communication between microservices. It is used to build fast and scalable distributed systems, ensuring efficient communication between heterogeneous components.\n\nThe system utilizes Protocol Buffers for extremely fast binary serialization, which significantly reduces bandwidth usage compared to JSON formats. This approach allows developers to define robust services via `.proto` files, facilitating the automatic generation of client and server code across multiple programming languages."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-c4": {
     "it": {
-      "body": "Uso di WebSockets o Server-Sent Events (SSE) per permettere al server di inviare dati al client istantaneamente (ad esempio in chat o quotazioni). Permette una comunicazione bidirezionale o unidirezionale a bassa latenza."
+      "body": "La comunicazione Real-time è una modalità di scambio dati in cui le informazioni vengono trasmesse istantaneamente tra server e client. Si usa per implementare funzionalità dinamiche come chat, notifiche push o aggiornamenti di quotazioni finanziarie in tempo reale.\n\nTecnicamente, si basa su protocolli come WebSockets per una connessione bidirezionale persistente o su Server-Sent Events (SSE) per flussi unidirezionali a bassa latenza. Questi strumenti permettono di superare i limiti del classico modello request-response, garantendo un'esperienza utente fluida e reattiva."
     },
     "en": {
-      "body": "Use of WebSockets or Server-Sent Events (SSE) to allow the server to push data to the client instantly, such as in chats or live quotes. It enables low-latency bidirectional or unidirectional communication."
+      "body": "Real-time communication is a data exchange mode where information is transmitted instantly between servers and clients. It is used to implement dynamic features such as live chats, push notifications, or real-time financial market updates within modern web applications.\n\nTechnically, it relies on protocols like WebSockets for persistent bidirectional connections or Server-Sent Events (SSE) for low-latency unidirectional streams. These tools allow developers to bypass the limitations of the classic request-response model, ensuring a fluid and highly responsive user experience."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-ev1": {
     "it": {
-      "body": "Sistemi come RabbitMQ o Kafka che permettono ai servizi di comunicare in modo asincrono tramite messaggi, aumentando la resilienza. Disaccoppiano i produttori dai consumatori per garantire un'elevata tolleranza ai guasti."
+      "body": "Un Message Broker è un software middleware che funge da intermediario per lo scambio di messaggi tra diversi servizi in un sistema distribuito. Si usa per permettere ai componenti di comunicare in modo asincrono, aumentando la resilienza complessiva dell'architettura.\n\nSistemi come RabbitMQ o Kafka disaccoppiano i produttori dai consumatori, garantendo che il sistema continui a funzionare anche se un servizio non è temporaneamente disponibile. Questo modello assicura un'elevata tolleranza ai guasti e una gestione efficiente dei carichi di lavoro variabili nel tempo."
     },
     "en": {
-      "body": "Systems like RabbitMQ or Kafka that allow services to communicate asynchronously via messages, increasing resilience. They decouple producers from consumers to ensure high fault tolerance."
+      "body": "A message broker is a middleware software that acts as an intermediary for exchanging messages between different services in a distributed system. It is used to allow components to communicate asynchronously, thereby increasing the overall resilience of the system architecture.\n\nSystems like RabbitMQ or Kafka decouple producers from consumers, ensuring that the system continues to function even if a service is temporarily unavailable. This model ensures high fault tolerance and efficient management of workloads that fluctuate significantly over time."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-ev2": {
     "it": {
-      "body": "Modello di messaggistica asincrona in cui i mittenti pubblicano messaggi su canali specifici senza conoscere i destinatari. I sottoscrittori ricevono i messaggi di interesse, consentendo un'architettura altamente disaccoppiata."
+      "body": "Il pattern Pub/Sub (Publish/Subscribe) è un modello di messaggistica asincrona in cui i mittenti inviano messaggi senza conoscere i destinatari. Si usa per creare architetture altamente disaccoppiate dove diversi sottoscrittori reagiscono in modo indipendente agli eventi generati.\n\nIn questo schema, i messaggi vengono pubblicati su canali o topic specifici, e chiunque sia interessato può sottoscriversi per riceverli. Questo approccio è fondamentale per scalare applicazioni complesse, poiché permette di aggiungere o rimuovere componenti senza modificare il codice dei produttori di eventi."
     },
     "en": {
-      "body": "Asynchronous messaging pattern where senders publish messages to specific channels without knowing the recipients. Subscribers receive messages of interest, enabling a highly decoupled architecture."
+      "body": "The Pub/Sub (Publish/Subscribe) pattern is an asynchronous messaging model where senders transmit messages without knowing the specific recipients. It is used to build highly decoupled architectures where various subscribers react independently to generated events.\n\nIn this scheme, messages are published to specific channels or topics, and any interested party can subscribe to receive them. This approach is essential for scaling complex applications, as it allows developers to add or remove components without modifying the code of the event producers."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-s1": {
     "it": {
-      "body": "Memorizzazione temporanea di dati calcolati o query frequenti in RAM (Redis) per ridurre drasticamente i tempi di risposta. Allevia il carico sul database principale e migliora l'esperienza utente."
+      "body": "Il Caching è una tecnica di memorizzazione temporanea di dati calcolati o query frequenti in una memoria ad alta velocità come la RAM. Si usa per ridurre drasticamente i tempi di risposta delle applicazioni e migliorare l'esperienza utente finale.\n\nStrumenti come Redis permettono di archiviare coppie chiave-valore in memoria, alleviando il carico di lavoro sul database principale. Implementare una strategia di cache efficace è fondamentale per gestire picchi di traffico e ottimizzare le performance di lettura in sistemi ad alto volume."
     },
     "en": {
-      "body": "Temporary storage of calculated data or frequent queries in RAM (e.g., Redis) to dramatically reduce response times. It relieves load on the primary database and improves user experience."
+      "body": "Caching is a technique for the temporary storage of computed data or frequent queries in high-speed memory such as RAM. It is used to drastically reduce application response times and significantly improve the end-user experience.\n\nTools like Redis allow developers to store key-value pairs in memory, alleviating the workload on the primary database. Implementing an effective caching strategy is essential for handling traffic spikes and optimizing read performance in high-volume systems."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-s2": {
     "it": {
-      "body": "Distribuzione del traffico di rete o applicativo su più server backend per ottimizzare l'uso delle risorse. Garantisce la massima disponibilità ed evita che singoli nodi diventino colli di bottiglia."
+      "body": "Il Load Balancing è il processo di distribuzione del traffico di rete o applicativo su più server backend per ottimizzare l'uso delle risorse. Si usa per garantire la massima disponibilità del servizio ed evitare che singoli nodi diventino colli di bottiglia critici.\n\nAttraverso algoritmi come round-robin o least-connections, il bilanciatore di carico instrada le richieste in modo intelligente tra le istanze disponibili. Questo meccanismo è indispensabile per la scalabilità orizzontale, permettendo di gestire un numero crescente di utenti senza compromettere la stabilità del sistema."
     },
     "en": {
-      "body": "Distribution of network or application traffic across multiple backend servers to optimize resource utilization. It ensures maximum availability and prevents individual nodes from becoming bottlenecks."
+      "body": "Load balancing is the process of distributing network or application traffic across multiple backend servers to optimize resource utilization. It is used to ensure maximum service availability and prevent individual nodes from becoming critical bottlenecks.\n\nThrough algorithms like round-robin or least-connections, the load balancer intelligently routes requests among available instances. This mechanism is essential for horizontal scalability, allowing systems to handle an increasing number of users without compromising overall stability."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-s3": {
     "it": {
-      "body": "Uno dei problemi di performance più comuni dove un'applicazione esegue troppe query al database per recuperare dati correlati. Si risolve con tecniche come l'Eager Loading o soluzioni di batching come DataLoader."
+      "body": "Il problema N+1 è una criticità di performance che si verifica quando un'applicazione esegue una query iniziale seguita da N query aggiuntive per recuperare dati correlati. Si usa per identificare inefficienze nel recupero dei dati che rallentano drasticamente le risposte del database.\n\nPer risolvere questo problema, si utilizzano tecniche come l'Eager Loading per pre-caricare le relazioni in una singola query o soluzioni di batching come `DataLoader`. Queste strategie permettono di accorpare le richieste, riducendo il numero di round-trip verso il database e migliorando l'efficienza complessiva."
     },
     "en": {
-      "body": "One of the most common performance issues where an application executes too many database queries to fetch related data. It is resolved using techniques like Eager Loading or batching tools like DataLoader."
+      "body": "The N+1 problem is a performance issue that occurs when an application executes an initial query followed by N additional queries to retrieve related data. It is used to identify data retrieval inefficiencies that significantly slow down database response times.\n\nTo resolve this issue, developers use techniques like Eager Loading to pre-fetch relationships in a single query or batching solutions like `DataLoader`. These strategies allow for grouping requests, reducing the number of round-trips to the database and improving overall system efficiency."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-se1": {
     "it": {
-      "body": "Motori di ricerca 'Full-Text' come Elasticsearch che permettono ricerche veloci e complesse su grandi volumi di dati non strutturati. Offrono funzionalità avanzate di indicizzazione, aggregazione e rilevanza dei risultati."
+      "body": "I Search Engines (motori di ricerca) sono sistemi progettati per indicizzare e recuperare rapidamente grandi volumi di dati non strutturati. Si usano per offrire funzionalità di ricerca avanzata, come la ricerca full-text, che non sarebbero efficienti con un database relazionale standard.\n\nSoluzioni come Elasticsearch permettono di eseguire query complesse, aggregazioni e analisi di rilevanza in tempo reale. Grazie all'indicizzazione invertita, questi motori garantiscono risposte estremamente veloci anche su dataset di dimensioni enormi, rendendoli ideali per piattaforme e-commerce o portali di contenuti."
     },
     "en": {
-      "body": "Full-Text search engines like Elasticsearch that enable fast and complex queries on large volumes of unstructured data. They offer advanced capabilities for indexing, aggregation, and result relevancy."
+      "body": "Search engines are systems designed to index and quickly retrieve large volumes of unstructured data. They are used to provide advanced search capabilities, such as full-text search, which would not be efficient using a standard relational database.\n\nSolutions like Elasticsearch allow developers to perform complex queries, aggregations, and relevance analysis in real-time. Thanks to inverted indexing, these engines guarantee extremely fast responses even on massive datasets, making them ideal for e-commerce platforms or content portals."
     },
     "links": []
   },
   "rest-graphql-api-design-rate-limiting-se2": {
     "it": {
-      "body": "Motore di ricerca ultra-veloce e open-source progettato per offrire un'esperienza di ricerca istantanea e tollerante agli errori di battitura. È semplice da integrare e ottimizzato per l'uso immediato nelle API moderne."
+      "body": "Meilisearch è un motore di ricerca open-source ultra-veloce progettato per offrire un'esperienza di ricerca istantanea e tollerante agli errori di battitura. Si usa per integrare funzionalità di ricerca 'search-as-you-type' nelle API moderne con il minimo sforzo di configurazione.\n\nGrazie alla sua architettura ottimizzata, permette di ottenere risultati pertinenti in pochi millisecondi, migliorando drasticamente l'usabilità dell'interfaccia. È una scelta eccellente per chi cerca una soluzione pronta all'uso, facile da mantenere e altamente performante per applicazioni web di medie dimensioni."
     },
     "en": {
-      "body": "An ultra-fast, open-source search engine designed to provide instant and typo-tolerant search experiences. It is simple to integrate and optimized for out-of-the-box usage in modern APIs."
+      "body": "Meilisearch is an ultra-fast open-source search engine designed to provide an instant, typo-tolerant search experience. It is used to integrate 'search-as-you-type' functionality into modern APIs with minimal configuration effort.\n\nThanks to its optimized architecture, it delivers relevant results in just a few milliseconds, significantly improving interface usability. It is an excellent choice for developers looking for a ready-to-use, easy-to-maintain, and highly performant solution for medium-sized web applications."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-db": {
     "it": {
-      "body": "Analisi approfondita dell'architettura dei database e delle strategie di archiviazione dati. Questo modulo esplora le basi teoriche e pratiche necessarie per gestire volumi crescenti di informazioni con alta affidabilità."
+      "body": "I database sono sistemi organizzati per l'archiviazione, la gestione e il recupero efficiente di grandi volumi di dati strutturati e non. Si usano per garantire la persistenza delle informazioni nelle applicazioni, assicurando che i dati rimangano accessibili e sicuri nel tempo.\n\nNella pratica, l'ingegneria dei database richiede la scelta tra diversi modelli di storage basati sui requisiti di carico. È fondamentale comprendere come l'architettura influenzi l'affidabilità, utilizzando strumenti di gestione per ottimizzare le query e garantire l'integrità dei dati durante le operazioni di lettura e scrittura."
     },
     "en": {
-      "body": "In-depth analysis of database architecture and data storage strategies. This module explores the theoretical and practical foundations required to manage increasing data volumes with high reliability."
+      "body": "Databases are organized systems designed for the storage, management, and efficient retrieval of large volumes of structured and unstructured data. They are used to ensure data persistence within applications, guaranteeing that information remains accessible, consistent, and secure over time.\n\nIn practice, database engineering requires selecting storage models based on specific workload requirements. It is essential to understand how architecture impacts reliability, utilizing management tools to optimize queries and ensure data integrity during read and write operations."
     },
     "links": [],
     "diagram": "graph TD\n    DB[Databases & Storage] --> REL[Relational SQL]\n    DB --> NOSQL[NoSQL Ecosystem]\n    DB --> PERF[Performance & Scalability]\n    \n    REL --> R1[Normalization & Schema Design]\n    REL --> R2[ACID Transactions]\n    REL --> R3[PostgreSQL / MySQL / SQLite]\n    \n    NOSQL --> N1[Document - MongoDB]\n    NOSQL --> N2[KV Store - Redis / Memcached]\n    NOSQL --> N3[Graph - Neo4j / EdgeDB]\n    \n    PERF --> P1[Indexes - B-Tree / Hash]\n    PERF --> P2[Partitioning & Sharding]\n    PERF --> P3[Replication - Master/Slave]\n    PERF --> P4[CAP Theorem]"
   },
   "database-engineering-indexing-redis-caching-rel": {
     "it": {
-      "body": "Studio approfondito dei database relazionali e del linguaggio SQL. Si analizzano le strutture tabellari e le relazioni tra entità per garantire integrità referenziale e coerenza nei dati."
+      "body": "SQL (Structured Query Language) è il linguaggio standard utilizzato per interagire con i sistemi di database relazionali (RDBMS). Si usa per definire, manipolare e interrogare strutture tabellari, garantendo l'integrità referenziale tra entità correlate.\n\nNel lavoro quotidiano, si utilizzano comandi come `SELECT`, `JOIN` e `UPDATE` per gestire dati complessi. La progettazione efficace di tabelle e chiavi esterne è cruciale per mantenere la coerenza logica, permettendo al database di gestire relazioni rigorose tra i vari record in modo performante."
     },
     "en": {
-      "body": "Deep study of relational databases and the SQL language. We analyze tabular structures and relationships between entities to ensure referential integrity and data consistency."
+      "body": "SQL (Structured Query Language) is the standard language used to interact with Relational Database Management Systems (RDBMS). It is used to define, manipulate, and query tabular structures, ensuring strict referential integrity between related entities within the system.\n\nIn daily development, engineers use commands like `SELECT`, `JOIN`, and `UPDATE` to manage complex datasets. Effective design of tables and foreign keys is crucial for maintaining logical consistency, allowing the database to handle strict relationships between records efficiently."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-nosql": {
     "it": {
-      "body": "Esplorazione del panorama NoSQL, focalizzata sulla scalabilità e sulla flessibilità dei modelli dati. Ideale per gestire dati non strutturati o carichi di lavoro ad alta disponibilità."
+      "body": "Il panorama NoSQL (Not Only SQL) comprende database progettati per offrire flessibilità estrema e scalabilità orizzontale rispetto ai modelli relazionali tradizionali. Si usa per gestire dati non strutturati, documenti o grafi, garantendo alta disponibilità in sistemi distribuiti.\n\nQuesti database permettono di scalare facilmente su più nodi, utilizzando modelli come `key-value`, `document` o `wide-column`. La scelta di un sistema NoSQL è ideale quando la velocità di scrittura e la flessibilità dello schema superano la necessità di transazioni ACID rigorose."
     },
     "en": {
-      "body": "Exploration of the NoSQL landscape, focusing on scalability and data model flexibility. It is ideal for managing unstructured data or high-availability workloads."
+      "body": "The NoSQL (Not Only SQL) ecosystem consists of databases designed to offer extreme flexibility and horizontal scalability compared to traditional relational models. It is used to handle unstructured data, documents, or graphs, ensuring high availability in distributed systems.\n\nThese databases allow for easy scaling across multiple nodes, utilizing models like `key-value`, `document`, or `wide-column`. Choosing a NoSQL system is ideal when write speed and schema flexibility outweigh the requirement for strict ACID transactions."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-perf": {
     "it": {
-      "body": "Tecniche avanzate per ottimizzare le prestazioni dei database e gestire la scalabilità verticale o orizzontale. L'obiettivo è garantire tempi di risposta minimi anche sotto carichi intensi."
+      "body": "L'ottimizzazione delle performance dei database è l'insieme di tecniche volte a ridurre la latenza e migliorare il throughput delle interrogazioni. Si usa per garantire tempi di risposta minimi, implementando strategie di indicizzazione e caching per gestire carichi di lavoro intensi.\n\nNella pratica, si analizzano i piani di esecuzione delle query e si utilizzano indici come `B-Tree` o `Hash` per velocizzare le ricerche. La scalabilità orizzontale tramite `sharding` o quella verticale tramite potenziamento hardware sono fondamentali per mantenere l'efficienza sotto stress."
     },
     "en": {
-      "body": "Advanced techniques to optimize database performance and manage vertical or horizontal scalability. The goal is to ensure minimal response times even under heavy loads."
+      "body": "Database performance optimization is the set of techniques aimed at reducing latency and improving query throughput. It is used to ensure minimal response times, implementing indexing and caching strategies to effectively manage heavy workloads and high traffic demands.\n\nIn practice, engineers analyze query execution plans and use indices like `B-Tree` or `Hash` to speed up searches. Horizontal scaling via `sharding` or vertical scaling through hardware upgrades are essential strategies to maintain system efficiency under heavy load."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-r1": {
     "it": {
-      "body": "Principi di normalizzazione per eliminare la ridondanza dei dati. Un design dello schema efficace è fondamentale per mantenere le performance e prevenire anomalie nel database."
+      "body": "La normalizzazione è un processo di progettazione dello schema che mira a ridurre la ridondanza dei dati e prevenire anomalie di aggiornamento. Si usa per organizzare le tabelle in modo logico, garantendo che ogni informazione sia memorizzata in un unico punto.\n\nAttraverso le forme normali, come la `1NF`, `2NF` e `3NF`, si strutturano le relazioni per mantenere l'integrità referenziale. Un design pulito evita duplicazioni inutili, ottimizzando lo spazio di archiviazione e semplificando la manutenzione del database nel lungo periodo."
     },
     "en": {
-      "body": "Normalization principles to eliminate data redundancy. Effective schema design is essential to maintain performance and prevent anomalies within the database."
+      "body": "Normalization is a schema design process aimed at reducing data redundancy and preventing update anomalies. It is used to organize tables logically, ensuring that each piece of information is stored in a single location to maintain data accuracy and consistency.\n\nThrough normal forms, such as `1NF`, `2NF`, and `3NF`, developers structure relations to uphold referential integrity. A clean design avoids unnecessary duplication, optimizing storage space and simplifying database maintenance over the long term."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-r2": {
     "it": {
-      "body": "Atomicità, Consistenza, Isolamento e Durata: le garanzie fondamentali per transazioni database affidabili. Assicurano che le operazioni siano eseguite correttamente anche in caso di errori."
+      "body": "Le proprietà ACID (Atomicità, Consistenza, Isolamento, Durata) rappresentano lo standard di affidabilità per le transazioni nei database relazionali. Si usano per garantire che le operazioni complesse siano eseguite correttamente, mantenendo il database in uno stato valido anche in caso di errori.\n\nL'atomicità assicura che una transazione sia completata interamente o annullata, mentre l'isolamento gestisce l'esecuzione concorrente. Questi principi sono fondamentali per prevenire corruzioni dei dati durante operazioni critiche come trasferimenti bancari o aggiornamenti multipli."
     },
     "en": {
-      "body": "Atomicity, Consistency, Isolation, and Durability: the fundamental guarantees for reliable database transactions. They ensure that operations are executed correctly even in the event of errors."
+      "body": "ACID (Atomicity, Consistency, Isolation, Durability) properties represent the reliability standard for transactions in relational databases. They are used to ensure that complex operations are executed correctly, keeping the database in a valid state even in the event of system failures.\n\nAtomicity ensures a transaction is fully completed or rolled back, while isolation manages concurrent execution. These principles are fundamental to preventing data corruption during critical operations such as financial transfers or multi-step updates."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-r3": {
     "it": {
-      "body": "Panoramica dei principali database relazionali moderni utilizzati in ambiente Node.js. Analizzeremo le differenze operative tra PostgreSQL, MySQL e SQLite per scegliere lo strumento più adatto."
+      "body": "I database relazionali come PostgreSQL, MySQL e SQLite sono sistemi di gestione dati basati su tabelle e relazioni predefinite. Si usano in ambiente Node.js per garantire coerenza e integrità, offrendo strumenti potenti per query complesse e gestione transazionale.\n\nLa scelta tra questi dipende dal caso d'uso: PostgreSQL è preferito per funzionalità avanzate, MySQL per la sua ampia diffusione, e SQLite per applicazioni leggere o embedded. L'uso di ORM come `Prisma` o `Sequelize` facilita l'interazione con questi motori tramite codice JavaScript."
     },
     "en": {
-      "body": "Overview of the primary modern relational databases used in Node.js environments. We will analyze the operational differences between PostgreSQL, MySQL, and SQLite to choose the most suitable tool."
+      "body": "Relational databases like PostgreSQL, MySQL, and SQLite are data management systems based on predefined tables and relationships. They are used in Node.js environments to ensure consistency and integrity, offering powerful tools for complex queries and transactional management.\n\nThe choice depends on the use case: PostgreSQL is preferred for advanced features, MySQL for its widespread adoption, and SQLite for lightweight or embedded applications. Using ORMs like `Prisma` or `Sequelize` simplifies interaction with these engines via JavaScript."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-n1": {
     "it": {
-      "body": "Introduzione a MongoDB, il database orientato ai documenti per eccellenza. Analisi del modello BSON e della flessibilità nello schema per applicazioni moderne."
+      "body": "MongoDB è un database orientato ai documenti che archivia i dati in formato BSON, offrendo una flessibilità superiore rispetto ai modelli tabellari. Si usa per gestire dati non strutturati o in rapida evoluzione, permettendo di modificare lo schema senza migrazioni complesse.\n\nGrazie alla sua natura `schemaless`, è ideale per applicazioni web moderne dove la struttura dei dati cambia frequentemente. Gli sviluppatori utilizzano driver come `mongoose` per modellare i dati, sfruttando indici e aggregazioni per eseguire query potenti su collezioni di documenti."
     },
     "en": {
-      "body": "Introduction to MongoDB, the premier document-oriented database. Analysis of the BSON model and schema flexibility for modern applications."
+      "body": "MongoDB is a document-oriented database that stores data in BSON format, offering superior flexibility compared to traditional tabular models. It is used to manage unstructured or rapidly evolving data, allowing schema modifications without the need for complex migrations.\n\nDue to its `schemaless` nature, it is ideal for modern web applications where data structures change frequently. Developers use drivers like `mongoose` to model data, leveraging indices and aggregation pipelines to perform powerful queries across document collections."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-n2": {
     "it": {
-      "body": "Utilizzo di database chiave-valore per il caching ad alte prestazioni. Redis e Memcached sono essenziali per ridurre la latenza e alleggerire il carico sui database principali."
+      "body": "I database chiave-valore (KV Store) come Redis e Memcached sono sistemi di archiviazione in memoria ottimizzati per la velocità. Si usano per il caching di dati ad alta frequenza, riducendo drasticamente la latenza e il carico sui database principali.\n\nRedis supporta strutture dati complesse come `strings`, `hashes` e `lists`, rendendolo perfetto per gestire sessioni utente o code di messaggi. L'integrazione di un layer di cache permette di servire risposte quasi istantanee, migliorando significativamente l'esperienza utente globale."
     },
     "en": {
-      "body": "Usage of key-value databases for high-performance caching. Redis and Memcached are essential for reducing latency and offloading the burden from primary databases."
+      "body": "Key-value stores like Redis and Memcached are in-memory storage systems optimized for extreme speed. They are used for caching high-frequency data, drastically reducing latency and alleviating the load on primary databases by serving requests from memory.\n\nRedis supports complex data structures like `strings`, `hashes`, and `lists`, making it perfect for managing user sessions or message queues. Integrating a caching layer allows for near-instant responses, significantly improving the overall user experience."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-n3": {
     "it": {
-      "body": "Database ottimizzati per gestire relazioni complesse tra nodi, ideali per social network o motori di raccomandazione. Permettono di interrogare collegamenti intricati con grande efficienza."
+      "body": "I database a grafo sono motori ottimizzati per memorizzare e interrogare relazioni complesse tra entità collegate. Si usano in scenari come social network, motori di raccomandazione o analisi di frodi, dove le connessioni tra i dati sono importanti quanto i dati stessi.\n\nA differenza dei database relazionali, i grafi utilizzano nodi e archi per rappresentare le relazioni, rendendo le query di profondità molto efficienti. Strumenti come `Neo4j` permettono di navigare tra le connessioni con linguaggi dedicati, superando i limiti delle `JOIN` ricorsive."
     },
     "en": {
-      "body": "Databases optimized for managing complex relationships between nodes, ideal for social networks or recommendation engines. They allow querying intricate connections with great efficiency."
+      "body": "Graph databases are engines optimized for storing and querying complex relationships between connected entities. They are used in scenarios like social networks, recommendation engines, or fraud detection, where connections between data are as important as the data itself.\n\nUnlike relational databases, graph systems use nodes and edges to represent relationships, making deep-link queries highly efficient. Tools like `Neo4j` allow developers to navigate connections using dedicated languages, overcoming the performance limitations of recursive `JOIN` operations."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-p1": {
     "it": {
-      "body": "Strutture dati (come B-Tree) che velocizzano il recupero dei dati a costo di un piccolo overhead in scrittura. Comprendere gli indici è vitale per ottimizzare le query SQL."
+      "body": "Database Indexing è una tecnica di ottimizzazione che utilizza strutture dati specializzate, come i B-Tree, per velocizzare drasticamente il recupero dei record. Si usa per ridurre il tempo di esecuzione delle query SQL evitando scansioni complete delle tabelle, migliorando così le performance complessive del sistema.\n\nNella pratica, l'applicazione di un indice su una colonna specifica permette al database di trovare i dati in tempo logaritmico anziché lineare. Bisogna però considerare che ogni indice aggiuntivo comporta un leggero overhead durante le operazioni di scrittura, poiché il database deve aggiornare la struttura dati a ogni `INSERT` o `UPDATE` eseguito."
     },
     "en": {
-      "body": "Data structures (such as B-Trees) that speed up data retrieval at the cost of a small write overhead. Understanding indexes is vital to optimize SQL queries."
+      "body": "Database Indexing is an optimization technique that employs specialized data structures, such as B-Trees, to drastically accelerate record retrieval. It is used to reduce the execution time of SQL queries by avoiding full table scans, thereby significantly enhancing the overall performance of the database system.\n\nIn practice, applying an index to a specific column allows the database to locate data in logarithmic time rather than linear time. Developers must balance this with the fact that every additional index introduces a slight overhead during write operations, as the database must update the underlying structure with every `INSERT` or `UPDATE` performed."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-p2": {
     "it": {
-      "body": "Tecnica di scalabilità orizzontale che divide i dati su più server diversi (shard) per gestire carichi enormi. Permette di distribuire il traffico e superare i limiti di un singolo nodo."
+      "body": "Lo Sharding è una tecnica di scalabilità orizzontale che consiste nel suddividere un database di grandi dimensioni in porzioni più piccole e gestibili, chiamate shard, distribuite su più server. Si usa per gestire carichi di traffico enormi e superare i limiti fisici di archiviazione e calcolo di un singolo nodo database.\n\nImplementare lo sharding richiede una strategia di partizionamento intelligente, basata su chiavi come `user_id` o `region`, per garantire una distribuzione uniforme dei dati. Questo approccio permette di scalare il sistema in modo lineare, ma introduce complessità nella gestione delle query cross-shard e nella coerenza dei dati distribuiti."
     },
     "en": {
-      "body": "Horizontal scaling technique that divides data across multiple different servers (shards) to manage massive loads. It allows for distributing traffic and overcoming the limits of a single node."
+      "body": "Sharding is a horizontal scaling technique that involves partitioning a large database into smaller, manageable segments called shards, which are distributed across multiple servers. It is used to handle massive traffic loads and overcome the physical storage and computational limitations inherent to a single database node.\n\nImplementing sharding requires an intelligent partitioning strategy, often based on keys like `user_id` or `region`, to ensure an even distribution of data. This approach allows the system to scale linearly, though it introduces significant complexity regarding cross-shard query management and maintaining consistency across distributed nodes."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-p3": {
     "it": {
-      "body": "Copia dei dati su più nodi per garantire alta disponibilità e bilanciamento del carico di lettura. La replica protegge i dati contro i guasti hardware e migliora la scalabilità."
+      "body": "La Replication è un processo di copia dei dati da un database primario verso uno o più nodi secondari per garantire alta disponibilità e tolleranza ai guasti. Si usa per migliorare le performance di lettura distribuendo il carico su più repliche e per proteggere l'integrità dei dati in caso di malfunzionamento hardware.\n\nNel lavoro quotidiano, si configura spesso una topologia master-slave dove le operazioni di scrittura avvengono sul nodo principale, mentre le letture vengono bilanciate tra le repliche. È fondamentale monitorare il lag di replica per assicurarsi che i dati letti dai nodi secondari siano sempre aggiornati e coerenti con lo stato del database primario."
     },
     "en": {
-      "body": "Copying data across multiple nodes to ensure high availability and read load balancing. Replication protects data against hardware failures and improves scalability."
+      "body": "Replication is the process of copying data from a primary database to one or more secondary nodes to ensure high availability and fault tolerance. It is used to improve read performance by distributing the load across multiple replicas and to safeguard data integrity in the event of hardware failure or unexpected downtime.\n\nIn daily operations, engineers typically configure a master-slave topology where write operations occur on the primary node, while reads are load-balanced across replicas. It is crucial to monitor replication lag to ensure that the data retrieved from secondary nodes remains consistent with the state of the primary database."
     },
     "links": []
   },
   "database-engineering-indexing-redis-caching-p4": {
     "it": {
-      "body": "Teorema che afferma che un sistema distribuito non può garantire contemporaneamente Consistenza, Disponibilità e Tolleranza alle Partizioni. Guida le decisioni architetturali cruciali."
+      "body": "Il CAP Theorem (Consistency, Availability, Partition Tolerance) è un principio fondamentale che afferma come un sistema distribuito non possa garantire contemporaneamente più di due delle tre proprietà elencate. Si usa per guidare le scelte architetturali critiche durante la progettazione di sistemi backend scalabili e resilienti.\n\nIn caso di partizione di rete, un sistema deve scegliere tra mantenere la coerenza dei dati, rifiutando potenzialmente le richieste, o garantire la disponibilità, rischiando di servire dati obsoleti. Comprendere questo trade-off è essenziale quando si scelgono database come `MongoDB` o `Cassandra` in base ai requisiti specifici di business del progetto."
     },
     "en": {
-      "body": "Theorem stating that a distributed system cannot simultaneously guarantee Consistency, Availability, and Partition Tolerance. It guides crucial architectural decisions."
+      "body": "The CAP Theorem (Consistency, Availability, Partition Tolerance) is a foundational principle stating that a distributed system cannot simultaneously guarantee more than two out of the three listed properties. It is used to guide critical architectural decisions during the design of scalable and resilient backend systems.\n\nIn the event of a network partition, a system must choose between maintaining data consistency, potentially rejecting requests, or ensuring availability, risking the delivery of stale data. Understanding this trade-off is essential when selecting databases like `MongoDB` or `Cassandra` based on the specific business requirements of the project."
     },
     "links": []
   },
   "jwt-oauth2-rbac-session-hardening-au": {
     "it": {
-      "body": "Studio dei meccanismi di autenticazione per proteggere le risorse backend. Analizzeremo protocolli moderni come JWT e OAuth2 per garantire accessi sicuri e controllati."
+      "body": "L'Authentication (autenticazione) è il processo di verifica dell'identità di un utente o di un servizio che tenta di accedere a una risorsa protetta. Si usa per garantire che solo gli utenti autorizzati possano interagire con le API backend, proteggendo così i dati sensibili da accessi non autorizzati.\n\nPer implementare sistemi robusti, si utilizzano protocolli moderni come `JWT` o `OAuth2` che permettono di gestire le sessioni in modo sicuro e scalabile. La corretta configurazione di questi meccanismi è vitale per prevenire attacchi comuni e assicurare che ogni richiesta sia correttamente validata prima di essere processata dal server."
     },
     "en": {
-      "body": "Study of authentication mechanisms to protect backend resources. We will analyze modern protocols like JWT and OAuth2 to ensure secure and controlled access."
+      "body": "Authentication is the process of verifying the identity of a user or service attempting to access a protected resource. It is used to ensure that only authorized entities can interact with backend APIs, thereby protecting sensitive data from unauthorized access and potential security breaches.\n\nTo implement robust systems, developers utilize modern protocols like `JWT` or `OAuth2` which allow for secure and scalable session management. The correct configuration of these mechanisms is vital to prevent common attacks and ensure that every incoming request is properly validated before being processed by the server."
     },
     "links": [],
     "diagram": "graph LR\n    AU[Authentication] --> JW[JWT]\n    AU --> SE[Sessions]\n    AU --> OA[OAuth2 / OIDC]\n    JW --> ST[Stateless]\n    SE --> HT[HTTP Only Cookies]"
   },
   "jwt-oauth2-rbac-session-hardening-jw": {
     "it": {
-      "body": "Standard compatto per scambiare informazioni in modo sicuro tra le parti come oggetto JSON, spesso usato per l'autenticazione stateless."
+      "body": "JWT (JSON Web Token) è uno standard aperto (RFC 7519) che definisce un modo compatto e autosufficiente per trasmettere informazioni in modo sicuro tra le parti come oggetto JSON. Si usa principalmente per l'autenticazione stateless, permettendo al server di verificare l'identità dell'utente senza dover consultare un database.\n\nIl token è composto da tre parti: header, payload e signature, quest'ultima generata tramite algoritmi come `HMAC` o `RSA`. È fondamentale firmare i token con una chiave segreta robusta e includere una data di scadenza (`exp`) per limitare la finestra di esposizione in caso di intercettazione del token."
     },
     "en": {
-      "body": "A compact standard for securely transmitting information between parties as a JSON object, commonly used for stateless authentication."
+      "body": "JWT (JSON Web Token) is an open standard (RFC 7519) that defines a compact and self-contained way to securely transmit information between parties as a JSON object. It is primarily used for stateless authentication, allowing the server to verify a user's identity without needing to query a database for every single request.\n\nThe token consists of three parts: header, payload, and signature, the latter being generated using algorithms like `HMAC` or `RSA`. It is critical to sign tokens with a strong secret key and include an expiration claim (`exp`) to limit the exposure window in case of token interception."
     },
     "links": []
   },
   "jwt-oauth2-rbac-session-hardening-se": {
     "it": {
-      "body": "Gestione dello stato di autenticazione sul lato server memorizzando i dati di sessione in database o store in-memory come Redis. Un identificatore unico di sessione viene inviato al client tramite cookie per convalidare le richieste successive."
+      "body": "Le Sessions (sessioni) rappresentano lo stato di autenticazione di un utente memorizzato lato server, associato a un identificatore univoco inviato al client. Si usano per mantenere il contesto dell'utente durante la navigazione, permettendo al backend di riconoscere le richieste successive senza richiedere nuove credenziali.\n\nSpesso i dati di sessione vengono salvati in store in-memory ad alte prestazioni come `Redis` per garantire una latenza minima. Il client riceve un identificatore tramite un cookie, che viene inviato automaticamente ad ogni richiesta HTTP, permettendo al server di validare la sessione e recuperare i permessi associati all'utente."
     },
     "en": {
-      "body": "Server-side authentication state management by storing session data in databases or in-memory stores like Redis. A unique session identifier is sent to the client via cookies to validate subsequent requests."
+      "body": "Sessions represent the authentication state of a user stored on the server side, linked to a unique identifier sent to the client. They are used to maintain user context during navigation, allowing the backend to recognize subsequent requests without requiring the user to re-authenticate or provide credentials repeatedly.\n\nSession data is frequently stored in high-performance in-memory stores like `Redis` to ensure minimal latency. The client receives an identifier via a cookie, which is automatically sent with every HTTP request, enabling the server to validate the session and retrieve the permissions associated with the user."
     },
     "links": []
   },
   "jwt-oauth2-rbac-session-hardening-oa": {
     "it": {
-      "body": "Protocollo standard di settore per l'autorizzazione delegata, usato per consentire a terze parti di accedere alle risorse senza condividere le credenziali."
+      "body": "OAuth2 è un protocollo standard di settore per l'autorizzazione delegata che permette a un'applicazione di accedere alle risorse di un utente su un altro servizio senza condividere le credenziali. Si usa per integrare servizi di terze parti, come il login tramite Google o GitHub, garantendo un accesso limitato e sicuro.\n\nIl flusso tipico prevede l'ottenimento di un `access_token` dopo che l'utente ha fornito il consenso, il quale viene poi utilizzato per autorizzare le chiamate API. Questo approccio separa le responsabilità di autenticazione e autorizzazione, migliorando la sicurezza complessiva dell'ecosistema applicativo."
     },
     "en": {
-      "body": "An industry-standard protocol for delegated authorization, used to allow third-party applications access to user resources without sharing credentials."
+      "body": "OAuth2 is an industry-standard protocol for delegated authorization that allows an application to access a user's resources on another service without sharing credentials. It is used to integrate third-party services, such as social logins via Google or GitHub, ensuring limited and secure access to user data.\n\nThe typical flow involves obtaining an `access_token` after the user provides consent, which is then used to authorize API calls. This approach effectively separates the responsibilities of authentication and authorization, significantly improving the overall security of the application ecosystem."
     },
     "links": []
   },
   "jwt-oauth2-rbac-session-hardening-st": {
     "it": {
-      "body": "Architettura di autenticazione in cui il server non memorizza dati di sessione, affidandosi a token firmati inviati dal client ad ogni richiesta. Questo approccio semplifica la scalabilità orizzontale dei microservizi e delle API backend."
+      "body": "Stateless Authentication è un'architettura in cui il server non mantiene alcuno stato di sessione, rendendo ogni richiesta indipendente e autosufficiente. Si usa per facilitare la scalabilità orizzontale dei microservizi, poiché qualsiasi istanza del server può processare la richiesta senza dover accedere a un database di sessioni condiviso.\n\nIn questo modello, il client invia un token firmato, solitamente un `JWT`, nell'header `Authorization` di ogni richiesta HTTP. Il server valida la firma crittografica del token per confermare l'identità dell'utente, eliminando la necessità di lookup lato server e migliorando drasticamente le performance in sistemi distribuiti."
     },
     "en": {
-      "body": "An authentication architecture where the server stores no session state, relying on signed tokens sent by the client with each request. This approach simplifies horizontal scaling for microservices and backend APIs."
+      "body": "Stateless Authentication is an architecture where the server maintains no session state, making every request independent and self-contained. It is used to facilitate the horizontal scaling of microservices, as any server instance can process the request without needing to access a shared session database or cache.\n\nIn this model, the client sends a signed token, typically a `JWT`, in the `Authorization` header of every HTTP request. The server validates the token's cryptographic signature to confirm the user's identity, eliminating the need for server-side lookups and significantly improving performance in distributed systems."
     },
     "links": []
   },
   "jwt-oauth2-rbac-session-hardening-ht": {
     "it": {
-      "body": "Flag di sicurezza per cookie che impedisce l'accesso ai dati lato client tramite JavaScript, mitigando il rischio di attacchi XSS. Garantisce che i token di autenticazione sensibili vengano trasmessi esclusivamente attraverso le richieste HTTP."
+      "body": "HTTP Only Cookies sono un flag di sicurezza applicato ai cookie che impedisce l'accesso al loro contenuto tramite script lato client come JavaScript. Si usano per mitigare il rischio di attacchi Cross-Site Scripting (XSS), garantendo che i token di autenticazione sensibili non possano essere rubati da script malevoli.\n\nConfigurando il flag `HttpOnly` insieme a `Secure` e `SameSite`, si crea una barriera protettiva che assicura che il cookie venga inviato solo su connessioni crittografate e non sia accessibile tramite `document.cookie`. Questa pratica è fondamentale per proteggere le sessioni utente in qualsiasi applicazione web moderna."
     },
     "en": {
-      "body": "A security flag for cookies that prevents client-side access via JavaScript, mitigating the risk of XSS attacks. It ensures sensitive authentication tokens are transmitted exclusively through HTTP requests."
+      "body": "HTTP-Only Cookies are a security flag applied to cookies that prevents access to their content via client-side scripts such as JavaScript. They are used to mitigate the risk of Cross-Site Scripting (XSS) attacks, ensuring that sensitive authentication tokens cannot be stolen or manipulated by malicious scripts.\n\nBy configuring the `HttpOnly` flag along with `Secure` and `SameSite`, developers create a protective barrier that ensures the cookie is sent only over encrypted connections and is inaccessible via `document.cookie`. This practice is essential for securing user sessions in any modern web application."
     },
     "links": []
   }

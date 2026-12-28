@@ -1,10 +1,10 @@
 {
   "linux-cli": {
     "it": {
-      "body": "La conoscenza profonda della shell Bash e del file system Linux è fondamentale. Imparerai a gestire permessi, processi, servizi e la configurazione del sistema."
+      "body": "L'amministrazione Linux è la gestione operativa di sistemi basati sul kernel Linux, essenziale per ogni ingegnere DevOps. Si usa per controllare le risorse hardware, gestire i processi di sistema e garantire la sicurezza delle macchine server.\n\nNella pratica, dovrai padroneggiare la shell `bash` per automatizzare task e navigare nel file system. È fondamentale saper configurare i permessi con `chmod`, gestire i servizi tramite `systemd` e monitorare le performance del sistema usando comandi come `top`, `htop` o `netstat` per il debug."
     },
     "en": {
-      "body": "Deep knowledge of the Bash shell and the Linux file system is essential. You will learn to manage permissions, processes, services, and system configuration."
+      "body": "Linux Administration is the operational management of systems based on the Linux kernel, which is essential for every DevOps engineer. It is used to control hardware resources, manage system processes, and ensure the overall security of server environments.\n\nIn practice, you must master the `bash` shell to automate tasks and navigate the file system. It is crucial to configure permissions with `chmod`, manage services via `systemd`, and monitor system performance using commands like `top`, `htop`, or `netstat` for debugging."
     },
     "links": [
       {
@@ -21,10 +21,10 @@
   },
   "networking-basics": {
     "it": {
-      "body": "Comprendere i modelli OSI, TCP/IP e come funzionano i protocolli HTTP/HTTPS è essenziale per il debug delle applicazioni. La conoscenza di DNS e load balancing completa il quadro."
+      "body": "Il networking è l'insieme di protocolli e tecnologie che permettono la comunicazione tra dispositivi in una rete, basandosi su modelli standard come OSI e TCP/IP. Si usa per connettere applicazioni distribuite e garantire che i dati raggiungano correttamente la destinazione.\n\nComprendere il funzionamento di `HTTP/HTTPS`, `DNS` e il load balancing è vitale per il troubleshooting. Dovrai saper analizzare il traffico di rete, configurare le tabelle di routing e gestire i firewall per proteggere le comunicazioni tra i vari microservizi."
     },
     "en": {
-      "body": "Understanding OSI models, TCP/IP, and how HTTP/HTTPS protocols work is essential for application debugging. Knowledge of DNS and load balancing completes the picture."
+      "body": "Networking is the set of protocols and technologies that enable communication between devices on a network, based on standard models like OSI and TCP/IP. It is used to connect distributed applications and ensure that data reaches its destination correctly.\n\nUnderstanding how `HTTP/HTTPS`, `DNS`, and load balancing work is vital for troubleshooting. You must know how to analyze network traffic, configure routing tables, and manage firewalls to protect communications between various microservices."
     },
     "links": [
       {
@@ -46,10 +46,10 @@
   },
   "scripting": {
     "it": {
-      "body": "Saper scrivere script in Bash o Python permette di automatizzare attività ripetitive. Questa abilità è il cuore dell'approccio DevOps per eliminare i compiti manuali."
+      "body": "Lo scripting è la scrittura di programmi interpretati per automatizzare attività ripetitive e complesse all'interno di un sistema operativo. Si usa per eliminare l'intervento manuale, riducendo drasticamente il rischio di errori umani durante la gestione dell'infrastruttura.\n\nUtilizzando linguaggi come `Bash` o `Python`, potrai creare script per il backup, la rotazione dei log o il provisioning. L'obiettivo è integrare questi script nelle pipeline di automazione per rendere il workflow di deployment più fluido, affidabile e scalabile nel tempo."
     },
     "en": {
-      "body": "Knowing how to write scripts in Bash or Python allows you to automate repetitive tasks. This skill is at the heart of the DevOps approach to eliminate manual work."
+      "body": "Scripting is the writing of interpreted programs to automate repetitive and complex tasks within an operating system. It is used to eliminate manual intervention, drastically reducing the risk of human error during infrastructure management.\n\nUsing languages like `Bash` or `Python`, you can create scripts for backups, log rotation, or provisioning. The goal is to integrate these scripts into automation pipelines to make the deployment workflow more fluid, reliable, and scalable over time."
     },
     "links": [
       {
@@ -71,10 +71,10 @@
   },
   "docker": {
     "it": {
-      "body": "Docker permette di isolare le applicazioni in container leggeri, garantendo coerenza tra gli ambienti di sviluppo e produzione."
+      "body": "Docker è una piattaforma di containerizzazione che permette di impacchettare applicazioni e le loro dipendenze in unità isolate chiamate container. Si usa per garantire coerenza totale tra gli ambienti di sviluppo, test e produzione, eliminando il problema del 'funziona sulla mia macchina'.\n\nIl flusso di lavoro prevede la scrittura di un `Dockerfile` per definire l'immagine, seguita dal comando `docker build` per crearla. Successivamente, si utilizzano `docker run` o `docker-compose` per orchestrare i servizi in modo semplice e riproducibile."
     },
     "en": {
-      "body": "Docker allows for isolating applications into lightweight containers, ensuring consistency between development and production environments."
+      "body": "Docker is a containerization platform that allows you to package applications and their dependencies into isolated units called containers. It is used to ensure total consistency across development, test, and production environments, eliminating the 'it works on my machine' problem.\n\nThe workflow involves writing a `Dockerfile` to define the image, followed by the `docker build` command to create it. Subsequently, you use `docker run` or `docker-compose` to orchestrate services in a simple and reproducible way."
     },
     "links": [
       {
@@ -91,10 +91,10 @@
   },
   "iac-terraform": {
     "it": {
-      "body": "Strumenti come Terraform permettono di definire l'infrastruttura tramite codice, rendendola versionabile, riproducibile e facile da scalare."
+      "body": "L'infrastruttura come codice (IaC) è la pratica di gestire e configurare i data center tramite file di definizione leggibili dalla macchina. Si usa per rendere l'infrastruttura versionabile, riproducibile e facilmente scalabile in ambienti cloud complessi.\n\nStrumenti come `Terraform` permettono di dichiarare le risorse desiderate tramite file `.tf`. Eseguendo `terraform plan` e `terraform apply`, il sistema allinea automaticamente lo stato dell'infrastruttura reale alla configurazione desiderata, garantendo precisione e rapidità nei rilasci."
     },
     "en": {
-      "body": "Tools like Terraform allow you to define infrastructure through code, making it versionable, reproducible, and easy to scale."
+      "body": "Infrastructure as Code (IaC) is the practice of managing and configuring data centers using machine-readable definition files. It is used to make infrastructure versionable, reproducible, and easily scalable in complex cloud environments.\n\nTools like `Terraform` allow you to declare desired resources using `.tf` files. By running `terraform plan` and `terraform apply`, the system automatically aligns the state of the real infrastructure to the desired configuration, ensuring precision and speed in releases."
     },
     "links": [
       {
@@ -111,10 +111,10 @@
   },
   "configuration-management": {
     "it": {
-      "body": "Strumenti come Ansible sono utilizzati per gestire le configurazioni dei server su larga scala. È spesso facoltativo in contesti cloud-native, ma utile per server legacy."
+      "body": "La gestione della configurazione è il processo di mantenimento dei sistemi informatici, server e software in uno stato desiderato e coerente. Si usa per automatizzare la configurazione su larga scala, assicurando che tutti i nodi siano aggiornati e conformi agli standard aziendali.\n\nSebbene in contesti cloud-native si preferiscano immagini immutabili, strumenti come `Ansible` restano fondamentali per gestire server legacy. Attraverso l'uso di `playbooks` in formato YAML, è possibile definire lo stato finale del sistema in modo dichiarativo e idempotente."
     },
     "en": {
-      "body": "Tools like Ansible are used to manage server configurations at scale. This is often optional in cloud-native contexts, but useful for legacy servers."
+      "body": "Configuration management is the process of maintaining computer systems, servers, and software in a desired and consistent state. It is used to automate configuration at scale, ensuring that all nodes are up-to-date and compliant with company standards.\n\nAlthough immutable images are preferred in cloud-native contexts, tools like `Ansible` remain fundamental for managing legacy servers. Through the use of YAML-based `playbooks`, it is possible to define the final state of the system in a declarative and idempotent way."
     },
     "links": [
       {
@@ -131,10 +131,10 @@
   },
   "git": {
     "it": {
-      "body": "Git è lo standard industriale per la gestione del codice sorgente. È fondamentale comprendere i flussi di lavoro (gitflow) e la gestione dei merge."
+      "body": "Git è un sistema di controllo versione distribuito utilizzato per tracciare le modifiche al codice sorgente durante lo sviluppo software. Si usa per gestire la collaborazione tra più sviluppatori, permettendo di mantenere uno storico delle modifiche e gestire i conflitti in modo efficiente.\n\nÈ fondamentale padroneggiare comandi come `git commit`, `git push` e `git merge` per gestire i flussi di lavoro. Comprendere strategie come `gitflow` o il branching model aiuta a mantenere il repository pulito e a facilitare l'integrazione continua del codice."
     },
     "en": {
-      "body": "Git is the industry standard for source code management. It is crucial to understand workflows (gitflow) and merge management."
+      "body": "Git is a distributed version control system used to track changes to source code during software development. It is used to manage collaboration among multiple developers, allowing you to maintain a history of changes and handle conflicts efficiently.\n\nIt is essential to master commands like `git commit`, `git push`, and `git merge` to manage workflows. Understanding strategies like `gitflow` or branching models helps keep the repository clean and facilitates the continuous integration of code."
     },
     "links": [
       {
@@ -151,10 +151,10 @@
   },
   "cicd-tools": {
     "it": {
-      "body": "Automatizzare il testing e il deploy tramite Jenkins, GitHub Actions o GitLab CI riduce il rischio di errori umani. Il focus è sulla velocità e la sicurezza dei rilasci."
+      "body": "L'automazione CI/CD (Continuous Integration/Continuous Deployment) è un metodo per distribuire frequentemente le applicazioni introducendo automazione nelle fasi di sviluppo. Si usa per ridurre il rischio di errori umani, velocizzare il rilascio di nuove funzionalità e garantire la qualità del software.\n\nUtilizzando strumenti come `Jenkins`, `GitHub Actions` o `GitLab CI`, si definiscono pipeline che eseguono automaticamente test unitari, build e deploy. Questo approccio assicura che ogni modifica al codice sia validata prima di arrivare in produzione."
     },
     "en": {
-      "body": "Automating testing and deployment via Jenkins, GitHub Actions, or GitLab CI reduces the risk of human error. The focus is on release speed and security."
+      "body": "CI/CD (Continuous Integration/Continuous Deployment) automation is a method to frequently deliver applications by introducing automation into the development stages. It is used to reduce the risk of human error, speed up the release of new features, and ensure software quality.\n\nUsing tools like `Jenkins`, `GitHub Actions`, or `GitLab CI`, you define pipelines that automatically execute unit tests, builds, and deployments. This approach ensures that every change to the code is validated before reaching production."
     },
     "links": [
       {
@@ -171,10 +171,10 @@
   },
   "kubernetes": {
     "it": {
-      "body": "Kubernetes è diventato lo standard per gestire container in produzione. Include concetti come Pod, Deployment, Service e Ingress controller."
+      "body": "Kubernetes è una piattaforma di orchestrazione open source progettata per automatizzare il deployment, lo scaling e la gestione di applicazioni containerizzate. Si usa per gestire cluster di container in produzione, garantendo alta disponibilità, bilanciamento del carico e autoriparazione.\n\nIl sistema si basa su oggetti come `Pod`, `Deployment` e `Service` definiti tramite file YAML. Utilizzando `kubectl`, gli ingegneri possono interagire con il cluster per monitorare lo stato dei container e gestire le configurazioni di rete tramite gli `Ingress` controller."
     },
     "en": {
-      "body": "Kubernetes has become the standard for managing containers in production. It includes concepts like Pods, Deployments, Services, and Ingress controllers."
+      "body": "Kubernetes is an open-source orchestration platform designed to automate the deployment, scaling, and management of containerized applications. It is used to manage container clusters in production, ensuring high availability, load balancing, and self-healing.\n\nThe system is based on objects like `Pod`, `Deployment`, and `Service` defined via YAML files. Using `kubectl`, engineers can interact with the cluster to monitor the state of containers and manage network configurations through `Ingress` controllers."
     },
     "links": [
       {
@@ -191,10 +191,10 @@
   },
   "cloud-providers": {
     "it": {
-      "body": "Imparare le basi di AWS, Azure o GCP è vitale. Molti architetture utilizzano servizi gestiti per ridurre l'overhead operativo."
+      "body": "I Cloud Provider sono piattaforme di cloud computing che offrono risorse IT on-demand tramite internet, eliminando la necessità di gestire infrastrutture fisiche in locale. Si usano per scalare rapidamente le applicazioni, ridurre i costi operativi e delegare la manutenzione hardware a terze parti specializzate.\n\nNella pratica, imparare le basi di AWS, Azure o GCP è vitale per un DevOps Engineer moderno. Molte architetture aziendali sfruttano servizi gestiti come `RDS`, `S3` o `Cloud Run` per ridurre l'overhead operativo, permettendo al team di concentrarsi esclusivamente sulla logica di business e sull'ottimizzazione del deployment."
     },
     "en": {
-      "body": "Learning the basics of AWS, Azure, or GCP is vital. Most architectures use managed services to reduce operational overhead."
+      "body": "Cloud Providers are cloud computing platforms that provide on-demand IT resources over the internet, removing the need to manage physical local infrastructure. They are used to scale applications rapidly, reduce operational costs, and delegate hardware maintenance to specialized third-party providers.\n\nIn practice, learning the fundamentals of AWS, Azure, or GCP is vital for a modern DevOps Engineer. Many enterprise architectures leverage managed services like `RDS`, `S3`, or `Cloud Run` to reduce operational overhead, allowing the team to focus exclusively on business logic and deployment optimization."
     },
     "links": [
       {
@@ -211,10 +211,10 @@
   },
   "monitoring-logging": {
     "it": {
-      "body": "Per capire cosa succede in un sistema distribuito servono metriche e log. Strumenti come Prometheus, Grafana e stack ELK sono fondamentali per la diagnostica."
+      "body": "Il monitoraggio e il logging rappresentano l'insieme di pratiche e strumenti utilizzati per osservare lo stato di salute e le prestazioni di un sistema distribuito. Si usano per identificare colli di bottiglia, rilevare anomalie in tempo reale e facilitare il debugging rapido durante incidenti critici.\n\nPer capire cosa succede in un sistema distribuito servono metriche e log dettagliati. Strumenti come `Prometheus` per le serie temporali, `Grafana` per la visualizzazione dei dati e lo stack `ELK` (Elasticsearch, Logstash, Kibana) sono fondamentali per la diagnostica avanzata e per garantire la stabilità operativa dell'infrastruttura."
     },
     "en": {
-      "body": "To understand what is happening in a distributed system, metrics and logs are needed. Tools like Prometheus, Grafana, and the ELK stack are crucial for diagnostics."
+      "body": "Monitoring and logging represent the set of practices and tools used to observe the health and performance of a distributed system. They are used to identify bottlenecks, detect anomalies in real-time, and facilitate rapid debugging during critical production incidents.\n\nTo understand what happens in a distributed system, detailed metrics and logs are essential. Tools like `Prometheus` for time-series data, `Grafana` for data visualization, and the `ELK` stack (Elasticsearch, Logstash, Kibana) are fundamental for advanced diagnostics and ensuring the operational stability of the infrastructure."
     },
     "links": [
       {
@@ -231,10 +231,10 @@
   },
   "devsecops": {
     "it": {
-      "body": "Integrare la sicurezza nel ciclo di vita dello sviluppo tramite scansioni delle vulnerabilità e gestione dei segreti è una priorità crescente."
+      "body": "La sicurezza (DevSecOps) è l'integrazione delle pratiche di sicurezza all'interno dell'intero ciclo di vita dello sviluppo software, promuovendo una cultura di responsabilità condivisa. Si usa per identificare e mitigare le vulnerabilità fin dalle prime fasi del codice, garantendo che la protezione sia parte integrante della pipeline di automazione.\n\nIntegrare la sicurezza tramite scansioni automatizzate delle vulnerabilità e una gestione rigorosa dei segreti è una priorità crescente. L'adozione di strumenti per il `secret management` e l'analisi statica del codice `SAST` permette di prevenire attacchi comuni, proteggendo l'integrità dei dati e la conformità normativa dell'intero sistema."
     },
     "en": {
-      "body": "Integrating security into the development lifecycle through vulnerability scanning and secret management is a growing priority."
+      "body": "Security (DevSecOps) is the integration of security practices within the entire software development lifecycle, promoting a culture of shared responsibility. It is used to identify and mitigate vulnerabilities from the earliest code stages, ensuring that protection is an integral part of the automation pipeline.\n\nIntegrating security through automated vulnerability scanning and rigorous secret management is a growing priority. Adopting tools for `secret management` and static code analysis `SAST` allows teams to prevent common attacks, protecting data integrity and ensuring regulatory compliance across the entire system."
     },
     "links": [
       {
@@ -248,5 +248,14 @@
         "kind": "wiki"
       }
     ]
+  },
+  "configuration-management-ansible": {
+    "it": {
+      "body": "Ansible è uno strumento di automazione IT open source che permette di configurare sistemi, distribuire software e orchestrare task complessi. Si usa per eliminare la configurazione manuale dei server, rendendo l'infrastruttura gestibile tramite codice semplice e leggibile.\n\nIl suo funzionamento si basa su `playbooks` scritti in YAML che descrivono le attività da eseguire sui nodi remoti tramite SSH. Grazie alla sua architettura agentless, non richiede l'installazione di software aggiuntivo sui target, semplificando enormemente la manutenzione."
+    },
+    "en": {
+      "body": "Ansible is an open-source IT automation tool that allows you to configure systems, deploy software, and orchestrate complex tasks. It is used to eliminate manual server configuration, making infrastructure manageable through simple and readable code.\n\nIts operation is based on YAML-written `playbooks` that describe the tasks to be performed on remote nodes via SSH. Thanks to its agentless architecture, it does not require the installation of additional software on target machines, greatly simplifying maintenance."
+    },
+    "links": []
   }
 }
