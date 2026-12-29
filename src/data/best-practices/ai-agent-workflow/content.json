@@ -1,0 +1,142 @@
+{
+  "aiw-markdown-specs": {
+    "it": {
+      "body": "Una **Specifica Markdown** (mini-PRD o file in `docs/`) è il documento breve che descrive obiettivo, flussi utente, file coinvolti e criteri di accettazione prima di far scrivere codice a qualsiasi agente. Si usa per eliminare l’ambiguità e allineare uomo e AI sulla stessa definizione di \"fatto\".\n\nNella pratica basta una pagina ben strutturata con elenco puntato dei casi d’uso, comportamenti limite e cosa NON toccare: ogni turno dell’agente diventa mirato, verificabile e privo di divagazioni."
+    },
+    "en": {
+      "body": "A **Markdown Specification** (mini-PRD or `docs/` spec) is a concise document stating the goal, user flows, target files, and acceptance criteria before an agent writes code. It is used to remove ambiguity and align human and AI on the exact definition of done.\n\nIn practice a single focused page listing use cases, edge cases, and explicit out-of-scope boundaries makes every agent turn sharper, faster, and free of unwanted rewrites."
+    },
+    "links": [
+      {
+        "title": "Anthropic — Building Effective Agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-non-negotiables": {
+    "it": {
+      "body": "I **Requisiti Non Negoziabili** sono i vincoli fissi che l’agente non può mai violare: conformità GDPR, responsive mobile `390×844` con zero overflow, font self-hosted, nessuna chiave API lato client e preservazione degli ID esistenti. Si usano per proteggere sicurezza, accessibilità e dati utente in ogni iterazione.\n\nNella pratica dichiararli in modo esplicito all’inizio della specifica (o nei file di regole del repo) impedisce all’AI di introdurre scorciatoie fragili come CDN esterne, `waitForTimeout` o breaking change sugli schemi."
+    },
+    "en": {
+      "body": "**Non-Negotiable Requirements** are hard invariants an agent must never violate: GDPR compliance, zero horizontal overflow on `390×844` mobile, self-hosted fonts, zero client-side secrets, and preserved data IDs. They are used to safeguard security, accessibility, and user data across iterations.\n\nIn practice stating these invariants upfront in specs and repo rule files prevents agents from taking fragile shortcuts like external CDNs, arbitrary sleeps, or breaking schema edits."
+    },
+    "links": [
+      {
+        "title": "AGENTS.md Open Specification",
+        "url": "https://agents.md/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-uml-er-contracts": {
+    "it": {
+      "body": "I **Contratti Dati** (schemi Zod/TypeScript, tabelle SQL e diagrammi UML/ER in Mermaid) definiscono con precisione matematica la forma dei dati scambiati tra UI, API e database. Si usano prima dell’implementazione per evitare disallineamenti tra frontend, backend e storage.\n\nNella pratica, progettare subito lo schema ER o il tipo `RoadmapFrontmatterV2Schema` trasforma il compilatore TypeScript e Zod in un validatore automatico che segnala istantaneamente qualsiasi errore dell’agente."
+    },
+    "en": {
+      "body": "**Data Contracts** (Zod/TypeScript schemas, SQL DDL, and Mermaid UML/ER diagrams) define the exact shape of data moving between UI, APIs, and databases. They are used before coding begins to prevent frontend/backend drift.\n\nIn practice locking down the ER diagram or Zod schema upfront turns TypeScript and runtime validation into an instant automated safety net for every agent edit."
+    },
+    "links": [
+      {
+        "title": "Zod — TypeScript-First Schema Validation",
+        "url": "https://zod.dev/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-paperclip-phases": {
+    "it": {
+      "body": "Il **Pattern Paperclip** consiste nello spezzare un obiettivo grande in piccoli anelli sequenziali e verificabili (es. *1. Schema & dati → 2. Logica pura → 3. UI & responsive → 4. Test & build*), chiudendo ogni anello prima di agganciare il successivo. Si usa per evitare riscritture enormi impossibili da revisionare.\n\nNella pratica ogni fase produce un diff piccolo, comprensibile in 2 minuti e immediatamente testabile: se emerge un problema, sai esattamente quale anello correggere senza buttare via il resto del lavoro."
+    },
+    "en": {
+      "body": "The **Paperclip Pattern** breaks large engineering initiatives into small, closed, verifiable loops (e.g. *1. Schema & data → 2. Pure logic → 3. Responsive UI → 4. Tests & build*), closing each loop before linking the next. It is used to prevent massive, unreviewable diffs.\n\nIn practice each phase produces a tight, 2-minute-reviewable diff backed by tests: if anything breaks, you isolate and fix one link without discarding surrounding progress."
+    },
+    "links": [
+      {
+        "title": "Google Engineering Practices — Small CLs",
+        "url": "https://google.github.io/eng-practices/review/developer/cl-sizes.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-isolate-context": {
+    "it": {
+      "body": "L’**isolamento del contesto e delle responsabilità** assegna a ciascun agente (o sessione) un perimetro netto: ricerca read-only, modifica di un singolo modulo o verifica QA separata. Si usa perché una context window intasata da decine di file irrilevanti o errori vecchi degrada visibilmente la precisione del modello.\n\nNella pratica, quando un’attività cambia fase o il thread supera decine di scambi, riassumi le decisioni prese e riparti con un contesto pulito focalizzato solo sui file realmente necessari."
+    },
+    "en": {
+      "body": "**Context and ownership isolation** gives each agent or session one crisp scope: read-only research, a focused module edit, or independent QA verification. It is used because context windows cluttered with unrelated logs and stale files measurably degrade model accuracy.\n\nIn practice, whenever you switch phases or a thread grows noisy, distill key decisions and continue with a clean, focused context containing only relevant files."
+    },
+    "links": [
+      {
+        "title": "Anthropic — Context Engineering for AI Agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-modular-rules": {
+    "it": {
+      "body": "Le **Regole Modulari** (file dedicati come `.agents/rules/*.md`, `AGENTS.md` e skill per dominio) sostituiscono i prompt monolitici da 500 righe incollati a mano in ogni chat. Si usano per caricare solo le convenzioni pertinenti al compito attivo (es. regole terminale, design system, deploy).\n\nNella pratica mantenere regole corte, versionate nel repository e suddivise per argomento riduce il consumo di token, evita contraddizioni interne e garantisce comportamenti coerenti tra sessioni diverse."
+    },
+    "en": {
+      "body": "**Modular Rules** (focused files like `.agents/rules/*.md`, `AGENTS.md`, and domain skills) replace 500-line mega-prompts copy-pasted into every chat. They are used to load only the conventions relevant to the active task (shell tooling, design system, deployment).\n\nIn practice keeping short, versioned, topic-scoped rules cuts token waste, avoids contradictory instructions, and produces consistent agent behavior across sessions."
+    },
+    "links": [
+      {
+        "title": "AGENTS.md — Modular Instructions",
+        "url": "https://agents.md/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-no-visual-only": {
+    "it": {
+      "body": "La regola **\"Mai fidarsi del solo output visivo\"** impone di non considerare mai completo un task AI solo perché il codice sembra pulito o la pagina si apre senza errori evidenti. Si usa per stanare bug silenziosi: idratazione React rotta, `z-index` invertiti, overflow su smartphone o JSON invalidi.\n\nNella pratica un agente può generare codice sintatticamente perfetto ma con un link rotto o un bottone bloccato da un overlay: solo l’esecuzione di controlli reali in browser e terminale certifica la qualità."
+    },
+    "en": {
+      "body": "The **\"Never trust visual output alone\"** rule forbids declaring an AI task complete simply because the diff looks clean or the page loads at a glance. It is used to uncover silent bugs: broken React hydration, wrong `z-index` stacking, mobile overflow, or invalid JSON.\n\nIn practice an agent can emit spotless-looking code that still hides a dead button or broken route: only real command and browser verification certifies readiness."
+    },
+    "links": [
+      {
+        "title": "Playwright — Best Practices",
+        "url": "https://playwright.dev/docs/best-practices",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-schema-unit-e2e": {
+    "it": {
+      "body": "I **Quality Gate Automatici** combinano tre barriere complementari al termine di ogni ciclo agente: validazione degli schemi (**Zod / TypeScript**), **Unit Test (Vitest)** sulla logica pura e **Playwright E2E** su desktop (`1366×768`) e mobile (`390×844`). Si usano per trasformare la qualità in un fatto misurabile e ripetibile.\n\nNella pratica integrare ogni nuova feature con almeno un’asserzione mirata (es. fit modale, 0px overflow, validità dati) rende la suite sempre più forte ad ogni iterazione."
+    },
+    "en": {
+      "body": "**Automated Quality Gates** combine three complementary checks at the end of every agent loop: schema validation (**Zod / TypeScript**), **Unit Tests (Vitest)** on pure logic, and **Playwright E2E** across desktop (`1366×768`) and mobile (`390×844`). They are used to make quality objective and repeatable.\n\nIn practice pairing every new feature with a targeted assertion (modal fit, 0px overflow, schema check) compounds reliability across iterations."
+    },
+    "links": [
+      {
+        "title": "Vitest Documentation",
+        "url": "https://vitest.dev/guide/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "aiw-build-review-push": {
+    "it": {
+      "body": "La chiusura completa del ciclo prevede `npm run build` con exit code `0`, revisione umana di `git status` e `git diff` (verificando che `.env` e file temporanei siano esclusi) e controllo locale prima del `git push`. Si usa per assicurare che ciò che finisce in produzione sia identico a ciò che è stato testato.\n\nNella pratica seguire questo flusso lineare riduce quasi a zero i deploy falliti su Vercel e mantiene una cronologia Git pulita e leggibile."
+    },
+    "en": {
+      "body": "Closing the loop requires a clean `npm run build` (exit code `0`), human review of `git status` and `git diff` (confirming `.env` and scratch files are excluded), and a local check before `git push`. It is used to guarantee production matches what was verified.\n\nIn practice adhering to this linear pipeline drops broken Vercel deployments near zero and preserves a clean, auditable Git history."
+    },
+    "links": [
+      {
+        "title": "Vercel Docs — Git Deployments",
+        "url": "https://vercel.com/docs/deployments/git",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  SPEC[\"1. Spec (Markdown + ER)\"] --> PLAN[\"2. Plan (Phased Slicing)\"]\n  PLAN --> EXEC[\"3. Agent Execution\"]\n  EXEC --> GATE[\"4. Automated Gate (Zod + Vitest + Playwright + Build)\"]\n  GATE -->|\"Fail\"| EXEC\n  GATE -->|\"Pass\"| REV[\"5. Local Review & Diff\"]\n  REV --> PUSH[\"6. Commit & Push\"]",
+    "personalTip": {
+      "it": "Questo esatto diagramma è il workflow con cui gestisco Dev.Roadmaps: zero push alla cieca, prima passano sempre Zod, Vitest, Build e Playwright.",
+      "en": "This exact pipeline is how Dev.Roadmaps is built and shipped: zero blind pushes — Zod, Vitest, Build, and Playwright always run first."
+    }
+  }
+}

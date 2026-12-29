@@ -1,0 +1,116 @@
+{
+  "sections": [
+    {
+      "id": "mvt-bp-delivery",
+      "title": {
+        "it": "01 · Architettura AI-Native & CI/CD",
+        "en": "01 · AI-Native Architecture & CI/CD"
+      },
+      "personalNote": {
+        "it": "La differenza tra approccio tradizionale e moderno non è usare l’ultima libreria di moda, ma eliminare errori umani ripetitivi su build, deploy, test e ambienti.",
+        "en": "Modern engineering is not about chasing shiny frameworks — it is about eliminating repetitive human mistakes across builds, deploys, testing, and environments."
+      },
+      "topics": [
+        {
+          "id": "mvt-boilerplate-vs-ai",
+          "title": {
+            "it": "1. Boilerplate Manuale vs Architettura AI-Native",
+            "en": "1. Manual Boilerplate vs AI-Native Architecture"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-ftp-vs-cicd",
+          "title": {
+            "it": "2. Deploy Manuale (FTP/Zip) vs CI/CD Dichiarativo",
+            "en": "2. Manual Deploy (FTP/Zip) vs Declarative CI/CD"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-flows-comparison",
+          "title": {
+            "it": "Flusso Tradizionale vs Flusso Moderno",
+            "en": "Traditional vs Modern Workflow Diagram"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "mvt-bp-quality-stack",
+      "title": {
+        "it": "02 · Test, Local-First BaaS & Docs",
+        "en": "02 · Testing, Local-First BaaS & Docs"
+      },
+      "topics": [
+        {
+          "id": "mvt-eyeball-vs-pyramid",
+          "title": {
+            "it": "3. Verifica \"a Occhio\" vs Piramide Automatica",
+            "en": "3. Eyeball Checks vs Automated Test Pyramid"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-monolith-vs-baas",
+          "title": {
+            "it": "4. Backend Monolitico Manuale vs Local-First + BaaS",
+            "en": "4. Hand-Rolled Monolith vs Local-First + BaaS"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-static-vs-repo-docs",
+          "title": {
+            "it": "5. Docs Statici Obsoleti vs Specifiche nel Repo",
+            "en": "5. Stale Static Docs vs Repo Specs & Diagrams"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "mvt-bp-adoption",
+      "title": {
+        "it": "03 · Ambienti & Checklist Pratica",
+        "en": "03 · Environments & Practical Checklist"
+      },
+      "topics": [
+        {
+          "id": "mvt-fragile-vs-reproducible",
+          "title": {
+            "it": "6. Ambienti Fragili vs .env Tipizzati & Lockfile",
+            "en": "6. Fragile Setup vs Typed .env & Lockfiles"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-checklist-immediate",
+          "title": {
+            "it": "Checklist: Cosa Adottare Oggi (Giorno 1)",
+            "en": "Checklist: What to Adopt on Day 1"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "mvt-checklist-scale",
+          "title": {
+            "it": "Checklist: Passo Successivo per Produzione",
+            "en": "Checklist: Next Steps for Production"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "sections": [
+    {
+      "id": "npw-mod-01",
+      "title": {
+        "it": "01 · Fondamentali NPM & package.json",
+        "en": "01 · NPM Fundamentals & package.json"
+      },
+      "personalNote": {
+        "it": "La metà dei problemi sui progetti JS nasce da confusione tra `npm install`, `npm ci`, `^`/`~` e dipendenze sbagliate tra `dependencies` e `devDependencies`. Chiarirli qui ti fa risparmiare ore.",
+        "en": "Half of JS tooling headaches come from mixing up `npm install`, `npm ci`, `^`/`~`, and `dependencies` vs `devDependencies`. Mastering these basics saves hours."
+      },
+      "topics": [
+        {
+          "id": "npm-deps-types",
+          "title": {
+            "it": "dependencies, devDependencies & peerDependencies",
+            "en": "dependencies, devDependencies & peerDependencies"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "npm-semver",
+          "title": {
+            "it": "Semantic Versioning (^, ~ & Exact)",
+            "en": "Semantic Versioning (^, ~ & Exact)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "npm-lock-nodemodules",
+          "title": {
+            "it": "package-lock.json & node_modules/",
+            "en": "package-lock.json & node_modules/"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "npw-mod-02",
+      "title": {
+        "it": "02 · Comandi NPM Indispensabili",
+        "en": "02 · Essential NPM Commands"
+      },
+      "topics": [
+        {
+          "id": "npm-init-install-ci",
+          "title": {
+            "it": "init, install (-D) & npm ci",
+            "en": "init, install (-D) & npm ci"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "npm-run-npx",
+          "title": {
+            "it": "npm run (dev/build/test) & npx",
+            "en": "npm run (dev/build/test) & npx"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "npm-audit-outdated-cache",
+          "title": {
+            "it": "outdated, audit, cache & Script Concatenati",
+            "en": "outdated, audit, cache & Chained Scripts"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "npw-mod-03",
+      "title": {
+        "it": "03 · Setup & Architettura Playwright",
+        "en": "03 · Playwright Setup & Architecture"
+      },
+      "topics": [
+        {
+          "id": "pw-install-setup",
+          "title": {
+            "it": "Installazione & Browser Binaries",
+            "en": "Installation & Browser Binaries"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-config-webserver",
+          "title": {
+            "it": "playwright.config.ts & webServer",
+            "en": "playwright.config.ts & webServer"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-projects-viewports",
+          "title": {
+            "it": "Progetti Desktop (1366×768) & Mobile (390×844)",
+            "en": "Desktop (1366×768) & Mobile (390×844) Projects"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "npw-mod-04",
+      "title": {
+        "it": "04 · Scrivere Test E2E Solidi",
+        "en": "04 · Writing Resilient E2E Tests"
+      },
+      "personalNote": {
+        "it": "Un test E2E ben scritto controlla ciò che vede l’utente, mai le classi Tailwind interne: usa `getByRole`, `getByTestId`, web-first assertions e zero `waitForTimeout`.",
+        "en": "A resilient E2E test checks what users actually experience, never internal Tailwind classes: rely on `getByRole`, `getByTestId`, web-first assertions, and zero `waitForTimeout`."
+      },
+      "topics": [
+        {
+          "id": "pw-locators",
+          "title": {
+            "it": "Locatori Resilienti (Role, Label, TestId)",
+            "en": "Resilient Locators (Role, Label, TestId)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-autowait-vs-timeout",
+          "title": {
+            "it": "Auto-Waiting vs Anti-Pattern waitForTimeout",
+            "en": "Auto-Waiting vs waitForTimeout Anti-Pattern"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-assertions",
+          "title": {
+            "it": "Web-First Assertions UI",
+            "en": "Web-First UI Assertions"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "npw-mod-05",
+      "title": {
+        "it": "05 · Responsive, Navbar & Console Checks",
+        "en": "05 · Responsive, Navbar & Console Checks"
+      },
+      "topics": [
+        {
+          "id": "pw-anti-overflow",
+          "title": {
+            "it": "Test Anti-Overflow Mobile 390×844",
+            "en": "Mobile 390×844 Anti-Overflow Test"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-navbar-collisions",
+          "title": {
+            "it": "Zero Collisioni Navbar & Modali",
+            "en": "Zero Navbar & Modal Collisions"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-console-errors",
+          "title": {
+            "it": "Controllo Errori Console & PageError",
+            "en": "Console & PageError Guards"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "npw-mod-06",
+      "title": {
+        "it": "06 · Debugging, Mocking & CI/CD",
+        "en": "06 · Debugging, Mocking & CI/CD"
+      },
+      "topics": [
+        {
+          "id": "pw-debug-trace",
+          "title": {
+            "it": "--ui, --headed, Trace Viewer & Screenshot",
+            "en": "--ui, --headed, Trace Viewer & Screenshots"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "pw-network-mocking",
+          "title": {
+            "it": "Network Mocking con page.route()",
+            "en": "Network Mocking with page.route()"
+          },
+          "priority": "alternative",
+          "children": []
+        },
+        {
+          "id": "pw-github-actions",
+          "title": {
+            "it": "Pipeline CI/CD in .github/workflows/",
+            "en": "CI/CD Pipeline in .github/workflows/"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

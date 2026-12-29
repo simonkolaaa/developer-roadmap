@@ -57,7 +57,7 @@ export function getStaticPaths() {
               <div>
                 <div class="mb-4 flex items-center justify-between gap-2">
                   <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-cyan-300 uppercase">
-                    {isEn ? `Standard · 0${idx + 1}` : `Standard · 0${idx + 1}`}
+                    {`Standard · ${String(idx + 1).padStart(2, '0')}`}
                   </span>
 
                   <MarkFavorite

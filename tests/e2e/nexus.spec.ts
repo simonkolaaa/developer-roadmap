@@ -40,7 +40,7 @@ const staticPages = [
   '/cookie-policy',
 ];
 
-test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Screen Modal & WebGL', () => {
+test.describe('Dev.Roadmaps v3 — Streamlined 33+11, Phased 2D Regions, Split-Screen Modal & WebGL', () => {
   test('all core pages return <400 with zero console/page errors in IT and EN', async ({
     page,
   }) => {
@@ -68,12 +68,12 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     expect(errors, `Errors found: ${errors.join('\n')}`).toEqual([]);
   });
 
-  test('all 31 roadmaps + 9 best practices JSON endpoints return 200', async ({
+  test('all 33 roadmaps + 11 best practices JSON endpoints return 200', async ({
     request,
   }) => {
     test.setTimeout(60_000);
-    expect(roadmapSlugs.length).toBe(31);
-    expect(bpSlugs.length).toBe(9);
+    expect(roadmapSlugs.length).toBe(33);
+    expect(bpSlugs.length).toBe(11);
 
     for (const slug of roadmapSlugs) {
       const res = await request.get(`/${slug}.json`);
@@ -90,7 +90,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     }
   });
 
-  test('all 31 roadmaps and 9 best practices render HTML in IT and EN', async ({
+  test('all 33 roadmaps and 11 best practices render HTML in IT and EN', async ({
     request,
   }) => {
     test.setTimeout(240_000);
@@ -375,13 +375,13 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     });
   });
 
-  test('/search-index.json is ultra-compact under 15 KB', async ({ request }) => {
+  test('/search-index.json is ultra-compact under 18 KB', async ({ request }) => {
     const res = await request.get('/search-index.json');
     expect(res.status()).toBe(200);
     const body = await res.text();
-    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(15 * 1024);
+    expect(Buffer.byteLength(body, 'utf8')).toBeLessThan(18 * 1024);
     const json = JSON.parse(body);
-    expect(json.length).toBe(40);
+    expect(json.length).toBe(44);
   });
 
   test('POST /api/generate-roadmap returns 400 on empty topic', async ({
@@ -540,7 +540,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await page.keyboard.press('ArrowRight');
     await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 5');
     await expect(popover.locator('.driver-popover-next-btn')).toHaveText('Avanti →');
-    await expect(popover.locator('.driver-popover-description')).toContainText('19 percorsi personali');
+    await expect(popover.locator('.driver-popover-description')).toContainText('21 percorsi personali');
     await page.keyboard.press('Escape');
     await expect(popover).toHaveCount(0);
 
@@ -562,7 +562,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await page.waitForTimeout(900);
     await expect(popover).toHaveCount(0);
 
-    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 31 / 19 / 12 / 9
+    // Hero dot-grid + Liquid Aurora title + light-sweep + exact stats 33 / 21 / 12 / 11
     await expect(page.locator('#hero-dot-grid')).toHaveCount(1);
     await expect(page.locator('#hero-title-heading')).toHaveClass(/hero-title-aurora/);
     await expect(page.locator('.hero-title-sweep')).toHaveCount(1);
@@ -570,7 +570,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
       .poll(async () => await page.getByTestId('hero-stat-value').allInnerTexts(), {
         timeout: 5_000,
       })
-      .toEqual(['31', '19', '12', '9']);
+      .toEqual(['33', '21', '12', '11']);
 
     // Manual restart from navbar ? button works even when muted
     await page.getByTestId('nav-tour-btn').click();
@@ -603,7 +603,7 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
     await expect(page.getByTestId('drawer-personal-tip')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
-    // Verify all 6 new personal roadmaps load in /roadmaps under Percorsi Personali
+    // Verify all 8 new personal roadmaps load in /roadmaps under Percorsi Personali
     await page.goto('/roadmaps', { waitUntil: 'domcontentloaded' });
     for (const slug of [
       'ai-e-utilizzo-pratico',
@@ -612,20 +612,27 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
       'gpoi',
       'formati-dati-e-markup',
       'gerarchia-linguaggi',
+      'anatomia-progetto-moderno',
+      'npm-playwright-e2e',
     ]) {
       await expect(page.locator(`a[href="/${slug}"]`).first()).toBeVisible();
     }
 
-    // Verify all 9 Best Practices render on /best-practices (3x3 grid)
+    // Verify all 11 Best Practices render on /best-practices with zero-padded Standard · 10 / 11
     await page.goto('/best-practices', { waitUntil: 'domcontentloaded' });
     for (const bpSlug of [
       'git-workflow',
       'clean-code-architettura',
       'docker-produzione',
       'database-sql-design',
+      'ai-agent-workflow',
+      'programmazione-moderna-vs-tradizionale',
     ]) {
       await expect(page.locator(`a[href="/best-practices/${bpSlug}"]`).first()).toBeVisible();
     }
+    await expect(page.locator('body')).toContainText('Standard · 10');
+    await expect(page.locator('body')).toContainText('Standard · 11');
+    await expect(page.locator('body')).not.toContainText('Standard · 010');
 
     // Navigate to /maturita with unseen map tour -> discrete bottom-right pillola appears & dismisses cleanly
     await page.goto('/maturita', { waitUntil: 'domcontentloaded' });
@@ -750,5 +757,110 @@ test.describe('Dev.Roadmaps v3 — Streamlined 31+9, Phased 2D Regions, Split-Sc
       expect(readability.len).toBeGreaterThanOrEqual(180);
       expect(readability.overflowX).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('new 2 Roadmaps + 2 Best Practices render IT/EN, Mermaid diagrams, and 0px overflow on desktop 1366x768 & mobile 390x844', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !/compute-pressure/i.test(msg.text())) {
+        errors.push(`console.error: ${msg.text()}`);
+      }
+    });
+
+    await page.addInitScript(() => {
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
+    });
+
+    const entries = [
+      {
+        itPath: '/anatomia-progetto-moderno',
+        enPath: '/en/anatomia-progetto-moderno',
+        itTitle: 'Anatomia di un Progetto Moderno',
+        enTitle: 'Modern Project Anatomy',
+        diagramTopic: 'ops-dist-build',
+      },
+      {
+        itPath: '/npm-playwright-e2e',
+        enPath: '/en/npm-playwright-e2e',
+        itTitle: 'NPM CLI & Playwright E2E Testing',
+        enTitle: 'NPM CLI & Playwright E2E Testing',
+        diagramTopic: 'pw-github-actions',
+      },
+      {
+        itPath: '/best-practices/ai-agent-workflow',
+        enPath: '/en/best-practices/ai-agent-workflow',
+        itTitle: 'AI Agent Workflow (Paperclip & Specs)',
+        enTitle: 'AI Agent Workflow (Paperclip & Specs)',
+        diagramTopic: 'aiw-build-review-push',
+      },
+      {
+        itPath: '/best-practices/programmazione-moderna-vs-tradizionale',
+        enPath: '/en/best-practices/programmazione-moderna-vs-tradizionale',
+        itTitle: 'Programmazione Moderna vs Tradizionale',
+        enTitle: 'Modern vs Traditional Development',
+        diagramTopic: 'mvt-flows-comparison',
+      },
+    ];
+
+    for (const entry of entries) {
+      // Desktop 1366x768: IT page + Mermaid split-screen auto-fit + switch to EN
+      await page.setViewportSize({ width: 1366, height: 768 });
+      await page.goto(`${entry.itPath}?topic=${entry.diagramTopic}`, {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page.locator('h1')).toContainText(entry.itTitle);
+      const desktopOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(desktopOverflow, `Desktop overflow on ${entry.itPath}`).toBeLessThanOrEqual(1);
+
+      const modal = page.getByTestId('roadmap-node-modal');
+      await expect(modal).toBeVisible({ timeout: 15_000 });
+      await expect(modal).toHaveAttribute('data-layout', 'split');
+      await expect(page.getByTestId('mermaid-viewport').locator('svg')).toBeVisible({
+        timeout: 15_000,
+      });
+      await expect
+        .poll(
+          async () =>
+            await page.evaluate(() => {
+              const vp = document.querySelector('[data-testid="mermaid-viewport"]')?.getBoundingClientRect();
+              const svg = document.querySelector('[data-testid="mermaid-viewport"] svg')?.getBoundingClientRect();
+              if (!vp || !svg || svg.width <= 0 || svg.height <= 0) return null;
+              return {
+                fitsWidth: svg.width <= vp.width + 6,
+                fitsHeight: svg.height <= vp.height + 6,
+              };
+            }),
+          { timeout: 10_000 },
+        )
+        .toEqual({ fitsWidth: true, fitsHeight: true });
+
+      await page.keyboard.press('Escape');
+      await page.getByTestId('lang-switch-en').click();
+      await page.waitForURL(`**${entry.enPath}*`);
+      await expect(page.locator('h1')).toContainText(entry.enTitle);
+
+      // Mobile 390x844: 0px overflow + modal with diagram renders cleanly
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${entry.itPath}?topic=${entry.diagramTopic}`, {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page.getByTestId('roadmap-node-modal')).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId('mermaid-viewport').locator('svg')).toBeVisible({
+        timeout: 15_000,
+      });
+      const mobileOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(mobileOverflow, `Mobile overflow on ${entry.itPath}`).toBeLessThanOrEqual(1);
+    }
+
+    expect(errors, `Errors on new entries: ${errors.join('\n')}`).toEqual([]);
   });
 });

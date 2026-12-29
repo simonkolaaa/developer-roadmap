@@ -479,14 +479,84 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
     expect(map2?.frontmatter.title.it).toBe('Solo Locale');
   });
 
-  it('ensures every node across all 31 static roadmaps has substantive bilingual IT/EN descriptions (>= 180 chars) and valid IDs', () => {
+  it('validates anatomia-progetto-moderno, npm-playwright-e2e, ai-agent-workflow, and programmazione-moderna-vs-tradizionale V2 bundles', () => {
+    for (const spec of [
+      { slug: 'anatomia-progetto-moderno', modules: 6, topics: 18, phaseNotes: 2, minDiagrams: 2 },
+      { slug: 'npm-playwright-e2e', modules: 6, topics: 18, phaseNotes: 2, minDiagrams: 1 },
+    ]) {
+      const baseDir = path.resolve(process.cwd(), 'src/data/roadmaps', spec.slug);
+      const fm = RoadmapFrontmatterV2Schema.parse(
+        matter(fs.readFileSync(path.join(baseDir, `${spec.slug}.md`), 'utf8')).data,
+      );
+      expect(fm.source).toBe('personal');
+      expect(fm.type).toBe('skill');
+      expect(fm.isNew).toBe(true);
+      expect(fm.otherGroups).toContain('Percorsi Personali');
+
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, `${spec.slug}.json`), 'utf8')),
+      );
+      expect(tree.sections).toHaveLength(spec.modules);
+      const topics = tree.sections.flatMap((s) => s.topics);
+      expect(topics).toHaveLength(spec.topics);
+      expect(tree.sections.filter((s) => s.personalNote)).toHaveLength(spec.phaseNotes);
+
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+      );
+      const entries = Object.values(content);
+      expect(entries).toHaveLength(spec.topics);
+      expect(entries.filter((e) => e.diagram).length).toBeGreaterThanOrEqual(spec.minDiagrams);
+      for (const entry of entries) {
+        expect(entry.it.body.trim().length).toBeGreaterThanOrEqual(180);
+        expect(entry.en.body.trim().length).toBeGreaterThanOrEqual(180);
+        expect(entry.it.body.trim().endsWith(':')).toBe(false);
+        expect(entry.en.body.trim().endsWith(':')).toBe(false);
+      }
+    }
+
+    for (const bpSlug of [
+      'ai-agent-workflow',
+      'programmazione-moderna-vs-tradizionale',
+    ]) {
+      const baseDir = path.resolve(process.cwd(), 'src/data/best-practices', bpSlug);
+      const fm = RoadmapFrontmatterV2Schema.parse(
+        matter(fs.readFileSync(path.join(baseDir, `${bpSlug}.md`), 'utf8')).data,
+      );
+      expect(fm.type).toBe('best-practice');
+      expect(fm.group).toBe('Best Practices');
+      expect(fm.isNew).toBe(true);
+
+      const tree = RoadmapTreeSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, `${bpSlug}.json`), 'utf8')),
+      );
+      expect(tree.sections).toHaveLength(3);
+      const topics = tree.sections.flatMap((s) => s.topics);
+      expect(topics).toHaveLength(9);
+
+      const content = RoadmapContentMapSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(baseDir, 'content.json'), 'utf8')),
+      );
+      const entries = Object.values(content);
+      expect(entries).toHaveLength(9);
+      expect(entries.filter((e) => e.diagram).length).toBeGreaterThanOrEqual(1);
+      for (const entry of entries) {
+        expect(entry.it.body.trim().length).toBeGreaterThanOrEqual(180);
+        expect(entry.en.body.trim().length).toBeGreaterThanOrEqual(180);
+        expect(entry.it.body.trim().endsWith(':')).toBe(false);
+        expect(entry.en.body.trim().endsWith(':')).toBe(false);
+      }
+    }
+  });
+
+  it('ensures every node across all 33 static roadmaps has substantive bilingual IT/EN descriptions (>= 180 chars) and valid IDs', () => {
     const roadmapsDir = path.resolve(process.cwd(), 'src/data/roadmaps');
     const slugs = fs
       .readdirSync(roadmapsDir)
       .filter((d) => fs.statSync(path.join(roadmapsDir, d)).isDirectory())
       .sort();
 
-    expect(slugs).toHaveLength(31);
+    expect(slugs).toHaveLength(33);
 
     let checkedNodes = 0;
     const violations: string[] = [];

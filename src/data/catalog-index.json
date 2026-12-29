@@ -1142,6 +1142,71 @@
       "topicCount": 36
     },
     {
+      "slug": "anatomia-progetto-moderno",
+      "frontmatter": {
+        "title": {
+          "it": "Anatomia di un Progetto Moderno",
+          "en": "Modern Project Anatomy"
+        },
+        "brief": {
+          "it": "Guida chiara a ogni cartella e file di un repository moderno: root, .env, .gitignore, src/, public/ vs src/assets/, tests/, scripts/, docs/, CI/CD e dist/.",
+          "en": "Clear guide to every folder and file in a modern repository: root config, .env, .gitignore, src/, public/ vs src/assets/, tests/, scripts/, docs/, CI/CD, and dist/."
+        },
+        "description": {
+          "it": "Capire al primo sguardo come è organizzato un progetto software professionale: configurazioni root, gestione sicura di segreti e Git hygiene, architettura di src/ (per tipo vs feature-based), differenza tra public/ e src/assets/, test, script, ADR in docs/ e pipeline di build verso dist/.",
+          "en": "Understand how a professional software repository is structured at a glance: root configuration files, secret and Git hygiene, src/ layout (file-type vs feature-based), public/ vs src/assets/, testing, scripts, ADRs in docs/, and CI/CD build pipelines into dist/."
+        },
+        "group": "Computer Science",
+        "otherGroups": [
+          "Percorsi Personali",
+          "Web Development"
+        ],
+        "type": "skill",
+        "order": 20,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "come-iniziare-un-progetto",
+          "npm-playwright-e2e",
+          "git-github",
+          "formati-dati-e-markup"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Quando conviene mettere un file in public/ invece che in src/assets/?",
+              "en": "When should a file go in public/ instead of src/assets/?"
+            },
+            "a": {
+              "it": "Metti in public/ solo i file che devono mantenere un URL fisso immutato (favicon.svg, robots.txt, manifest, modelli .glb o JSON statici). Metti in src/assets/ immagini e risorse da importare nel codice così il bundler le comprime, aggiunge hash di cache e rimuove i file inutilizzati.",
+              "en": "Place files in public/ only when they require a fixed untouched URL (favicon.svg, robots.txt, web manifests, .glb models, or static JSON). Put imported images and media in src/assets/ so the bundler optimizes them, adds content hashes, and tree-shakes unused files."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché node_modules/, dist/ e .env non devono mai essere committati su Git?",
+              "en": "Why should node_modules/, dist/, and .env never be committed to Git?"
+            },
+            "a": {
+              "it": "node_modules/ contiene migliaia di file rigenerabili dal lockfile, dist/ è un artefatto generato dalla build che genera conflitti inutili, e .env contiene segreti privati che verrebbero esposti permanentemente nella cronologia Git.",
+              "en": "node_modules/ holds thousands of files reproducible from the lockfile, dist/ is a derived build artifact that creates noisy conflicts, and .env holds private secrets that would leak permanently into Git history."
+            }
+          },
+          {
+            "q": {
+              "it": "Meglio organizzare src/ per tipo di file o per feature?",
+              "en": "Should src/ be organized by file type or by feature?"
+            },
+            "a": {
+              "it": "Su progetti piccoli o medi l’organizzazione per tipo (components/, pages/, lib/) è immediata e chiara. Quando il progetto cresce oltre 30–50 file, raggruppare per dominio/feature (features/auth/, features/checkout/) riduce i salti tra cartelle e mantiene il codice correlato vicino.",
+              "en": "For small-to-medium apps, organizing by file type (components/, pages/, lib/) is simple and familiar. Beyond 30–50 files, feature-based grouping (features/auth/, features/checkout/) keeps related code together and makes refactoring safer."
+            }
+          }
+        ]
+      },
+      "topicCount": 18
+    },
+    {
       "slug": "frontend",
       "frontmatter": {
         "title": {
@@ -1246,6 +1311,71 @@
         ]
       },
       "topicCount": 12
+    },
+    {
+      "slug": "npm-playwright-e2e",
+      "frontmatter": {
+        "title": {
+          "it": "NPM CLI & Playwright E2E Testing",
+          "en": "NPM CLI & Playwright E2E Testing"
+        },
+        "brief": {
+          "it": "Padronanza completa dei comandi NPM, SemVer e lockfile unita al testing End-to-End reale con Playwright: locatori resilienti, anti-overflow mobile 390×844, Trace Viewer e CI/CD.",
+          "en": "Complete mastery of NPM CLI, SemVer, and lockfiles combined with real End-to-End testing in Playwright: resilient locators, mobile 390×844 anti-overflow checks, Trace Viewer, and CI/CD."
+        },
+        "description": {
+          "it": "Dalla gestione pulita di package.json, dependencies e npm ci fino alla scrittura di test End-to-End affidabili con Playwright su desktop (1366×768) e mobile (390×844), debugging con Trace Viewer, network mocking e pipeline GitHub Actions.",
+          "en": "From clean package.json, dependency scopes, and npm ci to reliable End-to-End testing with Playwright on desktop (1366×768) and mobile (390×844), Trace Viewer debugging, network mocking, and GitHub Actions pipelines."
+        },
+        "group": "Web Development",
+        "otherGroups": [
+          "Percorsi Personali",
+          "DevOps"
+        ],
+        "type": "skill",
+        "order": 21,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "anatomia-progetto-moderno",
+          "come-iniziare-un-progetto",
+          "git-github",
+          "typescript"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché in CI si usa npm ci invece di npm install?",
+              "en": "Why should CI pipelines run npm ci instead of npm install?"
+            },
+            "a": {
+              "it": "npm ci (Clean Install) cancella node_modules/ e installa esattamente le versioni bloccate in package-lock.json senza modificarlo: è più veloce, deterministico e fallisce subito se package.json e package-lock.json sono disallineati.",
+              "en": "npm ci (Clean Install) wipes node_modules/ and installs the exact versions pinned in package-lock.json without mutating it: it is faster, deterministic, and fails immediately if package.json and package-lock.json drift out of sync."
+            }
+          },
+          {
+            "q": {
+              "it": "Perché waitForTimeout() è considerato un anti-pattern in Playwright?",
+              "en": "Why is waitForTimeout() considered an anti-pattern in Playwright?"
+            },
+            "a": {
+              "it": "Le pause fisse rallentano inutilmente la suite quando la pagina è veloce e causano test instabili (flaky) quando la CI è sotto carico. Usa sempre web-first assertions come expect(locator).toBeVisible() che attendono automaticamente la condizione reale.",
+              "en": "Hardcoded sleeps slow tests down when the app is fast and create flaky failures under CI load. Always rely on web-first assertions like expect(locator).toBeVisible() that auto-wait for the real DOM condition."
+            }
+          },
+          {
+            "q": {
+              "it": "Quali locatori Playwright sono più resistenti ai cambi di grafica?",
+              "en": "Which Playwright locators are most resilient to UI refactors?"
+            },
+            "a": {
+              "it": "Dai priorità a getByRole() e getByLabel() (che testano anche l’accessibilità reale), e usa data-testid con getByTestId() per elementi dinamici o multilingua, evitando selettori fragili su classi Tailwind o XPath profondi.",
+              "en": "Prioritize getByRole() and getByLabel() (which also verify real accessibility), and use data-testid via getByTestId() for dynamic or localized elements instead of brittle CSS classes or deep XPath expressions."
+            }
+          }
+        ]
+      },
+      "topicCount": 18
     },
     {
       "slug": "full-stack",
@@ -2186,6 +2316,109 @@
             "a": {
               "it": "Gli indici velocizzano le SELECT ma occupano spazio su disco e rallentano ogni INSERT, UPDATE e DELETE perché il database deve aggiornare tutti gli alberi B-Tree coinvolti. Crea indici solo sulle colonne filtrate o usate in JOIN/ORDER BY.",
               "en": "Indexes speed up SELECTs but consume disk/RAM and slow down every INSERT, UPDATE, and DELETE because B-Trees must be maintained. Add indexes selectively on columns used in WHERE, JOIN, and ORDER BY."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
+    },
+    {
+      "slug": "ai-agent-workflow",
+      "frontmatter": {
+        "title": {
+          "it": "AI Agent Workflow (Paperclip & Specs)",
+          "en": "AI Agent Workflow (Paperclip & Specs)"
+        },
+        "brief": {
+          "it": "Guida operativa da AI-native System Architect: partire dalle specifiche Markdown e UML/ER, pattern Paperclip multi-agente, regole modulari e quality gate automatici obbligatori.",
+          "en": "Operational guide for AI-native System Architects: Markdown specs and UML/ER before code, Paperclip multi-agent slicing, modular rules, and mandatory automated quality gates."
+        },
+        "description": {
+          "it": "Come guidare agenti AI in modo ingegneristico e prevedibile: specifiche chiare prima del codice, isolamento del contesto con pattern Paperclip, regole modulari e gate automatici (schema, Vitest, Playwright desktop/mobile e build) prima di ogni commit.",
+          "en": "How to orchestrate AI coding agents reliably: clear Markdown specs before code, context isolation via the Paperclip pattern, modular rule files, and automated gates (schema, Vitest, desktop/mobile Playwright, and build) before every commit."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 10,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "ai-e-utilizzo-pratico",
+          "clean-code-architettura",
+          "npm-playwright-e2e"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Perché scrivere una specifica Markdown prima di chiedere codice a un agente AI?",
+              "en": "Why write a Markdown spec before asking an AI agent to write code?"
+            },
+            "a": {
+              "it": "Senza vincoli espliciti (schema dati, comportamenti attesi, limiti responsive e sicurezza) l’agente riempie le ambiguità con ipotesi arbitrarie che generano riscritture costose. Una specifica breve di 15–30 righe fissa la rotta fin dal primo turno.",
+              "en": "Without explicit constraints (data schemas, edge cases, responsive and security rules), agents fill ambiguity with arbitrary guesses that trigger expensive rewrites. A crisp 15–30 line spec locks direction from turn one."
+            }
+          },
+          {
+            "q": {
+              "it": "Cos’è il pattern Paperclip nell’orchestrazione di agenti AI?",
+              "en": "What is the Paperclip pattern in AI agent orchestration?"
+            },
+            "a": {
+              "it": "È la disciplina di spezzare un progetto complesso in piccoli anelli/fasi chiuse e verificabili (Spec → Plan → Edit mirato → Test/Build), collegando ogni fase alla successiva solo dopo aver superato il gate automatico e mantenendo il contesto pulito.",
+              "en": "It is the discipline of breaking complex engineering goals into small, self-contained verifiable loops (Spec → Plan → Focused Edit → Test/Build), linking one phase to the next only after automated gates pass with a clean context."
+            }
+          }
+        ]
+      },
+      "topicCount": 9
+    },
+    {
+      "slug": "programmazione-moderna-vs-tradizionale",
+      "frontmatter": {
+        "title": {
+          "it": "Programmazione Moderna vs Tradizionale",
+          "en": "Modern vs Traditional Development"
+        },
+        "brief": {
+          "it": "Confronto concreto su 6 pilastri: architettura AI-native vs boilerplate, CI/CD vs deploy manuale, piramide test automatici, Local-First + BaaS, docs-as-code e ambienti riproducibili.",
+          "en": "Concrete comparison across 6 pillars: AI-native architecture vs boilerplate, CI/CD vs manual deploys, automated testing pyramid, Local-First + BaaS, docs-as-code, and reproducible environments."
+        },
+        "description": {
+          "it": "Guida comparativa pratica (senza filosofia) su cosa distingue un flusso di ingegneria software moderno dai vecchi metodi artigianali, con diagramma dei due flussi e checklist operativa da adottare subito.",
+          "en": "Practical, no-fluff comparison showing what separates modern software engineering from legacy ad-hoc habits, complete with a side-by-side workflow diagram and an actionable adoption checklist."
+        },
+        "group": "Best Practices",
+        "otherGroups": [],
+        "type": "best-practice",
+        "order": 11,
+        "source": "personal",
+        "isNew": true,
+        "related": [
+          "anatomia-progetto-moderno",
+          "npm-playwright-e2e",
+          "come-iniziare-un-progetto",
+          "devops"
+        ],
+        "faqs": [
+          {
+            "q": {
+              "it": "Passare a un workflow moderno significa abbandonare le basi di programmazione?",
+              "en": "Does adopting a modern workflow mean skipping programming fundamentals?"
+            },
+            "a": {
+              "it": "Al contrario: delegare boilerplate e deploy ripetitivi a strumenti e agenti AI rende ancora più decisive le basi di architettura, HTTP, SQL, sicurezza e debugging, perché sei tu a progettare e verificare il risultato.",
+              "en": "Quite the opposite: delegating repetitive boilerplate and deploys to tooling and AI makes fundamentals in architecture, HTTP, SQL, security, and debugging even more critical because you design and verify the outcome."
+            }
+          },
+          {
+            "q": {
+              "it": "Da quale dei 6 pilastri conviene iniziare subito su un progetto personale?",
+              "en": "Which of the 6 pillars gives the fastest win on a personal project?"
+            },
+            "a": {
+              "it": "Parti subito da Git + lockfile (`npm ci`), `.env.example` e deploy automatico collegato al branch `main` (Vercel o GitHub Pages), poi aggiungi validazione Zod e 3–5 smoke test Playwright sulle rotte chiave.",
+              "en": "Start immediately with Git + lockfile (`npm ci`), `.env.example`, and automated deploy linked to `main` (Vercel or GitHub Pages), then layer in Zod validation and 3–5 Playwright smoke tests on core routes."
             }
           }
         ]

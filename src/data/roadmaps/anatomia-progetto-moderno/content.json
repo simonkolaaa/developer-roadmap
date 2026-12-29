@@ -1,0 +1,292 @@
+{
+  "root-package-json": {
+    "it": {
+      "body": "`package.json` è il file manifesto JSON posto nella radice di ogni progetto JavaScript o TypeScript. Si usa per dichiarare nome, versione, dipendenze di runtime e di sviluppo (`dependencies` e `devDependencies`) e gli script operativi del progetto.\n\nNella pratica quotidiana è il pannello di controllo centrale del repository: comandi standard come `npm run dev`, `npm run build` e `npm test` permettono a qualsiasi sviluppatore o pipeline CI di avviare, testare e compilare l’app senza ricordare flag complessi."
+    },
+    "en": {
+      "body": "`package.json` is the JSON manifest file located at the root of every JavaScript or TypeScript project. It is used to declare project metadata, runtime and development dependencies (`dependencies` and `devDependencies`), and runnable workflow scripts.\n\nIn daily engineering it acts as the repository control panel: standard scripts like `npm run dev`, `npm run build`, and `npm test` let any teammate or CI runner start, verify, and compile the app without memorizing complex CLI flags."
+    },
+    "links": [
+      {
+        "title": "npm Docs — package.json Reference",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json",
+        "kind": "doc"
+      }
+    ]
+  },
+  "root-tsconfig-bundler": {
+    "it": {
+      "body": "`tsconfig.json` e il file di configurazione del bundler (come `vite.config.ts` o `astro.config.mjs`) governano la compilazione del codice sorgente. Si usano per impostare il controllo rigoroso dei tipi TypeScript, gli alias di importazione, i plugin CSS/React e le opzioni di ottimizzazione della build.\n\nNella pratica, abilitare `\"strict\": true` in `tsconfig.json` intercetta errori di `null`/`undefined` prima ancora di aprire il browser, mentre `vite.config.*` controlla dev server, proxy API, code-splitting e percorsi esclusi dal file watcher."
+    },
+    "en": {
+      "body": "`tsconfig.json` and the bundler configuration file (such as `vite.config.ts` or `astro.config.mjs`) control how source code is checked and compiled. They are used to configure strict TypeScript type-checking, path aliases, framework plugins, and production bundle optimizations.\n\nIn practice, enabling `\"strict\": true` in `tsconfig.json` catches `null`/`undefined` bugs before code ever runs, while `vite.config.*` defines dev server settings, API proxies, code-splitting, and watcher exclusions."
+    },
+    "links": [
+      {
+        "title": "TypeScript — TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig/",
+        "kind": "doc"
+      },
+      {
+        "title": "Vite — Configuring Vite",
+        "url": "https://vite.dev/config/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "root-linter-readme": {
+    "it": {
+      "body": "I file di configurazione di linter e formatter (come `eslint.config.*`, `.prettierrc`, `.editorconfig`) e `README.md` definiscono standard di qualità e documentazione di ingresso nella root del repository. Si usano per mantenere uno stile di codice uniforme in tutto il team e spiegare in pochi secondi cos’è il progetto e come avviarlo.\n\nNella pratica, affidare formattazione e regole sintattiche a Prettier/ESLint elimina discussioni inutili nelle Code Review, mentre un `README.md` aggiornato con schema architetturale e comandi riduce drasticamente i tempi di onboarding."
+    },
+    "en": {
+      "body": "Linter and formatter configs (such as `eslint.config.*`, `.prettierrc`, `.editorconfig`) alongside `README.md` establish code quality rules and entry-point documentation at the repository root. They are used to enforce consistent formatting automatically and explain how to run the project immediately.\n\nIn practice, delegating style to Prettier and ESLint eliminates bikeshedding during Code Review, while an up-to-date `README.md` with architecture notes and setup commands dramatically speeds up onboarding."
+    },
+    "links": [
+      {
+        "title": "Prettier — Configuration File",
+        "url": "https://prettier.io/docs/en/configuration.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "hygiene-env-example": {
+    "it": {
+      "body": "`.env` è il file locale che custodisce chiavi API, URL di database e segreti di ambiente, mentre `.env.example` è il suo modello pubblico privo di valori sensibili. Si usano per separare nettamente le credenziali dal codice sorgente e cambiare configurazione tra sviluppo locale, staging e produzione senza modificare il codice.\n\nNella pratica `.env` resta sempre escluso da Git, mentre `.env.example` viene committato nel repository così chi clona il progetto sa subito quali variabili configurare:\n\n```env\n# .env.example (sicuro da committare su Git)\nGEMINI_API_KEY=\nPUBLIC_SUPABASE_URL=https://your-project.supabase.co\nPUBLIC_SUPABASE_ANON_KEY=\n```"
+    },
+    "en": {
+      "body": "`.env` is the local file holding API keys, database URLs, and environment secrets, while `.env.example` is its public template without real credentials. They are used to decouple sensitive configuration from source code across local dev, staging, and production.\n\nIn practice `.env` is never committed to Git, whereas `.env.example` lives in the repository so teammates immediately know which keys to configure:\n\n```env\n# .env.example (safe to commit to Git)\nGEMINI_API_KEY=\nPUBLIC_SUPABASE_URL=https://your-project.supabase.co\nPUBLIC_SUPABASE_ANON_KEY=\n```"
+    },
+    "links": [
+      {
+        "title": "The Twelve-Factor App — Config",
+        "url": "https://12factor.net/config",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Appena aggiungi una nuova variabile in `.env`, aggiungila nello stesso minuto anche in `.env.example` e nelle Environment Variables di Vercel: evita il 90% dei bug \"sul mio PC funziona\".",
+      "en": "Whenever you add a new variable to `.env`, add its blank key to `.env.example` and Vercel Environment Variables right away — it prevents 90% of \"works on my machine\" failures."
+    }
+  },
+  "hygiene-gitignore": {
+    "it": {
+      "body": "`.gitignore` è il file di regole che indica a Git quali cartelle e file locali ignorare completamente durante il tracciamento. Si usa per evitare che dipendenze pesanti (`node_modules/`), artefatti generati (`dist/`, `.astro/`), segreti (`.env`) e report temporanei finiscano nel repository.\n\nNella pratica un `.gitignore` ben scritto mantiene il repository snello, veloce e sicuro fin dal primo commit:\n\n```gitignore\n# Dipendenze e build\nnode_modules/\ndist/\n.astro/\n.vercel/\n\n# Segreti e report locali\n.env\n.env.production\ntest-results/\nplaywright-report/\n```"
+    },
+    "en": {
+      "body": "`.gitignore` is the rule file instructing Git which local directories and files must remain untracked. It is used to keep heavy dependencies (`node_modules/`), generated build artifacts (`dist/`, `.astro/`), secrets (`.env`), and temporary reports out of version control.\n\nIn practice a solid `.gitignore` keeps the repository lean, fast, and secure from commit zero:\n\n```gitignore\n# Dependencies and build output\nnode_modules/\ndist/\n.astro/\n.vercel/\n\n# Secrets and local reports\n.env\n.env.production\ntest-results/\nplaywright-report/\n```"
+    },
+    "links": [
+      {
+        "title": "Git Docs — gitignore Pattern Format",
+        "url": "https://git-scm.com/docs/gitignore",
+        "kind": "doc"
+      }
+    ]
+  },
+  "hygiene-lockfiles": {
+    "it": {
+      "body": "Il lockfile (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `Cargo.lock`) è lo snapshot esatto di ogni versione e hash crittografico delle dipendenze installate nel progetto. Si usa per garantire che il codice eseguito sul tuo PC, su quello di un collega e nel server CI installi identiche versioni al singolo bit.\n\nNella pratica il lockfile va sempre committato su Git e aggiornato tramite il package manager (mai modificato a mano), consentendo build deterministiche con `npm ci`."
+    },
+    "en": {
+      "body": "A lockfile (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `Cargo.lock`) is the exact cryptographic snapshot of every dependency version installed in the project. It is used to guarantee that your laptop, a teammate’s machine, and CI servers resolve identical package trees.\n\nIn practice lockfiles must always be committed to Git and updated only through the package manager (never edited by hand), enabling reproducible installs via `npm ci`."
+    },
+    "links": [
+      {
+        "title": "npm Docs — package-lock.json",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+        "kind": "doc"
+      }
+    ]
+  },
+  "src-entry-pages-ui": {
+    "it": {
+      "body": "La cartella `src/` (Source) contiene tutto il codice applicativo scritto dagli sviluppatori, a partire dall’entry point (`main.tsx`, `index.ts`) insieme alle cartelle `pages/` (o `views/`) e `components/`. Si usa per separare il codice sorgente vero e proprio da configurazioni root, build e file statici.\n\nNella pratica `pages/` mappa le rotte URL dell’applicazione (file-based routing in Astro/Next.js), mentre `components/` raccoglie blocchi UI riutilizzabili e compositi come navbar, card, modali e pulsanti."
+    },
+    "en": {
+      "body": "The `src/` (Source) folder holds all handwritten application code, starting from the entry point (`main.tsx`, `index.ts`) together with `pages/` (or `views/`) and `components/`. It is used to isolate source files cleanly from root configs, build output, and static assets.\n\nIn practice `pages/` maps URL routes (file-based routing in Astro/Next.js), while `components/` encapsulates reusable UI building blocks such as navbars, cards, modals, and form controls."
+    },
+    "links": [
+      {
+        "title": "Astro Docs — Project Structure",
+        "url": "https://docs.astro.build/en/basics/project-structure/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "src-lib-data-hooks-styles": {
+    "it": {
+      "body": "Le sottocartelle `lib/` (o `utils/`), `data/`, `hooks/` e `styles/` completano la separazione delle responsabilità dentro `src/`. Si usano per estrarre logica di dominio pura, dataset strutturati, stato riutilizzabile React e design token CSS fuori dai componenti di presentazione.\n\nNella pratica, tenere funzioni pure e validatori Zod in `src/lib/` permette di testarli con Vitest in pochi millisecondi senza montare il DOM, mentre `src/styles/` centralizza variabili colore, tipografia e utility condivise."
+    },
+    "en": {
+      "body": "The `lib/` (or `utils/`), `data/`, `hooks/`, and `styles/` subfolders complete separation of concerns inside `src/`. They are used to extract pure domain logic, structured datasets, reusable React state hooks, and CSS design tokens out of presentational UI components.\n\nIn practice, keeping pure functions and Zod schemas in `src/lib/` lets Vitest run unit tests in milliseconds without mounting a DOM, while `src/styles/` centralizes color tokens, typography, and shared utilities."
+    },
+    "links": [
+      {
+        "title": "React Docs — Reusing Logic with Custom Hooks",
+        "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+        "kind": "doc"
+      }
+    ]
+  },
+  "src-type-vs-feature": {
+    "it": {
+      "body": "La scelta tra organizzazione per tipo di file (`components/`, `hooks/`, `services/`) e organizzazione feature-based (`features/auth/`, `features/checkout/`) definisce come scala la manutenibilità di `src/`. Si usa per bilanciare semplicità iniziale e isolamento dei domini man mano che il codice cresce.\n\nNella pratica molti progetti moderni adottano un approccio ibrido: cartelle condivise per elementi trasversali (`src/lib/`, `src/components/ui/`) e cartelle per dominio/feature per flussi complessi che raggruppano componenti, stato e test vicini tra loro."
+    },
+    "en": {
+      "body": "Choosing between file-type grouping (`components/`, `hooks/`, `services/`) and feature-based grouping (`features/auth/`, `features/checkout/`) shapes how maintainable `src/` remains at scale. It is used to balance initial simplicity against domain cohesion as a codebase grows.\n\nIn practice many modern apps use a pragmatic hybrid: shared folders for cross-cutting primitives (`src/lib/`, `src/components/ui/`) paired with feature directories grouping components, state, and tests for complex flows."
+    },
+    "links": [
+      {
+        "title": "Bulletproof React — Project Structure",
+        "url": "https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  SRC[\"src/\"] --> T[\"By File Type (Small/Medium)\"]\n  SRC --> F[\"Feature-Based (Growing Apps)\"]\n  T --> T1[\"components/ · pages/ · lib/ · styles/\"]\n  F --> F1[\"features/auth/ (UI + state + tests)\"]\n  F --> F2[\"features/roadmap/ (UI + layout + tests)\"]"
+  },
+  "assets-public-dir": {
+    "it": {
+      "body": "La cartella `public/` contiene asset statici copiati direttamente nella radice della build finale senza trasformazioni né rinomina da parte del bundler. Si usa per file che devono mantenere un percorso pubblico esatto e prevedibile, come `favicon.svg`, `robots.txt`, `site.webmanifest`, modelli 3D `.glb` o JSON statici.\n\nNella pratica, un file salvato in `public/favicon.svg` risponde subito su `/favicon.svg`: evita però di parcheggiarci immagini pesanti non compresse o vecchi PDF inutilizzati, perché verrebbero copiati integralmente in ogni deploy."
+    },
+    "en": {
+      "body": "The `public/` folder holds static assets copied verbatim to the root of the final build without bundling or renaming. It is used for files that require a fixed, predictable URL path such as `favicon.svg`, `robots.txt`, `site.webmanifest`, `.glb` 3D models, or static JSON.\n\nIn practice a file at `public/favicon.svg` is served directly at `/favicon.svg`: avoid dumping uncompressed images or unused PDFs here because everything in `public/` ships untouched in every deployment."
+    },
+    "links": [
+      {
+        "title": "Vite — The public Directory",
+        "url": "https://vite.dev/guide/assets.html#the-public-directory",
+        "kind": "doc"
+      }
+    ]
+  },
+  "assets-src-dir": {
+    "it": {
+      "body": "La cartella `src/assets/` raccoglie immagini, font, icone SVG e fogli di stile importati esplicitamente dal codice sorgente. Si usa per consentire al bundler (Vite, Astro, Webpack) di ottimizzare automaticamente le risorse: ridimensionamento, conversione WebP/AVIF, inlining di micro-SVG e rimozione dei file mai importati.\n\nNella pratica, se rinomini o cancelli un’immagine in `src/assets/` ancora usata da un componente, la build fallisce subito con un errore chiaro invece di lasciare un’immagine rotta silenziosa in produzione."
+    },
+    "en": {
+      "body": "The `src/assets/` folder stores images, fonts, SVG icons, and stylesheets explicitly imported by source code. It is used so the bundler (Vite, Astro, Webpack) can automatically optimize assets through compression, WebP/AVIF conversion, small-asset inlining, and dead-file elimination.\n\nIn practice, if an imported file in `src/assets/` is deleted or mistyped, the build fails immediately rather than shipping a silent broken image to production."
+    },
+    "links": [
+      {
+        "title": "Astro Docs — Images & Assets",
+        "url": "https://docs.astro.build/en/guides/images/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "assets-hashing-cache": {
+    "it": {
+      "body": "Il Content Hashing è la tecnica con cui il bundler inserisce un’impronta del contenuto nel nome dei file compilati (es. `app.a4f9c2.js`). Si usa per abilitare header HTTP `Cache-Control: immutable` di lunga durata sulle CDN senza rischiare che gli utenti vedano versioni vecchie dopo un aggiornamento.\n\nNella pratica, ogni volta che modifichi anche una sola riga, l’hash cambia e il browser scarica istantaneamente il nuovo file, mentre gli asset invariati restano in cache locale a costo zero."
+    },
+    "en": {
+      "body": "Content Hashing is the bundler technique of embedding a content fingerprint into compiled filenames (e.g. `app.a4f9c2.js`). It is used to enable long-lived `Cache-Control: immutable` CDN headers without ever serving stale assets after a release.\n\nIn practice, changing even a single line generates a new hash so browsers fetch the update immediately, while unchanged assets remain cached locally at zero bandwidth cost."
+    },
+    "links": [
+      {
+        "title": "MDN — HTTP Caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+        "kind": "doc"
+      }
+    ]
+  },
+  "qa-tests-dir": {
+    "it": {
+      "body": "La cartella `tests/` raccoglie le suite automatiche che verificano il corretto funzionamento del software prima del rilascio, tipicamente divise in `tests/unit/` e `tests/e2e/`. Si usa per bloccare regressioni su logica di dominio, validazioni schema e flussi utente reali nel browser.\n\nNella pratica gli Unit Test (Vitest/Pytest) validano funzioni pure e parser in meno di un secondo, mentre gli E2E (Playwright) aprono un vero browser su desktop e mobile per verificare navigazione, modali, layout responsive e zero errori in console."
+    },
+    "en": {
+      "body": "The `tests/` directory houses automated test suites that verify software correctness before release, commonly split into `tests/unit/` and `tests/e2e/`. It is used to catch regressions across domain logic, schema contracts, and real browser user flows.\n\nIn practice Unit Tests (Vitest/Pytest) verify pure functions and parsers in under a second, while E2E suites (Playwright) drive a real desktop and mobile browser to verify navigation, modals, responsive layout, and zero console errors."
+    },
+    "links": [
+      {
+        "title": "Vitest — Getting Started",
+        "url": "https://vitest.dev/guide/",
+        "kind": "doc"
+      },
+      {
+        "title": "Playwright Documentation",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "doc"
+      }
+    ]
+  },
+  "qa-scripts-dir": {
+    "it": {
+      "body": "La cartella `scripts/` ospita piccoli programmi di automazione (Node/TypeScript con `tsx` o script Python) che supportano il ciclo di sviluppo e la preparazione dei dati. Si usa per automatizzare compiti ripetitivi come rigenerare indici JSON (`build-catalog-index.ts`), validare file Markdown o generare icone PWA.\n\nNella pratica, trasformare operazioni manuali in script eseguibili da `package.json` rende i processi documentati, ripetibili da chiunque e integrabili facilmente nelle pipeline CI."
+    },
+    "en": {
+      "body": "The `scripts/` folder stores small automation utilities (Node/TypeScript via `tsx` or Python scripts) supporting development and build pipelines. It is used to automate repetitive work such as generating JSON indexes (`build-catalog-index.ts`), validating Markdown content, or generating PWA icons.\n\nIn practice, codifying manual maintenance into scripts wired to `package.json` keeps workflows repeatable, self-documented, and ready for CI automation."
+    },
+    "links": [
+      {
+        "title": "tsx — TypeScript Execute CLI",
+        "url": "https://tsx.is/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "qa-docs-adr": {
+    "it": {
+      "body": "La cartella `docs/` archivia specifiche tecniche, audit architetturali e **ADR (Architecture Decision Records)** in Markdown direttamente dentro il repository. Si usa per conservare il *perché* delle scelte tecniche chiave (es. scelta dello stack, schema dati a 3 file, strategia i18n) accanto al codice che le implementa.\n\nNella pratica un ADR di 20 righe in `docs/decisions/0001-titolo.md` evita che mesi dopo tu o un collaboratore smontiate per errore una soluzione pensata per risolvere un vincolo reale."
+    },
+    "en": {
+      "body": "The `docs/` folder stores technical specs, architectural audits, and **ADRs (Architecture Decision Records)** in Markdown right inside the repository. It is used to preserve *why* key engineering decisions were made (stack selection, data schema, i18n strategy) alongside the code.\n\nIn practice a 20-line ADR under `docs/decisions/0001-title.md` prevents future maintainers from accidentally undoing a deliberate architectural trade-off."
+    },
+    "links": [
+      {
+        "title": "Architecture Decision Records (ADR)",
+        "url": "https://adr.github.io/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ops-github-workflows": {
+    "it": {
+      "body": "`.github/workflows/` è la cartella che ospita i file YAML dichiarativi di **GitHub Actions** per l’automazione **CI/CD (Continuous Integration / Continuous Delivery)** e i job schedulati (`cron`). Si usa per eseguire automaticamente controlli di qualità, test, build e deploy ad ogni push o Pull Request.\n\nNella pratica, spostare controlli e deploy in `.github/workflows/` elimina i passaggi manuali soggetti a dimenticanze e garantisce che nessun codice rotto venga promosso in produzione."
+    },
+    "en": {
+      "body": "`.github/workflows/` contains declarative YAML definitions for **GitHub Actions**, powering **CI/CD (Continuous Integration / Continuous Delivery)** pipelines and scheduled `cron` jobs. It is used to run automated checks, test suites, builds, and deployments on every push or Pull Request.\n\nIn practice, codifying checks in `.github/workflows/` eliminates error-prone manual steps and ensures broken commits never reach production."
+    },
+    "links": [
+      {
+        "title": "GitHub Docs — Understanding GitHub Actions",
+        "url": "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+        "kind": "doc"
+      }
+    ]
+  },
+  "ops-dist-build": {
+    "it": {
+      "body": "`dist/` (Distribution) è la cartella di output generata automaticamente dal comando `npm run build` con HTML pre-renderizzato, bundle JS/CSS minificati e asset copiati da `public/`. Si usa come artefatto finale pronto per essere servito da CDN, hosting statico o serverless runtime come Vercel.\n\nNella pratica `dist/` non si modifica mai a mano e resta sempre in `.gitignore`: il flusso sano del progetto scorre sempre in una sola direzione dal codice sorgente verso la produzione."
+    },
+    "en": {
+      "body": "`dist/` (Distribution) is the output folder automatically generated by `npm run build`, containing pre-rendered HTML, minified JS/CSS bundles, and copied `public/` assets. It is used as the ready-to-serve production artifact for CDNs, static hosts, or serverless platforms like Vercel.\n\nIn practice `dist/` is never edited manually and always belongs in `.gitignore`: a healthy project always flows in one clean direction from source code to production."
+    },
+    "links": [
+      {
+        "title": "Vite — Building for Production",
+        "url": "https://vite.dev/guide/build.html",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  SRC[\"src/ + public/ + config\"] --> TEST[\"tests/ (Vitest + Playwright)\"]\n  TEST --> BUILD[\"npm run build → dist/\"]\n  BUILD --> CI[\".github/workflows/ (CI/CD)\"]\n  CI --> PROD[\"Production CDN / Vercel\"]",
+    "personalTip": {
+      "it": "Se un file si trova in `dist/` o `.astro/`, non correggerlo mai lì: verrebbe sovrascritto alla build successiva. Risali sempre alla fonte in `src/` o `scripts/`.",
+      "en": "Never hand-edit files inside `dist/` or `.astro/` — the next build will overwrite them. Always fix the source of truth in `src/` or `scripts/`."
+    }
+  },
+  "ops-preview-prod": {
+    "it": {
+      "body": "I **Preview Deploy** sono ambienti temporanei creati automaticamente da piattaforme come Vercel o Netlify per ogni branch o Pull Request prima del merge su `main`. Si usano per verificare il comportamento reale della build su HTTPS, testare il responsive da smartphone e condividere un link di revisione senza rischiare sulla produzione.\n\nNella pratica, combinare Preview URL, variabili d’ambiente separate (`Preview` vs `Production`) e promozione controllata su `main` permette rilasci sereni e rollback istantanei."
+    },
+    "en": {
+      "body": "**Preview Deployments** are ephemeral environments automatically spun up by platforms like Vercel or Netlify for every branch or Pull Request before merging to `main`. They are used to verify the real HTTPS production build, test on physical phones, and share review links safely.\n\nIn practice, combining Preview URLs with scoped environment variables (`Preview` vs `Production`) and clean promotion to `main` enables calm releases and instant rollbacks."
+    },
+    "links": [
+      {
+        "title": "Vercel Docs — Preview Deployments",
+        "url": "https://vercel.com/docs/deployments/environments#preview",
+        "kind": "doc"
+      }
+    ]
+  }
+}

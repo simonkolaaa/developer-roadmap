@@ -240,7 +240,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Inizia →',
     'tour.home.1.title': 'Esplora le Roadmaps',
     'tour.home.1.desc':
-      'Scegli tra 19 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
+      'Scegli tra 21 percorsi personali curati e 12 roadmap core per ruolo o competenza, tutte con appunti integrati.',
     'tour.home.2.title': 'Ricerca rapida ⌘K',
     'tour.home.2.desc':
       'Premi ⌘K / Ctrl+K oppure questo pulsante per saltare subito a qualsiasi roadmap o Best Practice.',
@@ -449,7 +449,7 @@ export const UI_DICT = {
     'tour.welcome.start': 'Start →',
     'tour.home.1.title': 'Explore Roadmaps',
     'tour.home.1.desc':
-      'Browse 19 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
+      'Browse 21 curated personal paths and 12 core engineering roadmaps by role or skill, all with integrated notes.',
     'tour.home.2.title': 'Quick Search ⌘K',
     'tour.home.2.desc':
       'Press ⌘K / Ctrl+K or click here to jump directly to any roadmap or Best Practice.',

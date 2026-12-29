@@ -1,0 +1,230 @@
+{
+  "sections": [
+    {
+      "id": "anat-mod-01",
+      "title": {
+        "it": "01 · Root del Repository & Configurazione",
+        "en": "01 · Repository Root & Config"
+      },
+      "personalNote": {
+        "it": "Quando apri un repo sconosciuto leggi sempre 3 file prima del codice: README.md, package.json e il file di configurazione del bundler. In 2 minuti capisci l’intero stack.",
+        "en": "When opening an unfamiliar repo, always inspect 3 files before reading source code: README.md, package.json, and the bundler config. In 2 minutes you know the whole stack."
+      },
+      "topics": [
+        {
+          "id": "root-package-json",
+          "title": {
+            "it": "package.json: Manifesto & Script",
+            "en": "package.json: Manifest & Scripts"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "root-tsconfig-bundler",
+          "title": {
+            "it": "tsconfig.json & Bundler (vite.config.*)",
+            "en": "tsconfig.json & Bundler (vite.config.*)"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "root-linter-readme",
+          "title": {
+            "it": "Linter, Formatter & README.md",
+            "en": "Linter, Formatter & README.md"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "anat-mod-02",
+      "title": {
+        "it": "02 · Segreti & Git Hygiene",
+        "en": "02 · Secrets & Git Hygiene"
+      },
+      "topics": [
+        {
+          "id": "hygiene-env-example",
+          "title": {
+            "it": ".env vs .env.example",
+            "en": ".env vs .env.example"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "hygiene-gitignore",
+          "title": {
+            "it": ".gitignore: Cosa Escludere Sempre",
+            "en": ".gitignore: What to Always Exclude"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "hygiene-lockfiles",
+          "title": {
+            "it": "Lockfile & Riproducibilità",
+            "en": "Lockfiles & Reproducibility"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "anat-mod-03",
+      "title": {
+        "it": "03 · Il Cuore del Codice (src/)",
+        "en": "03 · The Core Codebase (src/)"
+      },
+      "topics": [
+        {
+          "id": "src-entry-pages-ui",
+          "title": {
+            "it": "Entry Point, components/ & pages/",
+            "en": "Entry Point, components/ & pages/"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "src-lib-data-hooks-styles",
+          "title": {
+            "it": "lib/, utils/, data/, hooks/ & styles/",
+            "en": "lib/, utils/, data/, hooks/ & styles/"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "src-type-vs-feature",
+          "title": {
+            "it": "Per Tipo di File vs Feature-Based",
+            "en": "File-Type vs Feature-Based Layout"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "anat-mod-04",
+      "title": {
+        "it": "04 · Asset Statici vs Compilati",
+        "en": "04 · Static vs Bundled Assets"
+      },
+      "personalNote": {
+        "it": "Ricorda la regola d’oro sugli asset: tutto ciò che sta in public/ viene copiato alla radice del sito così com’è; ciò che sta in src/assets/ viene ottimizzato, compresso e rinominato con hash dal bundler.",
+        "en": "Golden asset rule: files in public/ are copied verbatim to the site root; files in src/assets/ are optimized, compressed, and content-hashed by the bundler."
+      },
+      "topics": [
+        {
+          "id": "assets-public-dir",
+          "title": {
+            "it": "public/: File Serviti Così Come Sono",
+            "en": "public/: Verbatim Static Files"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "assets-src-dir",
+          "title": {
+            "it": "src/assets/: Ottimizzati dal Bundler",
+            "en": "src/assets/: Bundler-Optimized Media"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "assets-hashing-cache",
+          "title": {
+            "it": "Content Hashing & Cache Browser",
+            "en": "Content Hashing & Browser Caching"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "anat-mod-05",
+      "title": {
+        "it": "05 · Qualità, Automazioni & Docs",
+        "en": "05 · Quality, Automation & Docs"
+      },
+      "topics": [
+        {
+          "id": "qa-tests-dir",
+          "title": {
+            "it": "tests/: Unit Test vs E2E",
+            "en": "tests/: Unit vs E2E Suites"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "qa-scripts-dir",
+          "title": {
+            "it": "scripts/: Automazioni Node/Python",
+            "en": "scripts/: Node & Python Tooling"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "qa-docs-adr",
+          "title": {
+            "it": "docs/: Audit, Architetture & ADR",
+            "en": "docs/: Audits, Architecture & ADRs"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "anat-mod-06",
+      "title": {
+        "it": "06 · CI/CD & Artefatti di Build",
+        "en": "06 · CI/CD & Build Artifacts"
+      },
+      "topics": [
+        {
+          "id": "ops-github-workflows",
+          "title": {
+            "it": ".github/workflows/: CI/CD & Cron",
+            "en": ".github/workflows/: CI/CD & Cron"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ops-dist-build",
+          "title": {
+            "it": "dist/: Artefatti & Flusso di Build",
+            "en": "dist/: Build Output & Flow"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "ops-preview-prod",
+          "title": {
+            "it": "Preview Deploy & Produzione",
+            "en": "Preview Deploys & Production"
+          },
+          "optional": true,
+          "priority": "optional",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "npm-deps-types": {
+    "it": {
+      "body": "**NPM (Node Package Manager)** è il gestore di pacchetti predefinito dell’ecosistema Node.js e classifica le librerie in tre sezioni di `package.json`: `dependencies`, `devDependencies` e `peerDependencies`. Si usa per distinguere cosa serve davvero in produzione da ciò che serve solo per sviluppare, compilare o testare.\n\nNella pratica metti in `dependencies` librerie usate a runtime (`react`, `zod`, `@supabase/supabase-js`), in `devDependencies` (`npm i -D`) strumenti di build e test (`vitest`, `@playwright/test`, `prettier`), mentre `peerDependencies` viene usato dagli autori di plugin per dichiarare la versione compatibile del framework ospite."
+    },
+    "en": {
+      "body": "**NPM (Node Package Manager)** is the default package manager for the Node.js ecosystem and organizes packages into three `package.json` blocks: `dependencies`, `devDependencies`, and `peerDependencies`. It is used to separate production runtime libraries from build, lint, and test tooling.\n\nIn practice place runtime libraries (`react`, `zod`, `@supabase/supabase-js`) in `dependencies`, development tools (`vitest`, `@playwright/test`, `prettier`) in `devDependencies` (`npm i -D`), and reserve `peerDependencies` for library authors specifying compatible host framework versions."
+    },
+    "links": [
+      {
+        "title": "npm Docs — Specifying Dependencies",
+        "url": "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file",
+        "kind": "doc"
+      }
+    ]
+  },
+  "npm-semver": {
+    "it": {
+      "body": "**SemVer (Semantic Versioning)** è lo standard `MAJOR.MINOR.PATCH` (es. `5.18.1`) usato da NPM per comunicare l’impatto di ogni aggiornamento di libreria. Si usa insieme ai prefissi `^` (caret) e `~` (tilde) per decidere quali aggiornamenti sono compatibili.\n\nNella pratica `^5.18.1` accetta aggiornamenti `MINOR` e `PATCH` (`< 6.0.0`), `~5.18.1` accetta solo bugfix `PATCH` (`< 5.19.0`), mentre una versione senza prefisso (`5.18.1`) blocca la release esatta; in ogni caso è `package-lock.json` a fissare la versione installata."
+    },
+    "en": {
+      "body": "**SemVer (Semantic Versioning)** is the `MAJOR.MINOR.PATCH` convention (e.g. `5.18.1`) used by NPM to communicate release compatibility. It is used together with `^` (caret) and `~` (tilde) ranges to express allowed upgrades.\n\nIn practice `^5.18.1` permits `MINOR` and `PATCH` updates (`< 6.0.0`), `~5.18.1` allows only `PATCH` fixes (`< 5.19.0`), and an unprefixed version pins an exact release; in all cases `package-lock.json` freezes the resolved version."
+    },
+    "links": [
+      {
+        "title": "Semantic Versioning 2.0.0",
+        "url": "https://semver.org/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "npm-lock-nodemodules": {
+    "it": {
+      "body": "`package-lock.json` è l’albero deterministico completo delle dipendenze (incluse quelle transitive) con checksum `integrity`, mentre `node_modules/` è la cartella locale dove NPM estrae i pacchetti scaricati. Si usano insieme per installare velocemente il progetto in modo riproducibile su qualsiasi macchina.\n\nNella pratica `package-lock.json` va sempre committato su Git mentre `node_modules/` va sempre ignorato in `.gitignore`: se l’ambiente locale si corrompe, cancellare `node_modules/` ed eseguire `npm ci` ripristina uno stato pulito al 100%."
+    },
+    "en": {
+      "body": "`package-lock.json` is the complete deterministic dependency tree (including transitive packages) with `integrity` hashes, while `node_modules/` is the local folder where NPM unpacks installed modules. Together they enable fast, reproducible setup on any machine.\n\nIn practice commit `package-lock.json` to Git and always keep `node_modules/` in `.gitignore`: if local dependencies ever become corrupted, removing `node_modules/` and running `npm ci` restores a clean state."
+    },
+    "links": [
+      {
+        "title": "npm Docs — package-lock.json",
+        "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+        "kind": "doc"
+      }
+    ]
+  },
+  "npm-init-install-ci": {
+    "it": {
+      "body": "`npm init`, `npm install` e `npm ci` sono i tre comandi fondamentali del ciclo di vita delle dipendenze in un progetto Node. Si usano rispettivamente per inizializzare un nuovo `package.json`, aggiungere librerie in locale (`-D` per dev) ed eseguire installazioni pulite e identiche in CI.\n\nNella pratica usa questa tabella di riferimento rapido ogni giorno:\n\n| Comando | Scopo principale |\n| :--- | :--- |\n| `npm init -y` | Crea un nuovo `package.json` base |\n| `npm install pkg` | Aggiunge una dipendenza runtime e aggiorna il lockfile |\n| `npm install -D pkg` | Aggiunge uno strumento di sviluppo/test |\n| `npm ci` | Installazione pulita e bloccata dal lockfile (obbligatoria in CI) |"
+    },
+    "en": {
+      "body": "`npm init`, `npm install`, and `npm ci` are the three foundational lifecycle commands for managing dependencies in Node projects. They are used to scaffold `package.json`, add runtime or dev (`-D`) libraries locally, and run clean deterministic installs in CI.\n\nIn practice keep this quick-reference command table handy:\n\n| Command | Primary Purpose |\n| :--- | :--- |\n| `npm init -y` | Scaffolds a fresh `package.json` |\n| `npm install pkg` | Adds a runtime dependency and updates the lockfile |\n| `npm install -D pkg` | Adds a development or testing tool |\n| `npm ci` | Clean, strict lockfile install (mandatory in CI) |"
+    },
+    "links": [
+      {
+        "title": "npm Docs — npm ci",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "In GitHub Actions usa SEMPRE `npm ci`: oltre a essere più rapido, ti avvisa subito se hai modificato `package.json` dimenticando di aggiornare `package-lock.json`.",
+      "en": "Always run `npm ci` in GitHub Actions: besides being faster, it immediately flags if `package.json` was edited without updating `package-lock.json`."
+    }
+  },
+  "npm-run-npx": {
+    "it": {
+      "body": "`npm run <script>` esegue gli script definiti nella sezione `\"scripts\"` di `package.json`, mentre `npx` (NPM Package Execute) avvia binari di pacchetti locali in `node_modules/.bin` o tool temporanei senza installarli globalmente sul PC. Si usano per standardizzare `dev`, `build`, `test` e `preview` mantenendo pulito il sistema operativo.\n\nNella pratica, `npm run dev` avvia il server locale, `npm run build` compila la produzione, `npm test` lancia Vitest e `npx playwright test` esegue esattamente la versione di Playwright installata nel progetto."
+    },
+    "en": {
+      "body": "`npm run <script>` executes named commands from the `\"scripts\"` section of `package.json`, while `npx` (NPM Package Execute) invokes local binaries from `node_modules/.bin` or one-off CLIs without global installs. They are used to standardize `dev`, `build`, `test`, and `preview` while keeping your OS clean.\n\nIn practice `npm run dev` starts the local server, `npm run build` creates the production bundle, `npm test` runs Vitest, and `npx playwright test` executes the exact Playwright version pinned in the repo."
+    },
+    "links": [
+      {
+        "title": "npm Docs — npm run-script & npx",
+        "url": "https://docs.npmjs.com/cli/v10/commands/npm-run-script",
+        "kind": "doc"
+      }
+    ]
+  },
+  "npm-audit-outdated-cache": {
+    "it": {
+      "body": "`npm outdated`, `npm audit` e `npm cache clean --force` sono gli strumenti di manutenzione, sicurezza e igiene di NPM. Si usano per individuare pacchetti obsoleti, verificare vulnerabilità note nelle dipendenze e risolvere cache locali corrotte.\n\nNella pratica conviene concatenare script di validazione dentro `package.json` (es. `\"build\": \"tsx scripts/build-catalog-index.ts && astro build\"`), valutare gli alert di `npm audit` distinguendo pacchetti di produzione da tool di sviluppo, e lanciare aggiornamenti controllati con test verdi."
+    },
+    "en": {
+      "body": "`npm outdated`, `npm audit`, and `npm cache clean --force` are NPM’s maintenance, security, and hygiene commands. They are used to spot outdated packages, flag known CVEs in dependencies, and recover from corrupted local caches.\n\nIn practice chain build prerequisites cleanly inside `package.json` (e.g. `\"build\": \"tsx scripts/build-catalog-index.ts && astro build\"`), triage `npm audit` findings by runtime exposure, and verify every upgrade against automated tests."
+    },
+    "links": [
+      {
+        "title": "npm Docs — Auditing Package Dependencies",
+        "url": "https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-install-setup": {
+    "it": {
+      "body": "**Playwright** è il framework open-source di Microsoft per il testing **E2E (End-to-End)** multi-browser su Chromium, Firefox e WebKit. Si usa per simulare interazioni utente reali (click, tastiera, navigazione, form, viewport mobile) verificando che l’intera applicazione funzioni davvero nel browser.\n\nNella pratica si inizializza con `npm init playwright@latest` (oppure `npm i -D @playwright/test` + `npx playwright install chromium` per scaricare i binari browser necessari in locale o in CI)."
+    },
+    "en": {
+      "body": "**Playwright** is Microsoft’s open-source **E2E (End-to-End)** testing framework supporting Chromium, Firefox, and WebKit. It is used to automate real user journeys (clicks, keyboard shortcuts, navigation, forms, and mobile viewports) so you verify the live rendered application.\n\nIn practice you bootstrap it with `npm init playwright@latest` (or `npm i -D @playwright/test` followed by `npx playwright install chromium` to download browser binaries locally or in CI)."
+    },
+    "links": [
+      {
+        "title": "Playwright — Installation Guide",
+        "url": "https://playwright.dev/docs/intro",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-config-webserver": {
+    "it": {
+      "body": "`playwright.config.ts` è il file di configurazione centrale che definisce directory dei test (`testDir`), timeout, retry, reporter e opzione `webServer`. Si usa per avviare automaticamente il server di sviluppo o di preview prima della suite e collegare tutti i test a `baseURL` (`http://localhost:3000`).\n\nNella pratica, impostando `reuseExistingServer: !process.env.CI` Playwright riutilizza il tuo dev server già aperto in locale e ne avvia invece uno pulito e isolato su GitHub Actions."
+    },
+    "en": {
+      "body": "`playwright.config.ts` is the central configuration file defining `testDir`, timeouts, retries, reporters, and the `webServer` block. It is used to boot your dev or preview server automatically before tests run and point every relative URL to `baseURL` (`http://localhost:3000`).\n\nIn practice, setting `reuseExistingServer: !process.env.CI` lets Playwright reuse your active local dev server while starting a fresh isolated server in GitHub Actions."
+    },
+    "links": [
+      {
+        "title": "Playwright — Web Server Configuration",
+        "url": "https://playwright.dev/docs/test-webserver",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-projects-viewports": {
+    "it": {
+      "body": "I **Projects** in `playwright.config.ts` permettono di eseguire la stessa suite di test su più combinazioni di browser e dimensioni schermo, come desktop `1366×768` e smartphone `390×844` (iPhone 13/14). Si usano per individuare subito bug responsive, drawer rotti o pulsanti fuori schermo prima che arrivino agli utenti.\n\nNella pratica, testare almeno due viewport fissi (`1366×768` e `390×844`) protegge ogni modifica CSS su navbar, modali, tabelle e mappe interattive."
+    },
+    "en": {
+      "body": "**Projects** in `playwright.config.ts` run the same test suite across multiple browser engines and viewport dimensions such as desktop `1366×768` and mobile `390×844`. They are used to catch responsive layout issues, broken drawers, and clipped buttons before users ever see them.\n\nIn practice, verifying at least two anchor viewports (`1366×768` and `390×844`) safeguards every CSS change across navbars, modals, tables, and interactive canvases."
+    },
+    "links": [
+      {
+        "title": "Playwright — Emulation & Viewports",
+        "url": "https://playwright.dev/docs/emulation",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-locators": {
+    "it": {
+      "body": "I **Locatori** di Playwright sono selettori intelligenti usati per individuare elementi nella pagina in modo stabile rispetto ai refactoring grafici. Si usano privilegiando `getByRole()`, `getByLabel()` e `getByTestId()` al posto di classi CSS volatili o percorsi XPath fragili.\n\nNella pratica `getByRole(\"button\", { name: \"Accedi\" })` verifica contemporaneamente la funzionalità e la semantica accessibile ARIA, mentre `data-testid` (`getByTestId(\"auth-modal\")`) è perfetto per componenti dinamici o interfacce multilingua IT/EN."
+    },
+    "en": {
+      "body": "Playwright **Locators** are smart element selectors designed to survive visual refactors without breaking tests. They are used by prioritizing `getByRole()`, `getByLabel()`, and `getByTestId()` over brittle CSS utility classes or deep XPath queries.\n\nIn practice `getByRole(\"button\", { name: \"Sign in\" })` verifies both behavior and real ARIA accessibility, while `data-testid` (`getByTestId(\"auth-modal\")`) shines on dynamic or multilingual IT/EN interfaces."
+    },
+    "links": [
+      {
+        "title": "Playwright — Locators Best Practices",
+        "url": "https://playwright.dev/docs/locators",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-autowait-vs-timeout": {
+    "it": {
+      "body": "**Auto-Waiting** è il meccanismo integrato con cui Playwright attende automaticamente che un elemento sia presente nel DOM, visibile, stabile e abilitato prima di cliccarlo. Si usa per eliminare le pause arbitrarie (`page.waitForTimeout(2000)`), che sono la prima causa di suite lente e instabili (*flaky*).\n\nNella pratica, quando aspetti il caricamento di un dato asincrono o la fine di un’animazione, usa `expect(locator).toBeVisible()` o `expect.poll(...)` invece di uno sleep fisso."
+    },
+    "en": {
+      "body": "**Auto-Waiting** is Playwright’s built-in mechanism that automatically waits until an element is attached, visible, stable, and enabled before interacting. It is used to eliminate hardcoded sleeps (`page.waitForTimeout(2000)`), the #1 cause of slow and flaky test suites.\n\nIn practice, whenever waiting for async data or an animation to settle, use `expect(locator).toBeVisible()` or `expect.poll(...)` rather than an arbitrary timeout."
+    },
+    "links": [
+      {
+        "title": "Playwright — Actionability & Auto-Waiting",
+        "url": "https://playwright.dev/docs/actionability",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-assertions": {
+    "it": {
+      "body": "Le **Web-First Assertions** (`await expect(locator).toHaveText(...)`, `toHaveAttribute(...)`, `toHaveCount(...)`) sono asserzioni asincrone che ritentano automaticamente finché la condizione diventa vera o scade il timeout. Si usano per rendere i test reattivi al rendering React/Astro senza condizioni di gara.\n\nNella pratica preferisci sempre `await expect(el).toBeVisible()` a `expect(await el.isVisible()).toBe(true)`: la prima attende il completamento dell’idratazione, la seconda fallisce istantaneamente se controlla un millisecondo troppo presto."
+    },
+    "en": {
+      "body": "**Web-First Assertions** (`await expect(locator).toHaveText(...)`, `toHaveAttribute(...)`, `toHaveCount(...)`) are async checks that automatically retry until the condition holds or times out. They are used to eliminate hydration and rendering race conditions in modern React/Astro apps.\n\nIn practice always prefer `await expect(el).toBeVisible()` over `expect(await el.isVisible()).toBe(true)`: the first waits gracefully for hydration, whereas the second fails immediately if checked a millisecond early."
+    },
+    "links": [
+      {
+        "title": "Playwright — Assertions Reference",
+        "url": "https://playwright.dev/docs/test-assertions",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-anti-overflow": {
+    "it": {
+      "body": "Il **test anti-overflow mobile** verifica automaticamente che su viewport smartphone (`390×844`) nessun elemento sbordi fuori dallo schermo creando scroll orizzontale indesiderato. Si usa per proteggere layout responsive, tabelle, blocchi di codice e modali su ogni pagina del sito.\n\nNella pratica bastano poche righe riutilizzabili su tutte le rotte principali:\n\n```ts\ntest(\"zero horizontal overflow on mobile 390x844\", async ({ page }) => {\n  await page.setViewportSize({ width: 390, height: 844 });\n  for (const route of [\"/\", \"/roadmaps\", \"/best-practices\"]) {\n    await page.goto(route, { waitUntil: \"domcontentloaded\" });\n    const overflow = await page.evaluate(\n      () => document.documentElement.scrollWidth - document.documentElement.clientWidth\n    );\n    expect(overflow, `Overflow on ${route}`).toBeLessThanOrEqual(1);\n  }\n});\n```"
+    },
+    "en": {
+      "body": "A **mobile anti-overflow test** automatically asserts that no element pushes beyond the `390×844` smartphone viewport and creates horizontal scrolling. It is used to guard responsive grids, tables, code blocks, and modals across every page.\n\nIn practice a compact loop catches layout regressions immediately:\n\n```ts\ntest(\"zero horizontal overflow on mobile 390x844\", async ({ page }) => {\n  await page.setViewportSize({ width: 390, height: 844 });\n  for (const route of [\"/\", \"/roadmaps\", \"/best-practices\"]) {\n    await page.goto(route, { waitUntil: \"domcontentloaded\" });\n    const overflow = await page.evaluate(\n      () => document.documentElement.scrollWidth - document.documentElement.clientWidth\n    );\n    expect(overflow, `Overflow on ${route}`).toBeLessThanOrEqual(1);\n  }\n});\n```"
+    },
+    "links": [
+      {
+        "title": "MDN — Element.scrollWidth & clientWidth",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Questo controllo da 8 righe è lo stesso che usiamo nella suite E2E di Dev.Roadmaps: ha già bloccato diversi overflow sottili su tabelle e modali mobile prima del deploy.",
+      "en": "This 8-line guard is the exact check running in Dev.Roadmaps E2E tests — it has already caught subtle table and modal overflows before deployment."
+    }
+  },
+  "pw-navbar-collisions": {
+    "it": {
+      "body": "I controlli di **geometria e `z-index`** con `getBoundingClientRect()` e `getComputedStyle()` verificano che una navbar floating non copra titoli, breadcrumb o pulsanti e che modali/drawer stiano sempre sopra la barra di navigazione. Si usano per prevenire bug visivi che gli unit test non possono rilevare.\n\nNella pratica controllare che `modalZ > navZ` e che il bottone submit della modale rientri dentro `window.innerHeight` garantisce usabilità reale su desktop `1366×768` e smartphone."
+    },
+    "en": {
+      "body": "**Geometry and `z-index` checks** using `getBoundingClientRect()` and `getComputedStyle()` verify that floating navbars never overlap page headers and that modals always stack above navigation bars. They are used to catch visual regressions invisible to unit tests.\n\nIn practice asserting `modalZ > navZ` and checking that modal submit buttons fit inside `window.innerHeight` guarantees real usability on both `1366×768` laptops and mobile phones."
+    },
+    "links": [
+      {
+        "title": "MDN — Element.getBoundingClientRect()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-console-errors": {
+    "it": {
+      "body": "L’intercettazione automatica di `page.on(\"console\")` e `page.on(\"pageerror\")` fallisce il test appena emerge un’eccezione JavaScript non gestita o un mismatch di idratazione React. Si usa per evitare pagine che sembrano visivamente ok ma hanno bottoni bloccati da un errore runtime silenzioso.\n\nNella pratica raccogliere gli errori in un array e chiudere il test con `expect(errors).toEqual([])` è una delle reti di sicurezza a più alto rendimento in assoluto."
+    },
+    "en": {
+      "body": "Listening to `page.on(\"console\")` and `page.on(\"pageerror\")` fails a test the instant an uncaught JavaScript exception or React hydration error occurs. It is used to catch pages that look fine visually yet have broken buttons due to silent runtime crashes.\n\nIn practice collecting errors into an array and asserting `expect(errors).toEqual([])` at test end is one of the highest-ROI safeguards in frontend engineering."
+    },
+    "links": [
+      {
+        "title": "Playwright — Page Events (console & pageerror)",
+        "url": "https://playwright.dev/docs/api/class-page#page-event-pageerror",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-debug-trace": {
+    "it": {
+      "body": "Playwright integra strumenti di debugging visivo di prim’ordine: `--ui` (interfaccia interattiva live), `--headed` (browser visibile), screenshot/video automatici su errore e il **Trace Viewer** (`npx playwright show-trace`). Si usano per capire in pochi secondi perché un test è fallito in locale o in CI.\n\nNella pratica abilitando `trace: \"on-first-retry\"` in `playwright.config.ts` ottieni una timeline completa con snapshot DOM, log console e chiamate di rete per ogni singola azione fallita."
+    },
+    "en": {
+      "body": "Playwright ships with best-in-class visual debugging tools: `--ui` (interactive runner), `--headed` (visible browser), automatic failure screenshots/videos, and **Trace Viewer** (`npx playwright show-trace`). They are used to pinpoint why a test failed locally or in CI in seconds.\n\nIn practice setting `trace: \"on-first-retry\"` in `playwright.config.ts` captures a full timeline of DOM snapshots, console logs, and network requests for every failing step."
+    },
+    "links": [
+      {
+        "title": "Playwright — Trace Viewer",
+        "url": "https://playwright.dev/docs/trace-viewer",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-network-mocking": {
+    "it": {
+      "body": "`page.route()` è l’API di Playwright per intercettare, modificare o simulare richieste HTTP verso endpoint esterni e API AI. Si usa per testare stati di errore (`429 Rate Limit`, `500`, offline) e mantenere i test veloci e deterministici senza consumare quote reali.\n\nNella pratica puoi intercettare `**/api/generate-roadmap` e restituire un payload JSON controllato per verificare UI di caricamento, fallback ed errori in modo istantaneo e ripetibile."
+    },
+    "en": {
+      "body": "`page.route()` is Playwright’s API for intercepting, modifying, or mocking HTTP requests to external backends and AI endpoints. It is used to test edge cases (`429 Rate Limit`, `500`, offline states) and keep suites fast and deterministic without burning live API quota.\n\nIn practice you can intercept `**/api/generate-roadmap` and return a controlled JSON payload to verify loading states, fallbacks, and error handling deterministically."
+    },
+    "links": [
+      {
+        "title": "Playwright — Mock APIs with page.route()",
+        "url": "https://playwright.dev/docs/mock",
+        "kind": "doc"
+      }
+    ]
+  },
+  "pw-github-actions": {
+    "it": {
+      "body": "Integrare NPM, Vitest, Playwright e Build in `.github/workflows/ci.yml` trasforma ogni push in una verifica completa automatica prima del deploy. Si usa per impedire che regressioni rotte raggiungano la produzione su Vercel o GitHub Pages.\n\nNella pratica uno step GitHub Actions pulito esegue `npm ci`, unit test, build e suite Playwright salvando il report HTML come artifact solo in caso di errore:\n\n```yaml\n- uses: actions/setup-node@v4\n  with: { node-version: 22, cache: npm }\n- run: npm ci\n- run: npm test && npm run build\n- run: npx playwright install --with-deps chromium\n- run: npx playwright test\n```"
+    },
+    "en": {
+      "body": "Wiring NPM, Vitest, Playwright, and Build inside `.github/workflows/ci.yml` turns every push into an automated pre-deploy quality gate. It is used to stop regressions from ever reaching production on Vercel or GitHub Pages.\n\nIn practice a clean GitHub Actions workflow runs `npm ci`, unit tests, production build, and Playwright while uploading the HTML report on failure:\n\n```yaml\n- uses: actions/setup-node@v4\n  with: { node-version: 22, cache: npm }\n- run: npm ci\n- run: npm test && npm run build\n- run: npx playwright install --with-deps chromium\n- run: npx playwright test\n```"
+    },
+    "links": [
+      {
+        "title": "Playwright — Setting up GitHub Actions CI",
+        "url": "https://playwright.dev/docs/ci-intro",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart LR\n  PUSH[\"Git Push / PR\"] --> CI[\"npm ci (Lockfile)\"]\n  CI --> UNIT[\"Vitest Unit & Zod\"]\n  UNIT --> E2E[\"Playwright E2E (Desktop + Mobile)\"]\n  E2E --> BUILD[\"npm run build\"]\n  BUILD --> DEPLOY[\"Production Deploy (Vercel)\"]"
+  }
+}

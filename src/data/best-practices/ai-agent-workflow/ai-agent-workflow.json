@@ -1,0 +1,116 @@
+{
+  "sections": [
+    {
+      "id": "aiw-bp-specs",
+      "title": {
+        "it": "01 · Spec-First & Requisiti",
+        "en": "01 · Spec-First & Requirements"
+      },
+      "personalNote": {
+        "it": "Dieci minuti spesi a scrivere una mini-specifica Markdown + schema ER risparmiano due ore di debug su codice generato a caso.",
+        "en": "Ten minutes spent writing a crisp Markdown spec + ER sketch saves two hours debugging guesswork code."
+      },
+      "topics": [
+        {
+          "id": "aiw-markdown-specs",
+          "title": {
+            "it": "Specifiche Markdown Prima del Codice",
+            "en": "Markdown Specs Before Code"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-non-negotiables",
+          "title": {
+            "it": "Requisiti Non Negoziabili & Vincoli",
+            "en": "Non-Negotiable Requirements & Bounds"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-uml-er-contracts",
+          "title": {
+            "it": "Contratti Dati, UML & Schema ER",
+            "en": "Data Contracts, UML & ER Diagrams"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "aiw-bp-paperclip",
+      "title": {
+        "it": "02 · Paperclip, Multi-Agent & Regole",
+        "en": "02 · Paperclip, Multi-Agent & Rules"
+      },
+      "topics": [
+        {
+          "id": "aiw-paperclip-phases",
+          "title": {
+            "it": "Pattern Paperclip: Task per Fase",
+            "en": "Paperclip Pattern: Phased Task Slicing"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-isolate-context",
+          "title": {
+            "it": "Isolare Responsabilità & Contesto Pulito",
+            "en": "Isolate Ownership & Clean Context"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-modular-rules",
+          "title": {
+            "it": "Regole Modulari vs Prompt Giganti",
+            "en": "Modular Rules vs Giant Prompts"
+          },
+          "priority": "alternative",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "aiw-bp-gates",
+      "title": {
+        "it": "03 · Automated Quality Gates",
+        "en": "03 · Automated Quality Gates"
+      },
+      "topics": [
+        {
+          "id": "aiw-no-visual-only",
+          "title": {
+            "it": "Mai Fidarsi del Solo Output Visivo",
+            "en": "Never Trust Visual Output Alone"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-schema-unit-e2e",
+          "title": {
+            "it": "Schema Check, Unit & Playwright Gate",
+            "en": "Schema, Unit & Playwright Gates"
+          },
+          "priority": "core",
+          "children": []
+        },
+        {
+          "id": "aiw-build-review-push",
+          "title": {
+            "it": "Ciclo Completo fino a Build & Push",
+            "en": "End-to-End Cycle to Build & Push"
+          },
+          "priority": "core",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

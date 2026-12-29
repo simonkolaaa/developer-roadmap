@@ -1,0 +1,142 @@
+{
+  "mvt-boilerplate-vs-ai": {
+    "it": {
+      "body": "Il primo pilastro confronta la **scrittura manuale di boilerplate ripetitivo** (CRUD identici, tipi copiati, scaffolding a mano) con l’**architettura e orchestrazione AI-native**. Si usa l’approccio moderno per spostare il tempo dello sviluppatore dalla digitazione meccanica al design dei sistemi, alla revisione critica e ai casi limite.\n\nNella pratica l’ingegnere moderno definisce confini architetturali, contratti Zod e criteri di accettazione, delega agli agenti lo scaffolding incrementale e ispeziona ogni diff con occhi critici."
+    },
+    "en": {
+      "body": "The first pillar contrasts **hand-writing repetitive boilerplate** (identical CRUD endpoints, copied types, manual scaffolding) with **AI-native architecture and orchestration**. Modern engineering shifts developer energy from mechanical typing to system design, critical code review, and edge cases.\n\nIn practice the modern engineer defines architectural boundaries, Zod contracts, and acceptance criteria, delegates incremental scaffolding to agents, and reviews every diff rigorously."
+    },
+    "links": [
+      {
+        "title": "GitHub — Engineering Productivity Research",
+        "url": "https://github.blog/news-insights/research/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-ftp-vs-cicd": {
+    "it": {
+      "body": "Il secondo pilastro contrappone il **deploy manuale** (caricamenti FTP, archivi `.zip`, \"sul mio PC funziona\") al **CI/CD dichiarativo** con GitHub Actions e piattaforme Git-driven come Vercel. Si usa la pipeline dichiarativa per rendere ogni rilascio ripetibile, tracciato da un commit e reversibile con un click.\n\nNella pratica, invece di trascinare file su un server alle 23:00 rischiando di dimenticare un asset, ogni push su `main` esegue automaticamente `npm ci`, test e build pulita in un ambiente isolato."
+    },
+    "en": {
+      "body": "The second pillar contrasts **manual deployment** (FTP uploads, `.zip` bundles, \"works on my laptop\") with **declarative CI/CD** powered by GitHub Actions and Git-driven platforms like Vercel. Declarative pipelines make every release repeatable, commit-traceable, and one-click reversible.\n\nIn practice, instead of dragging files onto a server late at night and missing an asset, every push to `main` runs `npm ci`, tests, and a clean isolated build automatically."
+    },
+    "links": [
+      {
+        "title": "GitHub Actions Documentation",
+        "url": "https://docs.github.com/en/actions",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-flows-comparison": {
+    "it": {
+      "body": "Mettere a confronto diretto il **flusso tradizionale** e il **flusso moderno** rende subito evidente dove nascono ritardi e regressioni. Si usa questo schema per individuare i colli di bottiglia manuali ancora presenti nei propri progetti e sostituirli uno per volta con automazioni leggere.\n\nNella pratica, il flusso moderno non è più complesso: una volta configurato nella prima ora di progetto, riduce drasticamente stress, bug in produzione e tempo perso in verifiche ripetitive."
+    },
+    "en": {
+      "body": "Comparing the **traditional workflow** directly against the **modern workflow** highlights exactly where delays and regressions enter. This diagram is used to spot lingering manual bottlenecks in your repositories and replace them incrementally with lightweight automation.\n\nIn practice, the modern loop is not heavier: once wired during hour one of a project, it slashes production bugs, stress, and repetitive manual checks."
+    },
+    "links": [
+      {
+        "title": "DORA — DevOps Research & Assessment",
+        "url": "https://dora.dev/",
+        "kind": "doc"
+      }
+    ],
+    "diagram": "flowchart TB\n  subgraph TRAD[\"Flusso Tradizionale\"]\n    T1[\"Codice Manuale + Boilerplate\"] --> T2[\"Controllo a Occhio\"]\n    T2 --> T3[\"Upload FTP / Zip Manuale\"]\n    T3 --> T4[\"Bug in Produzione & Hotfix\"]\n  end\n  subgraph MOD[\"Flusso Moderno\"]\n    M1[\"Specs Markdown + AI Orchestration\"] --> M2[\"TypeScript + Zod + Vitest + Playwright\"]\n    M2 --> M3[\"GitHub Actions + npm ci + Build\"]\n    M3 --> M4[\"Preview URL → Produzione + Rollback 1-Click\"]\n  end"
+  },
+  "mvt-eyeball-vs-pyramid": {
+    "it": {
+      "body": "Il terzo pilastro contrappone la **verifica manuale \"a occhio\"** (cliccare 3 bottoni sperando di non aver rotto altre pagine) alla **piramide automatica dei controlli**: analisi statica TypeScript + validazione Zod alla base, Unit Test Vitest al centro e Playwright E2E in cima. Si usa per scoprire le regressioni in secondi invece che tramite segnalazioni degli utenti.\n\nNella pratica anche solo 15 unit test mirati + 5 smoke test Playwright (incluso anti-overflow mobile `390×844` e zero errori console) catturano la stragrande maggioranza dei bug reali."
+    },
+    "en": {
+      "body": "The third pillar contrasts **manual eyeball checks** (clicking 3 buttons and hoping nothing else broke) with an **automated testing pyramid**: static TypeScript + Zod contracts at the base, Vitest unit tests in the middle, and Playwright E2E on top. It is used to catch regressions in seconds instead of via user bug reports.\n\nIn practice even 15 focused unit tests plus 5 Playwright smoke checks (including `390×844` mobile overflow and zero console errors) catch the vast majority of real-world defects."
+    },
+    "links": [
+      {
+        "title": "Martin Fowler — The Practical Test Pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-monolith-vs-baas": {
+    "it": {
+      "body": "Il quarto pilastro confronta la costruzione da zero di un **backend monolitico fatto a mano** (auth artigianale, reset password, sessioni, server sempre acceso da patchare) con architetture **Local-First + BaaS (Backend-as-a-Service)** come Supabase (Auth, Postgres con Row Level Security, Edge Functions). Si usa per lanciare prodotti sicuri in giorni invece che mesi.\n\nNella pratica l’utente usa subito l’app in locale senza attriti, mentre il BaaS gestisce OAuth Google/GitHub, sicurezza RLS e sincronizzazione cloud UE con costi pari a zero sul free tier."
+    },
+    "en": {
+      "body": "The fourth pillar contrasts hand-rolling a **custom monolithic backend** (bespoke auth, password resets, sessions, always-on server patching) with **Local-First + BaaS (Backend-as-a-Service)** architectures like Supabase (Auth, Postgres with Row Level Security, Edge Functions). It is used to ship secure products in days rather than months.\n\nIn practice users start immediately in Local-First mode with zero friction, while the BaaS handles Google/GitHub OAuth, RLS security, and EU cloud sync cleanly on a free tier."
+    },
+    "links": [
+      {
+        "title": "Supabase Documentation — Auth & Row Level Security",
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-static-vs-repo-docs": {
+    "it": {
+      "body": "Il quinto pilastro contrappone la **documentazione statica esterna** (PDF, file Word o slide che diventano obsoleti la settimana dopo) alle **specifiche Markdown e diagrammi Mermaid versionati nel repository** (`README.md`, `docs/decisions/`). Si usa per mantenere documentazione e codice sincronizzati nello stesso commit.\n\nNella pratica, quando aggiorni uno schema o un endpoint, aggiorni nella stessa Pull Request il diagramma Mermaid e il `README.md`, offrendo sia ai colleghi sia agli agenti AI una fonte di verità sempre attuale."
+    },
+    "en": {
+      "body": "The fifth pillar contrasts **stale external documentation** (PDFs, Word docs, or slide decks that rot within a week) with **Markdown specs and Mermaid diagrams versioned inside the repository** (`README.md`, `docs/decisions/`). It is used to keep docs and code synchronized in the same commit.\n\nIn practice, whenever you update a schema or endpoint, updating the Mermaid diagram and `README.md` in the same PR gives both teammates and AI agents a living source of truth."
+    },
+    "links": [
+      {
+        "title": "Mermaid Documentation",
+        "url": "https://mermaid.js.org/intro/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-fragile-vs-reproducible": {
+    "it": {
+      "body": "Il sesto pilastro confronta la **gestione fragile di dipendenze e ambienti** (chiavi hardcoded, pacchetti installati globalmente, versioni Node diverse tra PC e server) con **`.env` tipizzati, lockfile (`npm ci`) e container/tooling riproducibili** (Docker, `.nvmrc`, `.env.example`). Si usa per azzerare le differenze tra macchina locale e produzione.\n\nNella pratica validare le variabili d’ambiente all’avvio e bloccare le versioni con `package-lock.json` o `Dockerfile` garantisce che chiunque possa clonare il repo ed essere operativo in 60 secondi."
+    },
+    "en": {
+      "body": "The sixth pillar contrasts **fragile dependency and environment setups** (hardcoded keys, global installs, mismatched Node versions) with **typed `.env` templates, lockfiles (`npm ci`), and reproducible containers/tooling** (Docker, `.nvmrc`, `.env.example`). It is used to eliminate drift between local dev and production.\n\nIn practice validating environment variables at boot and pinning versions via `package-lock.json` or `Dockerfile` guarantees anyone can clone the repo and run it cleanly in 60 seconds."
+    },
+    "links": [
+      {
+        "title": "Docker Docs — Get Started",
+        "url": "https://docs.docker.com/get-started/",
+        "kind": "doc"
+      }
+    ]
+  },
+  "mvt-checklist-immediate": {
+    "it": {
+      "body": "La **checklist Giorno 1** elenca le abitudini moderne ad altissimo impatto che puoi adottare in 15 minuti su qualsiasi progetto nuovo o esistente. Si usa come punto di partenza pragmatico senza dover stravolgere subito l’intera infrastruttura.\n\nNella pratica spunta subito questi 5 punti essenziali:\n\n- Crea `.gitignore`, `.env.example` e un `README.md` con comandi chiari.\n- Committa sempre il lockfile (`package-lock.json`) e usa `npm ci` in CI.\n- Attiva TypeScript `strict` e valida input/config con **Zod**.\n- Scrivi almeno 5 unit test Vitest sulla logica pura.\n- Collega il repository a **Vercel** o **GitHub Pages** per Preview URL automatici."
+    },
+    "en": {
+      "body": "The **Day-1 Checklist** lists the highest-leverage modern habits you can adopt in 15 minutes on any new or existing repository. It is used as a pragmatic starting point without overhauling your whole stack overnight.\n\nIn practice check off these 5 essentials first:\n\n- Add `.gitignore`, `.env.example`, and a crisp `README.md` with setup commands.\n- Always commit your lockfile (`package-lock.json`) and run `npm ci` in CI.\n- Turn on strict TypeScript and validate inputs/configs with **Zod**.\n- Write at least 5 Vitest unit tests covering pure domain logic.\n- Connect the repo to **Vercel** or **GitHub Pages** for automated Preview URLs."
+    },
+    "links": [
+      {
+        "title": "Vercel Docs — Deploying Projects",
+        "url": "https://vercel.com/docs/deployments/overview",
+        "kind": "doc"
+      }
+    ],
+    "personalTip": {
+      "it": "Non cercare di adottare tutto in un solo pomeriggio: bastano questi 5 punti dal Giorno 1 per fare già un salto di qualità enorme rispetto al 90% dei progetti amatoriali.",
+      "en": "Do not try to adopt everything in one afternoon: these 5 Day-1 steps alone put your repository ahead of 90% of hobby projects."
+    }
+  },
+  "mvt-checklist-scale": {
+    "it": {
+      "body": "La **checklist di Produzione** completa il passaggio al workflow professionale quando il progetto cresce e accoglie utenti reali. Si usa per consolidare affidabilità, sicurezza GDPR e collaborazione fluida con team o agenti AI.\n\nNella pratica integra progressivamente questi 4 tasselli:\n\n- Aggiungi una suite **Playwright E2E** (desktop `1366×768` + mobile `390×844` anti-overflow + zero errori console).\n- Configura `.github/workflows/ci.yml` bloccando i merge con test o build rossi.\n- Adotta **Local-First + BaaS (Supabase RLS)** per auth opzionale, sync UE e cancellazione GDPR self-service.\n- Documenta le scelte critiche in `docs/decisions/` (ADR) e in un file `AGENTS.md` pulito."
+    },
+    "en": {
+      "body": "The **Production Checklist** completes the transition to a professional workflow once real users rely on your app. It is used to lock in reliability, GDPR compliance, and smooth human/AI collaboration.\n\nIn practice layer in these 4 upgrades:\n\n- Add a **Playwright E2E** suite (desktop `1366×768` + mobile `390×844` anti-overflow + zero console errors).\n- Add `.github/workflows/ci.yml` gating merges on green tests and build.\n- Adopt **Local-First + BaaS (Supabase RLS)** for optional auth, EU sync, and self-service GDPR deletion.\n- Record key architectural trade-offs in `docs/decisions/` (ADRs) and a crisp `AGENTS.md`."
+    },
+    "links": [
+      {
+        "title": "OWASP — Application Security Verification Standard",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/",
+        "kind": "doc"
+      }
+    ]
+  }
+}
