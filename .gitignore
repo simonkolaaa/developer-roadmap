@@ -15,6 +15,7 @@ IT-notes/
 IT_notes/
 temp_it_repo/
 scripts/developer-roadmap
+.agents/rules/
 
 # logs
 npm-debug.log*
