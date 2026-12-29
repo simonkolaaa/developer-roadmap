@@ -24,7 +24,7 @@ Sito: **[roadmaps.simonkola.com](https://roadmaps.simonkola.com)** · Portfolio:
 - **Mappe 2D a Fasi + Regioni**:
   - **Stage Bar** in alto con apertura di default sulla **Fase 1** (3 moduli orizzontali a tutto schermo) + toggle **Mappa Intera**.
   - Ogni modulo è una **Regione** colorata per fase con titolo completo, progress bar integrata, **2–3 nodi Core evidenziati** (differenziazione reale delle priorità), **sotto-nodi cliccabili** e **Nota di Simon** integrata nel footer della regione.
-  - Connessioni `smoothstep` pulite solo tra regioni, legenda, fullscreen e minimappa proporzionata.
+  - Connessioni `smoothstep` pulite solo tra regioni, **zoom iniziale leggibile automatico** (`~0.88` desktop / `~0.70` mobile sulle mappe grandi invece del fit microscopico), pulsanti **Adatta** (`minZoom: 0.15`, animazione 400ms) e **Inizio**, legenda, fullscreen e minimappa proporzionata.
 - **WebGL, Scroll Reveal & Micro-interazioni Awwwards**:
   - Shader aurora viola-ciano nativo e **Interactive Dot-Grid** nella Hero (`mask-image: radial-gradient`, solo desktop).
   - Intro veloce con cycling di **20 font** distinti seguita dal **Tour guidato interattivo** bilingue con **`driver.js`** (`GuidedTour.tsx`, **Home 5 step** con benvenuto centrato `1/5` e opzione *"Non mostrare più"* / **Mappa 3 step**, riavviabile dal pulsante `?` in navbar/footer e azzerabile da *Cancella tutti i dati locali*).
@@ -33,7 +33,7 @@ Sito: **[roadmaps.simonkola.com](https://roadmaps.simonkola.com)** · Portfolio:
   - **Studio `/ai` unificato, Cloud Sync Opzionale (Supabase UE) & GDPR Livello 1**:
   - Rimossa la duplicazione di `HomeQuickGenerator` dalla Home (sostituita da una card vetrina leggera verso `/ai`).
   - Su `/ai`: **Manuale (No AI)** e **Gemini AI** in primo piano, **Ollama (Locale)** sotto **Opzioni avanzate**, con trasparenza **EU AI Act**, salvataggio locale/JSON libero per ospiti e pulsante **Salva in Cloud** (`dev_roadmaps_state`).
-  - **100% Local-First + Account Opzionale Supabase**: ospiti sempre liberi su tutte le 33 roadmap e 11 Best Practices; accedendo dalla navbar (via email/password oppure OAuth Google/GitHub), progressi, segnalibri e mappe AI vengono uniti in modo non distruttivo con cancellazione self-service GDPR immediata dal Profilo.
+  - **100% Local-First + Account Opzionale Supabase**: ospiti sempre liberi su tutte le 33 roadmap e 11 Best Practices; la sezione **Le Mie Mappe** (contrassegnata dal lucchetto in navbar) e il salvataggio personalizzato sono riservati agli utenti autenticati (email/password oppure OAuth Google/GitHub) con Cloud Sync non distruttivo e cancellazione self-service GDPR immediata dal Profilo.
   - **GDPR Livello 1 (Default Pulito)**: zero cookie di profilazione, zero embed terzi, nessun banner invasivo all'ingresso; pannello tecnico apribile dal footer con pulsante self-service **Cancella tutti i dati locali**, pagine legali bilingui (`/privacy-policy`, `/cookie-policy`), font self-hosted (`@fontsource/*`), favicon custom Dev.Roadmaps e link Obsidian opt-in (`?obsidian=1`).
 
 ## Setup e comandi principali

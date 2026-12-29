@@ -68,6 +68,9 @@ const {
         <div class="mt-9 flex justify-center">
           <a
             href={localizePath('/ai', lang)}
+            data-require-auth-create
+            data-auth-reason={t(lang, 'my.createLoginReason')}
+            data-testid="featured-create-roadmap-btn"
             class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-6 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-violet-400/50 hover:bg-violet-500/15 hover:text-white"
           >
             <span>+ {t(lang, 'home.createCta')}</span>

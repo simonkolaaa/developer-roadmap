@@ -153,7 +153,8 @@ export const UI_DICT = {
     'roadmap.practiceProjects': 'Progetti pratici',
     'roadmap.modulesIndex': 'Moduli',
     'roadmap.fullMap': 'Mappa Intera',
-    'roadmap.fitPhase': 'Adatta vista',
+    'roadmap.fitPhase': 'Adatta',
+    'roadmap.resetStart': 'Inizio',
     'roadmap.legend': 'Legenda',
     'roadmap.focusStart': 'Focus Modulo 01',
     'roadmap.fullscreen': 'Schermo intero',
@@ -210,13 +211,24 @@ export const UI_DICT = {
     // My Roadmaps
     'my.title': 'Le Tue Mappe',
     'my.subtitle':
-      'Dashboard personale: roadmap create, importate e segnalibri salvati direttamente nel browser.',
+      'Spazio personale protetto da account: crea, personalizza e sincronizza le tue roadmap e i segnalibri su tutti i dispositivi.',
     'my.empty': 'Non hai ancora salvato roadmap personalizzate.',
     'my.createFirst': 'Crea la prima roadmap',
+    'my.newMap': 'Nuova mappa',
     'my.bookmarksTitle': 'Segnalibri Salvati',
     'my.bookmarksEmpty': 'Salva una roadmap o una Best Practice con il segnalibro per ritrovarla qui.',
     'my.delete': 'Elimina',
     'my.open': 'Apri Mappa',
+    'my.lockedBadge': 'Sezione Riservata',
+    'my.lockedTitle': 'Accedi per sbloccare Le Mie Mappe',
+    'my.lockedSubtitle':
+      'Tutte le 33 roadmap e le 11 Best Practices restano libere senza login. Accedi con un account gratuito (Google, GitHub o Email) per sbloccare il tuo spazio personale.',
+    'my.lockedFeature1': 'Crea e personalizza roadmap su misura con l’editor visuale o con AI',
+    'my.lockedFeature2': 'Salva progressi, nodi e segnalibri con Cloud Sync multi-dispositivo',
+    'my.lockedFeature3': 'Gestisci, esporta in JSON e modifica le tue mappe da qualsiasi browser',
+    'my.lockedCta': 'Accedi o Registrati',
+    'my.createLoginReason':
+      'Accedi o crea un account gratuito per creare, salvare e gestire le tue roadmap personalizzate.',
 
     // Legal
     'legal.privacy': 'Privacy Policy',
@@ -249,7 +261,7 @@ export const UI_DICT = {
       'Crea mappe personalizzate a mano oppure con Gemini AI (e Ollama locale sotto Opzioni avanzate).',
     'tour.home.4.title': 'Le Mie Mappe',
     'tour.home.4.desc':
-      'Qui ritrovi segnalibri, mappe create o importate in JSON e progressi salvati in locale nel browser.',
+      'Accedi con un account gratuito (Google, GitHub o Email) per sbloccare le tue mappe personalizzate, segnalibri e Cloud Sync multi-dispositivo.',
     'tour.map.1.title': 'Fasi & Mappa Intera',
     'tour.map.1.desc':
       'Studia una fase alla volta (3 moduli leggibili) oppure apri Mappa Intera per vedere il percorso completo con minimappa.',
@@ -362,7 +374,8 @@ export const UI_DICT = {
     'roadmap.practiceProjects': 'Practice Projects',
     'roadmap.modulesIndex': 'Modules',
     'roadmap.fullMap': 'Full Map',
-    'roadmap.fitPhase': 'Fit view',
+    'roadmap.fitPhase': 'Fit',
+    'roadmap.resetStart': 'Start',
     'roadmap.legend': 'Legend',
     'roadmap.focusStart': 'Focus Module 01',
     'roadmap.fullscreen': 'Fullscreen',
@@ -419,13 +432,24 @@ export const UI_DICT = {
     // My Roadmaps
     'my.title': 'Your Custom Maps',
     'my.subtitle':
-      'Personal dashboard: created maps, imported JSON, and saved bookmarks stored locally in your browser.',
+      'Account-protected personal space: build, customize, and sync your custom roadmaps and bookmarks across all devices.',
     'my.empty': 'You have not saved any custom roadmaps yet.',
     'my.createFirst': 'Create your first roadmap',
+    'my.newMap': 'New map',
     'my.bookmarksTitle': 'Saved Bookmarks',
     'my.bookmarksEmpty': 'Bookmark any roadmap or Best Practice to quickly find it here.',
     'my.delete': 'Delete',
     'my.open': 'Open Map',
+    'my.lockedBadge': 'Account Required',
+    'my.lockedTitle': 'Sign in to unlock My Maps',
+    'my.lockedSubtitle':
+      'All 33 roadmaps and 11 Best Practices stay free with no login. Sign in with a free account (Google, GitHub, or Email) to unlock your personal workspace.',
+    'my.lockedFeature1': 'Create and customize tailored roadmaps manually or with AI',
+    'my.lockedFeature2': 'Save progress, nodes, and bookmarks with cross-device Cloud Sync',
+    'my.lockedFeature3': 'Manage, export as JSON, and edit your personal maps from any browser',
+    'my.lockedCta': 'Sign in or Sign up',
+    'my.createLoginReason':
+      'Sign in or create a free account to build, save, and manage your custom roadmaps.',
 
     // Legal
     'legal.privacy': 'Privacy Policy',
@@ -458,7 +482,7 @@ export const UI_DICT = {
       'Build custom paths manually or generate bilingual maps with Gemini AI (plus local Ollama under Advanced options).',
     'tour.home.4.title': 'My Maps',
     'tour.home.4.desc':
-      'All your bookmarks, custom or imported JSON maps, and study progress stay locally in your browser.',
+      'Sign in with a free account (Google, GitHub, or Email) to unlock your custom maps, bookmarks, and cross-device Cloud Sync.',
     'tour.map.1.title': 'Phases & Full Map',
     'tour.map.1.desc':
       'Focus on one phase at a time (3 clear modules) or switch to Full Map to see the whole track with minimap.',

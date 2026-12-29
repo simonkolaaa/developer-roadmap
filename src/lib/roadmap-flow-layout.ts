@@ -121,6 +121,131 @@ export const REGION_CONSTANTS = {
   MODULES_PER_PHASE: 3,
 } as const;
 
+export interface FlowBounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface InitialViewportParams {
+  bounds: FlowBounds;
+  containerWidth: number;
+  containerHeight: number;
+  isMobile: boolean;
+  firstNodeBounds?: FlowBounds;
+  padding?: number;
+}
+
+export interface InitialViewportResult {
+  mode: 'fit' | 'reading';
+  viewport: { x: number; y: number; zoom: number };
+  fitZoom: number;
+}
+
+export const FLOW_VIEWPORT_CONFIG = {
+  MIN_ZOOM: 0.15,
+  MAX_FIT_ZOOM: 1.1,
+  DESKTOP_MIN_READABLE_ZOOM: 0.8,
+  MOBILE_MIN_READABLE_ZOOM: 0.6,
+  DESKTOP_READING_ZOOM: 0.88,
+  MOBILE_READING_ZOOM: 0.7,
+  TOP_MARGIN: 24,
+  FIT_PADDING: 0.1,
+} as const;
+
+/**
+ * Pure helper that computes a readable initial viewport for @xyflow/react.
+ * - Compact graphs that fit comfortably (>= 0.8 desktop / >= 0.6 mobile) are centered cleanly.
+ * - Large/tall/wide graphs open at a comfortable reading zoom (~0.88 desktop / ~0.70 mobile),
+ *   centered on the spine (or first module on narrow mobile viewports) and aligned near the top.
+ */
+export function computeInitialFlowViewport({
+  bounds,
+  containerWidth,
+  containerHeight,
+  isMobile,
+  firstNodeBounds,
+  padding = FLOW_VIEWPORT_CONFIG.FIT_PADDING,
+}: InitialViewportParams): InitialViewportResult {
+  const safeContainerW = Math.max(containerWidth, 240);
+  const safeContainerH = Math.max(containerHeight, 240);
+  const safeW = Math.max(bounds.width, 1);
+  const safeH = Math.max(bounds.height, 1);
+
+  const denomW = safeW * (1 + padding * 2);
+  const denomH = safeH * (1 + padding * 2);
+  const rawFitZoom = Math.min(
+    safeContainerW / denomW,
+    safeContainerH / denomH,
+    FLOW_VIEWPORT_CONFIG.MAX_FIT_ZOOM,
+  );
+  const fitZoom = Math.max(FLOW_VIEWPORT_CONFIG.MIN_ZOOM, rawFitZoom);
+
+  const minReadableZoom = isMobile
+    ? FLOW_VIEWPORT_CONFIG.MOBILE_MIN_READABLE_ZOOM
+    : FLOW_VIEWPORT_CONFIG.DESKTOP_MIN_READABLE_ZOOM;
+
+  if (fitZoom >= minReadableZoom) {
+    const zoom = Number(
+      Math.min(1.05, Math.max(minReadableZoom, fitZoom)).toFixed(3),
+    );
+    const x = (safeContainerW - safeW * zoom) / 2 - bounds.x * zoom;
+    const y = (safeContainerH - safeH * zoom) / 2 - bounds.y * zoom;
+    return {
+      mode: 'fit',
+      viewport: {
+        x: Math.round(x),
+        y: Math.round(y),
+        zoom,
+      },
+      fitZoom: Number(fitZoom.toFixed(3)),
+    };
+  }
+
+  const readingZoom = isMobile
+    ? FLOW_VIEWPORT_CONFIG.MOBILE_READING_ZOOM
+    : FLOW_VIEWPORT_CONFIG.DESKTOP_READING_ZOOM;
+
+  let x: number;
+  if (safeW * readingZoom <= safeContainerW) {
+    // Center entire spine horizontally
+    x = (safeContainerW - safeW * readingZoom) / 2 - bounds.x * readingZoom;
+  } else {
+    // Align horizontally to the first module/column so Mod. 01 is immediately readable
+    const anchor = firstNodeBounds ?? {
+      x: bounds.x,
+      y: bounds.y,
+      width: REGION_CONSTANTS.REGION_W,
+      height: safeH,
+    };
+    x =
+      (safeContainerW - anchor.width * readingZoom) / 2 -
+      anchor.x * readingZoom;
+  }
+
+  const topAnchorY = firstNodeBounds ? firstNodeBounds.y : bounds.y;
+  const y = FLOW_VIEWPORT_CONFIG.TOP_MARGIN - topAnchorY * readingZoom;
+
+  return {
+    mode: 'reading',
+    viewport: {
+      x: Math.round(x),
+      y: Math.round(y),
+      zoom: readingZoom,
+    },
+    fitZoom: Number(fitZoom.toFixed(3)),
+  };
+}
+
+export function isViewportAlreadyFitted(
+  currentZoom: number,
+  fitZoom: number,
+  tolerance = 0.045,
+): boolean {
+  return Math.abs(currentZoom - fitZoom) <= tolerance;
+}
+
 export function buildPhaseGroups(tree: RoadmapTree): PhaseGroup[] {
   const phases: PhaseGroup[] = [];
   const total = tree.sections.length;

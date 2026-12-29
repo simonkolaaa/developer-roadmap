@@ -358,19 +358,24 @@ test.describe('Dev.Roadmaps v3 — Streamlined 33+11, Phased 2D Regions, Split-S
     await page.getByTestId('tab-manual').click();
     const titleInput = page.getByTestId('manual-title-input');
     await titleInput.fill('Playwright Custom Track');
-    await page.getByTestId('gen-save-btn').click();
 
-    // Guest clicking "Salva in Cloud" opens AuthModal cleanly
-    await page.getByTestId('gen-cloud-save-btn').click();
+    // Guest clicking "Salva in Le Mie Mappe" or "Salva in Cloud" opens AuthModal cleanly
+    await page.getByTestId('gen-save-btn').click();
     const authModal = page.getByTestId('auth-modal');
+    await expect(authModal).toBeVisible({ timeout: 10_000 });
+    await page.keyboard.press('Escape');
+    await expect(authModal).toHaveCount(0);
+
+    await page.getByTestId('gen-cloud-save-btn').click();
     await expect(authModal).toBeVisible({ timeout: 10_000 });
     await page.getByTestId('auth-tab-signup').click();
     await expect(page.locator('#auth-display-name')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(authModal).toHaveCount(0);
 
+    // Guest visiting /my-roadmap sees the locked auth gate instead of local list
     await page.goto('/my-roadmap', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('body')).toContainText('Playwright Custom Track', {
+    await expect(page.getByTestId('my-maps-auth-gate')).toBeVisible({
       timeout: 15_000,
     });
   });
@@ -416,11 +421,12 @@ test.describe('Dev.Roadmaps v3 — Streamlined 33+11, Phased 2D Regions, Split-S
     await favBtn.click();
     expect(page.url()).toContain('/best-practices');
     await expect(favBtn).toHaveAttribute('data-is-favorite', 'true');
-
-    await page.goto('/my-roadmap', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByTestId('saved-bookmarks-section')).toBeVisible({
-      timeout: 15_000,
-    });
+    const savedInStorage = await page.evaluate(() =>
+      Object.keys(localStorage).some(
+        (k) => k.startsWith('best-practice-') && k.endsWith('-favorite') && localStorage.getItem(k) === '1',
+      ),
+    );
+    expect(savedInStorage).toBe(true);
   });
 
   test('mobile 390x844 has no horizontal overflow, working hamburger drawer, and list view default', async ({
@@ -862,5 +868,127 @@ test.describe('Dev.Roadmaps v3 — Streamlined 33+11, Phased 2D Regions, Split-S
     }
 
     expect(errors, `Errors on new entries: ${errors.join('\n')}`).toEqual([]);
+  });
+
+  test('smart initial readable zoom, working Fit/Start buttons, and My Maps auth gate on desktop 1366x768 & mobile 390x844', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !/compute-pressure/i.test(msg.text())) {
+        errors.push(`console.error: ${msg.text()}`);
+      }
+    });
+
+    await page.addInitScript(() => {
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsIntroPlayed = true;
+      (window as Window & { __devRoadmapsIntroPlayed?: boolean; __devRoadmapsTourPlayed?: boolean }).__devRoadmapsTourPlayed = true;
+    });
+
+    const readFlowZoom = async () =>
+      page.evaluate(() => {
+        const vp = document.querySelector('.react-flow__viewport') as HTMLElement | null;
+        if (!vp) return null;
+        const t = vp.style.transform || getComputedStyle(vp).transform;
+        const scaleMatch = t.match(/scale\(([0-9.eE+-]+)\)/);
+        if (scaleMatch) return parseFloat(scaleMatch[1]);
+        const matrixMatch = t.match(/matrix\(([0-9.eE+-]+),/);
+        if (matrixMatch) return parseFloat(matrixMatch[1]);
+        return null;
+      });
+
+    // 1. Desktop 1366x768 — Large roadmap (/fondamenti-programmazione, 12 modules / 89 topics)
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/fondamenti-programmazione', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await expect(page.locator('.react-flow__viewport')).toBeVisible({ timeout: 15_000 });
+
+    // Initial zoom must be comfortably readable (>= 0.75), NOT crushed to 0.2
+    await expect.poll(readFlowZoom, { timeout: 10_000 }).toBeGreaterThanOrEqual(0.75);
+    const desktopInitialZoom = (await readFlowZoom())!;
+
+    // Switch to Full Map (12 modules) -> still opens at readable zoom >= 0.75
+    await page.getByTestId('phase-tab-all').click();
+    await expect.poll(readFlowZoom, { timeout: 10_000 }).toBeGreaterThanOrEqual(0.75);
+
+    // Click "Adatta" (Fit) -> zoom concretely changes downward to fit all 12 modules
+    await page.getByTestId('map-fit-btn').click();
+    await expect
+      .poll(async () => {
+        const z = await readFlowZoom();
+        return z !== null && Math.abs(z - desktopInitialZoom) > 0.15 && z < 0.65;
+      }, { timeout: 10_000 })
+      .toBe(true);
+
+    // Click "Inizio" (Reset Start) -> returns to readable zoom >= 0.75
+    await page.getByTestId('map-reset-start-btn').click();
+    await expect.poll(readFlowZoom, { timeout: 10_000 }).toBeGreaterThanOrEqual(0.75);
+
+    // 2. Mobile 390x844 — Large roadmap map view starts at readable zoom >= 0.55 & Fit works
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/fondamenti-programmazione', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-hydrated="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+    await page.getByTestId('view-mode-graph').click();
+    await expect(page.locator('.react-flow__viewport')).toBeVisible({ timeout: 15_000 });
+
+    await expect.poll(readFlowZoom, { timeout: 10_000 }).toBeGreaterThanOrEqual(0.55);
+    const mobileInitialZoom = (await readFlowZoom())!;
+
+    await page.getByTestId('map-fit-btn').click();
+    await expect
+      .poll(async () => {
+        const z = await readFlowZoom();
+        return z !== null && Math.abs(z - mobileInitialZoom) > 0.12 && z < mobileInitialZoom;
+      }, { timeout: 10_000 })
+      .toBe(true);
+    const mobileMapOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(mobileMapOverflow).toBeLessThanOrEqual(1);
+
+    // 3. Guest My Maps Gate on Desktop 1366x768 (lock icon + locked gate + CTA opens AuthModal + Home quick create protected)
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/my-roadmap', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('nav-my-maps-lock')).toBeVisible();
+    await expect(page.getByTestId('my-maps-auth-gate')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('my-maps-unlocked')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('dev_roadmaps_state');
+    const desktopGateOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(desktopGateOverflow).toBeLessThanOrEqual(1);
+
+    await page.getByTestId('my-maps-auth-cta').click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('auth-modal')).toHaveCount(0);
+
+    // Quick-create CTA on Home (+ Crea la tua Roadmap) opens AuthModal for guests
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.getByTestId('featured-create-roadmap-btn').first().click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+    await page.keyboard.press('Escape');
+
+    // 4. Guest My Maps Gate on Mobile 390x844 (mobile drawer lock + gate + CTA opens AuthModal + 0px overflow)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/my-roadmap', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('my-maps-auth-gate')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('body')).not.toContainText('dev_roadmaps_state');
+    const mobileGateOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(mobileGateOverflow).toBeLessThanOrEqual(1);
+
+    await page.locator('#nav-mobile-toggle').click();
+    await expect(page.getByTestId('nav-mobile-my-maps-lock')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await page.getByTestId('my-maps-auth-cta').click();
+    await expect(page.getByTestId('auth-modal')).toBeVisible({ timeout: 10_000 });
+    await page.keyboard.press('Escape');
+
+    expect(errors, `Errors in smart zoom / My Maps gate test: ${errors.join('\n')}`).toEqual([]);
   });
 });

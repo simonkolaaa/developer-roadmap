@@ -472,6 +472,22 @@ MANDATORY EDITORIAL FORMAT for every topic's "bodyIt" and "bodyEn" (3-6 clear se
   };
 
   const handleSave = () => {
+    if (!authUser?.id) {
+      window.dispatchEvent(
+        new CustomEvent('dev-roadmaps:open-auth', {
+          detail: {
+            mode: 'signin',
+            reason: t(lang, 'my.createLoginReason'),
+            onAuthenticated: async (signedInUser: { id: string }) => {
+              await persistDraftToCloud(signedInUser.id);
+              setSavedNotice(true);
+              setTimeout(() => setSavedNotice(false), 2200);
+            },
+          },
+        }),
+      );
+      return;
+    }
     const toSave =
       draft.id === 'draft-roadmap' ? { ...draft, id: makeCustomId() } : draft;
     const saved = saveCustomRoadmap(toSave);
@@ -603,7 +619,13 @@ MANDATORY EDITORIAL FORMAT for every topic's "bodyIt" and "bodyEn" (3-6 clear se
             data-testid="gen-save-btn"
             className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-lg transition-transform hover:scale-[1.02]"
           >
-            {savedNotice ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
+            {savedNotice ? (
+              <Check className="h-3.5 w-3.5" />
+            ) : authUser ? (
+              <Save className="h-3.5 w-3.5" />
+            ) : (
+              <Lock className="h-3.5 w-3.5" />
+            )}
             <span>{savedNotice ? t(lang, 'gen.saved') : t(lang, 'gen.save')}</span>
           </button>
 

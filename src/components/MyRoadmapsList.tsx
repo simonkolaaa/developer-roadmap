@@ -5,9 +5,15 @@ import {
   deleteCustomRoadmap,
   listCustomRoadmaps,
 } from '../lib/custom-roadmaps';
+import {
+  canAccessMyMaps,
+  getCurrentBrowserAuthUser,
+  type AuthUserSummary,
+} from '../lib/auth-access';
 import { localizePath, t, type Lang } from '../i18n/ui';
 
 export function MyRoadmapsList({ lang = 'it' }: { lang?: Lang }) {
+  const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [roadmaps, setRoadmaps] = useState<CustomRoadmapPayload[]>([]);
 
   const reload = () => {
@@ -15,17 +21,24 @@ export function MyRoadmapsList({ lang = 'it' }: { lang?: Lang }) {
   };
 
   useEffect(() => {
-    reload();
+    const syncAuth = () => {
+      const next = getCurrentBrowserAuthUser();
+      setAuthUser(next);
+      if (canAccessMyMaps(next)) reload();
+    };
+    syncAuth();
     const handler = () => reload();
+    window.addEventListener('dev-roadmaps:auth-changed', syncAuth);
     window.addEventListener('dev-roadmaps-custom-updated', handler);
     window.addEventListener('storage', handler);
     return () => {
+      window.removeEventListener('dev-roadmaps:auth-changed', syncAuth);
       window.removeEventListener('dev-roadmaps-custom-updated', handler);
       window.removeEventListener('storage', handler);
     };
   }, []);
 
-  if (roadmaps.length === 0) return null;
+  if (!canAccessMyMaps(authUser) || roadmaps.length === 0) return null;
 
   return (
     <section className="py-12">

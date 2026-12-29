@@ -457,6 +457,7 @@ export function RoadmapRenderer({
           >
             <button
               type="button"
+              data-testid="view-mode-graph"
               onClick={() => setViewMode('graph')}
               className={`flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 viewMode === 'graph'
@@ -469,6 +470,7 @@ export function RoadmapRenderer({
             </button>
             <button
               type="button"
+              data-testid="view-mode-list"
               onClick={() => setViewMode('list')}
               className={`flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 viewMode === 'list'

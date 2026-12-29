@@ -101,13 +101,32 @@ const navItems = [
           href={localizePath(item.href, lang)}
           data-astro-prefetch="hover"
           class:list={[
-            'nav-link rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150',
+            'nav-link inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150',
             item.active
               ? 'bg-violet-500/20 text-white'
               : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
           ]}
         >
-          {item.label}
+          <span>{item.label}</span>
+          {item.href === '/my-roadmap' && (
+            <svg
+              id="nav-my-maps-lock"
+              data-testid="nav-my-maps-lock"
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="shrink-0 text-violet-300/80"
+              aria-hidden="true"
+            >
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          )}
         </a>
       ))
     }
@@ -306,13 +325,32 @@ const navItems = [
         <a
           href={localizePath(item.href, lang)}
           class:list={[
-            'flex min-h-[44px] items-center rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
+            'flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
             item.active
               ? 'bg-violet-500/20 text-white'
               : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
           ]}
         >
-          {item.label}
+          <span>{item.label}</span>
+          {item.href === '/my-roadmap' && (
+            <svg
+              id="nav-mobile-my-maps-lock"
+              data-testid="nav-mobile-my-maps-lock"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="shrink-0 text-violet-300/80"
+              aria-hidden="true"
+            >
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          )}
         </a>
       ))
     }
@@ -375,6 +413,8 @@ const navItems = [
     const mobileAuthBtn = document.getElementById('nav-mobile-auth-btn');
     const mobileAuthLabel = document.getElementById('nav-mobile-auth-label');
     const mobileAuthAvatar = document.getElementById('nav-mobile-auth-avatar');
+    const myMapsLock = document.getElementById('nav-my-maps-lock');
+    const mobileMyMapsLock = document.getElementById('nav-mobile-my-maps-lock');
     const toggleBtn = document.getElementById('nav-mobile-toggle');
     const drawer = document.getElementById('nav-mobile-drawer');
     const backdrop = document.getElementById('nav-mobile-backdrop');
@@ -386,6 +426,9 @@ const navItems = [
         __devRoadmapsAuthUser?: { displayName: string; email: string } | null;
       }).__devRoadmapsAuthUser;
       const guestLabel = authBtn?.getAttribute('data-guest-label') || 'Accedi';
+
+      myMapsLock?.classList.toggle('hidden', Boolean(user));
+      mobileMyMapsLock?.classList.toggle('hidden', Boolean(user));
 
       if (user) {
         const initial = (user.displayName || user.email || 'U').charAt(0).toUpperCase();
@@ -461,9 +504,36 @@ const navItems = [
 
     const onBackdrop = () => setDrawer(false);
 
+    // Protect quick-create links (+ Crea la tua Roadmap / + Nuova mappa) for guests
+    const onProtectedCreateClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+        'a[data-require-auth-create]',
+      );
+      if (!target) return;
+      const user = (window as Window & {
+        __devRoadmapsAuthUser?: { id?: string } | null;
+      }).__devRoadmapsAuthUser;
+      if (user?.id) return;
+      e.preventDefault();
+      const destHref = target.getAttribute('href') || '/ai';
+      const reason =
+        target.getAttribute('data-auth-reason') ||
+        'Accedi o crea un account gratuito per creare e salvare le tue roadmap personalizzate.';
+      const detail = {
+        mode: 'signin' as const,
+        reason,
+        onAuthenticated: () => {
+          window.location.href = destHref;
+        },
+      };
+      (window as Window & { __devRoadmapsPendingAuthOpen?: Record<string, unknown> }).__devRoadmapsPendingAuthOpen = detail;
+      window.dispatchEvent(new CustomEvent('dev-roadmaps:open-auth', { detail }));
+    };
+
     toggleBtn?.addEventListener('click', onToggle);
     backdrop?.addEventListener('click', onBackdrop);
     window.addEventListener('keydown', onKey);
+    document.addEventListener('click', onProtectedCreateClick);
     drawer?.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => setDrawer(false));
     });
@@ -474,6 +544,7 @@ const navItems = [
       toggleBtn?.removeEventListener('click', onToggle);
       backdrop?.removeEventListener('click', onBackdrop);
       window.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onProtectedCreateClick);
       window.removeEventListener('dev-roadmaps:auth-changed', onAuthChanged);
     };
   }

@@ -16,7 +16,10 @@ import {
   Position,
   ReactFlow,
   ReactFlowProvider,
+  useNodesInitialized,
+  useNodesState,
   useReactFlow,
+  type Node,
   type NodeProps,
   type NodeTypes,
 } from '@xyflow/react';
@@ -26,6 +29,7 @@ import {
   Clock,
   FolderGit2,
   Info,
+  LocateFixed,
   Maximize2,
   Minimize2,
   Minus,
@@ -40,9 +44,13 @@ import type {
 } from '../../lib/roadmap-schema';
 import {
   buildRoadmapFlow,
+  computeInitialFlowViewport,
+  FLOW_VIEWPORT_CONFIG,
+  isViewportAlreadyFitted,
   PHASE_ACCENTS,
   REGION_CONSTANTS,
   type ActivePhaseValue,
+  type FlowBounds,
   type FlowNodeStatus,
   type RegionNodeData,
   type TopicPriority,
@@ -315,12 +323,23 @@ function RoadmapFlowInner({
   onSelectSubtopic,
   onPrefetchContent,
 }: RoadmapFlowCanvasProps) {
-  const { fitView, zoomIn, zoomOut } = useReactFlow();
+  const { fitView, setViewport, getNodes, getViewport, zoomIn, zoomOut } =
+    useReactFlow();
+  const nodesInitialized = useNodesInitialized();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [activePhase, setActivePhase] = useState<ActivePhaseValue>(0);
   const [legendOpen, setLegendOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const targetPadding = activePhase === 'all' ? 0.12 : 0.14;
+  const [isFittedView, setIsFittedView] = useState(false);
+  const appliedViewportKeyRef = useRef<string | null>(null);
+  const hasMountedOnceRef = useRef(false);
+
+  // Reset phase & viewport key cleanly whenever the roadmap changes
+  useEffect(() => {
+    setActivePhase(0);
+    setIsFittedView(false);
+    appliedViewportKeyRef.current = null;
+  }, [slug]);
 
   const { phases, nodes, edges } = useMemo(
     () =>
@@ -348,19 +367,167 @@ function RoadmapFlowInner({
     ],
   );
 
-  // Fit active phase cleanly after React Flow measures real node heights
+  // Keep React Flow nodes stateful with onNodesChange so @xyflow/react v12 stores real
+  // ResizeObserver dimensions (node.measured) — required for accurate fitView() & bounds!
+  const [flowNodes, setFlowNodes, onNodesChange] = useNodesState<Node>(
+    () => nodes as unknown as Node[],
+  );
+
   useEffect(() => {
-    let rafId = 0;
-    const timer = window.setTimeout(() => {
-      rafId = window.requestAnimationFrame(() => {
-        fitView({ padding: targetPadding, duration: 280 });
+    setFlowNodes((prev) => {
+      const prevMap = new Map(prev.map((n) => [n.id, n]));
+      return (nodes as unknown as Node[]).map((n) => {
+        const existing = prevMap.get(n.id);
+        return existing?.measured ? { ...n, measured: existing.measured } : n;
       });
-    }, 40);
-    return () => {
-      window.clearTimeout(timer);
-      if (rafId) window.cancelAnimationFrame(rafId);
+    });
+  }, [nodes, setFlowNodes]);
+
+  const currentViewKey = `${slug}:${activePhase}:${nodes.length}`;
+
+  const computeGraphViewportPlan = useCallback(() => {
+    const container = containerRef.current;
+    const containerWidth = container?.clientWidth || window.innerWidth || 1200;
+    const containerHeight = container?.clientHeight || 600;
+    const isMobile =
+      typeof window !== 'undefined'
+        ? window.innerWidth < 768
+        : containerWidth < 768;
+
+    const currentNodes = getNodes();
+    const sourceNodes =
+      currentNodes.length === nodes.length ? currentNodes : (nodes as unknown as Node[]);
+    if (sourceNodes.length === 0) return null;
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let firstNodeBounds: FlowBounds | undefined;
+
+    sourceNodes.forEach((n, idx) => {
+      const measuredW = n.measured?.width ?? REGION_CONSTANTS.REGION_W;
+      const data = n.data as RegionNodeData | undefined;
+      const fallbackH =
+        120 +
+        (data?.topics?.length ?? 4) * 52 +
+        (data?.personalNote ? 116 : 0);
+      const measuredH = n.measured?.height ?? fallbackH;
+
+      const x1 = n.position.x;
+      const y1 = n.position.y;
+      const x2 = x1 + measuredW;
+      const y2 = y1 + measuredH;
+
+      if (idx === 0) {
+        firstNodeBounds = { x: x1, y: y1, width: measuredW, height: measuredH };
+      }
+
+      minX = Math.min(minX, x1);
+      minY = Math.min(minY, y1);
+      maxX = Math.max(maxX, x2);
+      maxY = Math.max(maxY, y2);
+    });
+
+    const bounds: FlowBounds = {
+      x: minX,
+      y: minY,
+      width: Math.max(1, maxX - minX),
+      height: Math.max(1, maxY - minY),
     };
-  }, [activePhase, targetPadding, fitView]);
+
+    return computeInitialFlowViewport({
+      bounds,
+      containerWidth,
+      containerHeight,
+      isMobile,
+      firstNodeBounds,
+      padding: FLOW_VIEWPORT_CONFIG.FIT_PADDING,
+    });
+  }, [getNodes, nodes]);
+
+  const applyReadingViewport = useCallback(
+    (duration = 0) => {
+      const plan = computeGraphViewportPlan();
+      if (!plan) return;
+      setViewport(plan.viewport, { duration });
+      setIsFittedView(plan.mode === 'fit');
+    },
+    [computeGraphViewportPlan, setViewport],
+  );
+
+  // Smart initial viewport after ALL active nodes are mounted and measured
+  const allActiveMeasured =
+    nodesInitialized &&
+    flowNodes.length === nodes.length &&
+    flowNodes.length > 0 &&
+    flowNodes.every((n) => (n.measured?.height ?? 0) > 0);
+
+  useEffect(() => {
+    if (appliedViewportKeyRef.current === currentViewKey) return;
+    if (!allActiveMeasured) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      if (appliedViewportKeyRef.current === currentViewKey) return;
+      const duration = hasMountedOnceRef.current ? 280 : 0;
+      applyReadingViewport(duration);
+      appliedViewportKeyRef.current = currentViewKey;
+      hasMountedOnceRef.current = true;
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [currentViewKey, allActiveMeasured, applyReadingViewport]);
+
+  const handleFitToggle = useCallback(() => {
+    // Lock current view key so initial-viewport effect never overrides user's Fit click
+    appliedViewportKeyRef.current = currentViewKey;
+    hasMountedOnceRef.current = true;
+
+    const plan = computeGraphViewportPlan();
+    if (!plan) {
+      fitView({
+        padding: FLOW_VIEWPORT_CONFIG.FIT_PADDING,
+        minZoom: FLOW_VIEWPORT_CONFIG.MIN_ZOOM,
+        maxZoom: FLOW_VIEWPORT_CONFIG.MAX_FIT_ZOOM,
+        duration: 400,
+      });
+      return;
+    }
+
+    const currentZoom = getViewport().zoom;
+    const alreadyFitted =
+      isFittedView && isViewportAlreadyFitted(currentZoom, plan.fitZoom, 0.06);
+
+    if (alreadyFitted && plan.mode === 'reading') {
+      // Already fitted -> smoothly return to comfortable initial reading zoom
+      setViewport(plan.viewport, { duration: 400 });
+      setIsFittedView(false);
+    } else {
+      // Zoomed / reading view -> smoothly fit entire active map into frame
+      fitView({
+        padding: FLOW_VIEWPORT_CONFIG.FIT_PADDING,
+        minZoom: FLOW_VIEWPORT_CONFIG.MIN_ZOOM,
+        maxZoom: FLOW_VIEWPORT_CONFIG.MAX_FIT_ZOOM,
+        duration: 400,
+      });
+      setIsFittedView(true);
+    }
+  }, [
+    computeGraphViewportPlan,
+    currentViewKey,
+    fitView,
+    getViewport,
+    isFittedView,
+    setViewport,
+  ]);
+
+  const handleResetToStart = useCallback(() => {
+    appliedViewportKeyRef.current = currentViewKey;
+    hasMountedOnceRef.current = true;
+    applyReadingViewport(400);
+  }, [applyReadingViewport, currentViewKey]);
 
   const toggleFullscreen = async () => {
     const el = containerRef.current;
@@ -478,18 +645,33 @@ function RoadmapFlowInner({
 
             <button
               type="button"
-              data-testid="map-focus-start-btn"
-              onClick={() =>
-                fitView({
-                  padding: targetPadding,
-                  duration: 320,
-                })
+              data-testid="map-fit-btn"
+              onClick={handleFitToggle}
+              title={
+                lang === 'en'
+                  ? 'Fit entire roadmap in view (or toggle back to reading zoom)'
+                  : 'Adatta l’intera mappa nel riquadro (o torna allo zoom di lettura)'
               }
               className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-200 transition-colors hover:border-cyan-400/50 hover:text-white"
             >
               <ScanSearch className="h-3.5 w-3.5 text-cyan-400" />
+              <span>{t(lang, 'roadmap.fitPhase')}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="map-reset-start-btn"
+              onClick={handleResetToStart}
+              title={
+                lang === 'en'
+                  ? 'Reset to readable zoom at the start of the roadmap'
+                  : 'Torna allo zoom di lettura all’inizio della mappa'
+              }
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-300 transition-colors hover:border-violet-400/50 hover:text-white"
+            >
+              <LocateFixed className="h-3.5 w-3.5 text-violet-300" />
               <span className="hidden sm:inline">
-                {t(lang, 'roadmap.fitPhase')}
+                {t(lang, 'roadmap.resetStart')}
               </span>
             </button>
 
@@ -527,17 +709,22 @@ function RoadmapFlowInner({
           }`}
         >
           <ReactFlow
-            nodes={nodes}
+            nodes={flowNodes}
+            onNodesChange={onNodesChange}
             edges={edges}
             nodeTypes={NODE_TYPES}
-            fitView
-            fitViewOptions={{ padding: targetPadding }}
-            minZoom={0.12}
+            minZoom={FLOW_VIEWPORT_CONFIG.MIN_ZOOM}
             maxZoom={1.6}
             nodesDraggable={false}
             nodesConnectable={false}
             panOnScroll={false}
             zoomOnScroll={true}
+            onMoveEnd={() => {
+              const plan = computeGraphViewportPlan();
+              if (!plan) return;
+              const z = getViewport().zoom;
+              setIsFittedView(isViewportAlreadyFitted(z, plan.fitZoom, 0.06));
+            }}
             proOptions={{ hideAttribution: true }}
           >
             <Background
@@ -597,7 +784,7 @@ function RoadmapFlowInner({
 
 export function RoadmapFlowCanvas(props: RoadmapFlowCanvasProps) {
   return (
-    <ReactFlowProvider>
+    <ReactFlowProvider key={props.slug || 'roadmap-flow'}>
       <RoadmapFlowInner {...props} />
     </ReactFlowProvider>
   );

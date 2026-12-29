@@ -21,7 +21,12 @@ import {
   decodeSharePayload,
   encodeSharePayload,
 } from '../../src/lib/custom-roadmaps';
-import { buildRoadmapFlow } from '../../src/lib/roadmap-flow-layout';
+import {
+  buildRoadmapFlow,
+  computeInitialFlowViewport,
+  isViewportAlreadyFitted,
+} from '../../src/lib/roadmap-flow-layout';
+import { canAccessMyMaps } from '../../src/lib/auth-access';
 import { mergeCloudAndLocalState } from '../../src/lib/cloud-sync';
 import { getTopicPersonalTip } from '../../src/data/personal-notes';
 
@@ -601,5 +606,70 @@ describe('roadmap-flow-layout (Phased 2D Regions)', () => {
 
     expect(checkedNodes).toBeGreaterThanOrEqual(1000);
     expect(violations).toEqual([]);
+  });
+
+  it('computes readable initial viewport for compact vs large roadmaps on desktop and mobile', () => {
+    // 1. Compact roadmap fitting comfortably -> mode 'fit', centered
+    const compactDesktop = computeInitialFlowViewport({
+      bounds: { x: 0, y: 24, width: 780, height: 420 },
+      containerWidth: 1200,
+      containerHeight: 620,
+      isMobile: false,
+    });
+    expect(compactDesktop.mode).toBe('fit');
+    expect(compactDesktop.viewport.zoom).toBeGreaterThanOrEqual(0.8);
+    expect(compactDesktop.viewport.zoom).toBeLessThanOrEqual(1.1);
+
+    // 2. Large/tall roadmap on desktop 1366x768 -> mode 'reading', zoom in [0.85, 0.95], top-aligned
+    const largeDesktop = computeInitialFlowViewport({
+      bounds: { x: 0, y: 24, width: 1200, height: 2600 },
+      containerWidth: 1200,
+      containerHeight: 600,
+      isMobile: false,
+      firstNodeBounds: { x: 0, y: 24, width: 368, height: 680 },
+    });
+    expect(largeDesktop.mode).toBe('reading');
+    expect(largeDesktop.viewport.zoom).toBeGreaterThanOrEqual(0.85);
+    expect(largeDesktop.viewport.zoom).toBeLessThanOrEqual(0.95);
+    expect(largeDesktop.fitZoom).toBeGreaterThanOrEqual(0.15);
+    expect(largeDesktop.fitZoom).toBeLessThan(0.5);
+    expect(isViewportAlreadyFitted(largeDesktop.viewport.zoom, largeDesktop.fitZoom)).toBe(false);
+    expect(isViewportAlreadyFitted(largeDesktop.fitZoom, largeDesktop.fitZoom)).toBe(true);
+
+    // 3. Large roadmap on mobile 390x844 -> mode 'reading', zoom in [0.65, 0.75], Mod. 01 centered
+    const largeMobile = computeInitialFlowViewport({
+      bounds: { x: 0, y: 24, width: 1200, height: 1400 },
+      containerWidth: 358,
+      containerHeight: 560,
+      isMobile: true,
+      firstNodeBounds: { x: 0, y: 24, width: 368, height: 520 },
+    });
+    expect(largeMobile.mode).toBe('reading');
+    expect(largeMobile.viewport.zoom).toBeGreaterThanOrEqual(0.65);
+    expect(largeMobile.viewport.zoom).toBeLessThanOrEqual(0.75);
+    expect(largeMobile.viewport.x).toBeGreaterThan(0);
+    expect(largeMobile.fitZoom).toBeLessThan(0.4);
+  });
+
+  it('enforces My Maps access rules for guests vs authenticated users and never exposes SQL table names in UI copy', () => {
+    expect(canAccessMyMaps(null)).toBe(false);
+    expect(canAccessMyMaps(undefined)).toBe(false);
+    expect(canAccessMyMaps({ id: '   ', email: 'a@b.com', displayName: 'Guest' })).toBe(false);
+    expect(
+      canAccessMyMaps({ id: 'user-123', email: 'simon@simonkola.com', displayName: 'Simon' }),
+    ).toBe(true);
+
+    const uiFiles = [
+      'src/i18n/ui.ts',
+      'src/components/SavedRoadmapViewer.tsx',
+      'src/components/Auth/AuthModal.tsx',
+      'src/components/Navigation/Navigation.astro',
+      'src/components/Generator/RoadmapGenerator.tsx',
+      'src/pages/[...lang]/my-roadmap.astro',
+    ];
+    for (const rel of uiFiles) {
+      const text = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+      expect(text, `Found SQL table name in UI file ${rel}`).not.toContain('dev_roadmaps_state');
+    }
   });
 });
